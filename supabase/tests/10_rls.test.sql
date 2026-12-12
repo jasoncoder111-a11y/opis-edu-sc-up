@@ -167,6 +167,47 @@ set local role anon;
 select pg_temp.assert((select count(*) from storage.objects where bucket_id = 'figures') = 0, 'anon은 그림 객체를 못 읽는다');
 reset role;
 
+-- 그림 검수(/admin/figures): learner는 그림 상태를 못 바꾸고, admin은 초안을 보고 게시한다 ----
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+update public.figures set status = 'published' where source_name = 'test-draft.png';
+update public.figures set status = 'draft' where source_name = 'test-published.png';
+update public.figures set qa_status = 'passed' where source_name = 'test-published.png';
+reset role;
+select pg_temp.assert((select status from public.figures where source_name = 'test-draft.png') = 'draft', 'learner는 초안 그림을 게시할 수 없다');
+select pg_temp.assert((select qa_status from public.figures where source_name = 'test-published.png') = 'pending', 'learner는 그림 검수 상태를 바꿀 수 없다');
+select pg_temp.assert((select status from public.figures where source_name = 'test-published.png') = 'published', 'learner는 게시 그림을 내릴 수 없다');
+
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+select pg_temp.assert((select count(*) from public.figures where source_name in ('test-draft.png', 'test-published.png')) = 2, 'admin은 초안 그림도 읽는다');
+select pg_temp.assert((select count(*) from storage.objects where bucket_id = 'figures') = 2, 'admin은 초안 그림 객체도 읽는다(서명 URL)');
+-- 게시 = 관리자 육안 검수: status와 qa_status를 함께 쓴다 (figureStatusPatch)
+update public.figures set status = 'published', qa_status = 'passed' where source_name = 'test-draft.png';
+select pg_temp.assert((select status from public.figures where source_name = 'test-draft.png') = 'published', 'admin은 그림을 게시한다');
+select pg_temp.assert((select qa_status from public.figures where source_name = 'test-draft.png') = 'passed', 'admin은 게시하며 검수 통과로 기록한다');
+-- 사건 단위 "모두 게시": 게시됐지만 검수 전인 그림도 검수 통과로 바뀐다
+update public.figures set status = 'published', qa_status = 'passed'
+  where event_id = (select event_id from public.figures where source_name = 'test-published.png')
+    and source_name in ('test-draft.png', 'test-published.png')
+    and (status <> 'published' or qa_status <> 'passed');
+select pg_temp.assert((select qa_status from public.figures where source_name = 'test-published.png') = 'passed', 'admin 모두 게시는 게시됐지만 검수 전인 그림도 검수 통과로 기록한다');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.figures where source_name in ('test-draft.png', 'test-published.png') and qa_status = 'passed') = 2, 'learner는 게시·검수된 그림을 읽는다');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+update public.figures set status = 'review' where source_name = 'test-draft.png';
+select pg_temp.assert((select status from public.figures where source_name = 'test-draft.png') = 'review', 'admin은 그림을 보류한다');
+select pg_temp.assert((select qa_status from public.figures where source_name = 'test-draft.png') = 'passed', '보류로 되돌려도 검수 상태는 그대로 둔다');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.figures where source_name = 'test-draft.png') = 0, 'learner는 보류한 그림을 못 읽는다 (검수 상태와 무관)');
+reset role;
+
 rollback;
 \o
 \echo 'RLS 테스트 통과'

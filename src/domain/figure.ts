@@ -23,7 +23,8 @@ export interface FigureRow {
 
 const ROTATIONS = [0, 90, 180, 270] as const;
 
-function toRotation(v: number | null): EventFigure["rotation"] {
+/** DB 회전값을 0/90/180/270 중 하나로 (그 밖의 값은 0) */
+export function toRotation(v: number | null): EventFigure["rotation"] {
   return (ROTATIONS as readonly number[]).includes(v ?? 0) ? ((v ?? 0) as EventFigure["rotation"]) : 0;
 }
 
