@@ -108,14 +108,30 @@ test.describe("모바일 학습자 기본 흐름", () => {
     const xpCard = page.locator("div", { has: page.getByText("XP", { exact: true }) }).last();
     await expect(xpCard).toContainText("110");
     await expect(page.getByText(/18:10/)).toBeVisible(); // 놓친 장면 노트
+    // 레벨(110 XP → 견습 2)과 원인유형 배지 (s1 확인 수단은 놓침, s2~s4 짚음)
+    await expect(page.getByRole("heading", { name: "레벨" })).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "다음 레벨까지 진행" })).toHaveAttribute(
+      "aria-valuetext",
+      "견습 3까지 90 XP 남음",
+    );
+    await expect(page.getByRole("heading", { name: "배지" })).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: /배지 진척$/ })).toHaveCount(5);
+    await expect(page.getByRole("progressbar", { name: "비상조치 배지 진척" })).toHaveAttribute("aria-valuenow", "2");
+    await expect(page.getByRole("progressbar", { name: "CAP 배지 진척" })).toHaveAttribute("aria-valuenow", "0");
+    await checkScreen(page);
 
     // 새로고침 후에도 남아 있다 (localStorage 모드)
     await page.reload();
     await expect(xpCard).toContainText("110");
     await expect(page.getByText(/18:10/)).toBeVisible();
 
+    await page.goto("/collection");
+    await expect(page.getByRole("progressbar", { name: "확인 수단 배지 진척" })).toHaveAttribute("aria-valuenow", "1");
+    await checkScreen(page);
+
     await page.goto("/");
     await expect(page.getByText("1 / 35")).toBeVisible();
+    await expect(page.getByLabel("레벨 견습 2")).toBeVisible(); // 🔥 옆 레벨 칩
     await expect(page.getByRole("link", { name: SCENARIO_TITLE })).toHaveCount(0); // 완료한 시나리오는 이어하기에서 빠짐
     await page.reload();
     await expect(page.getByText("1 / 35")).toBeVisible();

@@ -1,13 +1,27 @@
 "use client";
 import Link from "next/link";
 import { cardRarity, type OpisEvent } from "@/domain/event";
+import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
+import { BadgeStrip } from "@/features/gamification/BadgeProgress";
 import { useProgress } from "@/features/progress/useProgress";
 
-export function CollectionView({ events }: { events: OpisEvent[] }) {
+export function CollectionView({ events, scenarios }: { events: OpisEvent[]; scenarios: TaggedScenario[] }) {
   const [progress] = useProgress();
   const owned = events.filter((e) => progress.collection[e.id]).length;
+  const badges = badgeStatuses(progress, scenarios);
   return (
     <div>
+      <section aria-labelledby="badge-heading" className="mb-5 rounded-card border border-line bg-surface p-4">
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 id="badge-heading" className="font-semibold">
+            배지
+          </h2>
+          <Link href="/me" className="text-caption text-primary">
+            자세히
+          </Link>
+        </div>
+        <BadgeStrip badges={badges} />
+      </section>
       <p className="mb-4 text-title">
         {owned} / {events.length}
       </p>

@@ -4,13 +4,15 @@
  */
 import eventsJson from "@/generated/events.json";
 import wolseong2 from "../data/samples/wolseong2-2025-maintenance.json";
+// 장면별 원인유형 태그 (배지 진척용). 파이프라인이 causeTags를 채우기 전까지 사이드카로 보충한다
+import wolseong2CauseTags from "../data/samples/wolseong2-2025-maintenance.cause-tags.json";
 import type { OpisEvent } from "@/domain/event";
-import type { Scenario } from "@/domain/scenario";
+import { withSceneCauseTags, type Scenario } from "@/domain/scenario";
 import { createLocalContentReader } from "@/adapters/repo/localContent";
 import type { ContentReader } from "@/ports/contentRepo";
 import "@/content-types/simulation";
 
-export const sampleScenarios: Scenario[] = [wolseong2 as Scenario];
+export const sampleScenarios: Scenario[] = [withSceneCauseTags(wolseong2 as Scenario, wolseong2CauseTags)];
 
 export const contentReader: ContentReader = createLocalContentReader(
   eventsJson as OpisEvent[],

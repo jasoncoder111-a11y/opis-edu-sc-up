@@ -36,3 +36,29 @@ describe("완료 처리", () => {
     expect(normalizeProgress({ xp: "x", notes: 3 }).xp).toBe(0);
   });
 });
+
+describe("놓친 장면 기록 (배지 진척 근거)", () => {
+  const miss = (sceneId: string) => ({ eventId: "e1", scenarioId: "sc1", sceneId, body: "함정" });
+  it("처음 완료하면 이번에 놓친 장면을 남긴다", () => {
+    const r = applyCompletion(emptyProgress, base);
+    expect(r.progress.missedScenes).toEqual(["sc1:s2"]);
+  });
+  it("다시 풀어 짚으면 빠지고, 새로 놓친 장면은 더하지 않는다", () => {
+    const first = applyCompletion(emptyProgress, { ...base, mistakes: [miss("s1"), miss("s2")] }).progress;
+    const replay = applyCompletion(first, { ...base, mistakes: [miss("s2"), miss("s3")] }).progress;
+    expect(replay.missedScenes).toEqual(["sc1:s2"]);
+  });
+  it("다른 시나리오 기록은 그대로", () => {
+    const p = { ...emptyProgress, missedScenes: ["other:s9"] };
+    expect(applyCompletion(p, base).progress.missedScenes).toEqual(["other:s9", "sc1:s2"]);
+  });
+  it("노트를 지워도 놓친 장면 기록은 남는다", () => {
+    const p = applyCompletion(emptyProgress, base).progress;
+    expect(removeNote(p, p.notes[0].id).missedScenes).toEqual(["sc1:s2"]);
+  });
+  it("필드가 없던 예전 기록은 오답 노트로 추정한다", () => {
+    const old = { xp: 70, completedScenarios: ["sc1"], notes: [{ id: "sc1:s2", scenarioId: "sc1", sceneId: "s2", kind: "mistake" }] };
+    expect(normalizeProgress(old).missedScenes).toEqual(["sc1:s2"]);
+    expect(normalizeProgress({ missedScenes: ["a:b", 3] }).missedScenes).toEqual(["a:b"]);
+  });
+});
