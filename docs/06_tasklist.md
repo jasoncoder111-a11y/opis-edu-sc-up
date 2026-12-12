@@ -12,15 +12,15 @@
 |---|---|---|---|---|---|
 | T0.1 | [ ] GitHub 저장소 설정: 브랜치 보호, PR 템플릿 (저장소 `opis-edu-sc-up` 생성됨, **공개로 확정**: 근거 자료가 모두 공개 자료) | P1 | S | - | main 직접 푸시 금지 |
 | T0.2 | [~] Next.js(App Router, TS) + Tailwind + shadcn/ui + Pretendard 초기화 _(진행: shadcn/ui 미적용)_ | P1 | S | T0.1 | 로컬 실행 |
-| T0.3 | [ ] Vercel 연결, PR 프리뷰 배포 (기본: Git 연동, TRD 9-1 A) | P1 | S | T0.2 | PR마다 프리뷰 URL |
-| T0.4 | [ ] Supabase 프로젝트 생성, pgvector·pg_trgm 활성화, 환경변수 연결 | P1 | S | T0.3 | 앱에서 DB 연결 |
+| T0.3 | [x] Vercel 연결, PR 프리뷰 배포 (기본: Git 연동, TRD 9-1 A) _(완료 12-12: Vercel Git 연동, main 자동 운영 배포)_ | P1 | S | T0.2 | PR마다 프리뷰 URL |
+| T0.4 | [x] Supabase 프로젝트 생성, pgvector·pg_trgm 활성화, 환경변수 연결 _(완료 12-12: 운영 Supabase opis-edu-sc 연결, 환경변수는 Vercel 프로젝트에 등록)_ | P1 | S | T0.3 | 앱에서 DB 연결 |
 | T0.5 | [x] 디자인 토큰(컬러·타이포·간격·다크모드) Tailwind 설정 | P1 | S | T0.2 | 05_UXUI 2절 반영 |
 | T0.6 | [~] ESLint/Prettier, Vitest, Playwright, GitHub Actions CI(lint·test) _(진행: Prettier 미적용. Playwright 모바일 프로젝트 2개(Pixel 7·iPhone 14)를 CI에서 실행)_ | P1 | M | T0.2 | PR에서 CI 통과 |
-| T0.7 | [ ] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 | P1 | S | T0.4 | 저장소에 키 없음 |
+| T0.7 | [x] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 _(완료: `.env` 미커밋, 서버 키는 Vercel·GitHub Secrets에만)_ | P1 | S | T0.4 | 저장소에 키 없음 |
 | T0.8 | [x] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
 | T0.9 | [x] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
 | T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
-| T0.11 | [ ] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) | P1 | S | T0.4 | main push 시 마이그레이션 선적용 |
+| T0.11 | [~] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) _(진행: 마이그레이션 파일 체계와 운영 적용 완료(수동 확인 후 적용). `migrate.yml` 미착수)_ | P1 | S | T0.4 | main push 시 마이그레이션 선적용 |
 | T0.12 | [ ] (옵션) Actions → Vercel CLI 배포: deploy-preview/prod.yml, `git.deploymentEnabled=false`, 시크릿 등록, 스모크 테스트·롤백 | P2 | M | T0.6, T0.11 | 테스트 실패 시 배포 차단 확인 |
 | T0.13 | [ ] (옵션) 스테이징 Supabase 프로젝트 + keepalive 포함 | P2 | S | T0.11 | 프리뷰가 스테이징 DB 사용 |
 
@@ -32,9 +32,9 @@
 | T1.3 | [x] 마이그레이션: attempts, answers, notes, collection, badges, user_badges, xp_ledger, streaks, seasons, season_progress, recommendations + 집계 뷰(scene_choice_stats, user_mastery) | P1 | M | T1.1 | TRD 4절 |
 | T1.4 | [x] 마이그레이션: ai_profiles, ai_call_logs, rag_cache, ai_provenance, qa_runs, content_reports, reviews(reason_code 포함) | P1 | M | T1.1 | TRD 2-2·4·6-1절 |
 | T1.5 | [x] RLS 정책(learner/reviewer/admin) + 정책 테스트 | P1 | M | T1.1~4 | 역할별 접근 테스트 통과 |
-| T1.6 | [ ] 무료 SMTP 연결, 매직링크 로그인 | P1 | S | T0.4 | 실제 메일 수신 |
+| T1.6 | [x] 무료 SMTP 연결, 매직링크 로그인 _(완료 12-12: Gmail SMTP, 실제 메일 수신 확인)_ | P1 | S | T0.4 | 실제 메일 수신 |
 | T1.7 | [~] 관리자 초대 + 허용 도메인 가입 제한 _(진행: `invitations`·`allowed_email_domains` 표 + auth.users 가입 전 트리거(초대 메일 또는 허용 도메인만 계정 생성, 초대 역할 부여), 로그인은 `shouldCreateUser: true`로 첫 로그인 때 계정 생성·막힌 가입도 같은 안내. RLS·트리거 테스트 통과. 운영 DB 적용과 실제 메일 수신 확인(T1.6 SMTP)은 남음. 허용 도메인 목록은 비워 둠)_ | P1 | M | T1.6 | 외부 도메인 가입 차단 |
-| T1.8 | [ ] Storage 버킷(documents, figures) + 서명 URL 정책 | P1 | S | T1.5 | 미게시 사건 파일 접근 차단 |
+| T1.8 | [~] Storage 버킷(documents, figures) + 서명 URL 정책 _(진행: 비공개 `figures` 버킷·서명 URL·그림 390개 적재(초안). documents 버킷 미착수)_ | P1 | S | T1.5 | 미게시 사건 파일 접근 차단 |
 
 ## M2. 콘텐츠 파이프라인 (2~4주차, GitHub Actions)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
@@ -93,7 +93,7 @@
 ## M6. 관리자 (4~7주차, PC)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T6.1 | [ ] 관리자 레이아웃·권한 가드 | P1 | S | T1.5 | |
+| T6.1 | [~] 관리자 레이아웃·권한 가드 _(진행: 서버 측 관리자 확인(초대·그림 검수 화면). 공통 레이아웃 미착수)_ | P1 | S | T1.5 | |
 | T6.2 | [ ] 사건 관리(목록, 안전문화·태그 보정, 상태) | P1 | M | T2.2 | |
 | T6.3 | [~] **검수 화면**: 원문 PDF ↔ 생성물 분할, 인용 경고, 회차별 점수, 2인 승인, 반려 사유 → 재생성 큐 _(진행: 그림만 먼저 `/admin/figures`에서 사건·상태 필터, 썸네일 쪽 넘김, 그림별 게시·보류·초안으로, 사건 단위 "모두 게시"(확인 단계), 상태별 개수. 게시(1장·모두)는 관리자 육안 검수로 보고 `qa_status=passed`도 함께 기록(학습자 "미검수" 표시 해제), 게시됐지만 검수 전 그림은 "미검수" 칩과 다시 게시 버튼·모두 게시 대상에 포함, 초안·보류로 되돌릴 때 `qa_status`는 유지(figures에 reviewed_by/at 열 없음, 마이그레이션 없음). 관리자만(서버 검사 + 기존 RLS `is_staff()`), 나 화면에 "그림 검수" 링크. 생성물 검수·PDF 분할·2인 승인·반려 사유는 남음)_ | P1 | L | T2.11 | 승인분만 게시 |
 | T6.4 | [ ] AI 프로필 CRUD(외부/사내망, 용도 generate·evaluate·rag·embedding·vision), Vault 키 저장, 연결 테스트 | P1 | M | T1.4 | 키 클라이언트 비노출 |
