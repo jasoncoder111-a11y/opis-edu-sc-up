@@ -10,7 +10,7 @@
 ## M0. 프로젝트 셋업 (1주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T0.1 | [ ] GitHub 저장소 설정: 공개/비공개 결정, 브랜치 보호, PR 템플릿 (저장소 `opis-edu-sc-up`은 생성됨, 현재 공개) | P1 | S | - | main 직접 푸시 금지 |
+| T0.1 | [ ] GitHub 저장소 설정: 브랜치 보호, PR 템플릿 (저장소 `opis-edu-sc-up` 생성됨, **공개로 확정**: 근거 자료가 모두 공개 자료) | P1 | S | - | main 직접 푸시 금지 |
 | T0.2 | [ ] Next.js(App Router, TS) + Tailwind + shadcn/ui + Pretendard 초기화 | P1 | S | T0.1 | 로컬 실행 |
 | T0.3 | [ ] Vercel 연결, PR 프리뷰 배포 (기본: Git 연동, TRD 9-1 A) | P1 | S | T0.2 | PR마다 프리뷰 URL |
 | T0.4 | [ ] Supabase 프로젝트 생성, pgvector·pg_trgm 활성화, 환경변수 연결 | P1 | S | T0.3 | 앱에서 DB 연결 |
