@@ -35,7 +35,10 @@ $$ begin if not coalesce(cond, false) then raise exception 'RLS 테스트 실패
 
 -- 익명: 아무것도 못 읽는다 ------------------------------------------
 set local role anon;
-select pg_temp.assert((select count(*) from public.events) = 0, 'anon은 사건을 볼 수 없다');
+do $$ begin
+  perform count(*) from public.events;
+  raise exception 'RLS 테스트 실패: anon은 사건 표에 권한이 없어야 한다';
+exception when insufficient_privilege then null; end $$;
 do $$ begin
   perform public.scene_choice_stats('30000000-0000-0000-0000-000000000001');
   raise exception 'RLS 테스트 실패: anon이 동료 통계를 부를 수 있으면 안 된다';
