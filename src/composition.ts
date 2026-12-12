@@ -1,0 +1,18 @@
+/**
+ * 조립 지점 (DIP, TRD 14.2). 유스케이스·화면은 포트만 알고, 어떤 구현을 쓸지는 여기서 정한다.
+ * 현재는 로컬 모드. Supabase 연결 후 환경변수에 따라 Supabase 어댑터로 바꾼다 (Sprint 1).
+ */
+import eventsJson from "@/generated/events.json";
+import wolseong2 from "../data/samples/wolseong2-2025-maintenance.json";
+import type { OpisEvent } from "@/domain/event";
+import type { Scenario } from "@/domain/scenario";
+import { createLocalContentReader } from "@/adapters/repo/localContent";
+import type { ContentReader } from "@/ports/contentRepo";
+import "@/content-types/simulation";
+
+export const sampleScenarios: Scenario[] = [wolseong2 as Scenario];
+
+export const contentReader: ContentReader = createLocalContentReader(
+  eventsJson as OpisEvent[],
+  sampleScenarios,
+);

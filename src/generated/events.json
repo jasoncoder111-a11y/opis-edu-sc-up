@@ -1,0 +1,562 @@
+[
+  {
+    "id": "2025-09-19_월성2호기",
+    "opisEventSeqn": 1029,
+    "eventDate": "2025-09-19",
+    "eventTime": "12:03",
+    "unit": "월성2호기",
+    "title": "월성2호기 감속재정화계통 필터 상부 덮개를 통한 중수누설",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "125-1 (제2026-1차)",
+    "files": [
+      "2025-09-19_월성2호기_조사보고서.pdf",
+      "2025-09-19_월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2025-04-09_한빛5호기",
+    "opisEventSeqn": 1026,
+    "eventDate": "2025-04-09",
+    "eventTime": "08:54",
+    "unit": "한빛5호기",
+    "title": "한빛5호기 소내전원절체 중 비상디젤발전기 01B 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "124-3 (제2025-3차)",
+    "files": [
+      "2025-04-09_한빛5호기_조사보고서.pdf",
+      "2025-04-09_한빛5호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2025-03-14_신한울2호기",
+    "opisEventSeqn": 1025,
+    "eventDate": "2025-03-14",
+    "eventTime": "03:35",
+    "unit": "신한울2호기",
+    "title": "신한울2호기 보조건물 관리구역 정상배기 공기정화기 입구 방사선감시기 경보 발생",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "124-2 (제2025-3차)",
+    "files": [
+      "2025-03-14_신한울2호기_조사보고서.pdf",
+      "2025-03-14_신한울2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2025-03-12_신한울2호기",
+    "opisEventSeqn": 1024,
+    "eventDate": "2025-03-12",
+    "eventTime": "07:16",
+    "unit": "신한울2호기",
+    "title": "신한울2호기 원자로냉각재펌프 소구경 밀봉수 주입배관 관통결함에 의한 원자로냉각재 누설",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "124-1 (제2025-3차)",
+    "files": [
+      "2025-03-12_신한울2호기_조사보고서.pdf",
+      "2025-03-12_신한울2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2025-05-26_한울1호기",
+    "opisEventSeqn": 1028,
+    "eventDate": "2025-05-26",
+    "eventTime": "10:58",
+    "unit": "한울1호기",
+    "title": "한울1호기 안전모선 소외전원 복구 중 인입차단기 및 비상디젤발전기 출력차단기 미투입",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "123-3 (제2025-2차)",
+    "files": [
+      "2025-05-26_한울1호기_조사보고서.pdf",
+      "2025-05-26_한울1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2025-01-12_월성2호기",
+    "opisEventSeqn": 1023,
+    "eventDate": "2025-01-12",
+    "eventTime": "10:05",
+    "unit": "월성2호기",
+    "title": "월성2호기 액체폐기물계통 밸브 오배열에 의한 비계획적인 방사성물질 방출",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "123-2 (제2025-2차)",
+    "files": [
+      "2025-01-12_월성2호기_조사보고서.pdf",
+      "2025-01-12_월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-12-27_한빛6호기",
+    "opisEventSeqn": 1022,
+    "eventDate": "2024-12-27",
+    "eventTime": "14:00",
+    "unit": "한빛6호기",
+    "title": "한빛6호기 기체방사성물질 배출운전 중 격납건물 배기감시기를 통한 연속감시 미수행",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "123-1 (제2025-2차)",
+    "files": [
+      "2024-12-27_한빛6호기_조사보고서.pdf",
+      "2024-12-27_한빛6호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-10-19_한울4호기",
+    "opisEventSeqn": 1020,
+    "eventDate": "2024-10-19",
+    "eventTime": "07:17",
+    "unit": "한울4호기",
+    "title": "한울4호기 계획예방정비 중 가압기 저압력에 의한 안전주입",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "122-3 (제2025-1차)",
+    "files": [
+      "2024-10-19_한울4호기_조사보고서.pdf",
+      "2024-10-19_한울4호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-08-07_월성3호기",
+    "opisEventSeqn": 1019,
+    "eventDate": "2024-08-07",
+    "eventTime": "11:23",
+    "unit": "월성3호기",
+    "title": "월성3호기 소내전력설비 복구작업 중 등급3전원 저전압에 의한 예비디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "122-2 (제2025-1차)",
+    "files": [
+      "2024-08-07_월성3호기_조사보고서.pdf",
+      "2024-08-07_월성3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-03-19_월성3호기",
+    "opisEventSeqn": 1008,
+    "eventDate": "2024-03-19",
+    "eventTime": "12:09",
+    "unit": "월성3호기",
+    "title": "월성3호기 13.8kV 등급4전원 BUB 모선 화재 및 전원상실에 의한 원자로 정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "122-1 (제2025-1차)",
+    "files": [
+      "2024-03-19_월성3호기_조사보고서.pdf",
+      "2024-03-19_월성3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-06-22_월성4호기",
+    "opisEventSeqn": 1018,
+    "eventDate": "2024-06-22",
+    "eventTime": "07:40",
+    "unit": "월성4호기",
+    "title": "월성4호기 사용후핵연료저장조 냉각계통 열교환기(HX2)를 통한 냉각수 누설",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "121-2 (제2024-4차)",
+    "files": [
+      "2024-06-22_월성4호기_조사보고서.pdf",
+      "2024-06-22_월성4호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-05-13_월성4호기",
+    "opisEventSeqn": 1014,
+    "eventDate": "2024-05-13",
+    "eventTime": "10:52",
+    "unit": "월성4호기",
+    "title": "월성4호기 계획예방정비 중 등급3전원 모선 저전압에 의한 자동순차접속신호 미발생",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "121-1 (제2024-4차)",
+    "files": [
+      "2024-05-13_월성4호기_조사보고서.pdf",
+      "2024-05-13_월성4호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-05-18_신월성2호기",
+    "opisEventSeqn": 1013,
+    "eventDate": "2024-05-18",
+    "eventTime": "12:35",
+    "unit": "신월성2호기",
+    "title": "신월성2호기 원자로냉각재펌프(01B) 전동기 고장에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "120-3 (제2024-3차)",
+    "files": [
+      "2024-05-18_신월성2호기_조사보고서.pdf",
+      "2024-05-18_신월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-04-23_한빛4호기",
+    "opisEventSeqn": 1012,
+    "eventDate": "2024-04-23",
+    "eventTime": "20:27",
+    "unit": "한빛4호기",
+    "title": "한빛4호기 4.16kV 안전모선 B계열 저전압에 의한 비상디젤발전기(B) 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "120-2 (제2024-3차)",
+    "files": [
+      "2024-04-23_한빛4호기_조사보고서.pdf",
+      "2024-04-23_한빛4호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-04-01_한울6호기",
+    "opisEventSeqn": 1009,
+    "eventDate": "2024-04-01",
+    "eventTime": "03:19",
+    "unit": "한울6호기",
+    "title": "한울6호기 주급수펌프(03) 속도제어 기능상실에 따른 증기발생기 저수위에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "120-1 (제2024-3차)",
+    "files": [
+      "2024-04-01_한울6호기_조사보고서.pdf",
+      "2024-04-01_한울6호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2024-01-02_신한울1호기",
+    "opisEventSeqn": 1006,
+    "eventDate": "2024-01-02",
+    "eventTime": "19:39",
+    "unit": "신한울1호기",
+    "title": "신한울1호기 여자기 교류차단기 개방에 따른 터빈정지 및 원자로출력 감소 후 제논축적에 의한 원자로정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "119-1 (제2024-2차)",
+    "files": [
+      "2024-01-02_신한울1호기_조사보고서.pdf",
+      "2024-01-02_신한울1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-06-28_한빛5호기",
+    "opisEventSeqn": 995,
+    "eventDate": "2023-06-28",
+    "eventTime": "10:40",
+    "unit": "한빛5호기",
+    "title": "한빛5호기 계획예방정비 중 역지밸브 힌지부 관통결함에 의한 원자로냉각재 누설",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "118-1 (제2024-1차)",
+    "files": [
+      "2023-06-28_한빛5호기_조사보고서.pdf",
+      "2023-06-28_한빛5호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-09-16_한울4호기",
+    "opisEventSeqn": 1000,
+    "eventDate": "2023-09-16",
+    "eventTime": "03:00",
+    "unit": "한울4호기",
+    "title": "한울4호기 2차기기냉각수 매설배관 누설 점검 및 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "117-3 (제2023-4차)",
+    "files": [
+      "2023-09-16_한울4호기_조사보고서.pdf",
+      "2023-09-16_한울4호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-07-24_한빛2호기",
+    "opisEventSeqn": 999,
+    "eventDate": "2023-07-24",
+    "eventTime": "11:56",
+    "unit": "한빛2호기",
+    "title": "한빛2호기 고장파급방지장치 오동작에 따른 소내부하운전 중 증기발생기 저수위에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "117-2 (제2023-4차)",
+    "files": [
+      "2023-07-24_한빛2호기_조사보고서.pdf",
+      "2023-07-24_한빛2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-07-08_고리3호기",
+    "opisEventSeqn": 997,
+    "eventDate": "2023-07-08",
+    "eventTime": "09:55",
+    "unit": "고리3호기",
+    "title": "고리3호기 출력증가 운전 중 주급수펌프 정지에 의한 보조급수펌프 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "117-1 (제2023-4차)",
+    "files": [
+      "2023-07-08_고리3호기_조사보고서.pdf",
+      "2023-07-08_고리3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-04-05_월성2호기",
+    "opisEventSeqn": 993,
+    "eventDate": "2023-04-05",
+    "eventTime": "10:34",
+    "unit": "월성2호기",
+    "title": "월성2호기 계획예방정비 중 등급4전원 모선 인입차단기 개방에 의한 예비디젤발전기 #2 자동기동",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "116-1 (제2023-3차)",
+    "files": [
+      "2023-04-05_월성2호기_조사보고서.pdf",
+      "2023-04-05_월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2023-01-05_한빛3호기",
+    "opisEventSeqn": 991,
+    "eventDate": "2023-01-05",
+    "eventTime": "11:41",
+    "unit": "한빛3호기",
+    "title": "한빛3호기 4.16kV 안전모선 B계열 저전압에 의한 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "115-1 (제2023-2차)",
+    "files": [
+      "2023-01-05_한빛3호기_조사보고서.pdf",
+      "2023-01-05_한빛3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-12-22_고리3호기",
+    "opisEventSeqn": 989,
+    "eventDate": "2022-12-22",
+    "eventTime": "08:24",
+    "unit": "고리3호기",
+    "title": "고리3호기 발전기 여자변압기 고압측 케이블 접속부 손상에 의한 터빈/발전기 및 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "114-2 (제2023-1차)",
+    "files": [
+      "2022-12-22_고리3호기_조사보고서.pdf",
+      "2022-12-22_고리3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-09-08_신고리1호기",
+    "opisEventSeqn": 987,
+    "eventDate": "2022-09-08",
+    "eventTime": "17:00",
+    "unit": "신고리1호기",
+    "title": "태풍 힌남노의 영향으로 인한 신고리1호기 터빈/발전기 정지 및 고압부싱 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "113-3 (제2022-3차)",
+    "files": [
+      "2022-09-08_신고리1호기_조사보고서.pdf",
+      "2022-09-08_신고리1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-09-08_신월성2호기",
+    "opisEventSeqn": 986,
+    "eventDate": "2022-09-08",
+    "eventTime": "10:39",
+    "unit": "신월성2호기",
+    "title": "신월성2호기 제어봉구동전원계통 출력차단기 개방에 따른 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "113-2 (제2022-3차)",
+    "files": [
+      "2022-09-08_신월성2호기_조사보고서.pdf",
+      "2022-09-08_신월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-06-03_고리2호기",
+    "opisEventSeqn": 984,
+    "eventDate": "2022-06-03",
+    "eventTime": "18:05",
+    "unit": "고리2호기",
+    "title": "고리2호기 비안전모선 인입차단기 소손에 의한 터빈발전기 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "112-2 (제2022-2차)",
+    "files": [
+      "2022-06-03_고리2호기_조사보고서.pdf",
+      "2022-06-03_고리2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-03-16_한울1호기",
+    "opisEventSeqn": 982,
+    "eventDate": "2022-03-16",
+    "eventTime": "09:32",
+    "unit": "한울1호기",
+    "title": "한울1호기 복수기 압력증가로 인한 보조급수펌프 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "111-3 (제2022-1차)",
+    "files": [
+      "2022-03-16_한울1호기_조사보고서.pdf",
+      "2022-03-16_한울1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-03-04_한울6호기",
+    "opisEventSeqn": 981,
+    "eventDate": "2022-03-04",
+    "eventTime": "14:21",
+    "unit": "한울6호기",
+    "title": "한울6호기 안전모선(A) 저전압에 의한 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "111-2 (제2022-1차)",
+    "files": [
+      "2022-03-04_한울6호기_조사보고서.pdf",
+      "2022-03-04_한울6호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2022-01-13_한울5호기",
+    "opisEventSeqn": 979,
+    "eventDate": "2022-01-13",
+    "eventTime": "01:26",
+    "unit": "한울5호기",
+    "title": "한울5호기 원자로냉각재펌프 01B 전동기 고장에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "111-1 (제2022-1차)",
+    "files": [
+      "2022-01-13_한울5호기_조사보고서.pdf",
+      "2022-01-13_한울5호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-11-11_신고리1호기",
+    "opisEventSeqn": 978,
+    "eventDate": "2021-11-11",
+    "eventTime": "19:02",
+    "unit": "신고리1호기",
+    "title": "신고리1호기 가스절연모선(GIB) 인출 고압부싱(B상) 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "110-2 (제2021-4차)",
+    "files": [
+      "2021-11-11_신고리1호기_조사보고서.pdf",
+      "2021-11-11_신고리1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-07-12_고리3호기",
+    "opisEventSeqn": 976,
+    "eventDate": "2021-07-12",
+    "eventTime": "06:12",
+    "unit": "고리3호기",
+    "title": "고리 3호기 증기발생기 'C' 저수위에 따른 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "110-1 (제2021-4차)",
+    "files": [
+      "2021-07-12_고리3호기_조사보고서.pdf",
+      "2021-07-12_고리3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-05-29_새울2호기",
+    "opisEventSeqn": 974,
+    "eventDate": "2021-05-29",
+    "eventTime": "09:28",
+    "unit": "새울2호기",
+    "title": "신고리 4호기 발전기 여자기 관련 설비 화재 및 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "109-1 (제2021-3차)",
+    "files": [
+      "2021-05-29_새울2호기_조사보고서.pdf",
+      "2021-05-29_새울2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-04-23_고리2호기",
+    "opisEventSeqn": 973,
+    "eventDate": "2021-04-23",
+    "eventTime": "10:43",
+    "unit": "고리2호기",
+    "title": "고리 2호기 발전소 비율차동계전기 작동에 의한 터빈발전기 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "108-3 (제2021-2차)",
+    "files": [
+      "2021-04-23_고리2호기_조사보고서.pdf",
+      "2021-04-23_고리2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-03-22_한울2호기",
+    "opisEventSeqn": 969,
+    "eventDate": "2021-03-22",
+    "eventTime": "02:06",
+    "unit": "한울2호기",
+    "title": "한울 2호기 취수구 해양생물(살파) 유입으로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "108-2 (제2021-2차)",
+    "files": [
+      "2021-03-22_한울2호기_조사보고서.pdf",
+      "2021-03-22_한울2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2021-03-22_한울1호기",
+    "opisEventSeqn": 970,
+    "eventDate": "2021-03-22",
+    "eventTime": "02:16",
+    "unit": "한울1호기",
+    "title": "한울 1호기 취수구 해양생물(살파) 유입으로 인한 보조급수계통 자동작동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "108-1 (제2021-2차)",
+    "files": [
+      "2021-03-22_한울1호기_조사보고서.pdf",
+      "2021-03-22_한울1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  }
+]

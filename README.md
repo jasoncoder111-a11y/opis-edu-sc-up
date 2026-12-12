@@ -16,7 +16,28 @@ data/
     2022/ ... 2025/
 ```
 
-앱 코드(Next.js)는 구현 단계에서 저장소 루트에 추가합니다 (`docs/06_tasklist.md` T0.2).
+앱 코드는 저장소 루트에 있습니다.
+
+```
+src/            Next.js 앱 (domain · ports · adapters · content-types · features · app)
+supabase/       마이그레이션 · 시드 · RLS 테스트
+e2e/            Playwright 모바일 E2E
+scripts/        index.csv → 사건 JSON·시드 생성, DB 테스트
+```
+
+## 개발
+
+```bash
+npm ci
+npm run dev          # http://localhost:3000 (로컬 모드: 로그인·DB 없이 체험)
+npm run lint && npm run typecheck && npm test && npm run build
+npm run db:test      # Docker로 로컬 Postgres를 띄워 마이그레이션·RLS 검증 (운영 DB 미접속)
+npm run e2e          # 빌드 후 Playwright E2E
+npm run gen:events && npm run gen:seed   # index.csv를 바꾼 뒤 실행
+```
+
+- 지금은 **로컬 모드**: 사건 목록은 `data/index.csv`, 시나리오는 `data/samples/`(예시·미검수), 학습 기록은 브라우저에만 저장됩니다.
+- 키·비밀번호는 저장소에 넣지 않습니다. Vercel 환경변수와 GitHub Secrets에만 둡니다.
 
 ## 설계문서
 
@@ -28,6 +49,7 @@ data/
 | 04 | [TRD](docs/04_TRD.md) | 기술 요구사항 (아키텍처, DB, RAG, 배포) |
 | 05 | [UX/UI](docs/05_UXUI.md) | 디자인 토큰, 정보 구조, 와이어프레임 |
 | 06 | [Tasklist](docs/06_tasklist.md) | 구현 작업 목록 (M0~M8) |
+| 07 | [실행계획](docs/07_실행계획.md) | 스프린트별 실행 순서·확인 항목 |
 
 자세한 문서 안내와 용어집은 [docs/README.md](docs/README.md)에 있습니다.
 

@@ -1,0 +1,48 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+const TABS = [
+  { href: "/", label: "홈", icon: "🏠" },
+  { href: "/events", label: "사건", icon: "📚" },
+  { href: "/collection", label: "도감", icon: "🗂️" },
+  { href: "/me", label: "나", icon: "🙂" },
+] as const;
+
+/** 하단 탭 4개. 시뮬레이션·온보딩은 집중 모드라 탭을 숨긴다 (UX 3·5.3절). */
+export function AppShell({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const focus = path.startsWith("/sim") || path.startsWith("/onboarding");
+  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
+      <main className={`flex-1 px-4 pt-6 ${focus ? "pb-6" : "pb-24"}`}>{children}</main>
+      {!focus && (
+        <nav
+          aria-label="주요 메뉴"
+          className="fixed inset-x-0 bottom-0 border-t border-line bg-surface/95 backdrop-blur"
+        >
+          <ul className="mx-auto grid max-w-xl grid-cols-4">
+            {TABS.map((t) => (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  aria-current={active(t.href) ? "page" : undefined}
+                  className={`flex min-h-14 flex-col items-center justify-center text-caption ${
+                    active(t.href) ? "text-primary" : "text-ink-sub"
+                  }`}
+                >
+                  <span aria-hidden className="text-lg leading-none">
+                    {t.icon}
+                  </span>
+                  {t.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  );
+}

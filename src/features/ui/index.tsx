@@ -1,0 +1,75 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { OpisEvent } from "@/domain/event";
+
+export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`rounded-card bg-surface p-4 shadow-card border border-line ${className}`}>{children}</div>
+  );
+}
+
+type Tone = "neutral" | "grade" | "culture" | "rare" | "xp" | "caution";
+const toneClass: Record<Tone, string> = {
+  neutral: "bg-bg text-ink-sub border-line",
+  grade: "bg-primary-soft text-primary border-transparent",
+  culture: "bg-culture/15 text-sky-700 dark:text-sky-300 border-transparent",
+  rare: "bg-rare/15 text-purple-700 dark:text-purple-300 border-transparent",
+  xp: "bg-xp/15 text-green-700 dark:text-green-300 border-transparent",
+  caution: "bg-caution/15 text-amber-700 dark:text-amber-300 border-transparent",
+};
+
+export function Chip({ children, tone = "neutral" }: { children: ReactNode; tone?: Tone }) {
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-chip border px-2.5 py-0.5 text-caption ${toneClass[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+/** 등급·안전문화 칩 (색만으로 의미 전달 금지 → 텍스트 병기) */
+export function EventChips({ event }: { event: Pick<OpisEvent, "inesGrade" | "safetyCultureUpgrade"> }) {
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      <Chip tone={event.inesGrade >= 1 ? "grade" : "neutral"}>{event.inesGrade}등급</Chip>
+      {event.safetyCultureUpgrade && <Chip tone="culture">안전문화</Chip>}
+    </span>
+  );
+}
+
+export function ButtonLink({
+  href,
+  children,
+  variant = "primary",
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "ghost";
+}) {
+  const cls =
+    variant === "primary"
+      ? "bg-primary text-white"
+      : "bg-surface text-ink border border-line";
+  return (
+    <Link href={href} className={`inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-button px-5 font-semibold ${cls}`}>
+      {children}
+    </Link>
+  );
+}
+
+/** 사람 검수 전 콘텐츠 라벨 (UX 7-1, CLAUDE.md: 미검수 콘텐츠는 표시 필수) */
+export function SampleLabel() {
+  return <p className="text-caption text-ink-sub">🤖 예시 · 미검수 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
+}
+
+export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
+  return (
+    <header className="mb-4">
+      <h1 className="text-display">{children}</h1>
+      {sub && <p className="mt-1 text-ink-sub">{sub}</p>}
+    </header>
+  );
+}
+
+export function formatDate(iso: string): string {
+  return iso.replaceAll("-", ".");
+}
