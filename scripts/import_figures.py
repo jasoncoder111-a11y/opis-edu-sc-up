@@ -41,7 +41,8 @@ from pathlib import Path
 DEFAULT_URL = "https://wgiaktonmvdsegkciyuz.supabase.co"
 DEFAULT_GCS = "opis-assets-data-2026"
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
-NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})_(.+)_p(\d+)_img(\d+)\.([A-Za-z0-9]+)$")
+# 앞에 분류가 붙은 이름도 있다: "전기 결함_2024-03-19_월성3호기 ..._p21_img0.jpeg"
+NAME_RE = re.compile(r"^(?:(.+?)_)?(\d{4}-\d{2}-\d{2})_(.+)_p(\d+)_img(\d+)\.([A-Za-z0-9]+)$")
 
 
 # ---------------------------------------------------------------- 공통 유틸
@@ -62,8 +63,9 @@ def parse_name(name: str):
     m = NAME_RE.match(name)
     if not m:
         return None
-    date, title, page, img, ext = m.groups()
-    return {"date": date, "title": title, "page": int(page), "img": int(img), "ext": ext.lower()}
+    category, date, title, page, img, ext = m.groups()
+    return {"category": category, "date": date, "title": title, "page": int(page), "img": int(img),
+            "ext": ext.lower()}
 
 
 # ---------------------------------------------------------------- 메타데이터 해석
@@ -274,12 +276,14 @@ def main() -> int:
     listing = [line.strip() for line in gcloud("ls", f"gs://{args.bucket}/images/").splitlines() if is_image(line.strip())]
     print(f"  전체 이미지 {len(listing)}개")
 
-    picked, skipped = [], defaultdict(int)
+    picked, skipped, seen, odd = [], defaultdict(int), set(), []
     for uri in listing:
         name = basename(uri)
         info = parse_name(name)
         if not info:
             skipped["이름 형식 다름"] += 1
+            if len(odd) < 10:
+                odd.append(name)
             continue
         if info["date"] not in by_date:
             continue  # 교육 대상 35건이 아닌 사건
@@ -291,6 +295,11 @@ def main() -> int:
             skipped[why] += 1
             print(f"  ! 매칭 실패({why}): {name}")
             continue
+        key = (event["id"], norm(info["title"]), info["page"], info["img"])
+        if key in seen:  # 분류 유무만 다른 같은 그림
+            skipped["중복"] += 1
+            continue
+        seen.add(key)
         picked.append((uri, name, info, event))
 
     per_event = defaultdict(int)
@@ -300,6 +309,10 @@ def main() -> int:
     for e in events:
         print(f"  {per_event.get(e['id'], 0):4d}  {e['event_date']} {e['unit']}")
     print(f"\n가져올 그림 {len(picked)}개 · 건너뜀 {dict(skipped)}")
+    if odd:
+        print("이름 형식이 다른 파일 예:")
+        for n in odd:
+            print(f"  - {n}")
     no_fig = [e for e in events if not per_event.get(e["id"])]
     if no_fig:
         print(f"그림이 없는 사건 {len(no_fig)}건 (파일명 날짜가 다를 수 있어요)")
