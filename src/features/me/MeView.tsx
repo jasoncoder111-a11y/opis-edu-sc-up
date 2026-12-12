@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
 import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
+import { decisionProfile } from "@/domain/gamification/profile";
 import { removeNote } from "@/domain/progress";
 import { BadgeList } from "@/features/gamification/BadgeProgress";
+import { DecisionRadar } from "@/features/gamification/DecisionRadar";
 import { LevelCard } from "@/features/gamification/Level";
 import { useProgress } from "@/features/progress/useProgress";
 import { Card } from "@/features/ui";
@@ -27,6 +29,7 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
         </Card>
       </div>
       <LevelCard xp={progress.xp} />
+      <DecisionRadar axes={decisionProfile(progress, scenarios)} />
       <section>
         <h2 className="mb-1 font-semibold">배지</h2>
         <p className="mb-2 text-caption text-ink-sub">원인유형별로 짚은 장면 수예요. 다시 풀어도 쌓여요.</p>

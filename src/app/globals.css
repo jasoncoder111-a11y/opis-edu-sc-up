@@ -178,6 +178,82 @@ body {
   }
 }
 
+/* 도감 카드 그림 팔레트 (절차 생성 SVG, features/collection/CardArt). 부지(권역)별 기준색은 기존 토큰에서만
+   파생하고, 그림의 모든 색은 여기 한 곳에서 정한다. 미획득은 회색 실루엣. */
+.card-art {
+  --art-accent: var(--primary);
+  --art-bg: color-mix(in srgb, var(--art-accent) 12%, var(--surface));
+  --art-mid: color-mix(in srgb, var(--art-accent) 34%, var(--surface));
+  --art-deep: color-mix(in srgb, var(--art-accent) 62%, var(--ink));
+  display: block;
+}
+.card-art[data-site="kori"] {
+  --art-accent: var(--primary);
+}
+.card-art[data-site="hanbit"] {
+  --art-accent: color-mix(in srgb, var(--caution) 75%, var(--streak));
+}
+.card-art[data-site="hanul"] {
+  --art-accent: color-mix(in srgb, var(--culture) 55%, var(--xp));
+}
+.card-art[data-site="wolseong"] {
+  --art-accent: color-mix(in srgb, var(--primary) 45%, var(--ink-sub));
+}
+.card-art[data-state="locked"] {
+  --art-accent: var(--ink-sub);
+  --art-bg: var(--bg);
+}
+.card-art .a-bg {
+  fill: var(--art-bg);
+}
+.card-art .a-mid {
+  fill: var(--art-mid);
+}
+.card-art .a-deep {
+  fill: var(--art-deep);
+}
+.card-art .a-line {
+  fill: none;
+  stroke: var(--art-mid);
+  stroke-width: 0.7;
+}
+.card-art .a-sea {
+  fill: var(--art-mid);
+  opacity: 0.45;
+}
+.card-art .a-wave {
+  fill: none;
+  stroke: var(--art-deep);
+  stroke-width: 0.6;
+  opacity: 0.35;
+}
+.card-art .a-culture {
+  fill: var(--culture);
+  opacity: 0.85;
+}
+.card-art .a-foil {
+  opacity: 0.2;
+}
+.card-art .a-foil-1 {
+  stop-color: var(--rare);
+}
+.card-art .a-foil-2 {
+  stop-color: var(--culture);
+}
+.card-art .a-foil-3 {
+  stop-color: var(--primary);
+}
+.card-art .a-sheen {
+  fill: var(--surface);
+  opacity: 0.18;
+}
+.card-art[data-state="locked"] .a-shape {
+  opacity: 0.35;
+}
+.card-art[data-state="locked"] .a-wave {
+  opacity: 0.2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

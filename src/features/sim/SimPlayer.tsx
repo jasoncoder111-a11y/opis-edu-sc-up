@@ -99,7 +99,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
         found={bestCount(state)}
         outcome={outcome}
         rare={progress.collection[event.id]?.rarity === "rare"}
-        cardTitle={event.title}
+        card={event}
         causeChain={scenario.causeChain}
         lessons={scenario.lessons}
         isSample={scenario.isSample}

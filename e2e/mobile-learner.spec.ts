@@ -96,6 +96,7 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await expect(page.getByText("4개 장면 중 3개를 짚었어요")).toBeVisible();
     await expect(page.getByText("+110 XP")).toBeVisible();
     await expect(page.getByText("새 도감 카드!")).toBeVisible();
+    await expect(page.locator('svg[data-card-art][data-state="earned"]')).toHaveCount(1); // 카드 앞면 그림
     await expectTapTarget(page.getByRole("link", { name: "노트 보기" }));
     await checkScreen(page);
 
@@ -118,6 +119,13 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await expect(page.getByRole("progressbar", { name: /배지 진척$/ })).toHaveCount(5);
     await expect(page.getByRole("progressbar", { name: "비상조치 배지 진척" })).toHaveAttribute("aria-valuenow", "2");
     await expect(page.getByRole("progressbar", { name: "CAP 배지 진척" })).toHaveAttribute("aria-valuenow", "0");
+    // 안전문화 판단 성향 레이더: 표로 읽히는 값 (데이터 없는 축은 0이 아니라 "아직 데이터 없음")
+    const radar = page.getByRole("figure", { name: "안전문화 판단 성향" });
+    await expect(radar).toBeVisible();
+    await expect(radar.getByRole("row", { name: /^비상조치 100% 2 \/ 2$/ })).toHaveCount(1);
+    await expect(radar.getByRole("row", { name: /^확인 수단 50% 1 \/ 2$/ })).toHaveCount(1);
+    await expect(radar.getByRole("row", { name: /^CAP 아직 데이터 없음/ })).toHaveCount(1);
+    await expect(radar).toContainText("다음엔 확인 수단 장면을 더 연습해 보면 좋아요");
     await checkScreen(page);
 
     // 새로고침 후에도 남아 있다 (localStorage 모드)
@@ -127,6 +135,10 @@ test.describe("모바일 학습자 기본 흐름", () => {
 
     await page.goto("/collection");
     await expect(page.getByRole("progressbar", { name: "확인 수단 배지 진척" })).toHaveAttribute("aria-valuenow", "1");
+    // 도감 카드 그림: 얻은 카드 1장(희귀 은박), 나머지는 회색 실루엣
+    await expect(page.locator("svg[data-card-art]")).toHaveCount(35);
+    await expect(page.locator('svg[data-card-art][data-state="earned"][data-rare]')).toHaveCount(1);
+    await expect(page.locator('svg[data-card-art][data-state="locked"]')).toHaveCount(34);
     await checkScreen(page);
 
     await page.goto("/");

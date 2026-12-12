@@ -2,6 +2,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { CompletionOutcome } from "@/domain/progress";
+import type { CardArtInput } from "@/domain/cardArt";
+import { CardArt } from "@/features/collection/CardArt";
 import { useCountUp } from "@/features/reward/hooks";
 import { Card, SampleLabel } from "@/features/ui";
 
@@ -24,7 +26,7 @@ export function CompletionScreen({
   found,
   outcome,
   rare,
-  cardTitle,
+  card,
   causeChain,
   lessons,
   isSample,
@@ -34,7 +36,8 @@ export function CompletionScreen({
   found: number;
   outcome: CompletionOutcome | null;
   rare: boolean;
-  cardTitle: string;
+  /** 도감 카드 앞면: 제목 + 절차 생성 그림 (도감 그리드와 같은 그림) */
+  card: CardArtInput & { title: string };
   causeChain: string[];
   lessons: string[];
   isSample?: boolean;
@@ -54,7 +57,7 @@ export function CompletionScreen({
       </h1>
       {outcome && <XpGain xp={outcome.xpGained} />}
       {levelUp}
-      {outcome?.newCard && <NewCard title={cardTitle} rare={rare} />}
+      {outcome?.newCard && <NewCard card={card} rare={rare} />}
       {outcome?.usedRestToken && <p className="text-caption text-ink-sub">휴식권 1개 사용됨</p>}
       <div className="animate-reward-rise" style={delay(DETAILS_MS)}>
         <Card className="text-left">
@@ -114,7 +117,7 @@ function XpGain({ xp }: { xp: number }) {
 }
 
 /** 도감 카드 뒤집기: 뒷면 → 앞면. 뒷면은 장식이라 보조기기에서 숨긴다 */
-function NewCard({ title, rare }: { title: string; rare: boolean }) {
+function NewCard({ card, rare }: { card: CardArtInput & { title: string }; rare: boolean }) {
   return (
     <div className="mx-auto w-full perspective-[800px]">
       <div className="grid animate-reward-flip transform-3d" style={delay(CARD_FLIP_MS)}>
@@ -125,13 +128,17 @@ function NewCard({ title, rare }: { title: string; rare: boolean }) {
           OPIS
         </div>
         <div
-          className={`col-start-1 row-start-1 rounded-card bg-surface p-4 shadow-card backface-hidden ${
+          className={`col-start-1 row-start-1 flex items-stretch overflow-hidden rounded-card bg-surface text-left shadow-card backface-hidden ${
             rare ? "reward-rare border-2 border-rare" : "border border-line"
           }`}
           style={{ "--reward-delay": `${RARE_SHINE_MS}ms` } as CSSProperties}
         >
-          <p className="text-caption text-ink-sub">{rare ? "새 도감 카드! · 희귀" : "새 도감 카드!"}</p>
-          <p className="font-semibold">{title}</p>
+          {/* 제목이 바로 옆에 있어 그림은 장식으로 둔다 */}
+          <CardArt event={card} className="aspect-[4/3] w-28 shrink-0" />
+          <div className="min-w-0 flex-1 p-3">
+            <p className="text-caption text-ink-sub">{rare ? "새 도감 카드! · 희귀" : "새 도감 카드!"}</p>
+            <p className="font-semibold">{card.title}</p>
+          </div>
         </div>
       </div>
     </div>

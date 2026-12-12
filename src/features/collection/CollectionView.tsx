@@ -5,6 +5,7 @@ import { cardRarity, type OpisEvent } from "@/domain/event";
 import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
 import { BadgeStrip } from "@/features/gamification/BadgeProgress";
 import { useProgress } from "@/features/progress/useProgress";
+import { CardArt } from "./CardArt";
 import {
   markCollectionSeen,
   newlyEarnedIds,
@@ -57,7 +58,7 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
               <Link
                 href={`/events/${e.id}`}
                 aria-label={`${e.title} ${got ? "획득" : "미획득"}${rare ? " 희귀" : ""}${isNew ? " 새 카드" : ""}`}
-                className={`flex aspect-[3/4] flex-col justify-between rounded-card border p-2 text-caption ${
+                className={`flex h-full flex-col overflow-hidden rounded-card border text-caption ${
                   isNew ? "reward-new " : ""
                 }${
                   got
@@ -67,20 +68,29 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
                     : "border-dashed border-line bg-bg text-ink-sub"
                 }`}
               >
-                <span className="flex items-center justify-between">
-                  <span>{got ? "✓" : "🔒"}</span>
+                <span className="relative block">
+                  <CardArt event={e} locked={!got} className="aspect-[4/3] w-full" />
                   {isNew && (
-                    <span className="rounded-chip bg-xp/15 px-1.5 text-green-700 dark:text-green-300">NEW</span>
+                    <span className="absolute top-1.5 right-1.5 rounded-chip bg-surface px-1.5 text-green-700 dark:text-green-300">
+                      NEW
+                    </span>
+                  )}
+                  {!got && (
+                    <span aria-hidden className="absolute top-1 left-1.5">
+                      🔒
+                    </span>
                   )}
                 </span>
-                <span className="line-clamp-3">{got ? e.title : e.unit}</span>
-                <span className="text-ink-sub">{e.eventDate.slice(0, 4)}</span>
+                <span className="flex flex-1 flex-col justify-between gap-1 p-2">
+                  <span className="line-clamp-2">{got ? e.title : e.unit}</span>
+                  <span className="text-ink-sub">{e.eventDate.slice(0, 4)}</span>
+                </span>
               </Link>
             </li>
           );
         })}
       </ul>
-      <p className="mt-4 text-caption text-ink-sub">희귀 카드(보라 테두리) = 1등급 또는 안전문화 결여로 등급 상향된 사건</p>
+      <p className="mt-4 text-caption text-ink-sub">희귀 카드(보라 테두리·은박 빛) = 1등급 또는 안전문화 결여로 등급 상향된 사건. 그림은 부지·호기·연도로 만든 상징이에요(보고서 그림 아님).</p>
     </div>
   );
 }
