@@ -1,0 +1,53 @@
+"""실행 결과 진단 요약 (생성 본문은 출력하지 않음).
+
+사용: python -m pipeline.report pipeline/out/<사건ID>
+검수 반복별 모델·규칙 위반·점수와 호출 오류만 출력한다. Actions 로그에서 품질을 확인하는 용도.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+
+def _load(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
+    lines: list[str] = []
+    run = _load(out / "run.json") or {}
+    lines.append(f"사건: {run.get('event_id')} · 구조화: {run.get('structure_status')} · 시나리오: {run.get('scenarios')}")
+    for err in run.get("errors", []):
+        lines.append(f"오류: {err}")
+    for c in run.get("call_log", []):
+        if c.get("error"):
+            lines.append(f"호출 오류: {c.get('purpose')} {c.get('profile')} {c.get('model')}: {str(c.get('error'))[:200]}")
+    for r in _load(out / "qa_runs.json") or []:
+        mark = "통과" if r.get("passed") else "미통과"
+        lines.append(
+            f"[{r.get('target_type')} {r.get('target_id')} #{r.get('iteration')}] {mark}"
+            f" · 생성 {r.get('generator_model')} · 평가 {r.get('evaluator_model')} · 점수 {r.get('scores')}"
+        )
+        for p in r.get("rule_problems", [])[:10]:
+            lines.append(f"    규칙: {str(p)[:200]}")
+        if r.get("feedback"):
+            lines.append(f"    평가 요지: {str(r['feedback'])[:feedback_chars]}")
+    invalid = sorted(p.name for p in (out / "scenarios").glob("*.invalid.json")) if (out / "scenarios").exists() else []
+    if invalid:
+        lines.append(f"스키마 불일치 파일: {invalid}")
+    return lines
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    if not args:
+        print("사용: python -m pipeline.report <출력 폴더>", file=sys.stderr)
+        return 2
+    print("\n".join(summarize(Path(args[0]))))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

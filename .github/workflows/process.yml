@@ -59,6 +59,15 @@ jobs:
           fi
           exit $code
 
+      - name: 검수 요약 (본문 제외)
+        if: always()
+        env:
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          if [ -d "pipeline/out/$EVENT_ID" ]; then
+            python -m pipeline.report "pipeline/out/$EVENT_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: 체크포인트 저장
         if: always()
         uses: actions/cache/save@v4
