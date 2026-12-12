@@ -2,6 +2,7 @@ import { toRotation } from "@/domain/figure";
 import {
   clampPage,
   FIGURE_STATUSES,
+  figureStatusPatch,
   parseFigureStatus,
   pageRange,
   totalCount,
@@ -20,6 +21,7 @@ interface ReviewRow {
   storage_path: string | null;
   rotation: number | null;
   status: string;
+  qa_status: string | null;
 }
 
 function writeResult(error: { code?: string } | null, rows: unknown[] | null): FigureReviewWriteResult {
@@ -39,11 +41,12 @@ export const supabaseFigureReview: FigureReviewAdmin = {
       if (filter.eventId) q = q.eq("event_id", filter.eventId);
       return q;
     };
-    const [eventsRes, ...countRes] = await Promise.all([
+    const [eventsRes, unreviewedRes, ...countRes] = await Promise.all([
       supabase.from("events").select("id, event_date, unit, title, status, figures(count)").order("event_date", { ascending: false }),
+      countQuery("published").neq("qa_status", "passed"),
       ...FIGURE_STATUSES.map(countQuery),
     ]);
-    if (eventsRes.error || countRes.some((r) => r.error)) throw new Error("그림 목록을 불러오지 못했어요");
+    if (eventsRes.error || unreviewedRes.error || countRes.some((r) => r.error)) throw new Error("그림 목록을 불러오지 못했어요");
 
     const events: FigureReviewEvent[] = eventsRes.data
       .map((e) => ({
@@ -63,7 +66,7 @@ export const supabaseFigureReview: FigureReviewAdmin = {
 
     let q = supabase
       .from("figures")
-      .select("id, event_id, page, figure_no, caption, storage_path, rotation, status")
+      .select("id, event_id, page, figure_no, caption, storage_path, rotation, status, qa_status")
       .order("event_id", { ascending: true })
       .order("page", { ascending: true, nullsFirst: false })
       .order("id", { ascending: true })
@@ -81,6 +84,7 @@ export const supabaseFigureReview: FigureReviewAdmin = {
     return {
       events,
       counts,
+      unreviewedPublished: unreviewedRes.count ?? 0,
       total,
       page,
       items: rows.map((r) => ({
@@ -90,6 +94,7 @@ export const supabaseFigureReview: FigureReviewAdmin = {
         figureNo: r.figure_no,
         caption: r.caption,
         status: parseFigureStatus(r.status) ?? "draft",
+        qaPassed: r.qa_status === "passed",
         rotation: toRotation(r.rotation),
         url: r.storage_path ? (urls.get(r.storage_path) ?? null) : null,
       })),
@@ -99,7 +104,7 @@ export const supabaseFigureReview: FigureReviewAdmin = {
   async setStatus(figureId, status) {
     const supabase = await adminSession();
     if (!supabase) return { ok: false, reason: "denied" };
-    const { data, error } = await supabase.from("figures").update({ status }).eq("id", figureId).select("id");
+    const { data, error } = await supabase.from("figures").update(figureStatusPatch(status)).eq("id", figureId).select("id");
     return writeResult(error, data);
   },
 
@@ -108,9 +113,9 @@ export const supabaseFigureReview: FigureReviewAdmin = {
     if (!supabase) return { ok: false, reason: "denied" };
     const { data, error } = await supabase
       .from("figures")
-      .update({ status: "published" })
+      .update(figureStatusPatch("published"))
       .eq("event_id", eventId)
-      .neq("status", "published")
+      .or("status.neq.published,qa_status.neq.passed")
       .select("id");
     return writeResult(error, data);
   },

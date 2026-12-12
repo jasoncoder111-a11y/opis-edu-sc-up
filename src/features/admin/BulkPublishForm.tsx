@@ -31,7 +31,7 @@ export function BulkPublishForm({
     return (
       <div className="space-y-2">
         {message}
-        <p className="text-caption text-ink-sub">이 사건의 그림은 모두 게시됐어요.</p>
+        <p className="text-caption text-ink-sub">이 사건의 그림은 모두 게시·검수됐어요.</p>
       </div>
     );
   }
@@ -57,7 +57,8 @@ export function BulkPublishForm({
     >
       <input type="hidden" name="eventId" value={eventId} />
       <p className="text-caption">
-        <strong>{eventLabel}</strong>의 게시 전 그림 {pendingCount}장(초안·보류)을 모두 게시할까요? 게시한 그림은 학습자에게 보여요.
+        <strong>{eventLabel}</strong>의 게시 전·검수 전 그림 {pendingCount}장을 모두 게시할까요? 게시한 그림은 검수 완료로 기록되고
+        학습자에게 보여요.
       </p>
       <div className="flex gap-2">
         <button type="submit" disabled={pending} className={`${buttonCls} flex-1 bg-primary text-white`}>

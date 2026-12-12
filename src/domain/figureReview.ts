@@ -77,13 +77,36 @@ export function pageRange(page: number, size = FIGURE_PAGE_SIZE): { from: number
   return { from, to: from + size - 1 };
 }
 
-/** 현재 상태에서 누를 수 있는 상태 변경 (게시 → 보류 → 초안 순) */
-export function figureActions(current: FigureStatus): FigureStatus[] {
-  return (["published", "review", "draft"] as const).filter((s) => s !== current);
+/**
+ * 현재 상태에서 누를 수 있는 상태 변경 (게시 → 보류 → 초안 순).
+ * 게시됐지만 검수(qa_status=passed) 전인 그림은 "게시"를 다시 눌러 검수를 마칠 수 있다.
+ */
+export function figureActions(current: FigureStatus, qaPassed = true): FigureStatus[] {
+  return (["published", "review", "draft"] as const).filter((s) => s !== current || (s === "published" && !qaPassed));
+}
+
+/**
+ * 관리자가 상태를 바꿀 때 figures 표에 쓰는 값.
+ * 게시는 관리자가 그림을 눈으로 확인한 것이므로 검수 통과(qa_status=passed)도 함께 기록한다
+ * (학습자 화면은 status=published 이고 qa_status=passed 일 때만 "미검수" 표시를 뗀다).
+ * 초안·보류로 되돌릴 때는 qa_status를 그대로 둔다 (게시 전이라 학습자에게 보이지 않는다).
+ */
+export function figureStatusPatch(status: FigureStatus): { status: FigureStatus; qa_status?: "passed" } {
+  return status === "published" ? { status, qa_status: "passed" } : { status };
+}
+
+/** 게시됐고 검수까지 통과했는지 (학습자에게 "미검수" 표시 없이 보이는 그림) */
+export function isFigureReviewed(status: FigureStatus, qaStatus: string | null): boolean {
+  return status === "published" && qaStatus === "passed";
 }
 
 export type FigureStatusCounts = Record<FigureStatus, number>;
 
 export function totalCount(counts: FigureStatusCounts): number {
   return FIGURE_STATUSES.reduce((sum, s) => sum + counts[s], 0);
+}
+
+/** "모두 게시"가 바꿀 그림 수: 초안·보류 + 게시됐지만 검수 전 */
+export function bulkPublishCount(counts: FigureStatusCounts, unreviewedPublished: number): number {
+  return counts.draft + counts.review + Math.max(0, unreviewedPublished);
 }

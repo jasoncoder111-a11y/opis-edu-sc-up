@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  bulkPublishCount,
   clampPage,
   figureActions,
   figureReviewHref,
+  figureStatusPatch,
+  isFigureReviewed,
   pageCount,
   pageRange,
   parseFigureFilter,
@@ -91,10 +94,50 @@ describe("figureActions", () => {
     expect(figureActions("published")).toEqual(["review", "draft"]);
     expect(figureActions("review")).toEqual(["published", "draft"]);
   });
+
+  it("게시됐지만 검수 전이면 게시를 다시 눌러 검수를 마칠 수 있다", () => {
+    expect(figureActions("published", false)).toEqual(["published", "review", "draft"]);
+    expect(figureActions("published", true)).toEqual(["review", "draft"]);
+    expect(figureActions("draft", false)).toEqual(["published", "review"]);
+  });
+});
+
+describe("figureStatusPatch", () => {
+  it("게시하면 검수 통과(qa_status=passed)도 함께 기록한다", () => {
+    expect(figureStatusPatch("published")).toEqual({ status: "published", qa_status: "passed" });
+  });
+
+  it("초안·보류로 되돌릴 때는 qa_status를 건드리지 않는다", () => {
+    expect(figureStatusPatch("review")).toEqual({ status: "review" });
+    expect(figureStatusPatch("draft")).toEqual({ status: "draft" });
+    expect(figureStatusPatch("draft")).not.toHaveProperty("qa_status");
+  });
+
+  it("게시 결과는 학습자 화면 기준으로 검수 완료가 된다", () => {
+    const patch = figureStatusPatch("published");
+    expect(isFigureReviewed(patch.status, patch.qa_status ?? null)).toBe(true);
+  });
+});
+
+describe("isFigureReviewed", () => {
+  it("게시 + 검수 통과일 때만 참", () => {
+    expect(isFigureReviewed("published", "passed")).toBe(true);
+    expect(isFigureReviewed("published", "pending")).toBe(false);
+    expect(isFigureReviewed("published", null)).toBe(false);
+    expect(isFigureReviewed("review", "passed")).toBe(false);
+  });
 });
 
 describe("totalCount", () => {
   it("상태별 개수를 더한다", () => {
     expect(totalCount({ draft: 390, review: 2, published: 8 })).toBe(400);
+  });
+});
+
+describe("bulkPublishCount", () => {
+  it("초안·보류와 게시됐지만 검수 전인 그림을 더한다", () => {
+    expect(bulkPublishCount({ draft: 3, review: 2, published: 8 }, 5)).toBe(10);
+    expect(bulkPublishCount({ draft: 0, review: 0, published: 8 }, 0)).toBe(0);
+    expect(bulkPublishCount({ draft: 1, review: 0, published: 0 }, -1)).toBe(1);
   });
 });

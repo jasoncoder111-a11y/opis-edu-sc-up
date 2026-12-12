@@ -2,6 +2,7 @@ import Link from "next/link";
 import { setFigureStatus } from "@/app/admin/figures/actions";
 import { figureReview } from "@/composition.server";
 import {
+  bulkPublishCount,
   FIGURE_ACTION_LABEL,
   FIGURE_STATUS_LABEL,
   FIGURE_STATUSES,
@@ -124,7 +125,7 @@ export async function FigureReviewView({
             <BulkPublishForm
               eventId={selected.id}
               eventLabel={eventLabel(selected)}
-              pendingCount={data.counts.draft + data.counts.review}
+              pendingCount={bulkPublishCount(data.counts, data.unreviewedPublished)}
             />
           </div>
         )}
@@ -159,12 +160,13 @@ export async function FigureReviewView({
                 <div className="flex flex-1 flex-col gap-1.5 p-2">
                   <p className="flex flex-wrap items-center gap-1.5 text-caption">
                     <Chip tone={STATUS_TONE[f.status]}>{FIGURE_STATUS_LABEL[f.status]}</Chip>
+                    {f.status === "published" && !f.qaPassed && <Chip tone="caution">미검수</Chip>}
                     <span>{name}</span>
                   </p>
                   <p className="line-clamp-2 text-caption">{f.caption ?? <span className="text-ink-sub">캡션 없음</span>}</p>
                   {ev && !selected && <p className="truncate text-caption text-ink-sub">{eventLabel(ev)}</p>}
                   <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-                    {figureActions(f.status).map((to) => (
+                    {figureActions(f.status, f.qaPassed).map((to) => (
                       <form key={to} action={setFigureStatus}>
                         <input type="hidden" name="id" value={f.id} />
                         <input type="hidden" name="status" value={to} />

@@ -34,6 +34,6 @@ export async function publishEventFigures(_prev: FigureBulkState, form: FormData
   refresh();
   return {
     status: "done",
-    message: result.changed > 0 ? `그림 ${result.changed}장을 게시했어요.` : "이미 모두 게시된 사건이에요.",
+    message: result.changed > 0 ? `그림 ${result.changed}장을 게시했어요.` : "이미 모두 게시·검수된 사건이에요.",
   };
 }
