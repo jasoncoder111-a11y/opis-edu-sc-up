@@ -29,6 +29,10 @@ jobs:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
       - name: 시크릿 확인
         id: check
         run: |
@@ -37,6 +41,7 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          bash scripts/check-db-url.sh
           echo "run=true" >> "$GITHUB_OUTPUT"
           # 시크릿 원문은 GitHub가 가리지만, 연결 문자열에서 떼어낸 비밀번호도 따로 가린다.
           pw=$(printf '%s' "$SUPABASE_DB_URL" | sed -nE 's#^[a-z]+://[^:/@]+:([^@]*)@.*#\1#p')
