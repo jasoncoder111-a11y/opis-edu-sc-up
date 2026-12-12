@@ -208,7 +208,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | `collect.yml` | 주 1회 | ① collect |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
-| `backup.yml` | 주 1회 | `pg_dump` → 비공개 아티팩트 (11절) |
+| `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | main push | DB 마이그레이션 선적용 (9-1절) |
 | `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
 
@@ -311,7 +311,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 - 오프라인: 최근 학습한 사건 3개와 진행 중 시나리오 캐시
 - 접근성: WCAG 2.1 AA 목표, 글자 크기 조절
 - 로깅: 학습 이벤트(시작·선택·완료) 테이블 기록, 개인 식별 최소화
-- 백업: 무료 플랜은 자동 백업 제한 → GitHub Actions로 주 1회 `pg_dump` 비공개 아티팩트 보관
+- 백업: 무료 플랜은 자동 백업 제한 → GitHub Actions로 주 1회 `pg_dump`(public 스키마 구조+데이터, auth·storage 제외). 공개 저장소 아티팩트는 로그인한 누구나 내려받을 수 있어 `BACKUP_PASSPHRASE`로 gpg 대칭 암호화한 파일만 30일 보관
 
 ## 12. 테스트
 

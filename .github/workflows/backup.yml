@@ -1,0 +1,114 @@
+name: backup (Supabase pg_dump)
+
+# 04_TRD 6-2·11절: 무료 플랜은 자동 백업이 제한돼 주 1회 pg_dump로 보완한다.
+# 범위: public 스키마의 구조+데이터만. auth(사용자 계정·비밀번호 해시)와 storage 객체
+#       (그림 파일 본문은 DB 밖 저장소에 있음)는 넣지 않는다. 스키마는 supabase/migrations로도 재현된다.
+#
+# 보안 (공개 저장소):
+#   공개 저장소의 워크플로 아티팩트는 GitHub에 로그인한 누구나 내려받을 수 있다.
+#   그래서 덤프를 평문으로 올리지 않고 gpg 대칭 암호화(AES256)한 파일만 올린다.
+#   - secrets.SUPABASE_DB_URL     : Session pooler 연결 문자열 (비밀번호 포함). 없으면 안내 후 정상 종료.
+#   - secrets.BACKUP_PASSPHRASE   : 암호화 암호. 없으면 연결·덤프만 확인하고 업로드하지 않는다.
+#   등록·복원 방법: README "운영: Supabase 휴면 방지·백업" 절.
+on:
+  schedule:
+    - cron: "40 18 * * 0" # 매주 일요일 18:40 UTC (월요일 03:40 KST)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: 시크릿 확인
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice::secrets.SUPABASE_DB_URL이 없어 백업을 건너뜁니다. README의 등록 방법을 참고해 주세요."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          # 시크릿 원문은 GitHub가 가리지만, 연결 문자열에서 떼어낸 비밀번호도 따로 가린다.
+          pw=$(printf '%s' "$SUPABASE_DB_URL" | sed -nE 's#^[a-z]+://[^:/@]+:([^@]*)@.*#\1#p')
+          if [ -n "$pw" ]; then echo "::add-mask::${pw}"; fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::notice::secrets.BACKUP_PASSPHRASE가 없어 덤프는 확인만 하고 업로드하지 않습니다 (공개 저장소 아티팩트는 로그인한 누구나 내려받을 수 있음)."
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: PostgreSQL 17 클라이언트 설치 (PGDG apt)
+        if: steps.check.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: pg_dump (public 스키마, 구조+데이터)
+        id: dump
+        if: steps.check.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y%m%dT%H%M%SZ)
+          file="opis-edu-public-${stamp}.sql.gz"
+          /usr/lib/postgresql/17/bin/pg_dump \
+            --dbname="$SUPABASE_DB_URL" \
+            --schema=public \
+            --no-owner \
+            --format=plain \
+            | gzip -9 > "$file"
+          # 비어 있거나 잘린 덤프를 성공으로 보지 않는다
+          gzip -t "$file"
+          tail_lines=$(zcat "$file" | tail -n 5)
+          grep -q "PostgreSQL database dump complete" <<<"$tail_lines"
+          echo "덤프 크기: $(du -h "$file" | cut -f1)"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: gpg 대칭 암호화 (AES256)
+        id: enc
+        if: steps.check.outputs.run == 'true' && steps.check.outputs.upload == 'true'
+        env:
+          DUMP_FILE: ${{ steps.dump.outputs.file }}
+        run: |
+          set -euo pipefail
+          umask 077
+          in="$DUMP_FILE"
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 --output "${in}.gpg" "$in"
+          shred -u "$in" 2>/dev/null || rm -f "$in"
+          echo "file=${in}.gpg" >> "$GITHUB_OUTPUT"
+
+      - name: 아티팩트 업로드 (암호화본만, 30일 보관)
+        if: steps.check.outputs.run == 'true' && steps.check.outputs.upload == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.run_id }}
+          path: ${{ steps.enc.outputs.file }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: 평문 덤프 삭제 (업로드하지 않는 경우)
+        if: always() && steps.check.outputs.run == 'true' && steps.check.outputs.upload != 'true'
+        env:
+          DUMP_OUTCOME: ${{ steps.dump.outcome }}
+        run: |
+          rm -f opis-edu-public-*.sql.gz
+          if [ "$DUMP_OUTCOME" = "success" ]; then
+            echo "::notice::덤프는 정상 생성됐지만 BACKUP_PASSPHRASE가 없어 업로드하지 않았습니다."
+          fi
