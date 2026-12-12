@@ -117,6 +117,22 @@ select pg_temp.assert((select count(*) from public.attempts) = 1, 'admin은 학�
 select pg_temp.assert((select count(*) from public.profiles) = 4, 'admin은 모든 프로필 읽기');
 reset role;
 
+-- 그림 저장소: 게시 그림만 learner가 읽고, anon은 못 읽는다 ------
+insert into storage.objects (bucket_id, name) values
+  ('figures', 'test/published.png'), ('figures', 'test/draft.png');
+insert into public.figures (event_id, storage_path, status, source_name)
+  select id, 'test/published.png', 'published', 'test-published.png' from public.events where status = 'published' limit 1;
+insert into public.figures (event_id, storage_path, status, source_name)
+  select id, 'test/draft.png', 'draft', 'test-draft.png' from public.events where status = 'published' limit 1;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from storage.objects where bucket_id = 'figures') = 1, 'learner는 게시 그림 객체만 읽는다');
+reset role;
+set local role anon;
+select pg_temp.assert((select count(*) from storage.objects where bucket_id = 'figures') = 0, 'anon은 그림 객체를 못 읽는다');
+reset role;
+
 rollback;
 \o
 \echo 'RLS 테스트 통과'
+
