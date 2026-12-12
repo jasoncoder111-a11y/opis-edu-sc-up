@@ -1,0 +1,53 @@
+"""AI 포트 (04_TRD 14.2 LSP·ISP).
+
+모든 TextGenerator 구현은 같은 계약을 지킨다: 실패해도 예외 대신 Err(code, ...)를 돌려준다.
+라우터는 구현 종류(OpenRouter·사내망·가짜)와 무관하게 재시도·대체(fallback)를 한다.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Literal, Protocol
+
+ErrorCode = Literal["rate_limit", "timeout", "bad_output", "unavailable"]
+
+
+@dataclass(frozen=True)
+class GenerateRequest:
+    """task: 프롬프트 이름(structure_timeline 등). payload: 프롬프트에 넣은 입력(가짜 어댑터가 읽는다)."""
+
+    task: str
+    system: str
+    prompt: str
+    payload: dict[str, Any] = field(default_factory=dict, compare=False)
+    temperature: float = 0.2
+    json_mode: bool = True
+
+
+@dataclass(frozen=True)
+class Completion:
+    text: str
+    model: str
+
+
+@dataclass(frozen=True)
+class Ok:
+    value: Completion
+    ok: Literal[True] = True
+
+
+@dataclass(frozen=True)
+class Err:
+    code: ErrorCode
+    message: str
+    retryable: bool
+    retry_after: float | None = None
+    ok: Literal[False] = False
+
+
+Result = Ok | Err
+
+
+class TextGenerator(Protocol):
+    model: str
+
+    def generate(self, req: GenerateRequest) -> Result: ...

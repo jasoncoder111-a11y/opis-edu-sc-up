@@ -1,0 +1,65 @@
+"""T2.9 author: 직무 모드별 시나리오 → 장면 → 선택지·해설 초안 (03_PRD F-SIM-01~08).
+
+초안(AuthorDraft)은 장면마다 as_of_seq(그 장면이 보여 주는 타임라인 시점)를 가진다.
+검수루프 규칙이 이 값으로 미래 정보 누출을 검사하고, 앱 내보내기 때는 빼서 별도 파일로 둔다.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from .ai.router import Routed, Router
+from .prompt_loader import build_request
+from .schemas import AppScenario, AuthorDraft, SceneAnchor
+
+JOB_MODE_GUIDE = {
+    "operator": "운전원(교대근무, 주제어실). 경보·운전변수(수위·온도·압력) 변화를 언제 어떻게 알아챘는지, "
+    "이상 징후 조기 인지, 대응 절차, 보고·지시 판단 중심.",
+    "maintenance": "정비원(현장 작업). 작업계획서·중요작업전회의(HPJB), 작업 전 위험 예측, 변경관리, "
+    "작업 완료 확인 수단, 비상조치계획 이행 판단 중심.",
+    "other": "기타 종사자(방사선·관리자·신입). 사건 전체 흐름과 조직 요인(CAP, 운전경험 활용, 절차 준수 문화), "
+    "교훈 중심. 세부 기기 조작보다 판단과 보고 흐름.",
+}
+
+
+def structured_for_author(structured: dict[str, Any]) -> dict[str, Any]:
+    keys = ("metadata", "timeline", "causes", "actions", "lessons")
+    return {k: structured.get(k) for k in keys}
+
+
+def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any], event: dict[str, Any]) -> tuple[dict[str, Any], Routed, dict[str, str]]:
+    req, versions = build_request(
+        "author_scenario",
+        {
+            "job_mode": job_mode,
+            "job_mode_guide": JOB_MODE_GUIDE[job_mode],
+            "event": event,
+            "structured": structured_for_author(structured),
+        },
+    )
+    draft, routed = router.generate_json("generate", req)
+    return draft, routed, versions
+
+
+def scenario_id(event_id: str, job_mode: str) -> str:
+    return f"{event_id}-{job_mode}"
+
+
+def export_scenario(draft: AuthorDraft, event_id: str, job_mode: str, qa_status: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """초안 → 앱 Scenario(JSON, camelCase) + 장면 시점 앵커. 모든 생성물은 status=draft로 시작한다."""
+    scenes = [s.model_dump(exclude={"as_of_seq"}) for s in draft.scenes]
+    app = AppScenario.model_validate({
+        "id": scenario_id(event_id, job_mode),
+        "event_id": event_id,
+        "job_mode": job_mode,
+        "title": draft.title,
+        "summary": draft.summary,
+        "difficulty": draft.difficulty,
+        "status": "draft",
+        "qa_status": qa_status,
+        "is_sample": False,
+        "cause_chain": draft.cause_chain,
+        "lessons": draft.lessons,
+        "scenes": scenes,
+    })
+    anchors = [SceneAnchor(scene_id=s.id, as_of_seq=s.as_of_seq).model_dump() for s in draft.scenes]
+    return app.model_dump(by_alias=True, exclude_none=True), anchors

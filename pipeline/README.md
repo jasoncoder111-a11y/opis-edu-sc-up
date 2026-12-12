@@ -1,0 +1,115 @@
+# pipeline — OPIS 사건 → 학습 콘텐츠 초안 (스프린트 2, 1차)
+
+KINS OPIS 사건조사보고서·등급평가 PDF를 읽어 **구조화 JSON**과 **직무별 시뮬레이션 초안**을 만들고,
+AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 아직 DB에 쓰지 않고
+`pipeline/out/`(gitignore)에 JSON으로만 저장합니다. **모든 생성물은 `status: draft`** 이며 사람 검수 전에는 게시하지 않습니다.
+
+## 단계
+
+| 단계 | 작업 ID | 모듈 | 내용 |
+|---|---|---|---|
+| parse | T2.3 | `parse.py` | PyMuPDF 쪽별 텍스트, 섹션 번호(1. / 2.2 / 3.2.1 / I. / 붙임 N) 기준 분할. 번호가 이어지는 제목만 섹션으로 인정 |
+| AI 라우터 | T2.5 | `ai/` | Protocol 포트(`TextGenerator`), OpenAI 호환 어댑터, 우선순위·대체, 스로틀(분당 15), 429·5xx 백오프, 일일 체크포인트, 가짜 어댑터 |
+| structure | T2.8 | `structure.py` | 메타·타임라인(호출 1) / 원인·조치·교훈(호출 2). 모든 항목에 근거 쪽 인용 |
+| author | T2.9 | `author.py` | 직무(운전원·정비원·기타)별 시나리오 → 장면 → 선택지·해설. 앱 `Scenario` 타입(`src/domain/scenario.ts`)과 같은 모양 |
+| 검수루프 | T2.11 | `qa/rules.py`, `qa/loop.py` | 규칙 검사 → 평가(생성과 다른 모델, `rubrics.json`) → 개선, 최대 3회 → 미달이면 `needs_attention` |
+| 출처 | T2.12 | `provenance.py` | 생성물 1건당 1행: 모델·프로필·근거 쪽·프롬프트 버전·회차·점수 |
+
+```
+pipeline/
+  __main__.py      CLI
+  config.py        경로, index.csv 조회
+  schemas.py       pydantic 스키마 (구조화·앱 시나리오·qa_runs·provenance)
+  parse.py  structure.py  author.py  provenance.py  run.py
+  textutil.py      시각·수치 정규식 (원문 대조, 미래 정보 검사)
+  ai/              port.py  openai_compat.py  router.py  profiles.py  fake.py
+  qa/              rules.py  loop.py
+  prompt_loader.py 프롬프트 로더
+  prompts/*.md     프롬프트 (내용 해시 = prompt_version)
+  profiles.json    AI 프로필 (키 값 없음, 환경변수 이름만)
+  rubrics.json     평가 루브릭·통과선 (04_TRD 6-1)
+  tests/           pytest
+```
+
+## 실행
+
+```bash
+python3 -m pip install -r pipeline/requirements.txt
+
+# 가짜 모델 (AI 호출 없음, 비용 0) — 지금 바로 끝까지 돌아간다
+python3 -m pipeline run --event 2025-09-19_월성2호기 --model fake
+
+# 실제 모델 (OpenRouter 키가 있을 때)
+OPENROUTER_API_KEY=... python3 -m pipeline run --event 2025-09-19_월성2호기 --model openrouter
+
+# 테스트
+python3 -m pytest pipeline
+```
+
+옵션: `--modes operator,maintenance` (일부 직무만), `--max-rounds 3`, `--out <폴더>`, `--profiles <json>`.
+종료 코드: 0 완료(`needs_attention` 포함) · 2 설정 오류(키 없음 등, 호출 안 함) · 3 일일 한도 도달(다음 실행에서 이어서) · 4 AI 호출 실패.
+
+`--model fake`는 프롬프트 입력을 정규식으로 읽어 그럴듯한 JSON을 만드는 **결정적 가짜**입니다. 흐름·스키마·규칙 검증용이며 AI 생성물이 아닙니다(출처에 `fake/*`로 남음).
+
+### 출력 (`pipeline/out/<사건ID>/`)
+
+| 파일 | 내용 |
+|---|---|
+| `parsed.json` | 문서별 쪽 텍스트(물리 쪽 번호 = 인용 번호, 인쇄 쪽 표기 `label`), 섹션 |
+| `structured.json` | `metadata`·`timeline`·`causes`·`actions`·`lessons` + `status`·`qa_status`·`qa_iterations` |
+| `scenarios/<mode>.json` | 앱 `Scenario` JSON (camelCase, `status: draft`, `isSample: false`) |
+| `scenarios/<mode>.anchors.json` | 장면별 시점 `as_of_seq` (미래 정보 검사 근거, 앱에는 안 들어감) |
+| `qa_runs.json` | 검수루프 회차별 규칙 문제·점수·피드백 (04_TRD `qa_runs`) |
+| `provenance.json` | 생성물별 출처 (04_TRD `ai_provenance`) |
+| `run.json` | 실행 요약, 호출 로그 |
+| `_cache/calls.jsonl`, `../_state/usage-*.json` | 체크포인트 (응답 캐시, 날짜별 호출 수) |
+
+## 담당자(KO)가 할 일
+
+1. **GitHub Secret 등록**: 저장소 Settings → Secrets and variables → Actions → New repository secret
+   - 이름 `OPENROUTER_API_KEY`, 값 = OpenRouter API 키. 다른 시크릿은 필요 없습니다.
+2. **기본 모델 확인**: 아래 모델 ID가 지금도 OpenRouter 무료(`:free`)로 제공되는지 https://openrouter.ai/models 에서 확인하고, 바뀌었으면 `pipeline/profiles.json`의 `model`만 고칩니다. (이 개발 환경에서는 OpenRouter 모델 목록에 접속할 수 없어 확인하지 못했습니다.)
+3. **실행**: Actions → `process (콘텐츠 파이프라인)` → Run workflow → 사건 ID 입력. 결과는 실행 페이지의 아티팩트(`pipeline-out-<run id>`, 14일 보관)로 받습니다.
+   일일 한도에 걸리면 경고만 남기고 끝나며, 같은 사건으로 다시 실행하면 캐시(Actions cache)를 읽어 이어서 처리합니다.
+
+## 기본 모델·프로필 (제안)
+
+| 프로필 | 용도 | 모델 | 이유 |
+|---|---|---|---|
+| `generate-primary` | 구조화·시나리오 생성·개선 | `deepseek/deepseek-chat-v3-0324:free` | 한국어 장문 이해와 JSON 출력이 안정적, 긴 문맥(보고서 20쪽 분량 입력) |
+| `generate-fallback` | 〃 대체 | `z-ai/glm-4.5-air:free` | 다른 제공자 → 한 제공자 장애·한도 시 대체 |
+| `evaluate-primary` | 검수루프 평가 | `qwen/qwen3-235b-a22b:free` | 생성 모델과 다른 계열(자기평가 편향 방지, 03_PRD 14절), 한국어 평가 가능 |
+| `evaluate-fallback` | 〃 대체 | `google/gemma-3-27b-it:free` | 또 다른 계열 |
+
+- 라우터는 평가 때 **그 초안을 만든 모델을 후보에서 뺍니다** (`exclude_models`). 생성·평가 프로필이 같은 모델로 설정돼도 자기평가가 되지 않습니다.
+- 공통: Base URL `https://openrouter.ai/api/v1`, 키는 `OPENROUTER_API_KEY` 환경변수, `response_format: json_object`, temperature 0.2.
+- 한도: 분당 15회 스로틀, 하루 800회 예산(OpenRouter 무료 일 1,000회 중 RAG용 200회 남김, 04_TRD 6-1). 429·5xx·시간 초과는 2·4·8초(최대 60초, `Retry-After` 우선) 백오프로 3회 재시도 후 다음 프로필로.
+- 사내망 엔드포인트도 같은 형식으로 `profiles.json`에 `base_url`·`api_key_env`만 바꿔 추가할 수 있습니다.
+
+## 사건 1건당 AI 호출 수 (추정)
+
+| 경우 | 호출 수 | 계산 |
+|---|---|---|
+| 최소 (모두 1회차 통과) | **9회** | 구조화 2 + 평가 1 + 직무 3 × (생성 1 + 평가 1) |
+| 보통 (일부 1회 개선) | 약 12~15회 | 개선 1 + 재평가 1이 몇 항목에 추가 |
+| 최대 (모든 항목 3회차까지) | 약 25회 | 구조화 2+평가 3+개선 2 = 7, 직무별 생성 1+평가 3+개선 2 = 6 × 3 |
+
+JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도로 일일 예산에서 차감됩니다. 입력 크기는 월성2 기준 호출당 약 1.2만~3.7만 자(한국어+JSON)로, 128K 문맥 모델이면 충분합니다.
+04_TRD 6-1의 추정(사건당 20~30회, 하루 최대 20건)과 맞습니다.
+
+## 규칙 검사 (LLM 호출 전, 무료)
+
+- 공통: pydantic 스키마, 인용 문서·쪽이 실제로 있는지, 단위 붙은 수치가 원문에 있는지, 비난 표현
+- 구조화: 타임라인 seq 연속·시간순, 시각이 인용한 쪽 원문에 있는지, 의사결정 지점 존재, 직접 원인 존재, 세 직무 모두 교훈 보유
+- 시나리오: 장면 seq, 선택지 2~4개·최선 정확히 1개, 해설 3요소, 선택지별 인용(쪽 번호 필수),
+  **미래 정보 누출**: 장면 시점(`as_of_seq`) 이후 타임라인에만 나오는 시각·수치가 장면(narrative·visibleInfo·question·선택지 label)이나 장면 시각에 보이면 실패. 선택 후 공개되는 결과·해설은 검사하지 않음
+
+규칙이 실패하면 LLM 평가 없이 바로 개선(refine) 단계로 갑니다.
+
+## 아직 안 한 것 (다음 단계)
+
+- DB 적재(⑥ upload: `status='review'`로 저장, `qa_runs`·`ai_provenance` 행 기록) — 별도 단계
+- 사람 검수 반려 사유를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 그림 추출(T2.4)·청크·임베딩(T2.6~T2.7)·캡션(T2.10)
+- 텍스트가 없는 스캔 쪽은 OCR하지 않음 (예: 2022-12-22 고리3호기 앞부분은 섹션이 잡히지 않음)
+- 실제 모델 출력 품질 확인: 키 등록 후 월성2 1건으로 먼저 실행해 프롬프트를 다듬고 3~5건으로 확대 (07_실행계획 스프린트 2)

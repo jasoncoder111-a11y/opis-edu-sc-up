@@ -1,0 +1,5 @@
+# OPIS-EDU 콘텐츠 파이프라인 (Python 3.12+) 의존성. 버전 고정.
+pymupdf==2.2
+pydantic==2.13.5
+httpx==0.29.0
+pytest==9.1.1
