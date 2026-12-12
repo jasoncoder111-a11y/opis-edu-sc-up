@@ -33,7 +33,7 @@
 | T1.4 | [x] 마이그레이션: ai_profiles, ai_call_logs, rag_cache, ai_provenance, qa_runs, content_reports, reviews(reason_code 포함) | P1 | M | T1.1 | TRD 2-2·4·6-1절 |
 | T1.5 | [x] RLS 정책(learner/reviewer/admin) + 정책 테스트 | P1 | M | T1.1~4 | 역할별 접근 테스트 통과 |
 | T1.6 | [ ] 무료 SMTP 연결, 매직링크 로그인 | P1 | S | T0.4 | 실제 메일 수신 |
-| T1.7 | [ ] 관리자 초대 + 허용 도메인 가입 제한 | P1 | M | T1.6 | 외부 도메인 가입 차단 |
+| T1.7 | [~] 관리자 초대 + 허용 도메인 가입 제한 _(진행: `invitations`·`allowed_email_domains` 표 + auth.users 가입 전 트리거(초대 메일 또는 허용 도메인만 계정 생성, 초대 역할 부여), 로그인은 `shouldCreateUser: true`로 첫 로그인 때 계정 생성·막힌 가입도 같은 안내. RLS·트리거 테스트 통과. 운영 DB 적용과 실제 메일 수신 확인(T1.6 SMTP)은 남음. 허용 도메인 목록은 비워 둠)_ | P1 | M | T1.6 | 외부 도메인 가입 차단 |
 | T1.8 | [ ] Storage 버킷(documents, figures) + 서명 URL 정책 | P1 | S | T1.5 | 미게시 사건 파일 접근 차단 |
 
 ## M2. 콘텐츠 파이프라인 (2~4주차, GitHub Actions)
@@ -98,7 +98,7 @@
 | T6.3 | [ ] **검수 화면**: 원문 PDF ↔ 생성물 분할, 인용 경고, 회차별 점수, 2인 승인, 반려 사유 → 재생성 큐 | P1 | L | T2.11 | 승인분만 게시 |
 | T6.4 | [ ] AI 프로필 CRUD(외부/사내망, 용도 generate·evaluate·rag·embedding·vision), Vault 키 저장, 연결 테스트 | P1 | M | T1.4 | 키 클라이언트 비노출 |
 | T6.5 | [ ] AI 호출 로그·한도 대시보드 | P2 | S | T6.4 | |
-| T6.6 | [ ] 사용자 초대·역할 관리 | P1 | S | T1.7 | |
+| T6.6 | [~] 사용자 초대·역할 관리 _(진행: `/admin/invites`에서 초대 추가(역할 선택)·대기 초대 삭제·허용 도메인 추가/삭제, 나 화면에 관리자만 "초대 관리" 링크. 가입한 사용자의 역할 변경은 남음)_ | P1 | S | T1.7 | |
 | T6.7 | [ ] 학습 통계(완료율, 장면 정답률, 신고) + 재검토 자동 등록(주1, `review-signals.yml`) | P2 | M | T3.7 | |
 
 ## M7. 콘텐츠 제작·검수 (5~8주차, 사람 작업 포함)

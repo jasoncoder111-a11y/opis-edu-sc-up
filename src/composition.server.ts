@@ -5,9 +5,11 @@
 import { supabasePublicEnv } from "@/adapters/supabase/env";
 import { supabaseAuthReader } from "@/adapters/supabase/auth";
 import { supabaseFigureReader } from "@/adapters/supabase/figures";
+import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
 import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import type { AuthReader } from "@/ports/auth";
 import type { FigureReader } from "@/ports/figureRepo";
+import type { InviteAdmin } from "@/ports/invites";
 import type { ProgressStore } from "@/ports/progressStore";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
@@ -15,3 +17,4 @@ export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase"
 export const authReader: AuthReader | null = serverMode === "supabase" ? supabaseAuthReader : null;
 export const figureReader: FigureReader | null = serverMode === "supabase" ? supabaseFigureReader : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
+export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;

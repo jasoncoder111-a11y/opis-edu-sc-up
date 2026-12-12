@@ -85,6 +85,9 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 profiles(id uuid PK=auth.users.id, display_name, job_mode text check in ('operator','maintenance','other'),
          team_id, role text check in ('learner','reviewer','admin') default 'learner', created_at)
 teams(id, name, plant)
+invitations(email text PK check (email = lower(email)), role text check in ('learner','reviewer','admin') default 'learner',
+            invited_by uuid → auth.users, created_at, accepted_at)          -- 관리자 초대 (T1.7)
+allowed_email_domains(domain text PK check (domain = lower(domain)), created_at)  -- 허용 메일 도메인 (처음엔 비어 있음)
 
 -- 사건 원천
 events(id, opis_event_seqn int unique, source_folder text unique, event_date date, event_time time, unit text, reactor_type text,
@@ -145,7 +148,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
 
-- 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거)
+- 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -299,6 +302,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/admin/events`, `/admin/review` | 콘텐츠·검수 |
 | `/admin/ai-profiles` | AI 프로필 |
 | `/admin/users`, `/admin/stats` | 사용자·역할, 학습 통계 |
+| `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
 
 ## 11. 비기능 요구사항

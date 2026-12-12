@@ -4,6 +4,8 @@
 \o /dev/null
 begin;
 
+-- 가입 제한(20261212000011) 때문에 시험 계정 도메인을 이 트랜잭션 안에서만 허용한다
+insert into public.allowed_email_domains (domain) values ('example.com');
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'learner@example.com'),
   ('00000000-0000-0000-0000-00000000000b', 'reviewer@example.com'),
