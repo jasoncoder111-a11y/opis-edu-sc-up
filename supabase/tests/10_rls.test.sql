@@ -36,6 +36,14 @@ $$ begin if not coalesce(cond, false) then raise exception 'RLS 테스트 실패
 -- 익명: 아무것도 못 읽는다 ------------------------------------------
 set local role anon;
 select pg_temp.assert((select count(*) from public.events) = 0, 'anon은 사건을 볼 수 없다');
+do $$ begin
+  perform public.scene_choice_stats('30000000-0000-0000-0000-000000000001');
+  raise exception 'RLS 테스트 실패: anon이 동료 통계를 부를 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.is_admin();
+  raise exception 'RLS 테스트 실패: anon이 역할 함수를 부를 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
 reset role;
 
 -- learner ----------------------------------------------------------
@@ -77,7 +85,7 @@ do $$ begin
   raise exception 'RLS 테스트 실패: learner가 검수할 수 있으면 안 된다';
 exception when insufficient_privilege then null; end $$;
 -- 동료 통계는 집계만 보인다
-select pg_temp.assert((select count(*) from public.scene_choice_stats) = 1, '동료 통계 뷰 읽기');
+select pg_temp.assert((select count(*) from public.scene_choice_stats('30000000-0000-0000-0000-000000000001')) = 1, '동료 통계 함수 읽기');
 reset role;
 
 -- 다른 learner는 앞 사용자의 기록을 못 본다

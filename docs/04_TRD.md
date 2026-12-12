@@ -133,7 +133,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 -- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
 ```
 
-- 집계 뷰: `scene_choice_stats`(동료 선택 비율), `user_mastery`(원인유형별 진척)
+- 집계: `scene_choice_stats(scene_id)` 함수(동료 선택 비율, 로그인 사용자만), `user_mastery` 뷰(원인유형별 진척)
 - 콘텐츠 테이블(scenarios, scenes, choices, lessons, figures 등) 공통 컬럼: `status`(draft/review/published), `qa_status`, `qa_iterations` (6-1절)
 
 ## 5. 보안·권한 (RLS)
