@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { Card, PageTitle } from "@/features/ui";
+
+export const metadata = { title: "설정 · OPIS-EDU" };
+
+export default function SettingsPage() {
+  return (
+    <div className="space-y-4">
+      <Link href="/me" className="text-caption text-ink-sub">
+        ← 나
+      </Link>
+      <PageTitle>설정 · 정보</PageTitle>
+      <Card>
+        <h2 className="mb-2 font-semibold">직무 모드</h2>
+        <Link href="/onboarding" className="text-primary">
+          직무 다시 고르기 →
+        </Link>
+      </Card>
+      <Card>
+        <h2 className="mb-2 font-semibold">화면</h2>
+        <p className="text-ink-sub">다크 모드는 기기 설정을 따라요.</p>
+      </Card>
+      <Card>
+        <h2 className="mb-2 font-semibold">정보</h2>
+        <ul className="list-disc space-y-1 pl-5 text-ink-sub">
+          <li>데이터 출처: KINS 원전안전운영정보시스템(OPIS) 공개 보고서</li>
+          <li>시뮬레이션은 보고서를 바탕으로 재구성했으며, 당시 현장 정보와 다를 수 있어요</li>
+          <li>AI가 만든 콘텐츠는 전문가 검수 후에 공개돼요. 예시 콘텐츠는 별도로 표시해요</li>
+          <li>공식 절차서와 다르면 공식 절차서를 우선하세요</li>
+          <li>지금은 체험(로컬) 모드라 학습 기록이 이 기기에만 저장돼요</li>
+        </ul>
+      </Card>
+    </div>
+  );
+}

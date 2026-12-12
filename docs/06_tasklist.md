@@ -1,8 +1,8 @@
 # 06. Tasklist: OPIS-EDU 구현 작업 목록
 
-- 버전: v0.4 (2026-12-12)
+- 버전: v0.5 (2026-12-12, 진행 표시 반영)
 - 근거: 03_PRD v0.6, 04_TRD v0.7, 05_UXUI v0.2
-- 표기: `[ ]` 미착수 · 우선순위 P1(MVP 필수)/P2/P3 · 크기 S(≤0.5일)/M(1~2일)/L(3일+) · 의존 = 선행 작업 ID
+- 표기: `[ ]` 미착수 · `[x]` 완료 · `[~]` 일부 완료(괄호에 남은 부분) · 우선순위 P1(MVP 필수)/P2/P3 · 크기 S(≤0.5일)/M(1~2일)/L(3일+) · 의존 = 선행 작업 ID
 - MVP 목표: **파일럿 20명이 시뮬레이션 3~5개를 모바일로 학습**할 수 있는 상태
 
 ---
@@ -11,15 +11,15 @@
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
 | T0.1 | [ ] GitHub 저장소 설정: 브랜치 보호, PR 템플릿 (저장소 `opis-edu-sc-up` 생성됨, **공개로 확정**: 근거 자료가 모두 공개 자료) | P1 | S | - | main 직접 푸시 금지 |
-| T0.2 | [ ] Next.js(App Router, TS) + Tailwind + shadcn/ui + Pretendard 초기화 | P1 | S | T0.1 | 로컬 실행 |
+| T0.2 | [~] Next.js(App Router, TS) + Tailwind + shadcn/ui + Pretendard 초기화 _(진행: shadcn/ui 미적용)_ | P1 | S | T0.1 | 로컬 실행 |
 | T0.3 | [ ] Vercel 연결, PR 프리뷰 배포 (기본: Git 연동, TRD 9-1 A) | P1 | S | T0.2 | PR마다 프리뷰 URL |
 | T0.4 | [ ] Supabase 프로젝트 생성, pgvector·pg_trgm 활성화, 환경변수 연결 | P1 | S | T0.3 | 앱에서 DB 연결 |
-| T0.5 | [ ] 디자인 토큰(컬러·타이포·간격·다크모드) Tailwind 설정 | P1 | S | T0.2 | 05_UXUI 2절 반영 |
-| T0.6 | [ ] ESLint/Prettier, Vitest, Playwright, GitHub Actions CI(lint·test) | P1 | M | T0.2 | PR에서 CI 통과 |
+| T0.5 | [x] 디자인 토큰(컬러·타이포·간격·다크모드) Tailwind 설정 | P1 | S | T0.2 | 05_UXUI 2절 반영 |
+| T0.6 | [~] ESLint/Prettier, Vitest, Playwright, GitHub Actions CI(lint·test) _(진행: Prettier 미적용)_ | P1 | M | T0.2 | PR에서 CI 통과 |
 | T0.7 | [ ] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 | P1 | S | T0.4 | 저장소에 키 없음 |
-| T0.8 | [ ] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
-| T0.9 | [ ] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
-| T0.10 | [ ] 어댑터 계약 테스트 묶음(LSP) | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
+| T0.8 | [x] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
+| T0.9 | [x] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
+| T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
 | T0.11 | [ ] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) | P1 | S | T0.4 | main push 시 마이그레이션 선적용 |
 | T0.12 | [ ] (옵션) Actions → Vercel CLI 배포: deploy-preview/prod.yml, `git.deploymentEnabled=false`, 시크릿 등록, 스모크 테스트·롤백 | P2 | M | T0.6, T0.11 | 테스트 실패 시 배포 차단 확인 |
 | T0.13 | [ ] (옵션) 스테이징 Supabase 프로젝트 + keepalive 포함 | P2 | S | T0.11 | 프리뷰가 스테이징 DB 사용 |
@@ -27,11 +27,11 @@
 ## M1. 데이터베이스·인증 (1~2주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T1.1 | [ ] 마이그레이션: profiles, teams, events, documents, chunks, figures | P1 | M | T0.4 | TRD 4절 스키마 |
-| T1.2 | [ ] 마이그레이션: timeline_items, causes, actions, lessons, scenarios, scenes, choices (+ 공통 status·qa_status·qa_iterations) | P1 | M | T1.1 | TRD 4절 |
-| T1.3 | [ ] 마이그레이션: attempts, answers, notes, collection, badges, user_badges, xp_ledger, streaks, seasons, season_progress, recommendations + 집계 뷰(scene_choice_stats, user_mastery) | P1 | M | T1.1 | TRD 4절 |
-| T1.4 | [ ] 마이그레이션: ai_profiles, ai_call_logs, rag_cache, ai_provenance, qa_runs, content_reports, reviews(reason_code 포함) | P1 | M | T1.1 | TRD 2-2·4·6-1절 |
-| T1.5 | [ ] RLS 정책(learner/reviewer/admin) + 정책 테스트 | P1 | M | T1.1~4 | 역할별 접근 테스트 통과 |
+| T1.1 | [x] 마이그레이션: profiles, teams, events, documents, chunks, figures | P1 | M | T0.4 | TRD 4절 스키마 |
+| T1.2 | [x] 마이그레이션: timeline_items, causes, actions, lessons, scenarios, scenes, choices (+ 공통 status·qa_status·qa_iterations) | P1 | M | T1.1 | TRD 4절 |
+| T1.3 | [x] 마이그레이션: attempts, answers, notes, collection, badges, user_badges, xp_ledger, streaks, seasons, season_progress, recommendations + 집계 뷰(scene_choice_stats, user_mastery) | P1 | M | T1.1 | TRD 4절 |
+| T1.4 | [x] 마이그레이션: ai_profiles, ai_call_logs, rag_cache, ai_provenance, qa_runs, content_reports, reviews(reason_code 포함) | P1 | M | T1.1 | TRD 2-2·4·6-1절 |
+| T1.5 | [x] RLS 정책(learner/reviewer/admin) + 정책 테스트 | P1 | M | T1.1~4 | 역할별 접근 테스트 통과 |
 | T1.6 | [ ] 무료 SMTP 연결, 매직링크 로그인 | P1 | S | T0.4 | 실제 메일 수신 |
 | T1.7 | [ ] 관리자 초대 + 허용 도메인 가입 제한 | P1 | M | T1.6 | 외부 도메인 가입 차단 |
 | T1.8 | [ ] Storage 버킷(documents, figures) + 서명 URL 정책 | P1 | S | T1.5 | 미게시 사건 파일 접근 차단 |
@@ -56,18 +56,18 @@
 ## M3. 학습자 앱 MVP (3~6주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T3.1 | [ ] AppShell·하단 탭·집중 모드 레이아웃 | P1 | S | T0.5 | 모바일·PC 반응형 |
-| T3.2 | [ ] 로그인·온보딩(직무 모드 3카드) | P1 | S | T1.6 | 모드 저장 |
-| T3.3 | [ ] 홈: 오늘의 사건(추천 시나리오 1건), 이어하기, 연속일 (시즌바는 T5.4에서 추가) | P1 | M | T3.1 | 05_UXUI 5.2 |
-| T3.4 | [ ] 사건 라이브러리(필터 칩: 등급·안전문화·직무·미완료) | P1 | M | T2.2 | |
-| T3.5 | [ ] 사건 상세 탭(요약·타임라인·원인 계단·그림 갤러리·원문) | P1 | M | T2.8 | |
-| T3.6 | [ ] ContentType 레지스트리 + simulation 플러그인 / **시뮬레이션 장면 뷰**(시점 정보만, 그림 확대, 선택지) | P1 | L | T2.9 | 미래 정보 노출 없음 |
-| T3.7 | [ ] 결과 시트(왜 그럴듯했나→놓친 단서→올바른 행동→인용, 동료 통계, 노트 저장, 신고) | P1 | M | T3.6 | |
-| T3.8 | [ ] 완료 화면(XP 카운트업, 도감 카드 뒤집기, 원인 사슬, 교훈 3) | P1 | M | T3.7 | |
+| T3.1 | [x] AppShell·하단 탭·집중 모드 레이아웃 | P1 | S | T0.5 | 모바일·PC 반응형 |
+| T3.2 | [~] 로그인·온보딩(직무 모드 3카드) _(진행: 온보딩만, 로그인은 S1)_ | P1 | S | T1.6 | 모드 저장 |
+| T3.3 | [~] 홈: 오늘의 사건(추천 시나리오 1건), 이어하기, 연속일 (시즌바는 T5.4에서 추가) _(진행: 로컬 모드)_ | P1 | M | T3.1 | 05_UXUI 5.2 |
+| T3.4 | [~] 사건 라이브러리(필터 칩: 등급·안전문화·직무·미완료) _(진행: 직무 필터 제외, 호기·검색 추가)_ | P1 | M | T2.2 | |
+| T3.5 | [~] 사건 상세 탭(요약·타임라인·원인 계단·그림 갤러리·원문) _(진행: 원문 탭만, 나머지는 파이프라인 후)_ | P1 | M | T2.8 | |
+| T3.6 | [~] ContentType 레지스트리 + simulation 플러그인 / **시뮬레이션 장면 뷰**(시점 정보만, 그림 확대, 선택지) _(진행: 그림 확대 제외)_ | P1 | L | T2.9 | 미래 정보 노출 없음 |
+| T3.7 | [~] 결과 시트(왜 그럴듯했나→놓친 단서→올바른 행동→인용, 동료 통계, 노트 저장, 신고) _(진행: 동료 통계·신고 제외)_ | P1 | M | T3.6 | |
+| T3.8 | [~] 완료 화면(XP 카운트업, 도감 카드 뒤집기, 원인 사슬, 교훈 3) _(진행: 애니메이션 제외)_ | P1 | M | T3.7 | |
 | T3.9 | [ ] AI 라벨·ⓘ 출처 패널·재구성 안내 배너 | P1 | S | T2.12 | 모든 AI 콘텐츠 라벨 |
-| T3.10 | [ ] 나: 오답·함정 노트, 다시 풀기 | P1 | M | T3.7 | |
-| T3.13 | [ ] 도감 탭(`/collection`): 사건 카드 그리드, 배지 진척 표시 | P1 | M | T5.3 | 05_UXUI 5.7 |
-| T3.11 | [ ] 설정: 직무 변경, 글자 크기 3단계, 다크모드, 정보(도구·출처·한계) (알림 시간은 T5.7) | P1 | S | T3.1 | |
+| T3.10 | [~] 나: 오답·함정 노트, 다시 풀기 _(진행: 로컬 저장)_ | P1 | M | T3.7 | |
+| T3.13 | [~] 도감 탭(`/collection`): 사건 카드 그리드, 배지 진척 표시 _(진행: 배지 진척 제외)_ | P1 | M | T5.3 | 05_UXUI 5.7 |
+| T3.11 | [~] 설정: 직무 변경, 글자 크기 3단계, 다크모드, 정보(도구·출처·한계) (알림 시간은 T5.7) _(진행: 글자 크기 제외)_ | P1 | S | T3.1 | |
 | T3.12 | [ ] PWA: 설치, 최근 사건 3개·진행 중 시나리오 오프라인 캐시 | P2 | M | T3.6 | 오프라인 배너 |
 
 ## M4. RAG Q&A (5~6주차)
@@ -82,9 +82,9 @@
 ## M5. 게이미피케이션 (5~7주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T5.1 | [ ] XP 규칙 엔진(학습목표 달성 기반) + 단위 테스트 | P1 | M | T1.3 | 체류시간 보상 없음 |
-| T5.2 | [ ] 연속일·휴식권 | P1 | S | T5.1 | 끊김 벌칙 없음 |
-| T5.3 | [ ] 도감(희귀=1등급·안전문화), 원인유형 배지·진척 | P1 | M | T5.1 | |
+| T5.1 | [x] XP 규칙 엔진(학습목표 달성 기반) + 단위 테스트 | P1 | M | T1.3 | 체류시간 보상 없음 |
+| T5.2 | [x] 연속일·휴식권 | P1 | S | T5.1 | 끊김 벌칙 없음 |
+| T5.3 | [~] 도감(희귀=1등급·안전문화), 원인유형 배지·진척 _(진행: 배지 제외)_ | P1 | M | T5.1 | |
 | T5.4 | [ ] 시즌·시즌 진행도 | P2 | M | T5.1 | |
 | T5.5 | [ ] 주간 보스 시나리오(희소성, 재오픈) | P2 | M | T5.4 | |
 | T5.6 | [ ] 동료 추천·팀 목표·팀 리그(개인 순위 opt-in) | P2 | M | T5.1 | |
@@ -112,7 +112,7 @@
 ## M8. 품질·파일럿 (8~12주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T8.1 | [ ] E2E(Playwright 모바일): 로그인→시뮬레이션 완료→노트 | P1 | M | T3.8 | CI 통과 |
+| T8.1 | [~] E2E(Playwright 모바일): 로그인→시뮬레이션 완료→노트 _(진행: 로그인 제외, 로컬 모드)_ | P1 | M | T3.8 | CI 통과 |
 | T8.2 | [ ] 접근성 점검(대비, 글자 크기, 대체 텍스트, reduced-motion) | P1 | S | T3.* | |
 | T8.3 | [ ] 성능(모바일 LCP 3초, 장면 전환 300ms) | P1 | S | T3.6 | |
 | T8.4 | [ ] 보안 점검(RLS, 키 노출, 서명 URL) | P1 | S | T1.5, T6.4 | |

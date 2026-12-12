@@ -1,0 +1,114 @@
+-- RLS 정책 테스트 (T1.5). 실패하면 예외로 중단된다. 실행: npm run db:test
+-- 사용자 3명(learner/reviewer/admin)과 게시·미게시 콘텐츠로 역할별 접근을 확인한다.
+\set ON_ERROR_STOP on
+\o /dev/null
+begin;
+
+insert into auth.users (id, email) values
+  ('00000000-0000-0000-0000-00000000000a', 'learner@example.com'),
+  ('00000000-0000-0000-0000-00000000000b', 'reviewer@example.com'),
+  ('00000000-0000-0000-0000-00000000000c', 'admin@example.com'),
+  ('00000000-0000-0000-0000-00000000000d', 'other@example.com');
+update public.profiles set role = 'reviewer' where id = '00000000-0000-0000-0000-00000000000b';
+update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-00000000000c';
+
+-- 미게시 사건 1건 + 게시 사건에 게시·초안 시나리오
+insert into public.events (id, title, unit, event_date, status)
+  values ('10000000-0000-0000-0000-000000000001', '초안 사건', '테스트호기', '2026-01-01', 'draft');
+insert into public.scenarios (id, event_id, job_mode, title, status)
+  select '20000000-0000-0000-0000-000000000001', id, 'operator', '게시 시나리오', 'published'
+  from public.events where opis_event_seqn = 1029;
+insert into public.scenarios (id, event_id, job_mode, title, status)
+  select '20000000-0000-0000-0000-000000000002', id, 'operator', '초안 시나리오', 'draft'
+  from public.events where opis_event_seqn = 1029;
+insert into public.scenes (id, scenario_id, seq, narrative, status)
+  values ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 1, '장면', 'published');
+insert into public.choices (id, scene_id, label, is_best, status)
+  values ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'A', true, 'published');
+insert into public.ai_profiles (name, provider_type, base_url, model, purpose)
+  values ('test', 'external', 'https://example.invalid', 'm', array['generate']);
+insert into public.xp_ledger (user_id, amount, reason)
+  values ('00000000-0000-0000-0000-00000000000d', 50, 'seed');
+
+create function pg_temp.assert(cond boolean, msg text) returns void language plpgsql as
+$$ begin if not coalesce(cond, false) then raise exception 'RLS 테스트 실패: %', msg; end if; end $$;
+
+-- 익명: 아무것도 못 읽는다 ------------------------------------------
+set local role anon;
+select pg_temp.assert((select count(*) from public.events) = 0, 'anon은 사건을 볼 수 없다');
+reset role;
+
+-- learner ----------------------------------------------------------
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.events) = 35, 'learner는 게시 사건 35건만');
+select pg_temp.assert((select count(*) from public.documents) = 70, 'learner는 게시 사건 문서 70건');
+select pg_temp.assert((select count(*) from public.scenarios) = 1, 'learner는 게시 시나리오만');
+select pg_temp.assert((select count(*) from public.choices) = 1, 'learner는 게시 선택지 읽기');
+select pg_temp.assert((select count(*) from public.ai_profiles) = 0, 'learner는 AI 프로필 접근 불가');
+select pg_temp.assert((select count(*) from public.xp_ledger) = 0, 'learner는 남의 XP를 못 본다');
+select pg_temp.assert((select count(*) from public.profiles) = 1, 'learner는 본인 프로필만');
+select pg_temp.assert((select role from public.profiles) = 'learner', '기본 역할은 learner');
+
+-- 본인 학습 기록 쓰기는 되고, 남의 이름으로는 안 된다
+insert into public.attempts (user_id, scenario_id)
+  values ('00000000-0000-0000-0000-00000000000a', '20000000-0000-0000-0000-000000000001');
+insert into public.notes (user_id, kind, body) values ('00000000-0000-0000-0000-00000000000a', 'memo', '메모');
+do $$ begin
+  insert into public.notes (user_id, kind, body) values ('00000000-0000-0000-0000-00000000000d', 'memo', 'x');
+  raise exception 'RLS 테스트 실패: 남의 노트를 쓸 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+-- XP는 직접 못 쓴다 (서버만)
+do $$ begin
+  insert into public.xp_ledger (user_id, amount, reason) values ('00000000-0000-0000-0000-00000000000a', 999, 'cheat');
+  raise exception 'RLS 테스트 실패: XP를 직접 쓸 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+-- 자기 역할을 올릴 수 없다
+do $$ begin
+  update public.profiles set role = 'admin' where id = auth.uid();
+  raise exception 'RLS 테스트 실패: 역할을 스스로 바꿀 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+update public.profiles set job_mode = 'maintenance' where id = auth.uid();
+select pg_temp.assert((select job_mode from public.profiles) = 'maintenance', 'learner는 직무 모드를 바꿀 수 있다');
+-- 검수 기록 불가
+do $$ begin
+  insert into public.reviews (target_type, target_id, reviewer_id, decision)
+    values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'approve');
+  raise exception 'RLS 테스트 실패: learner가 검수할 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+-- 동료 통계는 집계만 보인다
+select pg_temp.assert((select count(*) from public.scene_choice_stats) = 1, '동료 통계 뷰 읽기');
+reset role;
+
+-- 다른 learner는 앞 사용자의 기록을 못 본다
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000d', true);
+select pg_temp.assert((select count(*) from public.attempts) = 0, '남의 시도는 안 보인다');
+select pg_temp.assert((select count(*) from public.notes) = 0, '남의 노트는 안 보인다');
+select pg_temp.assert((select count(*) from public.xp_ledger) = 1, '본인 XP는 보인다');
+reset role;
+
+-- reviewer ---------------------------------------------------------
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
+select pg_temp.assert((select count(*) from public.events) = 36, 'reviewer는 미게시 사건까지');
+select pg_temp.assert((select count(*) from public.scenarios) = 2, 'reviewer는 초안 시나리오까지');
+select pg_temp.assert((select count(*) from public.ai_profiles) = 0, 'reviewer는 AI 프로필 접근 불가');
+select pg_temp.assert((select count(*) from public.attempts) = 0, 'reviewer는 남의 학습 기록을 못 본다');
+insert into public.reviews (target_type, target_id, reviewer_id, decision, reason_code)
+  values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'request_changes', 'citation');
+update public.scenarios set status = 'review' where id = '20000000-0000-0000-0000-000000000002';
+select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000002') = 'review', 'reviewer는 검수 상태를 바꿀 수 있다');
+reset role;
+
+-- admin ------------------------------------------------------------
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+select pg_temp.assert((select count(*) from public.ai_profiles) = 1, 'admin은 AI 프로필 접근');
+select pg_temp.assert((select count(*) from public.attempts) = 1, 'admin은 학습 기록 읽기');
+select pg_temp.assert((select count(*) from public.profiles) = 4, 'admin은 모든 프로필 읽기');
+reset role;
+
+rollback;
+\o
+\echo 'RLS 테스트 통과'

@@ -1,0 +1,95 @@
+"use client";
+import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import { eventOfTheDay, type OpisEvent } from "@/domain/event";
+import type { Scenario } from "@/domain/scenario";
+import { localToday, useProgress } from "@/features/progress/useProgress";
+import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
+
+const noop = () => () => {};
+const JOB_LABEL = { operator: "운전원", maintenance: "정비원", other: "기타" } as const;
+
+export function HomeView({ events, scenarios }: { events: OpisEvent[]; scenarios: Scenario[] }) {
+  const [progress] = useProgress();
+  // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
+  const today = useSyncExternalStore(noop, localToday, () => null);
+
+  // 오늘의 사건: 시나리오가 있는 사건을 우선 추천
+  const withScenario = events.filter((e) => scenarios.some((s) => s.eventId === e.id));
+  const pool = withScenario.length > 0 ? withScenario : events;
+  const todays = today ? eventOfTheDay(pool, today) : undefined;
+  const todaysScenario = todays && scenarios.find((s) => s.eventId === todays.id);
+  const notDone = scenarios.filter((s) => !progress.completedScenarios.includes(s.id));
+  const collected = Object.keys(progress.collection).length;
+
+  return (
+    <div className="space-y-5">
+      <header className="flex items-start justify-between">
+        <div>
+          <h1 className="text-title">안녕하세요{progress.jobMode ? `, ${JOB_LABEL[progress.jobMode]}님` : ""}</h1>
+          <p className="text-ink-sub">오늘도 3분이면 충분해요</p>
+        </div>
+        <span className="rounded-chip bg-streak/15 px-3 py-1 font-semibold text-orange-700 dark:text-orange-300">
+          🔥 {progress.streak.current}일
+        </span>
+      </header>
+
+      {!progress.jobMode && (
+        <Card className="flex items-center justify-between gap-3">
+          <p>직무를 고르면 맞춤 시나리오를 준비해요</p>
+          <ButtonLink href="/onboarding">고르기</ButtonLink>
+        </Card>
+      )}
+
+      <Card>
+        <p className="text-caption text-ink-sub">오늘의 사건 · ⏱ 3분</p>
+        {todays ? (
+          <>
+            <h2 className="mt-1 text-title">{todays.title}</h2>
+            <p className="mt-1 text-caption text-ink-sub">
+              {formatDate(todays.eventDate)} · {todays.unit}
+            </p>
+            <div className="mt-2">
+              <EventChips event={todays} />
+            </div>
+            <div className="mt-4 flex justify-end">
+              <ButtonLink href={todaysScenario ? `/sim/${todaysScenario.id}` : `/events/${todays.id}`}>
+                {todaysScenario ? "시작 →" : "살펴보기 →"}
+              </ButtonLink>
+            </div>
+          </>
+        ) : (
+          <div className="mt-2 h-20 animate-pulse rounded-button bg-bg" aria-label="불러오는 중" />
+        )}
+      </Card>
+
+      {notDone.length > 0 && (
+        <section>
+          <h2 className="mb-2 font-semibold">이어하기</h2>
+          <ul className="space-y-2">
+            {notDone.map((s) => (
+              <li key={s.id}>
+                <Link href={`/sim/${s.id}`} className="block rounded-card border border-line bg-surface p-3">
+                  ▸ {s.title}
+                  <span className="ml-2 text-caption text-ink-sub">장면 {s.scenes.length}개</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Card className="flex items-center justify-between">
+        <div>
+          <p className="text-caption text-ink-sub">사건 도감</p>
+          <p className="text-title">
+            {collected} / {events.length}
+          </p>
+        </div>
+        <ButtonLink href="/collection" variant="ghost">
+          도감 보기
+        </ButtonLink>
+      </Card>
+    </div>
+  );
+}

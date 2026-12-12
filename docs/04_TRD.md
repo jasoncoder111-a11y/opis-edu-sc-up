@@ -1,8 +1,8 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.7 (2026-12-12)
+- 버전: v0.8 (2026-12-12)
 - 근거: 03_PRD.md v0.6
-- 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.4
+- 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
 
 ---
@@ -87,7 +87,7 @@ profiles(id uuid PK=auth.users.id, display_name, job_mode text check in ('operat
 teams(id, name, plant)
 
 -- 사건 원천
-events(id, opis_event_seqn int unique, event_date date, event_time time, unit text, reactor_type text,
+events(id, opis_event_seqn int unique, source_folder text unique, event_date date, event_time time, unit text, reactor_type text,
        title text, ines_grade int, safety_culture_upgrade bool, report_no text, agenda_no text, report_basis text,
        status text check in ('draft','review','published'), created_at)
 documents(id, event_id FK, kind text check in ('investigation','grade'), storage_path, page_count, sha256)
@@ -104,7 +104,7 @@ lessons(id, event_id, text, cause_tags text[], job_modes text[])
 
 -- 시뮬레이션
 scenarios(id, event_id, job_mode, title, summary, difficulty int, status, version int)
-scenes(id, scenario_id, seq, clock_label, narrative, visible_info jsonb, figure_ids uuid[])
+scenes(id, scenario_id, seq, clock_label, narrative, question text, visible_info jsonb, figure_ids uuid[])
 choices(id, scene_id, label, is_best bool, outcome_text, why_plausible text, missed_cues text,
         correct_action text, citations jsonb)  -- [{document_id, page}]
 
