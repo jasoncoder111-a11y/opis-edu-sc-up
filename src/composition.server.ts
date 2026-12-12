@@ -5,10 +5,13 @@
 import { supabasePublicEnv } from "@/adapters/supabase/env";
 import { supabaseAuthReader } from "@/adapters/supabase/auth";
 import { supabaseFigureReader } from "@/adapters/supabase/figures";
+import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import type { AuthReader } from "@/ports/auth";
 import type { FigureReader } from "@/ports/figureRepo";
+import type { ProgressStore } from "@/ports/progressStore";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
 export const authReader: AuthReader | null = serverMode === "supabase" ? supabaseAuthReader : null;
 export const figureReader: FigureReader | null = serverMode === "supabase" ? supabaseFigureReader : null;
+export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;

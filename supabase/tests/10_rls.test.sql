@@ -120,6 +120,36 @@ select pg_temp.assert((select count(*) from public.attempts) = 1, 'admin은 학�
 select pg_temp.assert((select count(*) from public.profiles) = 4, 'admin은 모든 프로필 읽기');
 reset role;
 
+-- 학습 진도 스냅샷: 본인 행만 쓰고 읽는다 (admin은 읽기) -------
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+insert into public.learner_progress (user_id, data) values ('00000000-0000-0000-0000-00000000000a', '{"xp": 10}');
+update public.learner_progress set data = '{"xp": 20}' where user_id = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.assert((select (data->>'xp')::int from public.learner_progress) = 20, 'learner는 본인 진도를 저장한다');
+do $$ begin
+  insert into public.learner_progress (user_id, data) values ('00000000-0000-0000-0000-00000000000d', '{}');
+  raise exception 'RLS 테스트 실패: 남의 진도를 쓸 수 없어야 한다';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000d', true);
+select pg_temp.assert((select count(*) from public.learner_progress) = 0, '다른 learner는 남의 진도를 못 읽는다');
+update public.learner_progress set data = '{"xp": 999}';
+reset role;
+select pg_temp.assert((select (data->>'xp')::int from public.learner_progress) = 20, '다른 learner는 남의 진도를 못 고친다');
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+select pg_temp.assert((select count(*) from public.learner_progress) = 1, 'admin은 진도를 읽는다');
+reset role;
+set local role anon;
+do $$ begin
+  perform count(*) from public.learner_progress;
+  raise exception 'RLS 테스트 실패: anon은 진도 표에 권한이 없어야 한다';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+
 -- 그림 저장소: 게시 그림만 learner가 읽고, anon은 못 읽는다 ------
 insert into storage.objects (bucket_id, name) values
   ('figures', 'test/published.png'), ('figures', 'test/draft.png');

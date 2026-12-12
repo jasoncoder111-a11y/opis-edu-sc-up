@@ -92,3 +92,14 @@ export function normalizeProgress(raw: unknown): Progress {
     notes: Array.isArray(r.notes) ? r.notes : [],
   };
 }
+
+/** 아무 기록도 없는 상태인지 (처음 로그인할 때 체험 기록을 옮길지 판단) */
+export function isEmptyProgress(p: Progress): boolean {
+  return (
+    p.jobMode === null &&
+    p.xp === 0 &&
+    p.completedScenarios.length === 0 &&
+    Object.keys(p.collection).length === 0 &&
+    p.notes.length === 0
+  );
+}

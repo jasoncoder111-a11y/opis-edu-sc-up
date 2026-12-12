@@ -21,6 +21,12 @@ function read(): Progress {
   return cached;
 }
 
+/** 브라우저에 남은 체험 기록을 지운다 (서버로 옮긴 뒤) */
+export function clearLocalProgress() {
+  window.localStorage.removeItem(KEY);
+  listeners.forEach((l) => l());
+}
+
 export const localProgressRepo: ProgressRepo = {
   load: read,
   save(p) {
