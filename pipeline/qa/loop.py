@@ -9,6 +9,12 @@
                  qa_status=passed  (사람 검수 대기)
     최대 max_rounds회 평가, 그래도 미달이면 needs_attention.
 
+수렴을 돕는 장치 (AI 호출 없음):
+- 회차마다 규칙 검사 전에 결정적 정규화(normalize: 스키마 밖 키 삭제, 인용 보정 등)
+- 개선 결과에서 빠진 최상위 키는 이전 초안 값으로 채운다 (부분 응답 대비)
+- 경고(warnings)는 평가를 막지 않고 평가자·개선 입력에 함께 넣는다
+- 끝내 미달이면 마지막이 아니라 **가장 나았던 회차의 초안**을 돌려준다 (개선이 다른 문제를 만든 경우 대비)
+
 의존성은 함수 인자로 주입한다 (runQaLoop(deps) 패턴, 04_TRD 14.2 DIP).
 """
 from __future__ import annotations
@@ -26,6 +32,7 @@ from ..prompt_loader import build_request
 from ..schemas import Evaluation, QaRun
 
 Rules = Callable[[dict[str, Any]], list[str]]
+Normalize = Callable[[dict[str, Any]], tuple[dict[str, Any], list[str]]]
 SourcesFor = Callable[[dict[str, Any]], list[dict[str, Any]]]
 Now = Callable[[], str]
 
@@ -57,6 +64,11 @@ class QaDeps:
     context: dict[str, Any] = field(default_factory=dict)  # refine에 함께 넘길 맥락(직무 모드 등)
     rubric: dict[str, dict[str, Any]] | None = None
     now: Now = utc_now
+    normalize: Normalize | None = None  # 규칙 검사 전 결정적 정규화
+    warnings: Rules | None = None  # 평가를 막지 않는 경고
+    extra_for: Callable[[dict[str, Any]], dict[str, Any]] | None = None  # 초안별 추가 입력(장면 시점 제한 등)
+    eval_context_keys: tuple[str, ...] = ("job_mode", "job_mode_guide")
+    refine_sources_for: SourcesFor | None = None  # 개선 입력 원문 (없으면 sources_for)
 
 
 @dataclass
@@ -68,15 +80,23 @@ class QaOutcome:
     scores: dict[str, int] | None
     routed: list[Routed]  # 이 항목에 쓰인 모든 생성·개선 응답
     prompt_versions: dict[str, str]
+    best_iteration: int = 1
 
 
-def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], generator_model: str) -> tuple[Evaluation, Routed, dict[str, str]]:
+def _extra(deps: QaDeps, draft: dict[str, Any]) -> dict[str, Any]:
+    return deps.extra_for(draft) if deps.extra_for else {}
+
+
+def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], generator_model: str,
+              warnings: list[str]) -> tuple[Evaluation, Routed, dict[str, str]]:
     payload = {
         "kind": deps.kind,
         "rubric": rubric,
         "draft": draft,
         "sources": deps.sources_for(draft),
-        **{k: v for k, v in deps.context.items() if k in ("job_mode", "job_mode_guide")},
+        "auto_check_warnings": warnings,
+        **{k: v for k, v in deps.context.items() if k in deps.eval_context_keys},
+        **_extra(deps, draft),
     }
     req, versions = build_request("evaluate", payload)
     ev, routed = deps.router.generate_json(
@@ -85,17 +105,48 @@ def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], gener
     return ev, routed, versions
 
 
-def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], evaluation: Evaluation | None) -> tuple[dict[str, Any], Routed, dict[str, str]]:
+def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: list[str],
+            evaluation: Evaluation | None) -> tuple[dict[str, Any], Routed, dict[str, str]]:
     payload = {
         "draft": draft,
         "rule_problems": problems,
+        "warnings": warnings,
         "evaluation": evaluation.model_dump() if evaluation else None,
-        "sources": deps.sources_for(draft),
+        "sources": (deps.refine_sources_for or deps.sources_for)(draft),
         **deps.context,
+        **_extra(deps, draft),
     }
     req, versions = build_request(f"refine_{deps.kind}", payload)
     new, routed = deps.router.generate_json("generate", req)
     return new, routed, versions
+
+
+def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """개선 응답에 빠진 최상위 키와 장면(id 기준)을 이전 초안에서 채운다 (모델이 고친 부분만 돌려주는 경우)."""
+    missing = [k for k in old if k not in new]
+    out = {**new, **{k: old[k] for k in missing}}
+    notes = [f"개선 응답에 없는 '{k}'는 이전 초안 값 유지" for k in missing]
+    new_scenes, old_scenes = new.get("scenes"), old.get("scenes")
+    if isinstance(new_scenes, list) and isinstance(old_scenes, list) and new_scenes is not old_scenes:
+        new_by_id = {s.get("id"): s for s in new_scenes if isinstance(s, dict)}
+        old_by_id = {s.get("id"): s for s in old_scenes if isinstance(s, dict)}
+        lost = [i for i in old_by_id if i not in new_by_id]
+        # 장면 id가 하나라도 겹치면 '고친 장면만 보낸 패치'로 보고 id로 합친다. 하나도 안 겹치면 새로 짠 것으로 보고 그대로 둔다.
+        if lost and any(i in old_by_id for i in new_by_id):
+            merged = [new_by_id.get(i, s) for i, s in old_by_id.items()] + [s for i, s in new_by_id.items() if i not in old_by_id]
+            merged.sort(key=lambda s: (s.get("asOfSeq", s.get("as_of_seq")) if isinstance(s.get("asOfSeq", s.get("as_of_seq")), int) else 10**6))
+            out["scenes"] = merged
+            notes.append(f"개선 응답에 없는 장면 {', '.join(map(str, lost))}은(는) 이전 초안 값 유지")
+    return out, notes
+
+
+def _rank(problems: list[str], evaluation: Evaluation | None, rubric: dict[str, Any], warnings: list[str]) -> tuple[int, int, int]:
+    """작을수록 나은 초안: (규칙 문제 수, 통과선 부족분 합, 경고 수). 평가 못 한 초안은 부족분을 크게 본다."""
+    if problems or evaluation is None:
+        return (len(problems) or 1, 999, len(warnings))
+    deficit = sum(max(0, int(spec["min"]) - (evaluation.scores.get(k) if isinstance(evaluation.scores.get(k), int) else 0))
+                  for k, spec in rubric.items())
+    return (0, deficit, len(warnings))
 
 
 def run_qa_loop(
@@ -112,17 +163,23 @@ def run_qa_loop(
     routed = [generated_by]
     versions = dict(prompt_versions or {})
     current, gen = draft, generated_by
-    scores: dict[str, int] | None = None
+    pending_notes: list[str] = []
+    best: tuple[tuple[int, int, int], int, dict[str, Any], dict[str, int] | None] | None = None
     for rnd in range(1, max_rounds + 1):
+        notes = pending_notes
+        pending_notes = []
+        if deps.normalize:
+            current, more = deps.normalize(current)
+            notes = notes + more
         problems = deps.rules(current)
+        warnings = deps.warnings(current) if deps.warnings else []
         evaluation: Evaluation | None = None
         ev_routed: Routed | None = None
         passed = False
         if not problems:
             try:
-                evaluation, ev_routed, v = _evaluate(deps, rubric, current, gen.model)
+                evaluation, ev_routed, v = _evaluate(deps, rubric, current, gen.model, warnings)
                 versions.update(v)
-                scores = evaluation.scores
                 below = failed_criteria(evaluation.scores, rubric)
                 passed = not below
                 if below:
@@ -138,19 +195,27 @@ def run_qa_loop(
             evaluator_profile=ev_routed.profile if ev_routed else None,
             evaluator_model=ev_routed.model if ev_routed else None,
             rule_problems=problems,
+            warnings=warnings,
+            normalized=notes,
             scores=evaluation.scores if evaluation else None,
             feedback=(evaluation.feedback + ("\n" + "\n".join(evaluation.issues) if evaluation.issues else "")) if evaluation else None,
             passed=passed,
             created_at=deps.now(),
         ))
         if passed:
-            return QaOutcome(current, "passed", rnd, runs, scores, routed, versions)
+            return QaOutcome(current, "passed", rnd, runs, evaluation.scores if evaluation else None, routed, versions, rnd)
+        rank = _rank(problems, evaluation, rubric, warnings)
+        if best is None or rank <= best[0]:  # 같으면 더 다듬은 뒤 회차
+            best = (rank, rnd, current, evaluation.scores if evaluation else None)
         if rnd == max_rounds or any(p.startswith("평가 불가") for p in problems):
             break
         try:
-            current, gen, v = _refine(deps, current, problems, evaluation)
+            new, gen, v = _refine(deps, current, problems, warnings, evaluation)
         except AllProfilesFailed:
             break
+        current, pending_notes = carry_over(new, current)
         versions.update(v)
         routed.append(gen)
-    return QaOutcome(current, "needs_attention", len(runs), runs, scores, routed, versions)
+    assert best is not None
+    _, best_rnd, best_draft, best_scores = best
+    return QaOutcome(best_draft, "needs_attention", len(runs), runs, best_scores, routed, versions, best_rnd)

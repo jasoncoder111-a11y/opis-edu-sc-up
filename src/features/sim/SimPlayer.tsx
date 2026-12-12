@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useReducer, useState } from "react";
 import type { OpisEvent } from "@/domain/event";
-import type { Citation, Scenario } from "@/domain/scenario";
+import { isHumanReviewed, type Citation, type Scenario } from "@/domain/scenario";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
 import {
   bestCount,
@@ -15,7 +15,7 @@ import {
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { rewardFeedback } from "@/features/reward/feedback";
-import { Card, SampleLabel } from "@/features/ui";
+import { Card, ContentLabel } from "@/features/ui";
 import { CompletionScreen } from "./CompletionScreen";
 
 const DOC_LABEL: Record<Citation["document"], string> = { investigation: "조사보고서", grade: "등급평가" };
@@ -25,6 +25,7 @@ function citationText(c: Citation) {
 }
 
 export function SimPlayer({ scenario, event }: { scenario: Scenario; event: OpisEvent }) {
+  const reviewed = isHumanReviewed(scenario);
   const [state, dispatch] = useReducer(
     (s: SimState, a: SimAction) => simReducer(scenario, s, a),
     initialSimState,
@@ -80,7 +81,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
             실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.
           </p>
         </Card>
-        {scenario.isSample && <SampleLabel />}
+        <ContentLabel reviewed={reviewed} />
         <button
           type="button"
           onClick={() => setStarted(true)}
@@ -102,7 +103,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
         card={event}
         causeChain={scenario.causeChain}
         lessons={scenario.lessons}
-        isSample={scenario.isSample}
+        reviewed={reviewed}
       />
     );
   }
@@ -189,7 +190,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
               <dd className="text-caption">{choice.citations.map(citationText).join(" · ")}</dd>
             </div>
           </dl>
-          {scenario.isSample && <div className="mt-2"><SampleLabel /></div>}
+          <div className="mt-2"><ContentLabel reviewed={reviewed} /></div>
           <button
             type="button"
             onClick={finish}

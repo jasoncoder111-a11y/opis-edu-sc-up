@@ -289,6 +289,7 @@ def fake_author_scenario(payload: dict[str, Any]) -> dict[str, Any]:
                 "missedCues": f"놓치기 쉬운 단서: {cause['description']}" if cause else "확인 근거가 하나뿐이었어요.",
                 "correctAction": "근거가 하나뿐이면 멈추고, 절차와 계획이 요구하는 방법으로 다시 확인해요.",
                 "citations": cites,
+                "evidence": [cause["description"]] if cause else [],
             })
         scenes.append({
             "id": sid, "seq": i + 1, "clockLabel": clock, "asOfSeq": anchor["seq"],

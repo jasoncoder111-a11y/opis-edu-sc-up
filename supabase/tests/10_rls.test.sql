@@ -208,6 +208,91 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a
 select pg_temp.assert((select count(*) from public.figures where source_name = 'test-draft.png') = 0, 'learner는 보류한 그림을 못 읽는다 (검수 상태와 무관)');
 reset role;
 
+-- 시나리오 검수(/admin/scenarios, 20261212000012): 적재된 검수 대기 초안 → 스태프 게시·반려·내리기 ----
+-- 적재(pipeline/load.py)처럼 DB 소유자로 검수 대기 시나리오 1건(v2) + 장면 1 + 선택지 2를 넣는다
+insert into public.scenarios (id, event_id, job_mode, title, status, qa_status, qa_iterations, version, cause_chain, lessons)
+  select '20000000-0000-0000-0000-000000000003', id, 'operator', '검수 대기 시나리오', 'review', 'needs_attention', 3, 2,
+    array['원인'], array['교훈']
+  from public.events where opis_event_seqn = 1029;
+insert into public.scenes (id, scenario_id, seq, narrative, status)
+  values ('30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 1, '대기 장면', 'review');
+insert into public.choices (id, scene_id, seq, label, is_best, status, evidence) values
+  ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000003', 1, 'A', true, 'review', array['원문 발췌']),
+  ('40000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000003', 2, 'B', false, 'review', '{}');
+insert into public.qa_runs (target_type, target_id, iteration, scores, feedback, passed, generator_model, evaluator_model, rule_problems, warnings)
+  values ('scenario', '20000000-0000-0000-0000-000000000003', 1, '{"citation": 3}', '인용 보강 필요', false, 'gen/m', 'eval/m', '["s1: 인용 없음"]', '[]');
+
+-- learner: 검수 대기 시나리오·장면·선택지·검수루프 기록은 안 보이고, 검수 동작도 못 한다
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.scenarios) = 1, 'learner는 검수 대기 시나리오를 못 본다 (게시 1건만)');
+select pg_temp.assert((select count(*) from public.scenes where scenario_id = '20000000-0000-0000-0000-000000000003') = 0, 'learner는 검수 대기 장면을 못 본다');
+select pg_temp.assert((select count(*) from public.choices where scene_id = '30000000-0000-0000-0000-000000000003') = 0, 'learner는 검수 대기 선택지를 못 본다');
+select pg_temp.assert((select count(*) from public.qa_runs) = 0, 'learner는 검수루프 기록을 못 본다');
+do $$ begin
+  perform public.review_scenario('20000000-0000-0000-0000-000000000003', 'publish', null);
+  raise exception 'RLS 테스트 실패: learner가 시나리오를 게시할 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+update public.scenarios set status = 'published' where id = '20000000-0000-0000-0000-000000000003';
+reset role;
+select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000003') = 'review', 'learner는 시나리오 상태를 직접 못 바꾼다');
+set local role anon;
+do $$ begin
+  perform public.review_scenario('20000000-0000-0000-0000-000000000003', 'publish', null);
+  raise exception 'RLS 테스트 실패: anon이 검수 함수를 부를 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+reset role;
+
+-- reviewer: 검수루프 기록을 읽고, 사유 없는 반려는 거절되며, 사유를 적어 반려한다
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
+select pg_temp.assert((select count(*) from public.qa_runs where target_id = '20000000-0000-0000-0000-000000000003') = 1, 'reviewer는 검수루프 기록을 읽는다');
+do $$ begin
+  perform public.review_scenario('20000000-0000-0000-0000-000000000003', 'send_back', '  ');
+  raise exception 'RLS 테스트 실패: 사유 없는 반려는 거절돼야 한다';
+exception when invalid_parameter_value then null; end $$;
+do $$ begin
+  perform public.review_scenario('20000000-0000-0000-0000-000000000003', 'unpublish', null);
+  raise exception 'RLS 테스트 실패: 게시 전 시나리오는 내릴 수 없어야 한다';
+exception when invalid_parameter_value then null; end $$;
+select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-000000000003', 'send_back', '3쪽 인용을 확인해 주세요') = 'draft', 'reviewer는 사유를 적어 반려한다');
+select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000003') = 'draft', '반려하면 초안으로');
+select pg_temp.assert((select count(*) from public.reviews where target_id = '20000000-0000-0000-0000-000000000003'
+  and decision = 'request_changes' and comment = '3쪽 인용을 확인해 주세요' and reviewer_id = auth.uid()) = 1, '반려 기록에 사유가 남는다');
+-- 게시: 시나리오·장면·선택지가 함께 게시되고, 같은 사건·직무의 이전 게시본(…0001)은 내려간다
+select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-000000000003', 'publish', '확인함') = 'published', 'reviewer는 게시한다');
+select pg_temp.assert((select reviewed_at is not null from public.scenarios where id = '20000000-0000-0000-0000-000000000003'), '게시하면 사람 검수 시각을 남긴다');
+select pg_temp.assert((select qa_status from public.scenarios where id = '20000000-0000-0000-0000-000000000003') = 'needs_attention', '게시해도 AI 검수 결과(qa_status)는 그대로 둔다');
+select pg_temp.assert((select count(*) from public.choices where scene_id = '30000000-0000-0000-0000-000000000003' and status = 'published') = 2, '선택지도 함께 게시');
+select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000001') = 'draft', '같은 사건·직무의 이전 게시본은 내려간다');
+select pg_temp.assert((select count(*) from public.reviews where target_id = '20000000-0000-0000-0000-000000000001' and decision = 'unpublish') = 1, '이전 게시본 내림도 기록한다');
+reset role;
+
+-- learner: 사람이 게시한 시나리오와 장면·선택지가 보인다
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.scenarios) = 1
+  and (select id from public.scenarios) = '20000000-0000-0000-0000-000000000003', 'learner는 새로 게시된 시나리오만 본다');
+select pg_temp.assert((select count(*) from public.choices where scene_id = '30000000-0000-0000-0000-000000000003') = 2, 'learner는 게시된 선택지를 본다');
+select pg_temp.assert((select count(*) from public.reviews) = 0, 'learner는 검수 기록을 못 본다');
+reset role;
+
+-- admin: 내리면 검수 대기열로 돌아가고 학습자에게서 사라진다
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-000000000003', 'unpublish', null) = 'review', 'admin은 게시를 내린다');
+select pg_temp.assert((select reviewed_at is null from public.scenarios where id = '20000000-0000-0000-0000-000000000003'), '내리면 사람 검수 시각을 비운다');
+do $$ begin
+  perform public.review_scenario('20000000-0000-0000-0000-000000000003', 'delete', null);
+  raise exception 'RLS 테스트 실패: 알 수 없는 동작은 거절돼야 한다';
+exception when invalid_parameter_value then null; end $$;
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
+select pg_temp.assert((select count(*) from public.scenarios) = 0, '내린 시나리오는 learner에게 안 보인다');
+select pg_temp.assert((select count(*) from public.choices where scene_id = '30000000-0000-0000-0000-000000000003') = 0, '내린 시나리오의 선택지도 안 보인다');
+reset role;
+
 rollback;
 \o
 \echo 'RLS 테스트 통과'

@@ -1,6 +1,6 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.8 (2026-12-12)
+- 버전: v0.9 (2026-12-13, 초안 적재·시나리오 검수 반영)
 - 근거: 03_PRD.md v0.6
 - 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
@@ -132,8 +132,8 @@ ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out,
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
-reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes'),
-        reason_code text, comment, created_at)
+reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish'),
+        reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012에서 추가
 
 -- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
 ```
@@ -167,6 +167,16 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 ⑦ review    : 관리자 화면에서 2인 승인 → published / 반려 시 사유와 함께 ⑤'로 재진입
 ```
 
+> **구현 메모 (2026-12-13, T2.14·T6.3)**
+> - ⑥은 `python -m pipeline.load pipeline/out/<사건>`(`process.yml`에서 Secret `SUPABASE_DB_URL`이 있을 때). DB 소유자 연결이라 RLS를 타지 않는다.
+>   상태: AI 통과·미달(`needs_attention`) 모두 `status='review'`, 그 밖 `draft`. **통과선은 그대로** 두고, 미달 초안도 버리지 않고 사람 검수로 넘긴다(결정 12-13).
+>   재적재: 같은 사건·직무에 게시 승인 이력 없는 미게시 행이 있으면 제자리 교체(id·version·반려 기록 유지), 없으면 새 행 `version+1`. 게시본·게시 이력 행은 건드리지 않는다.
+>   구조화(타임라인·원인·조치·교훈)는 표별로 그 사건의 게시 행이 있으면 건너뛰고, `events`는 빈 열만 채운다.
+> - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
+>   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
+>   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
+> - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
+
 ### 6-1. AI 검수루프
 
 ```
@@ -195,7 +205,8 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 - **저장**
   ```sql
   qa_runs(id, target_type, target_id, iteration int, generator_profile, evaluator_profile,
-          scores jsonb, feedback text, passed bool, created_at)
+          scores jsonb, feedback text, passed bool, created_at,
+          generator_model, evaluator_model, rule_problems jsonb, warnings jsonb, details jsonb)  -- 뒤 5개는 012
   -- 콘텐츠 테이블 공통 컬럼: qa_status text check in ('pending','passed','needs_attention'), qa_iterations int
   content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고
   ```

@@ -1,8 +1,8 @@
 # pipeline — OPIS 사건 → 학습 콘텐츠 초안 (스프린트 2, 1차)
 
 KINS OPIS 사건조사보고서·등급평가 PDF를 읽어 **구조화 JSON**과 **직무별 시뮬레이션 초안**을 만들고,
-AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 아직 DB에 쓰지 않고
-`pipeline/out/`(gitignore)에 JSON으로만 저장합니다. **모든 생성물은 `status: draft`** 이며 사람 검수 전에는 게시하지 않습니다.
+AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 `pipeline/out/`(gitignore)에 JSON으로 저장하고,
+`load` 단계가 Supabase에 **초안·검수 대기**로 적재합니다. **게시는 사람만** 합니다(`/admin/scenarios`).
 
 ## 단계
 
@@ -14,6 +14,7 @@ AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 
 | author | T2.9 | `author.py` | 직무(운전원·정비원·기타)별 시나리오 → 장면 → 선택지·해설. 앱 `Scenario` 타입(`src/domain/scenario.ts`)과 같은 모양 |
 | 검수루프 | T2.11 | `qa/rules.py`, `qa/loop.py` | 규칙 검사 → 평가(생성과 다른 모델, `rubrics.json`) → 개선, 최대 3회 → 미달이면 `needs_attention` |
 | 출처 | T2.12 | `provenance.py` | 생성물 1건당 1행: 모델·프로필·근거 쪽·프롬프트 버전·회차·점수 |
+| 적재 | T2.14 | `load.py` | 실행 결과 → DB 초안(시나리오·장면·선택지·구조화·`qa_runs`·`ai_provenance`). `SUPABASE_DB_URL` 필요 |
 
 ```
 pipeline/
@@ -21,7 +22,9 @@ pipeline/
   config.py        경로, index.csv 조회
   schemas.py       pydantic 스키마 (구조화·앱 시나리오·qa_runs·provenance)
   parse.py  structure.py  author.py  provenance.py  run.py
-  textutil.py      시각·수치 정규식 (원문 대조, 미래 정보 검사)
+  textutil.py      시각·수치·기기번호 정규식 (원문 대조, 미래 정보 검사)
+  grounding.py     쪽별 원문 색인: 인용 쪽 토큰 대조·인용 보정, 내용 일치율, 원문 예산
+  normalize.py     결정적 정규화(스키마 밖 키 삭제·원천 메타 복원·교훈 3개), 프롬프트용 스키마 요약
   ai/              port.py  openai_compat.py  router.py  profiles.py  fake.py
   qa/              rules.py  loop.py
   prompt_loader.py 프롬프트 로더
@@ -59,15 +62,39 @@ python3 -m pytest pipeline
 | `structured.json` | `metadata`·`timeline`·`causes`·`actions`·`lessons` + `status`·`qa_status`·`qa_iterations` |
 | `scenarios/<mode>.json` | 앱 `Scenario` JSON (camelCase, `status: draft`, `isSample: false`) |
 | `scenarios/<mode>.anchors.json` | 장면별 시점 `as_of_seq` (미래 정보 검사 근거, 앱에는 안 들어감) |
+| `scenarios/<mode>.evidence.json` | 선택지 id → 인용 쪽 원문 발췌(`evidence`). 앱 시나리오에서는 빠지고 DB `choices.evidence`로 적재해 검수 화면에서 대조 |
 | `qa_runs.json` | 검수루프 회차별 규칙 문제·점수·피드백 (04_TRD `qa_runs`) |
 | `provenance.json` | 생성물별 출처 (04_TRD `ai_provenance`) |
 | `run.json` | 실행 요약, 호출 로그 |
 | `_cache/calls.jsonl`, `../_state/usage-*.json` | 체크포인트 (응답 캐시, 날짜별 호출 수) |
 
+## DB 적재 (load, T2.14)
+
+```bash
+SUPABASE_DB_URL='postgresql://…' python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기
+python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 없이 무엇을 적재할지만
+```
+
+- `SUPABASE_DB_URL`이 없으면 안내만 출력하고 종료 코드 0 (시크릿 등록 전에도 Actions가 실패하지 않음). 실패 시 1, 폴더 없음 2.
+  오류 메시지에는 연결 문자열을 찍지 않습니다.
+- 한 트랜잭션으로 적재합니다. 중간에 실패하면 아무것도 남지 않습니다.
+- **상태**: AI 검수 `passed`·`needs_attention` → `status='review'`(검수 대기열), 그 밖 → `draft`. 적재는 절대 게시하지 않습니다.
+  AI 통과선(인용 5점 등)은 그대로이고, 미달 초안은 버리지 않고 사람이 검토해 게시할 수 있습니다.
+- **재적재(같은 사건·직무)**: 게시 승인 이력(`reviews.decision='approve'`)이 없는 미게시 시나리오가 있으면 그 행을 제자리에서 교체합니다
+  (id·version 유지 → 반려 기록이 이어짐, 장면·선택지·`qa_runs`·`ai_provenance`는 새로). 없으면 새 행을 `version = 최대+1`로 만듭니다.
+  **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
+- **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
+  DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
+- **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. 이 사유를 다음 refine 입력으로 넣는 경로는 아직 없습니다(아래 "아직 안 한 것").
+- 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
+
 ## 담당자(KO)가 할 일
 
 1. **GitHub Secret 등록**: 저장소 Settings → Secrets and variables → Actions → New repository secret
-   - 이름 `OPENROUTER_API_KEY`, 값 = OpenRouter API 키. 다른 시크릿은 필요 없습니다.
+   - 이름 `OPENROUTER_API_KEY`, 값 = OpenRouter API 키.
+   - (DB 적재) 이름 `SUPABASE_DB_URL`, 값 = Supabase 대시보드 → Connect → **Session pooler**(IPv4) 연결 문자열(비밀번호 포함).
+     Actions 러너는 IPv6 전용 Direct connection에 못 붙을 수 있어 Session pooler를 씁니다. 백업 워크플로와 같은 시크릿입니다.
+     등록 전에는 적재 단계가 건너뛰어집니다. 먼저 마이그레이션 `20261212000012_scenario_review.sql`을 운영 DB에 적용해야 합니다.
 2. **기본 모델 확인**: 아래 모델 ID가 지금도 OpenRouter 무료(`:free`)로 제공되는지 https://openrouter.ai/models 에서 확인하고, 바뀌었으면 `pipeline/profiles.json`의 `model`만 고칩니다. (이 개발 환경에서는 OpenRouter 모델 목록에 접속할 수 없어 확인하지 못했습니다.)
 3. **실행**: Actions → `process (콘텐츠 파이프라인)` → Run workflow → 사건 ID 입력. 결과는 실행 페이지의 아티팩트(`pipeline-out-<run id>`, 14일 보관)로 받습니다.
    일일 한도에 걸리면 경고만 남기고 끝나며, 같은 사건으로 다시 실행하면 캐시(Actions cache)를 읽어 이어서 처리합니다.
@@ -101,16 +128,33 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 
 - 공통: pydantic 스키마, 인용 문서·쪽이 실제로 있는지, 단위 붙은 수치가 원문에 있는지, 비난 표현
 - 구조화: 타임라인 seq 연속·시간순, 시각이 인용한 쪽 원문에 있는지, 의사결정 지점 존재, 직접 원인 존재, 세 직무 모두 교훈 보유
-- 시나리오: 장면 seq, 선택지 2~4개·최선 정확히 1개, 해설 3요소, 선택지별 인용(쪽 번호 필수),
-  **미래 정보 누출**: 장면 시점(`as_of_seq`) 이후 타임라인에만 나오는 시각·수치가 장면(narrative·visibleInfo·question·선택지 label)이나 장면 시각에 보이면 실패. 선택 후 공개되는 결과·해설은 검사하지 않음
+- 시나리오: 장면 3~5개, 장면 seq, 선택지 2~4개·최선 정확히 1개, 해설 3요소, 선택지별 인용(쪽 번호 필수),
+  **미래 정보 누출**: 장면 시점(`as_of_seq`) 이후 타임라인에만 나오는 시각·수치가 장면(narrative·visibleInfo·question·선택지 label)·놓친 단서(missedCues)나 장면 시각에 보이면 실패. 선택 후 공개되는 결과(outcomeText)·whyPlausible·correctAction은 검사하지 않음
 
 규칙이 실패하면 LLM 평가 없이 바로 개선(refine) 단계로 갑니다.
 
+## 근거·수렴 장치 (AI 호출 없음)
+
+| 장치 | 내용 |
+|---|---|
+| 원문 제공 | 작성(author)에 구조화 자료가 인용한 쪽의 **원문**(쪽 번호 표시, 약 3.2만 자 예산)을 함께 준다. 인용은 이 쪽들 중 내용이 실제로 적힌 쪽만 |
+| 평가 원문 | 평가자에게 초안이 인용한 **모든 쪽**(많이 인용된 쪽부터 3만 자 예산, 넘친 쪽은 `omitted`)을 준다. 예전에는 12쪽에서 잘려 investigation 뒤쪽이 빠졌다 |
+| 근거 발췌 | 시나리오 선택지마다 `evidence`(인용 쪽 원문 구절 1~2개)를 받는다. 조금 바뀐 발췌(일치 75% 이상)는 원문 구간으로 맞추고 그 쪽 인용을 덧붙인다(정규화), 그래도 없으면 경고. 앱 내보내기 때 뺀다 |
+| 장면 시점 제한 | 타임라인 seq별로 그 시점에 아직 알 수 없는 시각·수치(`scene_limits[seq].forbidden`)를 계산해 작성·평가·개선에 넣는다 |
+| 정규화 | 회차마다 규칙 검사 전: 스키마에 없는 키 삭제(기록), 메타의 원천 목록 값 복원, 시나리오 교훈 3개 초과분 자르기, 장면 seq 다시 매기기, 이후 값이 든 visibleInfo 항목 빼기(깨끗한 항목이 남을 때만), 개선 응답에 빠진 최상위 키·장면(id 기준 패치 병합)은 이전 값 유지 |
+| 인용 보정 | 항목의 핵심 토큰(시각·단위 수치·기기번호·드문 영문 약어)이 인용 쪽에 없고 다른 쪽에 있으면 가장 가까운 그 쪽 인용을 **덧붙인다**(바꾸지 않음, 기록 남김) |
+| 경고 | 인용 쪽과 내용 일치율(한글 2글자 묶음)이 낮은 항목, 인용 쪽에 없는 기한, 중복 선택지, 장면 간 같은 정답. **평가를 막지 않고** 평가자·개선 입력에 함께 넣는다 |
+| 최소 수정 | 개선 프롬프트는 이전 초안 + 규칙 문제 전체 + 경고 + 평가 점수·지적 전체를 받고 지적된 곳만 고친다. 시나리오는 고친 장면만 보내는 패치(id로 병합). 스키마 밖 요구(누설 총량 필드 등)는 따르지 않는다 |
+| 최선 초안 | 끝내 미달이면 마지막 회차가 아니라 가장 나았던 회차(규칙 문제 수 → 통과선 부족분 → 경고 수)의 초안을 남긴다 (`run.json` `selected_rounds`) |
+
+`qa_runs.json`의 회차별 `normalized`(보정 기록)·`warnings`(경고)도 `python -m pipeline.report`가 요약 출력한다.
+
 ## 아직 안 한 것 (다음 단계)
 
-- DB 적재(⑥ upload: `status='review'`로 저장, `qa_runs`·`ai_provenance` 행 기록) — 별도 단계
-- 사람 검수 반려 사유를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 사람 검수 반려 사유(`reviews.comment`, `/admin/scenarios`에서 입력)를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·청크·임베딩(T2.6~T2.7)·캡션(T2.10)
 - 텍스트가 없는 스캔 쪽은 OCR하지 않음 (예: 2022-12-22 고리3호기 앞부분은 섹션이 잡히지 않음)
 - TODO: author 단계가 장면마다 `causeTags`(원인유형 태그, `CauseTag` 값)를 채우기 — 앱 배지 진척 근거. `AppScene` 스키마에도 추가 필요. 지금은 예시 시나리오만 `data/samples/*.cause-tags.json` 사이드카로 보충
-- 실제 모델 출력 품질 확인: 키 등록 후 월성2 1건으로 먼저 실행해 프롬프트를 다듬고 3~5건으로 확대 (07_실행계획 스프린트 2)
+- 실제 모델 출력 품질 확인: 월성2로 3회 실행해 다듬는 중. 구조화는 source_match 5·completeness·style 통과선까지 왔지만 citation(5 필수)이 3~4에 머물고,
+  시나리오는 citation 2~3·choice_quality 2~3으로 미달(모두 `needs_attention`, 사람 검수 대상). 그 뒤 3~5건으로 확대 (07_실행계획 스프린트 2)

@@ -1,17 +1,43 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { contentReader } from "@/composition";
+import { learnerContent } from "@/composition.server";
 import { SimPlayer } from "@/features/sim/SimPlayer";
+import { Card } from "@/features/ui";
 
 export async function generateStaticParams() {
   const scenarios = await contentReader.listScenarios();
   return scenarios.map((s) => ({ scenarioId: s.id }));
 }
 
-export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">) {
-  const { scenarioId } = await params;
-  const scenario = await contentReader.getScenario(decodeURIComponent(scenarioId));
+/** 서버에 사람이 게시한 시나리오 (로그인 세션으로 읽으므로 Suspense 안에서) */
+async function PublishedSim({ id }: { id: string }) {
+  const scenario = await learnerContent.getScenario(id);
   if (!scenario) notFound();
-  const event = await contentReader.getEvent(scenario.eventId);
+  const event = await learnerContent.getEvent(scenario.eventId);
   if (!event) notFound();
   return <SimPlayer scenario={scenario} event={event} />;
+}
+
+export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">) {
+  const { scenarioId } = await params;
+  const id = decodeURIComponent(scenarioId);
+  // 저장소 예시 시나리오는 정적으로 (로컬·E2E 모드 그대로)
+  const local = await contentReader.getScenario(id);
+  if (local) {
+    const event = await contentReader.getEvent(local.eventId);
+    if (!event) notFound();
+    return <SimPlayer scenario={local} event={event} />;
+  }
+  return (
+    <Suspense
+      fallback={
+        <Card>
+          <p className="text-ink-sub">시뮬레이션을 불러오는 중…</p>
+        </Card>
+      }
+    >
+      <PublishedSim id={id} />
+    </Suspense>
+  );
 }

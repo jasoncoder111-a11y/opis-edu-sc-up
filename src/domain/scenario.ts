@@ -55,9 +55,19 @@ export interface Scenario {
   qaStatus: QaStatus;
   /** 사람 검수 전 예시 콘텐츠면 true → 화면에 "예시 · 미검수" 표시 */
   isSample: boolean;
+  /** 사람이 검수해 게시한 시각 (DB scenarios.reviewed_at). 저장소 예시에는 없다 */
+  reviewedAt?: string | null;
   causeChain: string[];
   lessons: string[];
   scenes: Scene[];
+}
+
+/**
+ * 사람이 검수해 게시한 콘텐츠인지. AI 검수루프 결과(qaStatus)와 별개로, 사람 게시(reviewedAt)가 있어야 한다
+ * (AI 미달 needs_attention도 사람이 확인해 게시할 수 있다). false면 화면에 SampleLabel을 보여준다.
+ */
+export function isHumanReviewed(s: Pick<Scenario, "isSample" | "status" | "reviewedAt">): boolean {
+  return !s.isSample && s.status === "published" && !!s.reviewedAt;
 }
 
 /** 장면 id → 원인유형 태그 사이드카를 시나리오에 합친다 (파이프라인이 태그를 채우기 전 임시 보충). */

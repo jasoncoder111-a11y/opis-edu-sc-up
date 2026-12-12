@@ -14,9 +14,11 @@ const TABS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const focus = path.startsWith("/sim") || path.startsWith("/onboarding");
+  // 시나리오 검수는 PC 우선 화면이라 넓게 (모바일은 그대로 한 단)
+  const wide = path.startsWith("/admin/scenarios");
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
+    <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
       <main className={`flex-1 px-4 pt-6 ${focus ? "pb-6" : "pb-24"}`}>{children}</main>
       {!focus && (
         <nav

@@ -16,3 +16,8 @@ PSQL=(psql -h localhost -p "$PORT" -U postgres -v ON_ERROR_STOP=1 -q)
 for f in supabase/migrations/*.sql; do echo "적용: $f"; "${PSQL[@]}" -f "$f"; done
 "${PSQL[@]}" -f supabase/seed.sql
 for f in supabase/tests/*.test.sql; do echo "테스트: $f"; "${PSQL[@]}" -f "$f"; done
+# 선택: 파이프라인 DB 적재 통합 테스트 (python3 + psycopg 필요). DB_TEST_PYTEST=1 npm run db:test
+if [ "${DB_TEST_PYTEST:-0}" = "1" ]; then
+  echo "테스트: pipeline/tests/test_load_db.py"
+  PIPELINE_TEST_DB_URL="postgresql://postgres:test@localhost:$PORT/postgres" python3 -m pytest pipeline/tests/test_load_db.py -q
+fi

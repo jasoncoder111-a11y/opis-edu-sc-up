@@ -61,6 +61,16 @@ export function SampleLabel() {
   return <p className="text-caption text-ink-sub">🤖 예시 · 미검수 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
 }
 
+/** 사람이 검수해 게시한 콘텐츠 표시 */
+export function ReviewedLabel() {
+  return <p className="text-caption text-ink-sub">✓ 사람 검수를 거쳐 게시한 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
+}
+
+/** 검수 여부에 따라 "사람 검수" 또는 "🤖 예시 · 미검수" 표시 (사람 검수 전 콘텐츠는 항상 SampleLabel) */
+export function ContentLabel({ reviewed }: { reviewed: boolean }) {
+  return reviewed ? <ReviewedLabel /> : <SampleLabel />;
+}
+
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
     <header className="mb-4">
