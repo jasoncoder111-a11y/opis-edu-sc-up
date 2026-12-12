@@ -5,6 +5,7 @@
   structured.json           메타·타임라인·원인·조치·교훈 (T2.8, status=draft)
   scenarios/<mode>.json     앱 Scenario 모양 (T2.9, status=draft)
   scenarios/<mode>.anchors.json  장면별 시점(as_of_seq)
+  scenarios/<mode>.evidence.json 선택지별 원문 발췌(evidence, 검수 화면용)
   qa_runs.json              검수루프 회차별 기록 (T2.11)
   provenance.json           생성물별 출처 (T2.12)
   run.json                  실행 요약 (호출 수·상태)
@@ -23,6 +24,7 @@ from .author import (
     JOB_MODE_GUIDE,
     export_scenario,
     generate_scenario,
+    scenario_evidence,
     scenario_id,
     scenario_schema,
     structured_for_author,
@@ -161,13 +163,15 @@ def run_event(
             if outcome.qa_status != "passed":
                 summary.selected_rounds[mode] = outcome.best_iteration
             try:
-                app, anchors = export_scenario(AuthorDraft.model_validate(outcome.draft), ref.id, mode, outcome.qa_status)
+                final = AuthorDraft.model_validate(outcome.draft)
+                app, anchors = export_scenario(final, ref.id, mode, outcome.qa_status)
             except Exception as e:
                 summary.errors.append(f"{mode} 시나리오가 스키마를 통과하지 못함: {type(e).__name__}")
                 write_json(out / "scenarios" / f"{mode}.invalid.json", outcome.draft)
             else:
                 write_json(out / "scenarios" / f"{mode}.json", app)
                 write_json(out / "scenarios" / f"{mode}.anchors.json", anchors)
+                write_json(out / "scenarios" / f"{mode}.evidence.json", scenario_evidence(final))
             provenance.append(make_provenance("scenario", sid, outcome, now()))
     finally:
         summary.calls = sum(1 for c in router.log if not c.cached)

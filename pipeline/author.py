@@ -65,6 +65,11 @@ def scenario_id(event_id: str, job_mode: str) -> str:
     return f"{event_id}-{job_mode}"
 
 
+def scenario_evidence(draft: AuthorDraft) -> dict[str, list[str]]:
+    """선택지 id → 인용 쪽 원문 발췌. 앱 Scenario에서는 빠지므로 사이드카(<mode>.evidence.json)로 남겨 검수 화면에 보인다."""
+    return {c.id: list(c.evidence) for s in draft.scenes for c in s.choices if c.evidence}
+
+
 def export_scenario(draft: AuthorDraft, event_id: str, job_mode: str, qa_status: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """초안 → 앱 Scenario(JSON, camelCase) + 장면 시점 앵커. 모든 생성물은 status=draft로 시작한다."""
     scenes = [s.model_dump(exclude={"as_of_seq": True, "choices": {"__all__": {"evidence"}}}) for s in draft.scenes]

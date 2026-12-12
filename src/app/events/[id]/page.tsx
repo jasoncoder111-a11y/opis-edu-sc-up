@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { contentReader } from "@/composition";
 import { EventFigures } from "@/features/figures/EventFigures";
-import { ButtonLink, Card, EventChips, SampleLabel, formatDate } from "@/features/ui";
+import { EventScenarioList } from "@/features/library/EventScenarioList";
+import { Card, EventChips, formatDate } from "@/features/ui";
 
 const REPO_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
 
@@ -16,7 +17,6 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
   const { id } = await params;
   const event = await contentReader.getEvent(decodeURIComponent(id));
   if (!event) notFound();
-  const scenarios = await contentReader.listScenarios({ eventId: event.id });
   const year = event.eventDate.slice(0, 4);
 
   return (
@@ -36,20 +36,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
 
       <Card>
         <h2 className="mb-2 font-semibold">시뮬레이션</h2>
-        {scenarios.length === 0 ? (
-          <p className="text-ink-sub">이 사건의 시뮬레이션은 검수 후 열려요.</p>
-        ) : (
-          <ul className="space-y-3">
-            {scenarios.map((s) => (
-              <li key={s.id} className="space-y-2">
-                <p className="font-semibold">{s.title}</p>
-                <p className="text-caption text-ink-sub">장면 {s.scenes.length}개 · 약 3분</p>
-                {s.isSample && <SampleLabel />}
-                <ButtonLink href={`/sim/${s.id}`}>시작 →</ButtonLink>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Suspense fallback={<p className="text-ink-sub">시뮬레이션을 불러오는 중…</p>}>
+          <EventScenarioList eventId={event.id} />
+        </Suspense>
       </Card>
 
       <Card>

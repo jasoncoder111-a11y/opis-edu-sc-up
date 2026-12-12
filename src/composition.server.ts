@@ -8,11 +8,17 @@ import { supabaseFigureReader } from "@/adapters/supabase/figures";
 import { supabaseFigureReview } from "@/adapters/supabase/figureReview";
 import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
 import { supabaseProgressStore } from "@/adapters/supabase/progress";
+import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
+import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
+import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
+import { contentReader } from "@/composition";
+import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
 import type { FigureReader } from "@/ports/figureRepo";
 import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
 import type { ProgressStore } from "@/ports/progressStore";
+import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
@@ -21,3 +27,11 @@ export const figureReader: FigureReader | null = serverMode === "supabase" ? sup
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
+export const scenarioReview: ScenarioReviewAdmin | null = serverMode === "supabase" ? supabaseScenarioReview : null;
+
+/**
+ * 학습자 콘텐츠: 저장소(사건·예시) + 서버에 사람이 게시한 시나리오. 로컬 모드는 저장소만.
+ * Supabase 모드에서는 세션(쿠키)을 읽으므로 Suspense 안에서 쓴다.
+ */
+export const learnerContent: ContentReader =
+  serverMode === "supabase" ? withPublishedScenarios(contentReader, supabaseScenarioReader) : contentReader;

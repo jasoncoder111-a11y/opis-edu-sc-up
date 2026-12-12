@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { authReader, inviteAdmin } from "@/composition.server";
+import { authReader, inviteAdmin, scenarioReview } from "@/composition.server";
 import { ButtonLink, Card } from "@/features/ui";
 
 /** 나 화면의 계정 칸. 세션을 읽으므로 Suspense 안에서 쓴다. */
 export async function AccountCard() {
   if (!authReader) return null;
   const user = await authReader.currentUser();
-  const admin = user && inviteAdmin ? await inviteAdmin.isAdmin() : false;
+  const [admin, staff] = user
+    ? await Promise.all([inviteAdmin ? inviteAdmin.isAdmin() : false, scenarioReview ? scenarioReview.isStaff() : false])
+    : [false, false];
   return (
     <Card>
       <h2 className="mb-2 font-semibold">계정</h2>
@@ -20,13 +22,21 @@ export async function AccountCard() {
               </button>
             </form>
           </div>
-          {admin && (
+          {(admin || staff) && (
             <div className="flex flex-wrap gap-x-5">
-              <Link href="/admin/invites" className="inline-flex min-h-12 items-center text-primary">
-                초대 관리 →
-              </Link>
-              <Link href="/admin/figures" className="inline-flex min-h-12 items-center text-primary">
-                그림 검수 →
+              {admin && (
+                <>
+                  <Link href="/admin/invites" className="inline-flex min-h-12 items-center text-primary">
+                    초대 관리 →
+                  </Link>
+                  <Link href="/admin/figures" className="inline-flex min-h-12 items-center text-primary">
+                    그림 검수 →
+                  </Link>
+                </>
+              )}
+              {/* 시나리오 검수는 검수자(reviewer)도 쓴다 (DB is_staff) */}
+              <Link href="/admin/scenarios" className="inline-flex min-h-12 items-center text-primary">
+                시나리오 검수 →
               </Link>
             </div>
           )}

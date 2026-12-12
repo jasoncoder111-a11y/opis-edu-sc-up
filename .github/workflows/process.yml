@@ -1,7 +1,8 @@
 name: process (콘텐츠 파이프라인)
 
 # 04_TRD 6-2: 수동 실행. 사건 1건을 parse → structure → author → 검수루프 → provenance까지 처리한다.
-# 결과는 DB에 쓰지 않고 아티팩트로만 올린다 (DB 적재는 별도 단계). 생성물은 모두 status=draft.
+# 결과는 아티팩트로 올리고, 저장소 Secret SUPABASE_DB_URL이 있으면 DB에 초안·검수 대기로 적재한다
+# (pipeline/load.py: 게시는 사람만 /admin/scenarios에서). 시크릿이 없으면 적재 단계는 건너뛴다.
 on:
   workflow_dispatch:
     inputs:
@@ -21,6 +22,9 @@ jobs:
   process:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      # 시크릿 값이 아니라 "등록됐는지"만 단계 조건에 쓴다 (secrets는 if에서 직접 못 읽음)
+      HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -66,6 +70,18 @@ jobs:
         run: |
           if [ -d "pipeline/out/$EVENT_ID" ]; then
             python -m pipeline.report "pipeline/out/$EVENT_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: DB 적재 (초안·검수 대기, 게시 안 함)
+        if: always() && env.HAS_DB_URL == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          if [ -d "pipeline/out/$EVENT_ID" ]; then
+            python -m pipeline.load "pipeline/out/$EVENT_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::notice::적재할 결과 폴더가 없습니다: pipeline/out/$EVENT_ID"
           fi
 
       - name: 체크포인트 저장

@@ -8,3 +8,10 @@ export interface ContentReader {
   listScenarios(filter?: { eventId?: string }): Promise<Scenario[]>;
   getScenario(id: string): Promise<Scenario | undefined>;
 }
+
+/** 서버(Supabase)에 사람이 검수해 게시한 시나리오 (RLS로 게시본만 보인다). 로그인 전·연결 실패면 null */
+export interface PublishedScenarioSource {
+  listPublished(filter?: { eventId?: string }): Promise<Scenario[] | null>;
+  /** 없으면 undefined, 읽을 수 없으면(로그인 전 등) null */
+  getPublished(id: string): Promise<Scenario | null | undefined>;
+}

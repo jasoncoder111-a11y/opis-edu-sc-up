@@ -37,6 +37,8 @@ def test_가짜_모델로_끝까지(tmp_path: Path, parsed: ParsedEvent) -> None
                 assert c.citations and all(x.page and 1 <= x.page <= page_counts[x.document] for x in c.citations)
         anchors = json.loads((out / "scenarios" / f"{mode}.anchors.json").read_text(encoding="utf-8"))
         assert [a["scene_id"] for a in anchors] == [s.id for s in sc.scenes]
+        evidence = json.loads((out / "scenarios" / f"{mode}.evidence.json").read_text(encoding="utf-8"))
+        assert evidence and set(evidence) <= {c.id for s in sc.scenes for c in s.choices}
 
     prov = [Provenance.model_validate(p) for p in json.loads((out / "provenance.json").read_text(encoding="utf-8"))]
     assert [p.target_type for p in prov] == ["event_structure", "scenario", "scenario", "scenario"]

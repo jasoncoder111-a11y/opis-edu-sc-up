@@ -1,8 +1,8 @@
 # pipeline — OPIS 사건 → 학습 콘텐츠 초안 (스프린트 2, 1차)
 
 KINS OPIS 사건조사보고서·등급평가 PDF를 읽어 **구조화 JSON**과 **직무별 시뮬레이션 초안**을 만들고,
-AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 아직 DB에 쓰지 않고
-`pipeline/out/`(gitignore)에 JSON으로만 저장합니다. **모든 생성물은 `status: draft`** 이며 사람 검수 전에는 게시하지 않습니다.
+AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 `pipeline/out/`(gitignore)에 JSON으로 저장하고,
+`load` 단계가 Supabase에 **초안·검수 대기**로 적재합니다. **게시는 사람만** 합니다(`/admin/scenarios`).
 
 ## 단계
 
@@ -14,6 +14,7 @@ AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 
 | author | T2.9 | `author.py` | 직무(운전원·정비원·기타)별 시나리오 → 장면 → 선택지·해설. 앱 `Scenario` 타입(`src/domain/scenario.ts`)과 같은 모양 |
 | 검수루프 | T2.11 | `qa/rules.py`, `qa/loop.py` | 규칙 검사 → 평가(생성과 다른 모델, `rubrics.json`) → 개선, 최대 3회 → 미달이면 `needs_attention` |
 | 출처 | T2.12 | `provenance.py` | 생성물 1건당 1행: 모델·프로필·근거 쪽·프롬프트 버전·회차·점수 |
+| 적재 | T2.14 | `load.py` | 실행 결과 → DB 초안(시나리오·장면·선택지·구조화·`qa_runs`·`ai_provenance`). `SUPABASE_DB_URL` 필요 |
 
 ```
 pipeline/
@@ -61,15 +62,39 @@ python3 -m pytest pipeline
 | `structured.json` | `metadata`·`timeline`·`causes`·`actions`·`lessons` + `status`·`qa_status`·`qa_iterations` |
 | `scenarios/<mode>.json` | 앱 `Scenario` JSON (camelCase, `status: draft`, `isSample: false`) |
 | `scenarios/<mode>.anchors.json` | 장면별 시점 `as_of_seq` (미래 정보 검사 근거, 앱에는 안 들어감) |
+| `scenarios/<mode>.evidence.json` | 선택지 id → 인용 쪽 원문 발췌(`evidence`). 앱 시나리오에서는 빠지고 DB `choices.evidence`로 적재해 검수 화면에서 대조 |
 | `qa_runs.json` | 검수루프 회차별 규칙 문제·점수·피드백 (04_TRD `qa_runs`) |
 | `provenance.json` | 생성물별 출처 (04_TRD `ai_provenance`) |
 | `run.json` | 실행 요약, 호출 로그 |
 | `_cache/calls.jsonl`, `../_state/usage-*.json` | 체크포인트 (응답 캐시, 날짜별 호출 수) |
 
+## DB 적재 (load, T2.14)
+
+```bash
+SUPABASE_DB_URL='postgresql://…' python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기
+python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 없이 무엇을 적재할지만
+```
+
+- `SUPABASE_DB_URL`이 없으면 안내만 출력하고 종료 코드 0 (시크릿 등록 전에도 Actions가 실패하지 않음). 실패 시 1, 폴더 없음 2.
+  오류 메시지에는 연결 문자열을 찍지 않습니다.
+- 한 트랜잭션으로 적재합니다. 중간에 실패하면 아무것도 남지 않습니다.
+- **상태**: AI 검수 `passed`·`needs_attention` → `status='review'`(검수 대기열), 그 밖 → `draft`. 적재는 절대 게시하지 않습니다.
+  AI 통과선(인용 5점 등)은 그대로이고, 미달 초안은 버리지 않고 사람이 검토해 게시할 수 있습니다.
+- **재적재(같은 사건·직무)**: 게시 승인 이력(`reviews.decision='approve'`)이 없는 미게시 시나리오가 있으면 그 행을 제자리에서 교체합니다
+  (id·version 유지 → 반려 기록이 이어짐, 장면·선택지·`qa_runs`·`ai_provenance`는 새로). 없으면 새 행을 `version = 최대+1`로 만듭니다.
+  **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
+- **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
+  DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
+- **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. 이 사유를 다음 refine 입력으로 넣는 경로는 아직 없습니다(아래 "아직 안 한 것").
+- 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
+
 ## 담당자(KO)가 할 일
 
 1. **GitHub Secret 등록**: 저장소 Settings → Secrets and variables → Actions → New repository secret
-   - 이름 `OPENROUTER_API_KEY`, 값 = OpenRouter API 키. 다른 시크릿은 필요 없습니다.
+   - 이름 `OPENROUTER_API_KEY`, 값 = OpenRouter API 키.
+   - (DB 적재) 이름 `SUPABASE_DB_URL`, 값 = Supabase 대시보드 → Connect → **Session pooler**(IPv4) 연결 문자열(비밀번호 포함).
+     Actions 러너는 IPv6 전용 Direct connection에 못 붙을 수 있어 Session pooler를 씁니다. 백업 워크플로와 같은 시크릿입니다.
+     등록 전에는 적재 단계가 건너뛰어집니다. 먼저 마이그레이션 `20261212000012_scenario_review.sql`을 운영 DB에 적용해야 합니다.
 2. **기본 모델 확인**: 아래 모델 ID가 지금도 OpenRouter 무료(`:free`)로 제공되는지 https://openrouter.ai/models 에서 확인하고, 바뀌었으면 `pipeline/profiles.json`의 `model`만 고칩니다. (이 개발 환경에서는 OpenRouter 모델 목록에 접속할 수 없어 확인하지 못했습니다.)
 3. **실행**: Actions → `process (콘텐츠 파이프라인)` → Run workflow → 사건 ID 입력. 결과는 실행 페이지의 아티팩트(`pipeline-out-<run id>`, 14일 보관)로 받습니다.
    일일 한도에 걸리면 경고만 남기고 끝나며, 같은 사건으로 다시 실행하면 캐시(Actions cache)를 읽어 이어서 처리합니다.
@@ -126,8 +151,8 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 
 ## 아직 안 한 것 (다음 단계)
 
-- DB 적재(⑥ upload: `status='review'`로 저장, `qa_runs`·`ai_provenance` 행 기록) — 별도 단계
-- 사람 검수 반려 사유를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 사람 검수 반려 사유(`reviews.comment`, `/admin/scenarios`에서 입력)를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·청크·임베딩(T2.6~T2.7)·캡션(T2.10)
 - 텍스트가 없는 스캔 쪽은 OCR하지 않음 (예: 2022-12-22 고리3호기 앞부분은 섹션이 잡히지 않음)
 - TODO: author 단계가 장면마다 `causeTags`(원인유형 태그, `CauseTag` 값)를 채우기 — 앱 배지 진척 근거. `AppScene` 스키마에도 추가 필요. 지금은 예시 시나리오만 `data/samples/*.cause-tags.json` 사이드카로 보충
