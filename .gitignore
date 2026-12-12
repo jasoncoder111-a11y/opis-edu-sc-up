@@ -45,3 +45,8 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# pipeline (Python 배치): 생성 결과·캐시는 커밋하지 않는다
+/pipeline/out/
+__pycache__/
+.pytest_cache/

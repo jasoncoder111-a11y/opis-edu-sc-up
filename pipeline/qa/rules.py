@@ -1,0 +1,179 @@
+"""규칙 기반 사전 검사 (04_TRD 6-1, LLM 호출 전·무료). 문제 목록(빈 목록 = 통과)을 돌려준다.
+
+- 스키마, 인용 쪽이 실제 문서에 있는지, 원문 숫자 대조, 금칙어(비난 표현)
+- 시나리오: 장면당 선택지 2~4개·최선 1개, 해설 3요소, **장면에 미래 정보 누출 없음**
+"""
+from __future__ import annotations
+
+from collections.abc import Iterable
+from typing import Any
+
+from pydantic import ValidationError
+
+from ..schemas import AuthorDraft, ParsedEvent, StructuredEvent
+from ..textutil import quantities_in, squash, times_in
+
+# src/domain/scenario.ts BLAME_WORDS와 같게 유지 + 파이프라인 추가어
+BLAME_WORDS = ["틀렸습니다", "실수했", "잘못했", "부주의", "한심", "작업자 실수", "안일"]
+
+
+def _schema_problems(e: ValidationError, label: str) -> list[str]:
+    return [f"{label} 스키마: {'.'.join(str(x) for x in err['loc'])} {err['msg']}" for err in e.errors()[:20]]
+
+
+def _citation_problems(where: str, citations: Iterable[Any], parsed: ParsedEvent) -> list[str]:
+    out = []
+    for c in citations:
+        page = getattr(c, "page", None)
+        doc = parsed.doc(c.document)
+        if doc is None:
+            out.append(f"{where}: 없는 문서 인용({c.document})")
+        elif page is None:
+            out.append(f"{where}: 인용에 쪽 번호가 없습니다")
+        elif not 1 <= page <= doc.page_count:
+            out.append(f"{where}: {c.document} {page}쪽은 없습니다 (총 {doc.page_count}쪽)")
+    return out
+
+
+def source_index(parsed: ParsedEvent) -> str:
+    return squash("\n".join(p.text for d in parsed.documents for p in d.pages))
+
+
+def _number_problems(where: str, text: str, src: str) -> list[str]:
+    return [f"{where}: 원문에 없는 수치 '{q}'" for q in sorted(quantities_in(text)) if q not in src]
+
+
+def _blame_problems(where: str, text: str) -> list[str]:
+    return [f"{where}: 비난 표현 '{w}'" for w in BLAME_WORDS if w in text]
+
+
+def check_structure(draft: dict[str, Any], parsed: ParsedEvent) -> list[str]:
+    try:
+        st = StructuredEvent.model_validate(draft)
+    except ValidationError as e:
+        return _schema_problems(e, "structured")
+    problems: list[str] = []
+    src = source_index(parsed)
+    problems += _citation_problems("metadata", st.metadata.citations, parsed)
+
+    seqs = [t.seq for t in st.timeline]
+    if seqs != list(range(1, len(seqs) + 1)):
+        problems.append("timeline: seq가 1부터 빠짐없이 이어져야 합니다")
+    keys = [(t.date, (t.time_label or "00:00").split("~")[0].zfill(5)) for t in st.timeline]
+    if keys != sorted(keys):
+        problems.append("timeline: 시간순 정렬이 아닙니다")
+    if not any(t.is_decision_point for t in st.timeline):
+        problems.append("timeline: 의사결정 지점(is_decision_point)이 하나도 없습니다")
+    for t in st.timeline:
+        where = f"timeline[{t.seq}]"
+        problems += _citation_problems(where, t.citations, parsed)
+        problems += _number_problems(where, t.description, src)
+        if t.time_label:
+            start = sorted(times_in(t.time_label))[0]
+            cited = "".join(parsed.page_text(c.document, c.page) or "" for c in t.citations)
+            if start not in times_in(cited):
+                problems.append(f"{where}: 시각 {start}이(가) 인용한 쪽 원문에 없습니다")
+    for i, c in enumerate(st.causes):
+        problems += _citation_problems(f"causes[{i}]", c.citations, parsed)
+        problems += _number_problems(f"causes[{i}]", c.description, src)
+    if not any(c.level == "direct" for c in st.causes):
+        problems.append("causes: 직접 원인(direct)이 없습니다")
+    for i, a in enumerate(st.actions):
+        problems += _citation_problems(f"actions[{i}]", a.citations, parsed)
+    for i, ls in enumerate(st.lessons):
+        problems += _citation_problems(f"lessons[{i}]", ls.citations, parsed)
+        problems += _blame_problems(f"lessons[{i}]", ls.text)
+        problems += _number_problems(f"lessons[{i}]", ls.text, src)
+    covered = {m for ls in st.lessons for m in ls.job_modes}
+    for mode in ("operator", "maintenance", "other"):
+        if mode not in covered:
+            problems.append(f"lessons: {mode} 직무 교훈이 없습니다")
+    return problems
+
+
+def _visible_text(scene: Any) -> list[tuple[str, str]]:
+    """선택 전에 학습자에게 보이는 글 (사후편향 검사 대상). 결과·해설은 선택 후 공개라 제외."""
+    parts = [("narrative", scene.narrative), ("question", scene.question)]
+    parts += [(f"visibleInfo[{i}]", v) for i, v in enumerate(scene.visible_info)]
+    parts += [(f"choice {c.id} label", c.label) for c in scene.choices]
+    return parts
+
+
+def future_leak_problems(draft: AuthorDraft, timeline: list[dict[str, Any]]) -> list[str]:
+    """장면 시점(as_of_seq) 뒤에야 알려지는 시각·수치가 장면에 보이면 누출."""
+    problems: list[str] = []
+    by_seq = {int(t["seq"]): t for t in timeline}
+
+    def facts(items: Iterable[dict[str, Any]]) -> tuple[set[str], set[str]]:
+        ts: set[str] = set()
+        qs: set[str] = set()
+        for t in items:
+            text = f"{t.get('time_label') or ''} {t.get('description', '')}"
+            ts |= times_in(text)
+            qs |= quantities_in(text)
+        return ts, qs
+
+    prev = 0
+    for scene in draft.scenes:
+        k = scene.as_of_seq
+        if k not in by_seq:
+            problems.append(f"{scene.id}: as_of_seq {k}에 해당하는 타임라인 항목이 없습니다")
+            continue
+        if k < prev:
+            problems.append(f"{scene.id}: 장면 시점이 앞 장면보다 이릅니다")
+        prev = k
+        known_t, known_q = facts(t for s, t in by_seq.items() if s <= k)
+        fut_t, fut_q = facts(t for s, t in by_seq.items() if s > k)
+        fut_t -= known_t
+        fut_q -= known_q
+        clock = times_in(scene.clock_label)
+        if clock & fut_t:
+            problems.append(f"{scene.id}: 장면 시각 {scene.clock_label}은(는) 아직 일어나지 않은 경과의 시각입니다 (미래 정보)")
+        for where, text in _visible_text(scene):
+            for t in sorted(times_in(text) & fut_t):
+                problems.append(f"{scene.id} {where}: 이후 경과의 시각 {t}이(가) 보입니다 (미래 정보)")
+            for q in sorted(quantities_in(text) & fut_q):
+                problems.append(f"{scene.id} {where}: 이후에야 알려진 수치 '{q}'가 보입니다 (미래 정보)")
+    return problems
+
+
+def check_scenario(draft: dict[str, Any], parsed: ParsedEvent, timeline: list[dict[str, Any]]) -> list[str]:
+    try:
+        d = AuthorDraft.model_validate(draft)
+    except ValidationError as e:
+        return _schema_problems(e, "scenario")
+    problems: list[str] = []
+    src = source_index(parsed)
+    scene_ids = [s.id for s in d.scenes]
+    if len(set(scene_ids)) != len(scene_ids):
+        problems.append("장면 id가 중복됩니다")
+    choice_ids = [c.id for s in d.scenes for c in s.choices]
+    if len(set(choice_ids)) != len(choice_ids):
+        problems.append("선택지 id가 중복됩니다")
+    for i, scene in enumerate(d.scenes):
+        if scene.seq != i + 1:
+            problems.append(f"{scene.id}: seq 순서가 맞지 않습니다")
+        if not scene.clock_label.strip():
+            problems.append(f"{scene.id}: 장면 시각(clockLabel)이 비어 있습니다")
+        if not 2 <= len(scene.choices) <= 4:
+            problems.append(f"{scene.id}: 선택지는 2~4개여야 합니다 ({len(scene.choices)}개)")
+        best = sum(c.is_best for c in scene.choices)
+        if best != 1:
+            problems.append(f"{scene.id}: 최선 선택지는 1개여야 합니다 ({best}개)")
+        if not scene.visible_info:
+            problems.append(f"{scene.id}: 가용 정보(visibleInfo)가 없습니다")
+        texts = [scene.narrative, scene.question, *scene.visible_info]
+        for c in scene.choices:
+            where = f"{scene.id}/{c.id}"
+            if not c.citations:
+                problems.append(f"{where}: 근거 인용이 없습니다")
+            problems += _citation_problems(where, c.citations, parsed)
+            if not (c.why_plausible and c.missed_cues and c.correct_action and c.outcome_text):
+                problems.append(f"{where}: 결과·해설 3요소가 비어 있습니다")
+            texts += [c.label, c.outcome_text, c.why_plausible, c.missed_cues, c.correct_action]
+        joined = "\n".join(texts)
+        problems += _blame_problems(scene.id, joined)
+        problems += _number_problems(scene.id, joined, src)
+    problems += _blame_problems("summary·lessons", "\n".join([d.summary, *d.lessons]))
+    problems += future_leak_problems(d, timeline)
+    return problems

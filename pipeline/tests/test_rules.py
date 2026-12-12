@@ -1,0 +1,101 @@
+"""T2.11 규칙 검사: 인용 쪽 존재, 원문 대조, 최선 1개, 미래 정보 누출."""
+from __future__ import annotations
+
+from typing import Any
+
+from pipeline.qa.rules import check_scenario, check_structure
+from pipeline.schemas import ParsedEvent
+
+
+def _scene_at(draft: dict[str, Any], structured: dict[str, Any], seq: int) -> dict[str, Any]:
+    """as_of_seq가 seq인 장면 하나로 줄인 초안 (시점 앞의 정보만 보이게)."""
+    tl = {t["seq"]: t for t in structured["timeline"]}
+    scene = draft["scenes"][0]
+    scene["asOfSeq"] = seq
+    scene["clockLabel"] = tl[seq]["time_label"].split("~")[-1]
+    scene["narrative"] = tl[seq]["description"]
+    scene["visibleInfo"] = [tl[seq]["description"]]
+    draft["scenes"] = [scene]
+    return draft
+
+
+def test_구조화_규칙_통과(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    assert check_structure(structured, parsed) == []
+
+
+def test_없는_쪽_인용(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    structured["causes"][0]["citations"] = [{"document": "investigation", "page": 99}]
+    assert any("99쪽은 없습니다" in p for p in check_structure(structured, parsed))
+
+
+def test_인용한_쪽에_시각이_없으면_실패(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    structured["timeline"][0]["citations"] = [{"document": "investigation", "page": 30}]
+    assert any("인용한 쪽 원문에 없습니다" in p for p in check_structure(structured, parsed))
+
+
+def test_원문에_없는_수치(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    structured["timeline"][0]["description"] += " 누설량 999.9 kg"
+    assert any("원문에 없는 수치 '999.9kg'" in p for p in check_structure(structured, parsed))
+
+
+def test_시간순이_아니면_실패(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    tl = structured["timeline"]
+    assert (tl[1]["time_label"], tl[2]["time_label"]) == ("10:00", "10:30")
+    tl[1]["time_label"], tl[2]["time_label"] = "10:30", "10:00"
+    assert any("시간순" in p for p in check_structure(structured, parsed))
+
+
+def test_시나리오_규칙_통과(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    assert check_scenario(scenario_draft, parsed, structured["timeline"]) == []
+
+
+def test_미래_정보_누출을_잡는다(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    # 18:10(배수·해압 완료 판단) 시점 장면에, 다음 날 12:03에야 알려진 누설량과 04:00 누설 확인이 보인다
+    seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
+    draft = _scene_at(scenario_draft, structured, seq_1810)
+    assert check_scenario(draft, parsed, structured["timeline"]) == []
+    draft["scenes"][0]["visibleInfo"].append("필터 격실에서 약 265.4 kg 누설수 회수")
+    draft["scenes"][0]["narrative"] += " 04:00 재점검에서 누설이 확인됐습니다."
+    problems = check_scenario(draft, parsed, structured["timeline"])
+    assert any("265.4kg" in p and "미래 정보" in p for p in problems)
+    assert any("04:00" in p and "미래 정보" in p for p in problems)
+
+
+def test_장면_시각이_미래면_누출(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
+    draft = _scene_at(scenario_draft, structured, seq_1810)
+    draft["scenes"][0]["clockLabel"] = "02:10"
+    assert any("장면 시각" in p for p in check_scenario(draft, parsed, structured["timeline"]))
+
+
+def test_결과_해설에는_이후_정보를_써도_된다(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
+    draft = _scene_at(scenario_draft, structured, seq_1810)
+    draft["scenes"][0]["choices"][0]["outcomeText"] = "다음 날 12:03 약 265.4 kg 누설이 확인됐어요."
+    assert check_scenario(draft, parsed, structured["timeline"]) == []
+
+
+def test_최선_선택지는_정확히_하나(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    for c in scenario_draft["scenes"][0]["choices"]:
+        c["isBest"] = True
+    assert any("최선 선택지는 1개" in p for p in check_scenario(scenario_draft, parsed, structured["timeline"]))
+
+
+def test_선택지는_2개에서_4개(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    scenario_draft["scenes"][0]["choices"] = scenario_draft["scenes"][0]["choices"][:1]
+    problems = check_scenario(scenario_draft, parsed, structured["timeline"])
+    assert any("2~4개" in p for p in problems)
+
+
+def test_비난_표현과_쪽_없는_인용(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    c = scenario_draft["scenes"][0]["choices"][1]
+    c["whyPlausible"] = "작업자 실수였어요."
+    c["citations"] = [{"document": "investigation", "section": "3.2"}]
+    problems = check_scenario(scenario_draft, parsed, structured["timeline"])
+    assert any("비난 표현" in p for p in problems)
+    assert any("쪽 번호가 없습니다" in p for p in problems)
+
+
+def test_스키마가_틀리면_스키마_문제만(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    problems = check_scenario({"title": "x"}, parsed, structured["timeline"])
+    assert problems and all("스키마" in p for p in problems)
