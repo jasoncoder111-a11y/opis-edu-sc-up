@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from difflib import SequenceMatcher
 from collections.abc import Iterable
 from typing import Any
 
@@ -184,6 +185,53 @@ def budget_sources(index: PageIndex, refs: Iterable[Ref], budget_chars: int = 30
 def squashed_in(needle: str, refs: Iterable[Ref], index: PageIndex) -> bool:
     n = squash_loose(needle)
     return any(n in squash_loose(index.text(r)) for r in refs)
+
+
+def evidence_found(quote: str, refs: list[Ref], index: PageIndex) -> bool:
+    """발췌가 인용 쪽 원문에 글자 그대로 있는가. 공백·쉼표·따옴표 차이는 무시, '…'로 줄인 발췌는 조각마다 확인."""
+    parts = [p for p in re.split(r"…|\.\.\.", quote) if len(squash(p)) >= 4]
+    return bool(parts) and all(squashed_in(p, refs, index) for p in parts)
+
+
+_SKIP = re.compile(r"[\s,\-'‘’`\"“”]")
+
+
+def _squash_map(text: str) -> tuple[str, list[int]]:
+    """squash_loose와 같은 규칙으로 지운 문자열과, 남은 글자 각각의 원래 위치."""
+    chars, pos = [], []
+    for i, ch in enumerate(text):
+        if not _SKIP.match(ch):
+            chars.append(ch)
+            pos.append(i)
+    return "".join(chars), pos
+
+
+def snap_quote(quote: str, refs: Iterable[Ref], index: PageIndex, min_ratio: float = 0.75) -> tuple[str, Ref, float] | None:
+    """조금 바뀐 발췌를 원문에서 가장 비슷한 구간으로 바꾼다 (일치율 min_ratio 이상일 때만). (원문 구간, 쪽, 일치율)."""
+    sq, _ = _squash_map(quote)
+    if len(sq) < 6:
+        return None
+    best: tuple[str, Ref, float] | None = None
+    for r in refs:
+        page = index.text(r)
+        sp, pos = _squash_map(page)
+        m = SequenceMatcher(None, sq, sp, autojunk=False).find_longest_match(0, len(sq), 0, len(sp))
+        if m.size < 4:
+            continue
+        slack = max(8, len(sq) // 2)  # 원문 쪽에 괄호·마스킹 등이 끼어 있어도 잡히게
+        lo = max(0, m.b - m.a - slack)
+        hi = min(len(sp), m.b + (len(sq) - m.a) + slack)
+        blocks = [b for b in SequenceMatcher(None, sq, sp[lo:hi], autojunk=False).get_matching_blocks() if b.size >= 2]
+        if not blocks:
+            continue
+        ratio = sum(b.size for b in blocks) / len(sq)
+        start, end = lo + blocks[0].b, lo + blocks[-1].b + blocks[-1].size - 1
+        if end - start + 1 > 2 * len(sq):  # 흩어진 글자를 이어 붙인 구간은 발췌가 아니다
+            continue
+        if ratio >= min_ratio and (best is None or ratio > best[2]):
+            span = re.sub(r"\s+", " ", page[pos[start] : pos[end] + 1]).strip()
+            best = (span, r, ratio)
+    return best
 
 
 __all__ = [

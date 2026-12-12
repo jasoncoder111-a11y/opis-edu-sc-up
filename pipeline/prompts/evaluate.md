@@ -12,7 +12,7 @@
 - 5: 문제 없음 · 4: 사소한 표현 문제 · 3: 고쳐야 할 문제 1~2개 · 2: 여러 문제 · 1: 대부분 문제
 - citation: 각 항목의 내용이 그 항목이 인용한 쪽 원문에 실제로 있는가 (다른 쪽에만 있으면 문제).
 - source_match: 수치·시각·기기번호가 원문과 정확히 같은가.
-- hindsight(시나리오): 장면(narrative·visibleInfo·question·선택지 label)에 그 시점(asOfSeq) 이후 정보나 사후 조사 결과가 없는가, whyPlausible이 "당시엔 왜 그럴듯했나"를 설명하는가. outcomeText·해설에 이후 정보가 있는 것은 정상이다.
+- hindsight(시나리오): 장면(narrative·visibleInfo·question·선택지 label)과 missedCues(그때 보였던 단서)에 그 시점(asOfSeq) 이후 정보나 사후 조사 결과가 없는가, whyPlausible이 "당시엔 왜 그럴듯했나"를 설명하는가. outcomeText·correctAction에 이후 정보가 있는 것은 정상이다.
 - job_fit(시나리오): `job_mode` 관점의 판단인가.
 - choice_quality(시나리오): 오답도 그럴듯하고 서로 겹치지 않으며 최선이 하나로 분명한가, 장면마다 다른 판단인가.
 - completeness(구조화): 타임라인·원인(직접/기여/근본)·조치·교훈이 빠짐없는가. **스키마에 없는 정보(누설 총량·선량 등 별도 필드)는 요구하지 않는다.**

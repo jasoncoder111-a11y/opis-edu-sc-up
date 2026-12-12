@@ -136,7 +136,7 @@ def run_event(
                          "timeline_brief": timeline_brief(timeline),
                          "structured": structured_for_author(structured)},
                 now=now,
-                normalize=lambda d: normalize_scenario(d, index),
+                normalize=lambda d: normalize_scenario(d, index, timeline),
                 warnings=lambda d: scenario_warnings(d, index),
                 extra_for=_scenario_extra(timeline),
                 eval_context_keys=("job_mode", "job_mode_guide", "timeline_brief"),

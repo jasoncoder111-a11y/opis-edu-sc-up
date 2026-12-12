@@ -5,19 +5,19 @@
 """
 from __future__ import annotations
 
-import re
 from collections.abc import Iterable
 from typing import Any
 
 from pydantic import ValidationError
 
-from ..grounding import PageIndex, squashed_in, support_warning
+from ..grounding import PageIndex, evidence_found, squashed_in, support_warning
 from ..schemas import AuthorDraft, ParsedEvent, StructuredEvent
 from ..textutil import quantities_in, squash, times_in
 
 # 인용 쪽 내용 일치율(한글 2글자 묶음) 경고 기준. 경고는 평가를 막지 않고 평가자·개선 입력에만 들어간다
 SUPPORT_MIN_STRUCTURE = 0.5
 SUPPORT_MIN_CHOICE = 0.35
+MIN_SCENES, MAX_SCENES = 3, 5
 
 # src/domain/scenario.ts BLAME_WORDS와 같게 유지 + 파이프라인 추가어
 BLAME_WORDS = ["틀렸습니다", "실수했", "잘못했", "부주의", "한심", "작업자 실수", "안일"]
@@ -98,10 +98,14 @@ def check_structure(draft: dict[str, Any], parsed: ParsedEvent) -> list[str]:
 
 
 def _visible_text(scene: Any) -> list[tuple[str, str]]:
-    """선택 전에 학습자에게 보이는 글 (사후편향 검사 대상). 결과·해설은 선택 후 공개라 제외."""
+    """그 시점 정보만 있어야 하는 글 (사후편향 검사 대상): 선택 전에 보이는 글 + 놓친 단서(missedCues).
+
+    missedCues는 선택 후에 보이지만 '그때 보였던 단서'라 이후 정보가 있으면 안 된다.
+    결과(outcomeText)·whyPlausible·correctAction은 선택 후 공개라 제외."""
     parts = [("narrative", scene.narrative), ("question", scene.question)]
     parts += [(f"visibleInfo[{i}]", v) for i, v in enumerate(scene.visible_info)]
     parts += [(f"choice {c.id} label", c.label) for c in scene.choices]
+    parts += [(f"choice {c.id} missedCues", c.missed_cues) for c in scene.choices]
     return parts
 
 
@@ -170,6 +174,9 @@ def check_scenario(draft: dict[str, Any], parsed: ParsedEvent, timeline: list[di
         return _schema_problems(e, "scenario")
     problems: list[str] = []
     src = source_index(parsed)
+    if not MIN_SCENES <= len(d.scenes) <= MAX_SCENES:
+        problems.append(f"장면은 {MIN_SCENES}~{MAX_SCENES}개여야 합니다 ({len(d.scenes)}개). 이 직무의 다른 의사결정 지점을 장면으로 더하세요"
+                        if len(d.scenes) < MIN_SCENES else f"장면은 {MIN_SCENES}~{MAX_SCENES}개여야 합니다 ({len(d.scenes)}개)")
     scene_ids = [s.id for s in d.scenes]
     if len(set(scene_ids)) != len(scene_ids):
         problems.append("장면 id가 중복됩니다")
@@ -242,12 +249,6 @@ def structure_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
     return out
 
 
-def evidence_found(quote: str, refs: list[tuple[str, int]], index: PageIndex) -> bool:
-    """발췌가 인용 쪽 원문에 있는가. 공백·쉼표·따옴표 차이는 무시, '…'로 줄인 발췌는 조각마다 확인."""
-    parts = [p for p in re.split(r"…|\.\.\.", quote) if len(squash(p)) >= 4]
-    return bool(parts) and all(squashed_in(p, refs, index) for p in parts)
-
-
 def _norm_label(text: str) -> str:
     return squash(text).rstrip(".")
 
@@ -278,7 +279,7 @@ def scenario_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
                 if not evidence_found(q, refs, index):
                     where = [f"{d} {p}쪽" for d, p in index.refs if evidence_found(q, [(d, p)], index)][:2]
                     hint = f" (원문 위치: {', '.join(where)} → 그 쪽을 인용하세요)" if where else " (원문 어디에도 없음 → 원문 그대로 옮기세요)"
-                    out.append(f"{scene.id}/{c.id}: evidence '{q[:40]}'이(가) 인용한 쪽 원문에 없습니다{hint}")
+                    out.append(f"{scene.id}/{c.id}: evidence '{q[:40]}'이(가) 인용한 쪽 원문과 다릅니다{hint}")
             claim = " ".join([c.why_plausible, c.missed_cues, c.correct_action])
             w = support_warning(f"{scene.id}/{c.id} 해설", claim, _refs(c.citations), index, SUPPORT_MIN_CHOICE)
             if w:

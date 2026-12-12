@@ -19,6 +19,11 @@ def _scene_at(draft: dict[str, Any], structured: dict[str, Any], seq: int) -> di
     return draft
 
 
+def _rules(draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> list[str]:
+    """장면 하나로 줄인 초안용: 장면 수 규칙은 빼고 본다."""
+    return [p for p in check_scenario(draft, parsed, structured["timeline"]) if not p.startswith("장면은")]
+
+
 def test_구조화_규칙_통과(structured: dict[str, Any], parsed: ParsedEvent) -> None:
     assert check_structure(structured, parsed) == []
 
@@ -53,7 +58,7 @@ def test_미래_정보_누출을_잡는다(scenario_draft: dict[str, Any], struc
     # 18:10(배수·해압 완료 판단) 시점 장면에, 다음 날 12:03에야 알려진 누설량과 04:00 누설 확인이 보인다
     seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
     draft = _scene_at(scenario_draft, structured, seq_1810)
-    assert check_scenario(draft, parsed, structured["timeline"]) == []
+    assert _rules(draft, structured, parsed) == []
     draft["scenes"][0]["visibleInfo"].append("필터 격실에서 약 265.4 kg 누설수 회수")
     draft["scenes"][0]["narrative"] += " 04:00 재점검에서 누설이 확인됐습니다."
     problems = check_scenario(draft, parsed, structured["timeline"])
@@ -72,7 +77,9 @@ def test_결과_해설에는_이후_정보를_써도_된다(scenario_draft: dict
     seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
     draft = _scene_at(scenario_draft, structured, seq_1810)
     draft["scenes"][0]["choices"][0]["outcomeText"] = "다음 날 12:03 약 265.4 kg 누설이 확인됐어요."
-    assert check_scenario(draft, parsed, structured["timeline"]) == []
+    assert _rules(draft, structured, parsed) == []
+    draft["scenes"][0]["choices"][0]["missedCues"] = "04:00 재점검에서 누설이 확인됐어요."  # 놓친 단서는 그때 보였던 것만
+    assert any("missedCues" in p and "04:00" in p for p in _rules(draft, structured, parsed))
 
 
 def test_최선_선택지는_정확히_하나(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
@@ -158,3 +165,8 @@ def test_원문에_없는_수치는_필드_위치까지(scenario_draft: dict[str
     cid = scenario_draft["scenes"][0]["choices"][1]["id"]
     problems = check_scenario(scenario_draft, parsed, structured["timeline"])
     assert f"s1 {cid} missedCues: 원문에 없는 수치 '22개' → 지우거나 원문 값으로 고치세요" in problems
+
+
+def test_장면은_3개에서_5개(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    scenario_draft["scenes"] = scenario_draft["scenes"][:1]
+    assert any(p.startswith("장면은 3~5개") for p in check_scenario(scenario_draft, parsed, structured["timeline"]))

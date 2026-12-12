@@ -49,3 +49,28 @@ def test_스키마_요약() -> None:
     st = schema_brief(StructuredEvent, by_alias=False, exclude=("status", "qa_status", "qa_iterations"))
     assert "qa_status" not in st and "EventMetadata {" in st and "total_leakage_kg" not in st
     assert '"direct" | "contributing" | "root"' in st
+
+
+def test_조금_바뀐_근거_발췌는_원문_구간으로_맞춘다(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
+    c = scenario_draft["scenes"][0]["choices"][0]
+    # 원문(14쪽): "승인된 작업계획서 없이 중요작업전회의를 개최함에 따라 작업에 참여하는 작업자와 중수전담조가"
+    c["evidence"] = ["승인된 작업계획서 없이 중요작업전회의를 개최함에 따라 작업 참여자와 중수전담조가", "원문에 전혀 없는 문장입니다"]
+    c["citations"] = [{"document": "investigation", "page": 11}]
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
+    fc = fixed["scenes"][0]["choices"][0]
+    assert "작업에 참여하는" in fc["evidence"][0] and fc["evidence"][1] == "원문에 전혀 없는 문장입니다"
+    assert {"document": "investigation", "page": 14} in fc["citations"]
+    assert any("evidence[0]를 원문 구간으로 맞춤" in n for n in notes)
+
+
+def test_미래_값이_든_가용정보는_다른_항목이_있을_때만_뺀다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    tl = structured["timeline"]
+    seq_1810 = next(t["seq"] for t in tl if t["time_label"] == "18:10")
+    s1 = scenario_draft["scenes"][0]
+    s1["asOfSeq"], s1["clockLabel"] = seq_1810, "18:10"
+    s1["visibleInfo"] = ["18:10 배수 및 해압 완료 판단", "04:32 감속재 펌프 정지(7,436 mm)"]
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    assert fixed["scenes"][0]["visibleInfo"] == ["18:10 배수 및 해압 완료 판단"] and any("visibleInfo 1개 삭제" in n for n in notes)
+    s1["visibleInfo"] = ["04:32 감속재 펌프 정지(7,436 mm)"]  # 다 지우면 비니까 그대로 두고 규칙 검사·개선에 맡긴다
+    fixed, _ = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    assert fixed["scenes"][0]["visibleInfo"] == s1["visibleInfo"]

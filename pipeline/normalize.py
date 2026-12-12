@@ -2,7 +2,8 @@
 
 - strip_unknown: 스키마에 없는 키를 지우고 기록한다 (예: metadata.total_leakage_kg → "Extra inputs" 실패 방지).
 - normalize_structure: + 원천 목록(index.csv) 값으로 메타 고정 필드 복원, 인용 보정(grounding.repair_citations).
-- normalize_scenario: + 교훈 3개 초과분 자르기(각 교훈은 독립 항목이라 앞의 3개만 남겨도 다른 필드가 깨지지 않는다), 인용 보정.
+- normalize_scenario: + 교훈 3개 초과분 자르기(각 교훈은 독립 항목이라 앞의 3개만 남겨도 다른 필드가 깨지지 않는다), 인용 보정,
+  근거 발췌(evidence)를 원문 구간으로 맞추기(조금 바뀐 발췌만), 미래 값이 든 visibleInfo 항목 빼기(깨끗한 항목이 남을 때만).
 - schema_brief: pydantic 스키마를 프롬프트용 한 줄 요약으로 (허용 키·개수·범위).
 """
 from __future__ import annotations
@@ -13,8 +14,10 @@ from typing import Any, Union, get_args, get_origin
 
 from pydantic import BaseModel
 
-from .grounding import PageIndex, repair_citations
+from .grounding import PageIndex, evidence_found, repair_citations, snap_quote
+from .qa.rules import future_tokens
 from .schemas import AuthorDraft, StructuredEvent
+from .textutil import quantities_in, times_in
 
 MAX_LESSONS = 3
 
@@ -89,7 +92,45 @@ def normalize_structure(draft: dict[str, Any], fixed_metadata: dict[str, Any], i
     return d, notes
 
 
-def normalize_scenario(draft: dict[str, Any], index: PageIndex) -> tuple[dict[str, Any], list[str]]:
+def _snap_evidence(where: str, choice: dict[str, Any], index: PageIndex) -> list[str]:
+    ev, cites = choice.get("evidence"), choice.get("citations")
+    if not isinstance(ev, list) or not isinstance(cites, list):
+        return []
+    notes: list[str] = []
+    for i, q in enumerate(ev):
+        if not isinstance(q, str):
+            continue
+        refs = [(c.get("document"), c.get("page")) for c in cites if isinstance(c, dict) and isinstance(c.get("page"), int)]
+        if evidence_found(q, refs, index):  # type: ignore[arg-type]
+            continue
+        hit = snap_quote(q, refs, index) or snap_quote(q, index.refs, index)  # type: ignore[arg-type]
+        if hit is None:
+            continue
+        span, ref, ratio = hit
+        ev[i] = span
+        msg = f"{where}: evidence[{i}]를 원문 구간으로 맞춤 ({ref[0]} {ref[1]}쪽, 일치 {ratio:.0%})"
+        if ref not in refs:
+            cites.append({"document": ref[0], "page": ref[1]})
+            msg += ", 그 쪽 인용 추가"
+        notes.append(msg)
+    return notes
+
+
+def _drop_leaky_visible_info(scene: dict[str, Any], timeline: list[dict[str, Any]]) -> list[str]:
+    k, info = scene.get("asOfSeq", scene.get("as_of_seq")), scene.get("visibleInfo", scene.get("visible_info"))
+    if not isinstance(k, int) or not isinstance(info, list) or not any(int(t["seq"]) == k for t in timeline):
+        return []
+    fut_t, fut_q = future_tokens(timeline, k)
+    leaky = [v for v in info if isinstance(v, str) and (times_in(v) & fut_t or quantities_in(v) & fut_q)]
+    if not leaky or len(leaky) == len(info):
+        return []
+    clean = [v for v in info if v not in leaky]
+    scene["visibleInfo" if "visibleInfo" in scene else "visible_info"] = clean
+    return [f"{scene.get('id', '?')}: 이후 값이 든 visibleInfo {len(leaky)}개 삭제 (깨끗한 {len(clean)}개 유지)"]
+
+
+def normalize_scenario(draft: dict[str, Any], index: PageIndex,
+                       timeline: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], list[str]]:
     d = copy.deepcopy(draft)
     notes = [f"스키마에 없는 키 삭제: {p}" for p in strip_unknown(AuthorDraft, d)]
     lessons = d.get("lessons")
@@ -103,11 +144,14 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex) -> tuple[dict[st
         notes.append("장면 seq를 순서대로 1부터 다시 매김")
     for scene in scenes:
         sid = scene.get("id", "?")
+        if timeline:
+            notes += _drop_leaky_visible_info(scene, timeline)
         for c in scene.get("choices") or []:
             if isinstance(c, dict) and isinstance(c.get("citations"), list):
                 claim = _g(c, "outcomeText", "outcome_text", "whyPlausible", "why_plausible", "missedCues",
                            "missed_cues", "correctAction", "correct_action")
                 notes += repair_citations(f"{sid}/{c.get('id', '?')}", claim, c["citations"], index)
+                notes += _snap_evidence(f"{sid}/{c.get('id', '?')}", c, index)
     return d, notes
 
 

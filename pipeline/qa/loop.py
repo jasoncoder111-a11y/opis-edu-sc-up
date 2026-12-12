@@ -129,10 +129,13 @@ def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any]
     new_scenes, old_scenes = new.get("scenes"), old.get("scenes")
     if isinstance(new_scenes, list) and isinstance(old_scenes, list) and new_scenes is not old_scenes:
         new_by_id = {s.get("id"): s for s in new_scenes if isinstance(s, dict)}
-        old_ids = [s.get("id") for s in old_scenes if isinstance(s, dict)]
-        lost = [i for i in old_ids if i not in new_by_id]
-        if lost and all(i in old_ids for i in new_by_id):  # 고친 장면만 돌려준 경우에만 (장면을 새로 짠 경우는 그대로)
-            out["scenes"] = [new_by_id.get(s.get("id"), s) for s in old_scenes if isinstance(s, dict)]
+        old_by_id = {s.get("id"): s for s in old_scenes if isinstance(s, dict)}
+        lost = [i for i in old_by_id if i not in new_by_id]
+        # 장면 id가 하나라도 겹치면 '고친 장면만 보낸 패치'로 보고 id로 합친다. 하나도 안 겹치면 새로 짠 것으로 보고 그대로 둔다.
+        if lost and any(i in old_by_id for i in new_by_id):
+            merged = [new_by_id.get(i, s) for i, s in old_by_id.items()] + [s for i, s in new_by_id.items() if i not in old_by_id]
+            merged.sort(key=lambda s: (s.get("asOfSeq", s.get("as_of_seq")) if isinstance(s.get("asOfSeq", s.get("as_of_seq")), int) else 10**6))
+            out["scenes"] = merged
             notes.append(f"개선 응답에 없는 장면 {', '.join(map(str, lost))}은(는) 이전 초안 값 유지")
     return out, notes
 

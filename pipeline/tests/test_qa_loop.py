@@ -162,6 +162,9 @@ def test_고친_장면만_돌려주면_나머지_장면은_유지(scenario_draft
     assert notes and "이전 초안 값 유지" in notes[0]
     renamed = {**scenario_draft, "scenes": [{**scenario_draft["scenes"][0], "id": "n1"}]}  # 새로 짠 장면은 건드리지 않는다
     assert carry_over(renamed, scenario_draft)[0]["scenes"] == renamed["scenes"]
+    added = {**scenario_draft, "scenes": [only_s1["scenes"][0], {**scenario_draft["scenes"][1], "id": "s9", "asOfSeq": 999}]}
+    ids = [s["id"] for s in carry_over(added, scenario_draft)[0]["scenes"]]  # 고친 장면 + 새 장면 → 합치고 시점순
+    assert ids == [s["id"] for s in scenario_draft["scenes"]] + ["s9"]
 
 
 def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
