@@ -15,7 +15,7 @@
 | T0.3 | [ ] Vercel 연결, PR 프리뷰 배포 (기본: Git 연동, TRD 9-1 A) | P1 | S | T0.2 | PR마다 프리뷰 URL |
 | T0.4 | [ ] Supabase 프로젝트 생성, pgvector·pg_trgm 활성화, 환경변수 연결 | P1 | S | T0.3 | 앱에서 DB 연결 |
 | T0.5 | [x] 디자인 토큰(컬러·타이포·간격·다크모드) Tailwind 설정 | P1 | S | T0.2 | 05_UXUI 2절 반영 |
-| T0.6 | [~] ESLint/Prettier, Vitest, Playwright, GitHub Actions CI(lint·test) _(진행: Prettier 미적용)_ | P1 | M | T0.2 | PR에서 CI 통과 |
+| T0.6 | [~] ESLint/Prettier, Vitest, Playwright, GitHub Actions CI(lint·test) _(진행: Prettier 미적용. Playwright 모바일 프로젝트 2개(Pixel 7·iPhone 14)를 CI에서 실행)_ | P1 | M | T0.2 | PR에서 CI 통과 |
 | T0.7 | [ ] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 | P1 | S | T0.4 | 저장소에 키 없음 |
 | T0.8 | [x] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
 | T0.9 | [x] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
@@ -112,7 +112,7 @@
 ## M8. 품질·파일럿 (8~12주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T8.1 | [~] E2E(Playwright 모바일): 로그인→시뮬레이션 완료→노트 _(진행: 로그인 제외, 로컬 모드)_ | P1 | M | T3.8 | CI 통과 |
+| T8.1 | [~] E2E(Playwright 모바일): 로그인→시뮬레이션 완료→노트 _(진행: 로컬 모드 기본 흐름을 Pixel 7·iPhone 14(WebKit)에서 확인(`e2e/mobile-learner.spec.ts`, S1.6). 매직링크 로그인 완료는 미포함)_ | P1 | M | T3.8 | CI 통과 |
 | T8.2 | [ ] 접근성 점검(대비, 글자 크기, 대체 텍스트, reduced-motion) | P1 | S | T3.* | |
 | T8.3 | [ ] 성능(모바일 LCP 3초, 장면 전환 300ms) | P1 | S | T3.6 | |
 | T8.4 | [ ] 보안 점검(RLS, 키 노출, 서명 URL) | P1 | S | T1.5, T6.4 | |
