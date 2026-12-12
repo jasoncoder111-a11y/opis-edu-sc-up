@@ -10,10 +10,10 @@ const TABS = [
   { href: "/me", label: "나", icon: "🙂" },
 ] as const;
 
-/** 하단 탭 4개. 시뮬레이션·온보딩은 집중 모드라 탭을 숨긴다 (UX 3·5.3절). */
+/** 하단 탭 4개. 시뮬레이션·온보딩·하루 3분 도전은 집중 모드라 탭을 숨긴다 (UX 3·5.3절). */
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const focus = path.startsWith("/sim") || path.startsWith("/onboarding");
+  const focus = path.startsWith("/sim") || path.startsWith("/onboarding") || path.startsWith("/daily");
   // 시나리오 검수는 PC 우선 화면이라 넓게 (모바일은 그대로 한 단)
   const wide = path.startsWith("/admin/scenarios");
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));

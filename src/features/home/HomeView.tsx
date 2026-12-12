@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { eventOfTheDay, type OpisEvent } from "@/domain/event";
 import type { Scenario } from "@/domain/scenario";
 import { LevelChip } from "@/features/gamification/Level";
@@ -10,7 +10,16 @@ import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
 const noop = () => () => {};
 const JOB_LABEL = { operator: "운전원", maintenance: "정비원", other: "기타" } as const;
 
-export function HomeView({ events, scenarios }: { events: OpisEvent[]; scenarios: Scenario[] }) {
+export function HomeView({
+  events,
+  scenarios,
+  daily,
+}: {
+  events: OpisEvent[];
+  scenarios: Scenario[];
+  /** 오늘의 3분 도전 카드 (서버에서 게시 시나리오를 읽어 Suspense로 넘긴다) */
+  daily?: ReactNode;
+}) {
   const [progress] = useProgress();
   // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
   const today = useSyncExternalStore(noop, localToday, () => null);
@@ -66,6 +75,8 @@ export function HomeView({ events, scenarios }: { events: OpisEvent[]; scenarios
           <div className="mt-2 h-20 animate-pulse rounded-button bg-bg" aria-label="불러오는 중" />
         )}
       </Card>
+
+      {daily}
 
       {notDone.length > 0 && (
         <section>

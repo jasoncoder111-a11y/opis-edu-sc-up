@@ -103,7 +103,7 @@ export function CompletionScreen({
 }
 
 /** +N XP 카운트업. 화면에는 움직이는 숫자, 스크린리더에는 최종값만 한 번 읽힌다 */
-function XpGain({ xp }: { xp: number }) {
+export function XpGain({ xp }: { xp: number }) {
   const shown = useCountUp(xp, { delayMs: XP_START_MS });
   return (
     <div className="animate-reward-pop" style={delay(XP_START_MS - 100)}>

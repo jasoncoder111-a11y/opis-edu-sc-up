@@ -1,7 +1,14 @@
 /** 학습자 진행 상태와 완료 처리 규칙 (순수 함수). 저장 방식은 ports/progressRepo가 맡는다. */
 import { cardRarity, type CardRarity, type OpisEvent } from "./event";
 import type { JobMode } from "./scenario";
-import { xpForCompletion } from "./gamification/xp";
+import { xpForCompletion, xpForDailyCard } from "./gamification/xp";
+import {
+  answerDaily,
+  emptyChallenge,
+  normalizeChallenge,
+  type ChallengeState,
+  type DailyAnswer,
+} from "./gamification/daily";
 import { emptyStreak, recordActivity, type Streak } from "./gamification/streak";
 
 export interface Note {
@@ -26,6 +33,8 @@ export interface Progress {
   missedScenes: string[];
   collection: Record<string, { rarity: CardRarity; acquiredAt: string }>;
   notes: Note[];
+  /** 하루 3분 도전·주간 테마·기억 카드 복습 상태 (gamification/daily) */
+  challenge: ChallengeState;
 }
 
 export const emptyProgress: Progress = {
@@ -36,6 +45,7 @@ export const emptyProgress: Progress = {
   missedScenes: [],
   collection: {},
   notes: [],
+  challenge: emptyChallenge,
 };
 
 export interface CompletionEvent {
@@ -89,6 +99,33 @@ export function applyCompletion(p: Progress, c: CompletionEvent): CompletionOutc
   };
 }
 
+export interface DailyOutcome {
+  progress: Progress;
+  xpGained: number;
+  /** 이번 응답으로 오늘 카드를 모두 마쳤는지 */
+  completedNow: boolean;
+  usedRestToken: boolean;
+}
+
+/**
+ * 하루 3분 도전 카드 응답. 카드마다 XP, 그날 카드를 모두 마치면 완주 보너스와 함께
+ * 연속일을 시나리오 완료와 같은 규칙(recordActivity)으로 센다. 이미 푼 카드는 바뀌지 않는다.
+ */
+export function applyDailyAnswer(p: Progress, a: DailyAnswer): DailyOutcome {
+  const t = answerDaily(p.challenge, a);
+  if (!t.counted) return { progress: p, xpGained: 0, completedNow: false, usedRestToken: false };
+  const xpGained = xpForDailyCard({ completesDay: t.completedNow });
+  const { streak, usedRestToken } = t.completedNow
+    ? recordActivity(p.streak, a.date)
+    : { streak: p.streak, usedRestToken: false };
+  return {
+    progress: { ...p, xp: p.xp + xpGained, streak, challenge: t.challenge },
+    xpGained,
+    completedNow: t.completedNow,
+    usedRestToken,
+  };
+}
+
 export function removeNote(p: Progress, noteId: string): Progress {
   return { ...p, notes: p.notes.filter((n) => n.id !== noteId) };
 }
@@ -109,6 +146,7 @@ export function normalizeProgress(raw: unknown): Progress {
       : notes.filter((n) => n?.kind === "mistake").map((n) => `${n.scenarioId}:${n.sceneId}`),
     collection: r.collection && typeof r.collection === "object" ? r.collection : {},
     notes,
+    challenge: normalizeChallenge(r.challenge),
   };
 }
 
