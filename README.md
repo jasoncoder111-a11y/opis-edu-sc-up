@@ -39,6 +39,46 @@ npm run gen:events && npm run gen:seed   # index.csv를 바꾼 뒤 실행
 - 지금은 **로컬 모드**: 사건 목록은 `data/index.csv`, 시나리오는 `data/samples/`(예시·미검수), 학습 기록은 브라우저에만 저장됩니다.
 - 키·비밀번호는 저장소에 넣지 않습니다. Vercel 환경변수와 GitHub Secrets에만 둡니다.
 
+## 운영: Supabase 휴면 방지·백업
+
+| 워크플로 | 주기 | 하는 일 | 필요한 값 |
+|---|---|---|---|
+| `.github/workflows/keepalive.yml` | 매일 03:17 UTC | REST API로 가벼운 읽기 요청 (7일 미사용 일시정지 방지) | Variables `SUPABASE_PUBLISHABLE_KEY` (선택: `SUPABASE_URL`) |
+| `.github/workflows/backup.yml` | 매주 일요일 18:40 UTC | `pg_dump`(public 스키마 구조+데이터) → gzip → gpg 암호화 → 아티팩트 30일 보관 | Secrets `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE` |
+
+- 예약 실행은 main 브랜치에 있는 파일로만 돕니다. Actions 탭에서 `Run workflow`로 바로 실행해 볼 수도 있습니다.
+- 공개 저장소는 60일 동안 커밋 등 활동이 없으면 GitHub가 예약 실행을 멈춥니다. 멈추면 Actions 탭에서 다시 켜 주세요.
+- 백업 범위: `auth`(사용자 계정)와 Storage 파일 본문은 넣지 않습니다. 스키마는 `supabase/migrations`로도 다시 만들 수 있습니다.
+
+### 값 등록 (저장소 Settings → Secrets and variables → Actions)
+
+1. **`SUPABASE_PUBLISHABLE_KEY`** (Variables 탭 → New repository variable): 앱의 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`와 같은 공개 키(`sb_publishable_...`). 공개 키라 Secret이 아니어도 됩니다. 없으면 keepalive가 실패로 알려 줍니다.
+2. **`SUPABASE_DB_URL`** (Secrets 탭 → New repository secret)
+   - Supabase 대시보드 → 프로젝트 → 상단 **Connect** → **Session pooler**의 URI를 복사합니다.
+     형태: `postgresql://postgres.<프로젝트ref>:[YOUR-PASSWORD]@aws-0-<리전>.pooler.supabase.com:5432/postgres`
+   - `[YOUR-PASSWORD]`를 DB 비밀번호로 바꿔 넣습니다 (비밀번호에 `@`·`:`·`/` 등이 있으면 URL 인코딩).
+   - 이 값이 없으면 백업 작업은 안내(notice)만 남기고 정상 종료합니다.
+3. **`BACKUP_PASSPHRASE`** (Secrets 탭 → New repository secret): 백업 암호화용 긴 암호(예: 단어 6개 이상). 비밀번호 관리자에 따로 보관하세요. 잃어버리면 백업을 풀 수 없습니다.
+   - 공개 저장소의 아티팩트는 GitHub에 로그인한 누구나 내려받을 수 있어, 이 값이 없으면 덤프는 확인만 하고 **업로드하지 않습니다**.
+
+비밀번호·연결 문자열은 채팅·이슈·커밋에 쓰지 말고 위 화면에만 입력합니다.
+
+### 복원
+
+Actions → `backup` 실행 → Artifacts에서 `db-backup-<실행번호>`를 내려받아 압축(zip)을 풉니다.
+
+```bash
+gpg -d opis-edu-public-<시각>.sql.gz.gpg > dump.sql.gz   # BACKUP_PASSPHRASE 입력
+gunzip dump.sql.gz                                        # → dump.sql
+# 내용을 먼저 확인한 뒤, 복원할 DB(새 프로젝트 권장)의 연결 문자열로 적용
+psql "<복원할 DB의 연결 문자열>" -v ON_ERROR_STOP=1 --single-transaction \
+  -c 'SET session_replication_role = replica' -f dump.sql
+```
+
+- `profiles` 등은 `auth.users`를 참조하므로, 사용자 계정이 없는 새 프로젝트에서는 위처럼 `session_replication_role = replica`로 외래키 검사를 끄고 넣은 뒤 계정을 다시 초대해야 합니다.
+- `schema "public" already exists` 오류가 나면 `dump.sql`의 `CREATE SCHEMA public;` 줄을 지우고 다시 실행합니다.
+- 운영 DB 복원은 KO 확인 후 진행합니다.
+
 ## 설계문서
 
 | # | 문서 | 역할 |

@@ -51,7 +51,7 @@
 | T2.10 | [ ] 그림 캡션·설명(vision 프로필) | P2 | M | T2.4 | |
 | T2.11 | [~] **검수루프**: 규칙 검사 → 평가(다른 모델, 루브릭) → refine → 최대 3회 → needs_attention _(진행: 미래 정보 누출 등 규칙 검사·루프·`qa_runs.json` 기록. DB 적재·사람 반려 사유 입력 제외)_ | P1 | L | T2.9 | qa_runs 기록, 통과선 적용 |
 | T2.12 | [~] ai_provenance 기록(모델·프로필·근거·회차·점수) _(진행: 생성물별 `provenance.json`. DB 적재 제외)_ | P1 | S | T2.11 | 모든 생성물에 1행 |
-| T2.13 | [~] 워크플로: collect(주1), process(수동), keepalive(매일), backup(주1 pg_dump) (TRD 6-2) _(진행: `process.yml` 수동 실행·아티팩트·체크포인트 캐시, CI에 파이프라인 테스트. 나머지 미착수)_ | P1 | M | T2.1~12 | Actions 정상 실행 |
+| T2.13 | [~] 워크플로: collect(주1), process(수동), keepalive(매일), backup(주1 pg_dump) (TRD 6-2) _(진행: `process.yml` 수동 실행·아티팩트·체크포인트 캐시, CI에 파이프라인 테스트. `keepalive.yml`(매일 REST 핑)·`backup.yml`(주 1회 `pg_dump` public → gpg 암호화 아티팩트 30일) 작성, K의 Variables·Secrets 등록과 main 병합 후 실행 확인 필요. `collect.yml` 미착수)_ | P1 | M | T2.1~12 | Actions 정상 실행 |
 
 ## M3. 학습자 앱 MVP (3~6주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
