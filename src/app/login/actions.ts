@@ -1,5 +1,5 @@
 "use server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { createSupabaseServer } from "@/adapters/supabase/server";
 import { safeNextPath } from "@/domain/safeRedirect";
 
@@ -8,6 +8,7 @@ export interface LoginState {
   message?: string;
 }
 
+const NEXT_COOKIE = "opis_login_next";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** 로그인 링크 메일을 보낸다. 관리자 초대로 이미 등록된 사람만 받는다 (새 계정은 만들지 않음). */
@@ -22,7 +23,9 @@ export async function sendLoginLink(_prev: LoginState, form: FormData): Promise<
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? "https";
   const next = safeNextPath(String(form.get("next") ?? ""));
-  const redirectTo = `${proto}://${host}/auth/callback?next=${encodeURIComponent(next)}`;
+  // 허용 주소 목록과 정확히 맞도록 쿼리 없이 보낸다. 돌아갈 경로는 짧은 쿠키로 넘긴다.
+  const redirectTo = `${proto}://${host}/auth/callback`;
+  (await cookies()).set(NEXT_COOKIE, next, { httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: 60 * 60 });
 
   const { error } = await supabase.auth.signInWithOtp({
     email,
