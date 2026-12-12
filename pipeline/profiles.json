@@ -9,9 +9,9 @@
   "daily_budget": 800,
   "max_retries": 3,
   "profiles": [
-    { "name": "generate-primary", "purposes": ["generate"], "model": "deepseek/deepseek-chat-v3-0324:free", "priority": 1 },
-    { "name": "generate-fallback", "purposes": ["generate"], "model": "z-ai/glm-4.5-air:free", "priority": 2 },
-    { "name": "evaluate-primary", "purposes": ["evaluate"], "model": "qwen/qwen3-235b-a22b:free", "priority": 1 },
-    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "google/gemma-3-27b-it:free", "priority": 2 }
+    { "name": "generate-primary", "purposes": ["generate"], "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "priority": 1 },
+    { "name": "generate-fallback", "purposes": ["generate"], "model": "google/gemma-4-31b-it:free", "priority": 2 },
+    { "name": "evaluate-primary", "purposes": ["evaluate"], "model": "meta/muse-ember-1.1:free", "priority": 1 },
+    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "google/gemma-4-26b-a4b-it:free", "priority": 2 }
   ]
 }

@@ -76,10 +76,10 @@ python3 -m pytest pipeline
 
 | 프로필 | 용도 | 모델 | 이유 |
 |---|---|---|---|
-| `generate-primary` | 구조화·시나리오 생성·개선 | `deepseek/deepseek-chat-v3-0324:free` | 한국어 장문 이해와 JSON 출력이 안정적, 긴 문맥(보고서 20쪽 분량 입력) |
-| `generate-fallback` | 〃 대체 | `z-ai/glm-4.5-air:free` | 다른 제공자 → 한 제공자 장애·한도 시 대체 |
-| `evaluate-primary` | 검수루프 평가 | `qwen/qwen3-235b-a22b:free` | 생성 모델과 다른 계열(자기평가 편향 방지, 03_PRD 14절), 한국어 평가 가능 |
-| `evaluate-fallback` | 〃 대체 | `google/gemma-3-27b-it:free` | 또 다른 계열 |
+| `generate-primary` | 구조화·시나리오 생성·개선 | `nvidia/nemotron-3-ultra-550b-a55b:free` | 대형 추론 모델, 1M 문맥(보고서 전체 입력) |
+| `generate-fallback` | 〃 대체 | `google/gemma-4-31b-it:free` | 다른 제공자, 다국어(한국어) 강점 |
+| `evaluate-primary` | 검수루프 평가 | `meta/muse-ember-1.1:free` | 생성 모델과 다른 계열(자기평가 편향 방지, 03_PRD 14절) |
+| `evaluate-fallback` | 〃 대체 | `google/gemma-4-26b-a4b-it:free` | 또 다른 계열 |
 
 - 라우터는 평가 때 **그 초안을 만든 모델을 후보에서 뺍니다** (`exclude_models`). 생성·평가 프로필이 같은 모델로 설정돼도 자기평가가 되지 않습니다.
 - 공통: Base URL `https://openrouter.ai/api/v1`, 키는 `OPENROUTER_API_KEY` 환경변수, `response_format: json_object`, temperature 0.2.
