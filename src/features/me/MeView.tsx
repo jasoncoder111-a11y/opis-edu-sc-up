@@ -1,11 +1,15 @@
 "use client";
 import Link from "next/link";
+import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
 import { removeNote } from "@/domain/progress";
+import { BadgeList } from "@/features/gamification/BadgeProgress";
+import { LevelCard } from "@/features/gamification/Level";
 import { useProgress } from "@/features/progress/useProgress";
 import { Card } from "@/features/ui";
 
-export function MeView() {
+export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
   const [progress, save] = useProgress();
+  const badges = badgeStatuses(progress, scenarios);
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-3 gap-3 text-center">
@@ -22,6 +26,12 @@ export function MeView() {
           <p className="text-title">{progress.streak.restTokens}</p>
         </Card>
       </div>
+      <LevelCard xp={progress.xp} />
+      <section>
+        <h2 className="mb-1 font-semibold">배지</h2>
+        <p className="mb-2 text-caption text-ink-sub">원인유형별로 짚은 장면 수예요. 다시 풀어도 쌓여요.</p>
+        <BadgeList badges={badges} />
+      </section>
       <section>
         <h2 className="mb-2 font-semibold">오답·함정 노트</h2>
         {progress.notes.length === 0 ? (

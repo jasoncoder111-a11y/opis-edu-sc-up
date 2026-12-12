@@ -117,6 +117,8 @@ answers(id, attempt_id, choice_id, answered_at)
 notes(id, user_id, event_id, scene_id, kind text check in ('mistake','memo'), body)   -- 오답·함정 노트
 collection(user_id, event_id, card_rarity text, acquired_at)                          -- 사건 도감
 badges(id, code, name, cause_tag, rule jsonb); user_badges(user_id, badge_id, earned_at)
+-- ↑ 현재(T5.3) 레벨·배지는 learner_progress 스냅샷(completedScenarios·missedScenes)과 장면 causeTags에서
+--   계산만 하고 DB에 쓰지 않는다 (src/domain/gamification/level.ts·badges.ts). 두 표는 나중 정규화용으로 남겨 둔다.
 xp_ledger(id, user_id, amount, reason, ref_id, created_at)
 streaks(user_id, current int, best int, last_active date, rest_tokens int)
 seasons(id, name, starts_on, ends_on); season_progress(user_id, season_id, progress int)

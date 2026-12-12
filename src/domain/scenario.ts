@@ -4,6 +4,14 @@ import type { ContentStatus } from "./event";
 export type JobMode = "operator" | "maintenance" | "other";
 export type QaStatus = "pending" | "passed" | "needs_attention";
 
+/** 원인유형 태그 (03_PRD F-GAM-02 배지 원인유형 + 기타). pipeline/schemas.py `CauseTag`와 같은 값. */
+export const CAUSE_TAGS = ["절차 준수", "운전경험(OE) 활용", "비상조치", "확인 수단", "CAP", "기타"] as const;
+export type CauseTag = (typeof CAUSE_TAGS)[number];
+
+export function isCauseTag(v: unknown): v is CauseTag {
+  return typeof v === "string" && (CAUSE_TAGS as readonly string[]).includes(v);
+}
+
 export interface Citation {
   document: "investigation" | "grade";
   section?: string;
@@ -29,6 +37,11 @@ export interface Scene {
   visibleInfo: string[]; // 그 시점에 알 수 있는 정보만 (사후편향 방지)
   question: string;
   choices: Choice[];
+  /**
+   * 이 장면의 판단이 연습시키는 원인유형 (배지 진척 근거, 선택).
+   * TODO: 파이프라인 author 단계가 채워야 한다. 지금은 예시 시나리오만 사이드카 파일로 보충한다.
+   */
+  causeTags?: CauseTag[];
 }
 
 export interface Scenario {
@@ -47,6 +60,17 @@ export interface Scenario {
   scenes: Scene[];
 }
 
+/** 장면 id → 원인유형 태그 사이드카를 시나리오에 합친다 (파이프라인이 태그를 채우기 전 임시 보충). */
+export function withSceneCauseTags(s: Scenario, tags: Record<string, readonly string[]>): Scenario {
+  return {
+    ...s,
+    scenes: s.scenes.map((scene) => {
+      const t = tags[scene.id];
+      return t ? { ...scene, causeTags: t.filter(isCauseTag) } : scene;
+    }),
+  };
+}
+
 /** 콘텐츠 규칙 검사 (TRD 6-1 규칙 기반 사전 검사의 최소 버전). 문제 목록을 돌려준다. */
 export function validateScenario(s: Scenario): string[] {
   const problems: string[] = [];
@@ -56,6 +80,8 @@ export function validateScenario(s: Scenario): string[] {
     const best = scene.choices.filter((c) => c.isBest).length;
     if (best !== 1) problems.push(`${scene.id}: 최선 선택지는 1개여야 합니다 (${best}개)`);
     if (scene.choices.length < 2) problems.push(`${scene.id}: 선택지가 2개 이상이어야 합니다`);
+    for (const t of scene.causeTags ?? [])
+      if (!isCauseTag(t)) problems.push(`${scene.id}: 알 수 없는 원인유형 태그 ${t}`);
     for (const c of scene.choices) {
       if (c.citations.length === 0) problems.push(`${c.id}: 근거 인용이 없습니다`);
       if (!c.whyPlausible || !c.missedCues || !c.correctAction)

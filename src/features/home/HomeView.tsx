@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { eventOfTheDay, type OpisEvent } from "@/domain/event";
 import type { Scenario } from "@/domain/scenario";
+import { LevelChip } from "@/features/gamification/Level";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
 
@@ -24,14 +25,17 @@ export function HomeView({ events, scenarios }: { events: OpisEvent[]; scenarios
 
   return (
     <div className="space-y-5">
-      <header className="flex items-start justify-between">
-        <div>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="text-title">안녕하세요{progress.jobMode ? `, ${JOB_LABEL[progress.jobMode]}님` : ""}</h1>
           <p className="text-ink-sub">오늘도 3분이면 충분해요</p>
         </div>
-        <span className="rounded-chip bg-streak/15 px-3 py-1 font-semibold text-orange-700 dark:text-orange-300">
-          🔥 {progress.streak.current}일
-        </span>
+        <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+          <LevelChip xp={progress.xp} />
+          <span className="whitespace-nowrap rounded-chip bg-streak/15 px-3 py-1 font-semibold text-orange-700 dark:text-orange-300">
+            🔥 {progress.streak.current}일
+          </span>
+        </div>
       </header>
 
       {!progress.jobMode && (

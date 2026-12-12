@@ -19,6 +19,11 @@ export interface Progress {
   xp: number;
   streak: Streak;
   completedScenarios: string[];
+  /**
+   * `${scenarioId}:${sceneId}` — 완료한 시나리오에서 아직 한 번도 최선 선택을 못 한 장면.
+   * 오답 노트와 따로 둔다 (노트는 지울 수 있음). 원인유형 배지 진척의 근거 (gamification/badges).
+   */
+  missedScenes: string[];
   collection: Record<string, { rarity: CardRarity; acquiredAt: string }>;
   notes: Note[];
 }
@@ -28,6 +33,7 @@ export const emptyProgress: Progress = {
   xp: 0,
   streak: emptyStreak,
   completedScenarios: [],
+  missedScenes: [],
   collection: {},
   notes: [],
 };
@@ -56,6 +62,13 @@ export function applyCompletion(p: Progress, c: CompletionEvent): CompletionOutc
   const collection = newCard
     ? { ...p.collection, [c.event.id]: { rarity: cardRarity(c.event), acquiredAt: c.now } }
     : p.collection;
+  // 놓친 장면: 처음 완료는 이번 오답 그대로, 다시 풀기는 "이전에도 놓쳤고 이번에도 놓친" 장면만 남긴다
+  const prefix = `${c.scenarioId}:`;
+  const nowMissed = c.mistakes.map((m) => `${c.scenarioId}:${m.sceneId}`);
+  const others = p.missedScenes.filter((k) => !k.startsWith(prefix));
+  const stillMissed = firstTime
+    ? [...new Set(nowMissed)]
+    : p.missedScenes.filter((k) => k.startsWith(prefix) && nowMissed.includes(k));
   const existing = new Set(p.notes.map((n) => `${n.scenarioId}:${n.sceneId}`));
   const newNotes: Note[] = c.mistakes
     .filter((m) => !existing.has(`${m.scenarioId}:${m.sceneId}`))
@@ -66,6 +79,7 @@ export function applyCompletion(p: Progress, c: CompletionEvent): CompletionOutc
       xp: p.xp + xpGained,
       streak,
       completedScenarios: firstTime ? [...p.completedScenarios, c.scenarioId] : p.completedScenarios,
+      missedScenes: [...others, ...stillMissed],
       collection,
       notes: [...newNotes, ...p.notes],
     },
@@ -83,13 +97,18 @@ export function removeNote(p: Progress, noteId: string): Progress {
 export function normalizeProgress(raw: unknown): Progress {
   if (!raw || typeof raw !== "object") return emptyProgress;
   const r = raw as Partial<Progress>;
+  const notes = Array.isArray(r.notes) ? r.notes : [];
   return {
     jobMode: r.jobMode ?? null,
     xp: typeof r.xp === "number" ? r.xp : 0,
     streak: { ...emptyStreak, ...(r.streak ?? {}) },
     completedScenarios: Array.isArray(r.completedScenarios) ? r.completedScenarios : [],
+    // 이 필드가 생기기 전 기록은 오답 노트로 추정한다
+    missedScenes: Array.isArray(r.missedScenes)
+      ? r.missedScenes.filter((k): k is string => typeof k === "string")
+      : notes.filter((n) => n?.kind === "mistake").map((n) => `${n.scenarioId}:${n.sceneId}`),
     collection: r.collection && typeof r.collection === "object" ? r.collection : {},
-    notes: Array.isArray(r.notes) ? r.notes : [],
+    notes,
   };
 }
 

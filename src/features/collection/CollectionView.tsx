@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { cardRarity, type OpisEvent } from "@/domain/event";
+import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
+import { BadgeStrip } from "@/features/gamification/BadgeProgress";
 import { useProgress } from "@/features/progress/useProgress";
 import {
   markCollectionSeen,
@@ -10,7 +12,7 @@ import {
   subscribeCollectionSeen,
 } from "@/features/reward/collectionSeen";
 
-export function CollectionView({ events }: { events: OpisEvent[] }) {
+export function CollectionView({ events, scenarios }: { events: OpisEvent[]; scenarios: TaggedScenario[] }) {
   const [progress] = useProgress();
   const owned = events.filter((e) => progress.collection[e.id]).length;
   // 새로 얻은 카드는 처음 볼 때 한 번만 강조: 보는 동안엔 유지하고 도감을 떠날 때 본 것으로 기록
@@ -28,8 +30,20 @@ export function CollectionView({ events }: { events: OpisEvent[] }) {
       mark();
     };
   }, []);
+  const badges = badgeStatuses(progress, scenarios);
   return (
     <div>
+      <section aria-labelledby="badge-heading" className="mb-5 rounded-card border border-line bg-surface p-4">
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 id="badge-heading" className="font-semibold">
+            배지
+          </h2>
+          <Link href="/me" className="text-caption text-primary">
+            자세히
+          </Link>
+        </div>
+        <BadgeStrip badges={badges} />
+      </section>
       <p className="mb-4 text-title">
         {owned} / {events.length}
       </p>

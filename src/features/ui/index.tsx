@@ -73,3 +73,36 @@ export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactN
 export function formatDate(iso: string): string {
   return iso.replaceAll("-", ".");
 }
+
+/** 접근 가능한 진행바 (role=progressbar + 이름·값 텍스트). 색은 토큰 클래스로만 받는다 */
+export function ProgressBar({
+  value,
+  max,
+  label,
+  valueText,
+  fillClass = "bg-primary",
+  className = "",
+}: {
+  value: number;
+  max: number;
+  label: string;
+  valueText: string;
+  fillClass?: string;
+  className?: string;
+}) {
+  const safeMax = max > 0 ? max : 1;
+  const now = Math.min(Math.max(value, 0), safeMax);
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={safeMax}
+      aria-valuenow={now}
+      aria-valuetext={valueText}
+      className={`h-2 w-full overflow-hidden rounded-chip bg-bg ${className}`}
+    >
+      <div className={`h-full rounded-chip ${fillClass}`} style={{ width: `${(now / safeMax) * 100}%` }} />
+    </div>
+  );
+}
