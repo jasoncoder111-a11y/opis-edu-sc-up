@@ -1,6 +1,7 @@
 -- OPIS-EDU 핵심 스키마 1/5: 확장·공통 함수·사용자·사건 원천 (04_TRD 4절)
-create extension if not exists vector;
-create extension if not exists pg_trgm;
+create schema if not exists extensions;
+create extension if not exists vector with schema extensions;
+create extension if not exists pg_trgm with schema extensions;
 
 -- 사용자 ------------------------------------------------------------
 create table public.teams (
@@ -82,11 +83,11 @@ create table public.chunks (
   page int not null,
   section text,
   content text not null,
-  embedding vector(1024),
+  embedding extensions.vector(1024),
   embedding_model text,
   tsv tsvector generated always as (to_tsvector('simple', content)) stored
 );
 create index chunks_document_idx on public.chunks (document_id, page);
-create index chunks_embedding_idx on public.chunks using hnsw (embedding vector_cosine_ops);
-create index chunks_content_trgm_idx on public.chunks using gin (content gin_trgm_ops);
+create index chunks_embedding_idx on public.chunks using hnsw (embedding extensions.vector_cosine_ops);
+create index chunks_content_trgm_idx on public.chunks using gin (content extensions.gin_trgm_ops);
 create index chunks_tsv_idx on public.chunks using gin (tsv);
