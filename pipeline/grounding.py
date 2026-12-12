@@ -10,12 +10,19 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from difflib import SequenceMatcher
 from collections.abc import Iterable
+from difflib import SequenceMatcher
 from typing import Any
 
 from .schemas import ParsedEvent
-from .textutil import acronyms_in, quantities_in, squash, squash_loose, tags_in, times_in
+from .textutil import (
+    acronyms_in,
+    quantities_in,
+    squash,
+    squash_loose,
+    tags_in,
+    times_in,
+)
 
 Ref = tuple[str, int]
 

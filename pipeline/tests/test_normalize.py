@@ -5,7 +5,12 @@ from typing import Any
 
 from pipeline.config import EventRef
 from pipeline.grounding import PageIndex
-from pipeline.normalize import normalize_scenario, normalize_structure, schema_brief, strip_unknown
+from pipeline.normalize import (
+    normalize_scenario,
+    normalize_structure,
+    schema_brief,
+    strip_unknown,
+)
 from pipeline.qa.rules import check_scenario, check_structure
 from pipeline.run import fixed_metadata
 from pipeline.schemas import AuthorDraft, ParsedEvent, StructuredEvent
@@ -74,3 +79,10 @@ def test_미래_값이_든_가용정보는_다른_항목이_있을_때만_뺀다
     s1["visibleInfo"] = ["04:32 감속재 펌프 정지(7,436 mm)"]  # 다 지우면 비니까 그대로 두고 규칙 검사·개선에 맡긴다
     fixed, _ = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
     assert fixed["scenes"][0]["visibleInfo"] == s1["visibleInfo"]
+
+
+def test_최상위로_빠진_장면은_scenes로_옮긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
+    stray = scenario_draft["scenes"].pop()
+    scenario_draft["s9"] = {k: v for k, v in stray.items() if k != "id"}
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
+    assert "s9" not in fixed and fixed["scenes"][-1]["id"] == "s9" and any("'s9'" in n for n in notes)

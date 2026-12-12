@@ -31,7 +31,7 @@
 - causeChain: 원인 사슬 3~6단계(짧은 구), lessons: 이 직무에 맞는 핵심 교훈 **정확히 3개**.
 - difficulty: 1~5 (보통 2).
 
-출력 형식 (선택지는 장면마다 2~4개. 아래는 3개 예시)
+출력 형식 (scenes는 3~5개, 선택지는 장면마다 2~4개. 아래는 장면 3개·선택지 3개 예시이고 s2·s3의 선택지는 s1처럼 모두 채운다)
 {
   "title": "...", "summary": "...", "difficulty": 2,
   "causeChain": ["..."], "lessons": ["...", "...", "..."],
@@ -48,7 +48,11 @@
        {"id": "s1c", "label": "(행동 C)", "isBest": false, "outcomeText": "...", "whyPlausible": "...",
         "missedCues": "...", "correctAction": "...", "citations": [{"document": "investigation", "page": 12}],
         "evidence": ["(12쪽 원문 구절 그대로)"]}
-     ]}
+     ]},
+    {"id": "s2", "seq": 2, "asOfSeq": 12, "clockLabel": "...", "narrative": "...", "visibleInfo": ["..."], "question": "...",
+     "choices": [{"id": "s2a", ...}, {"id": "s2b", ...}, {"id": "s2c", ...}]},
+    {"id": "s3", "seq": 3, "asOfSeq": 15, "clockLabel": "...", "narrative": "...", "visibleInfo": ["..."], "question": "...",
+     "choices": [{"id": "s3a", ...}, {"id": "s3b", ...}, {"id": "s3c", ...}]}
   ]
 }
 

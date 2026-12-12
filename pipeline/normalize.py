@@ -129,10 +129,27 @@ def _drop_leaky_visible_info(scene: dict[str, Any], timeline: list[dict[str, Any
     return [f"{scene.get('id', '?')}: 이후 값이 든 visibleInfo {len(leaky)}개 삭제 (깨끗한 {len(clean)}개 유지)"]
 
 
+def _lift_stray_scenes(d: dict[str, Any]) -> list[str]:
+    """모델이 장면을 scenes 배열 밖 최상위 키("s16": {...})로 쓴 경우 scenes로 옮긴다."""
+    if not isinstance(d.get("scenes"), list):
+        return []
+    notes = []
+    known = {s.get("id") for s in d["scenes"] if isinstance(s, dict)}
+    for key in [k for k, v in d.items() if isinstance(v, dict) and "choices" in v and "narrative" in v]:
+        scene = d.pop(key)
+        scene.setdefault("id", key)
+        if scene["id"] not in known:
+            d["scenes"].append(scene)
+            known.add(scene["id"])
+            notes.append(f"최상위 키 '{key}'의 장면을 scenes로 옮김")
+    return notes
+
+
 def normalize_scenario(draft: dict[str, Any], index: PageIndex,
                        timeline: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], list[str]]:
     d = copy.deepcopy(draft)
-    notes = [f"스키마에 없는 키 삭제: {p}" for p in strip_unknown(AuthorDraft, d)]
+    notes = _lift_stray_scenes(d)
+    notes += [f"스키마에 없는 키 삭제: {p}" for p in strip_unknown(AuthorDraft, d)]
     lessons = d.get("lessons")
     if isinstance(lessons, list) and len(lessons) > MAX_LESSONS:
         notes.append(f"lessons {len(lessons)}개 → 앞의 {MAX_LESSONS}개만 남김")

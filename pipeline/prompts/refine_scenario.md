@@ -6,7 +6,7 @@
 고칠 것 (우선순위 순)
 1. `rule_problems`: 규칙 검사 실패. 모두 반드시 고친다. 위치(장면 id·필드)와 문제 값이 적혀 있다.
    - 미래 정보 누출: 그 위치에서 해당 값을 지운다 (필요하면 outcomeText·whyPlausible·correctAction으로 옮긴다). `scene_limits[asOfSeq].forbidden`의 값은 clockLabel·narrative·visibleInfo·question·선택지 label·missedCues에 쓰지 않는다.
-   - 장면 수 부족: 이 직무가 판단할 수 있는 다른 의사결정 지점을 새 장면(새 id)으로 더한다.
+   - 장면 수 부족: 이 직무가 판단할 수 있는 다른 의사결정 지점을 새 장면으로 더해 3~5개를 맞춘다. 기존 장면 id는 그대로 두고 새 장면은 다음 번호 id("s2", "s3"…)를 쓰며, 이때는 **scenes에 기존 장면과 새 장면을 모두** 넣는다.
    - 스키마 문제: `output_schema`대로 고친다.
 2. `evaluation.issues`·`evaluation.feedback`: 평가자 지적. 점수가 통과선 미만인 항목부터.
    - 인용 지적: `sources`에서 그 내용이 실제로 적힌 쪽으로 citations와 evidence(그 쪽 원문 구절 그대로)를 바꾸고, 원문에 없는 내용이면 문장을 지우거나 원문대로 고친다.
@@ -20,7 +20,7 @@
 - 원문에 없는 수치·시각·내용을 더하지 않는다. 비난 표현 없이 짧은 친근한 존댓말.
 
 출력: draft와 같은 형식의 JSON 객체. **패치로 보낸다**:
-- scenes에는 고친 장면과 새 장면만 넣는다. 넣는 장면은 장면 전체(모든 선택지 포함)를 쓰고 id는 그대로 둔다. 넣지 않은 장면은 이전 초안 그대로 id로 합쳐진다.
+- scenes(배열)에는 고친 장면과 새 장면만 넣는다. 장면을 최상위 키로 따로 쓰지 않는다. 넣는 장면은 장면 전체(모든 선택지 포함)를 쓰고 id는 그대로 둔다. 넣지 않은 장면은 이전 초안 그대로 id로 합쳐진다.
 - 최상위 필드(title, summary, difficulty, causeChain, lessons)는 고친 것만 넣는다.
 - 입력에만 있는 `scene_limits`·`warnings`·`evaluation`·`sources` 같은 키는 출력에 넣지 않는다.
 

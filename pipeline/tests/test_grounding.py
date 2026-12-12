@@ -3,7 +3,12 @@ from __future__ import annotations
 
 import pytest
 
-from pipeline.grounding import PageIndex, budget_sources, repair_citations, support_warning
+from pipeline.grounding import (
+    PageIndex,
+    budget_sources,
+    repair_citations,
+    support_warning,
+)
 from pipeline.schemas import ParsedEvent
 
 

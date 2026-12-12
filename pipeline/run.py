@@ -18,15 +18,28 @@ from pathlib import Path
 from typing import Any
 
 from .ai.router import Router
-from .author import (AUTHOR_SOURCE_BUDGET, JOB_MODE_GUIDE, export_scenario, generate_scenario, scenario_id,
-                     scenario_schema, structured_for_author)
+from .author import (
+    AUTHOR_SOURCE_BUDGET,
+    JOB_MODE_GUIDE,
+    export_scenario,
+    generate_scenario,
+    scenario_id,
+    scenario_schema,
+    structured_for_author,
+)
 from .config import JOB_MODES, EventRef, load_event
 from .grounding import PageIndex, budget_sources
 from .normalize import normalize_scenario, normalize_structure
 from .parse import parse_event
 from .provenance import collect_citations, make_provenance
 from .qa.loop import QaDeps, run_qa_loop, utc_now
-from .qa.rules import check_scenario, check_structure, scene_limits, scenario_warnings, structure_warnings
+from .qa.rules import (
+    check_scenario,
+    check_structure,
+    scenario_warnings,
+    scene_limits,
+    structure_warnings,
+)
 from .schemas import AuthorDraft, Provenance, QaRun, StructuredEvent
 from .structure import event_brief, generate_structure, structure_schema
 
