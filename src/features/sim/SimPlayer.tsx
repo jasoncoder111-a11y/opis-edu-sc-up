@@ -14,7 +14,9 @@ import {
   type SimState,
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
+import { rewardFeedback } from "@/features/reward/feedback";
 import { Card, SampleLabel } from "@/features/ui";
+import { CompletionScreen } from "./CompletionScreen";
 
 const DOC_LABEL: Record<Citation["document"], string> = { investigation: "조사보고서", grade: "등급평가" };
 
@@ -61,6 +63,9 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
     });
     save(r.progress);
     setOutcome(r);
+    rewardFeedback("complete");
+    // 보상 순간이 화면 위에서 시작하도록 (결과 보기 버튼은 화면 아래쪽에 있다)
+    window.scrollTo({ top: 0 });
   };
 
   if (!started) {
@@ -88,52 +93,17 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
   }
 
   if (state.phase === "done") {
-    const found = bestCount(state);
     return (
-      <div className="space-y-5 text-center">
-        <p className="text-5xl" aria-hidden>🎉</p>
-        <h1 className="text-display">
-          {total}개 장면 중 {found}개를 짚었어요
-        </h1>
-        {outcome && (
-          <p className="text-title text-green-700 dark:text-green-300">+{outcome.xpGained} XP</p>
-        )}
-        {outcome?.newCard && (
-          <Card className={progress.collection[event.id]?.rarity === "rare" ? "border-2 border-rare" : ""}>
-            <p className="text-caption text-ink-sub">새 도감 카드!</p>
-            <p className="font-semibold">{event.title}</p>
-          </Card>
-        )}
-        {outcome?.usedRestToken && <p className="text-caption text-ink-sub">휴식권 1개 사용됨</p>}
-        <Card className="text-left">
-          <h2 className="mb-2 font-semibold">원인 사슬</h2>
-          <ol className="space-y-1">
-            {scenario.causeChain.map((c, i) => (
-              <li key={i}>
-                {i > 0 && <span className="text-ink-sub">↓ </span>}
-                {c}
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card className="text-left">
-          <h2 className="mb-2 font-semibold">핵심 교훈</h2>
-          <ul className="list-disc space-y-1 pl-5">
-            {scenario.lessons.map((l, i) => (
-              <li key={i}>{l}</li>
-            ))}
-          </ul>
-        </Card>
-        {scenario.isSample && <SampleLabel />}
-        <div className="flex gap-3">
-          <Link href="/me" className="flex min-h-12 flex-1 items-center justify-center rounded-button border border-line bg-surface">
-            노트 보기
-          </Link>
-          <Link href="/" className="flex min-h-12 flex-1 items-center justify-center rounded-button bg-primary font-semibold text-white">
-            홈
-          </Link>
-        </div>
-      </div>
+      <CompletionScreen
+        total={total}
+        found={bestCount(state)}
+        outcome={outcome}
+        rare={progress.collection[event.id]?.rarity === "rare"}
+        cardTitle={event.title}
+        causeChain={scenario.causeChain}
+        lessons={scenario.lessons}
+        isSample={scenario.isSample}
+      />
     );
   }
 
@@ -156,18 +126,36 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
       <h2 className="pt-2 font-semibold">{scene.question}</h2>
       <ul className="space-y-2">
         {scene.choices.map((c, i) => {
-          const chosen = state.phase === "feedback" && choice?.id === c.id;
+          const feedback = state.phase === "feedback" && choice;
+          const chosen = feedback && choice.id === c.id;
+          // 최선이 아닌 선택을 했을 때 더 나은 선택을 차분하게 짚어 준다 (빨간색·경고 없이)
+          const better = feedback && !choice.isBest && c.isBest;
+          const tone = chosen
+            ? c.isBest
+              ? "animate-reward-best border-xp bg-xp/10"
+              : "border-primary bg-primary-soft"
+            : better
+              ? "border-dashed border-xp bg-surface"
+              : "border-line bg-surface";
           return (
             <li key={c.id}>
               <button
                 type="button"
                 disabled={state.phase !== "question"}
-                onClick={() => dispatch({ type: "choose", choiceId: c.id })}
-                className={`min-h-12 w-full rounded-button border p-3 text-left transition-colors duration-200 ${
-                  chosen ? "border-primary bg-primary-soft" : "border-line bg-surface"
-                } disabled:cursor-default`}
+                onClick={() => {
+                  rewardFeedback(c.isBest ? "choice-best" : "choice");
+                  dispatch({ type: "choose", choiceId: c.id });
+                }}
+                className={`min-h-12 w-full rounded-button border p-3 text-left transition-colors duration-200 ease-out ${tone} disabled:cursor-default`}
               >
                 {String.fromCharCode(65 + i)}. {c.label}
+                {chosen && c.isBest && (
+                  <span className="mt-1 block text-caption text-green-700 dark:text-green-300">✓ 좋은 판단이에요</span>
+                )}
+                {chosen && !c.isBest && <span className="mt-1 block text-caption text-ink-sub">내 선택</span>}
+                {better && (
+                  <span className="mt-1 block text-caption text-green-700 dark:text-green-300">더 나은 선택</span>
+                )}
               </button>
             </li>
           );
@@ -175,9 +163,14 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
       </ul>
 
       {state.phase === "feedback" && choice && (
-        <section aria-live="polite" className="rounded-card border border-line bg-surface p-4 shadow-card">
+        <section
+          aria-live="polite"
+          className="animate-reward-rise rounded-card border border-line bg-surface p-4 shadow-card"
+          style={{ animationDelay: "150ms" }}
+        >
           <p className="font-semibold">실제로는…</p>
-          <p className={choice.isBest ? "" : "text-red-600 dark:text-red-400"}>{choice.outcomeText}</p>
+          {/* 실패를 크게 강조하지 않기 (05_UXUI 7-2): 빨간 글씨 대신 차분한 왼쪽 선 */}
+          <p className={`border-l-2 pl-3 ${choice.isBest ? "border-xp" : "border-line"}`}>{choice.outcomeText}</p>
           <dl className="mt-3 space-y-2">
             <div>
               <dt className="text-caption text-ink-sub">💭 당시엔 왜 그럴듯했나</dt>
@@ -187,9 +180,9 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
               <dt className="text-caption text-amber-700 dark:text-amber-300">🔍 놓친 단서</dt>
               <dd>{choice.missedCues}</dd>
             </div>
-            <div>
+            <div className={choice.isBest ? "" : "-mx-2 rounded-button bg-xp/10 px-2 py-1.5"}>
               <dt className="text-caption text-green-700 dark:text-green-300">✅ 이렇게 하면 돼요</dt>
-              <dd>{choice.correctAction}</dd>
+              <dd className={choice.isBest ? "" : "font-semibold"}>{choice.correctAction}</dd>
             </div>
             <div>
               <dt className="text-caption text-ink-sub">📄 근거</dt>

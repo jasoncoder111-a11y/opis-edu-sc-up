@@ -1,0 +1,139 @@
+"use client";
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import type { CompletionOutcome } from "@/domain/progress";
+import { useCountUp } from "@/features/reward/hooks";
+import { Card, SampleLabel } from "@/features/ui";
+
+/** 순서대로 나타나도록 지연(ms)을 준다. 모션 줄이기 설정이면 globals.css 규칙이 지연을 없앤다 */
+const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+
+const XP_START_MS = 250;
+const CARD_FLIP_MS = 700;
+/** 카드가 다 뒤집힌 뒤 희귀 카드 빛 효과 */
+const RARE_SHINE_MS = CARD_FLIP_MS + 550;
+const DETAILS_MS = 650;
+const LESSON_STEP_MS = 90;
+
+/**
+ * 시나리오 완료 화면 (05_UXUI 5.5): XP 카운트업 → 도감 카드 뒤집기(희귀는 빛 1회) → 원인 사슬 → 교훈 순서로 나타난다.
+ * 놀이 요소는 보상 순간에만, 사건 내용(원인 사슬·교훈)은 장식 없이 차분하게.
+ */
+export function CompletionScreen({
+  total,
+  found,
+  outcome,
+  rare,
+  cardTitle,
+  causeChain,
+  lessons,
+  isSample,
+  levelUp,
+}: {
+  total: number;
+  found: number;
+  outcome: CompletionOutcome | null;
+  rare: boolean;
+  cardTitle: string;
+  causeChain: string[];
+  lessons: string[];
+  isSample?: boolean;
+  /**
+   * [레벨업 슬롯] 레벨·배지(domain/gamification)가 붙으면 여기에 레벨업 알림을 넘긴다.
+   * XP 바로 아래에 그대로 렌더링만 한다. 지금은 비어 있음.
+   */
+  levelUp?: ReactNode;
+}) {
+  return (
+    <div className="space-y-5 text-center">
+      <p className="animate-reward-pop text-5xl" aria-hidden>
+        🎉
+      </p>
+      <h1 className="animate-reward-rise text-display" style={delay(80)}>
+        {total}개 장면 중 {found}개를 짚었어요
+      </h1>
+      {outcome && <XpGain xp={outcome.xpGained} />}
+      {levelUp}
+      {outcome?.newCard && <NewCard title={cardTitle} rare={rare} />}
+      {outcome?.usedRestToken && <p className="text-caption text-ink-sub">휴식권 1개 사용됨</p>}
+      <div className="animate-reward-rise" style={delay(DETAILS_MS)}>
+        <Card className="text-left">
+          <h2 className="mb-2 font-semibold">원인 사슬</h2>
+          <ol className="space-y-1">
+            {causeChain.map((c, i) => (
+              <li key={i}>
+                {i > 0 && <span className="text-ink-sub">↓ </span>}
+                {c}
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </div>
+      <Card className="text-left">
+        <h2 className="mb-2 font-semibold">핵심 교훈</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          {lessons.map((l, i) => (
+            <li key={i} className="animate-reward-rise" style={delay(DETAILS_MS + 100 + i * LESSON_STEP_MS)}>
+              {l}
+            </li>
+          ))}
+        </ul>
+      </Card>
+      {isSample && <SampleLabel />}
+      <div className="flex gap-3">
+        <Link
+          href="/me"
+          className="flex min-h-12 flex-1 items-center justify-center rounded-button border border-line bg-surface"
+        >
+          노트 보기
+        </Link>
+        <Link
+          href="/"
+          className="flex min-h-12 flex-1 items-center justify-center rounded-button bg-primary font-semibold text-white"
+        >
+          홈
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/** +N XP 카운트업. 화면에는 움직이는 숫자, 스크린리더에는 최종값만 한 번 읽힌다 */
+function XpGain({ xp }: { xp: number }) {
+  const shown = useCountUp(xp, { delayMs: XP_START_MS });
+  return (
+    <div className="animate-reward-pop" style={delay(XP_START_MS - 100)}>
+      <p className="text-title text-green-700 tabular-nums dark:text-green-300" aria-hidden>
+        +{shown} XP
+      </p>
+      <p className="sr-only" role="status">
+        경험치 {xp}점을 얻었어요
+      </p>
+    </div>
+  );
+}
+
+/** 도감 카드 뒤집기: 뒷면 → 앞면. 뒷면은 장식이라 보조기기에서 숨긴다 */
+function NewCard({ title, rare }: { title: string; rare: boolean }) {
+  return (
+    <div className="mx-auto w-full perspective-[800px]">
+      <div className="grid animate-reward-flip transform-3d" style={delay(CARD_FLIP_MS)}>
+        <div
+          aria-hidden
+          className="col-start-1 row-start-1 flex items-center justify-center rounded-card border border-line bg-primary-soft text-title text-primary rotate-y-180 backface-hidden"
+        >
+          OPIS
+        </div>
+        <div
+          className={`col-start-1 row-start-1 rounded-card bg-surface p-4 shadow-card backface-hidden ${
+            rare ? "reward-rare border-2 border-rare" : "border border-line"
+          }`}
+          style={{ "--reward-delay": `${RARE_SHINE_MS}ms` } as CSSProperties}
+        >
+          <p className="text-caption text-ink-sub">{rare ? "새 도감 카드! · 희귀" : "새 도감 카드!"}</p>
+          <p className="font-semibold">{title}</p>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -13,9 +13,12 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
 
   // 장면 4개: 첫 장면만 최선이 아닌 선택, 나머지는 최선 선택
   const picks = ["덮개 볼트를 풀기 시작한다", "작업을 멈추고 보고한 뒤", "해빙까지 감시할 담당", "수위 감소를 근거로"];
-  for (const label of picks) {
+  for (const [i, label] of picks.entries()) {
     await page.getByRole("button", { name: new RegExp(label) }).click();
     await expect(page.getByText("실제로는…")).toBeVisible();
+    // 최선이 아닌 선택이면 더 나은 선택을 차분하게 짚어 준다 (05_UXUI 7-2)
+    await expect(page.getByText("더 나은 선택")).toHaveCount(i === 0 ? 1 : 0);
+    await expect(page.getByText("좋은 판단이에요")).toHaveCount(i === 0 ? 0 : 1);
     await page.getByRole("button", { name: /^(다음 →|결과 보기)$/ }).click();
   }
 
@@ -28,6 +31,16 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
 
   await page.goto("/collection");
   await expect(page.getByText("1 / 35")).toBeVisible();
+});
+
+test("효과음은 기본 꺼짐이고 설정에서 켜면 이 기기에 남는다", async ({ page }) => {
+  await page.goto("/me/settings");
+  const toggle = page.getByRole("switch", { name: "효과음" });
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  await page.reload();
+  await expect(page.getByRole("switch", { name: "효과음" })).toHaveAttribute("aria-checked", "true");
 });
 
 test("사건 라이브러리 필터가 동작한다", async ({ page }) => {

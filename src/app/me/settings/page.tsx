@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SoundToggle } from "@/features/reward/SoundToggle";
 import { Card, PageTitle } from "@/features/ui";
 
 export const metadata = { title: "설정 · OPIS-EDU" };
@@ -19,6 +20,12 @@ export default function SettingsPage() {
       <Card>
         <h2 className="mb-2 font-semibold">화면</h2>
         <p className="text-ink-sub">다크 모드는 기기 설정을 따라요.</p>
+        <p className="mt-1 text-ink-sub">기기에서 &lsquo;동작 줄이기&rsquo;를 켜면 보상 애니메이션도 멈춰요.</p>
+      </Card>
+      <Card>
+        <h2 className="mb-2 font-semibold">소리 · 진동</h2>
+        <SoundToggle />
+        <p className="mt-2 text-caption text-ink-sub">진동은 지원하는 기기에서만 짧게 울려요.</p>
       </Card>
       <Card>
         <h2 className="mb-2 font-semibold">정보</h2>

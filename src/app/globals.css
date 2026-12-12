@@ -75,11 +75,116 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 보상·피드백 모션 (05_UXUI 2.3·6절): 150~250ms ease-out, 보상 순간만 400ms 스프링. 모두 1회만 재생한다. */
+@theme {
+  --ease-reward-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --animate-reward-rise: reward-rise 250ms ease-out both;
+  --animate-reward-pop: reward-pop 400ms var(--ease-reward-spring) both;
+  --animate-reward-flip: reward-flip 600ms var(--ease-reward-spring) both;
+  --animate-reward-best: reward-best 500ms ease-out both;
+
+  @keyframes reward-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes reward-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+  /* 도감 카드: 뒷면(rotateY 180) → 앞면 */
+  @keyframes reward-flip {
+    from {
+      transform: rotateY(-180deg);
+    }
+  }
+  /* 최선의 선택: 민트 테두리가 한 번 부드럽게 퍼진다 */
+  @keyframes reward-best {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--xp) 45%, transparent);
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.015);
+    }
+    100% {
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--xp) 0%, transparent);
+      transform: scale(1);
+    }
+  }
+}
+
+/* 희귀 카드: 퍼플 테두리 + 은은한 빛 + 짧은 빛 효과 1회 (05_UXUI 6절). --reward-delay는 카드가 다 뒤집힌 시점 */
+.reward-rare {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--rare),
+    0 0 18px color-mix(in srgb, var(--rare) 22%, transparent);
+  animation: reward-glow 1200ms ease-out var(--reward-delay, 0ms) both;
+}
+.reward-rare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: reward-shine 900ms ease-out var(--reward-delay, 0ms) both;
+}
+@media (prefers-color-scheme: dark) {
+  .reward-rare::after {
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.18) 50%, transparent 65%);
+  }
+}
+@keyframes reward-glow {
+  0% {
+    box-shadow:
+      0 0 0 1px var(--rare),
+      0 0 0 color-mix(in srgb, var(--rare) 0%, transparent);
+  }
+  40% {
+    box-shadow:
+      0 0 0 1px var(--rare),
+      0 0 32px color-mix(in srgb, var(--rare) 45%, transparent);
+  }
+}
+@keyframes reward-shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* 도감: 새로 얻은 카드는 처음 볼 때 한 번만 강조 */
+.reward-new {
+  box-shadow: 0 0 0 2px var(--xp);
+  animation: reward-new 1600ms ease-out 300ms both;
+}
+@keyframes reward-new {
+  0%,
+  50% {
+    box-shadow:
+      0 0 0 2px var(--xp),
+      0 0 0 0 color-mix(in srgb, var(--xp) 45%, transparent);
+  }
+  25%,
+  75% {
+    box-shadow:
+      0 0 0 2px var(--xp),
+      0 0 0 8px color-mix(in srgb, var(--xp) 0%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
