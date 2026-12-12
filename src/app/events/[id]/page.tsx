@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { contentReader } from "@/composition";
+import { EventFigures } from "@/features/figures/EventFigures";
 import { ButtonLink, Card, EventChips, SampleLabel, formatDate } from "@/features/ui";
 
 const REPO_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
@@ -51,8 +53,10 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
       </Card>
 
       <Card>
-        <h2 className="mb-2 font-semibold">요약 · 타임라인 · 원인 · 그림</h2>
-        <p className="text-ink-sub">보고서에서 추출·검수한 내용이 이곳에 들어와요 (콘텐츠 파이프라인 준비 중).</p>
+        <h2 className="mb-2 font-semibold">보고서 그림</h2>
+        <Suspense fallback={<p className="text-ink-sub">그림을 불러오는 중…</p>}>
+          <EventFigures opisEventSeqn={event.opisEventSeqn} eventId={event.id} />
+        </Suspense>
       </Card>
 
       <Card>

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { AccountCard } from "@/features/auth/AccountCard";
 import { MeView } from "@/features/me/MeView";
 import { PageTitle } from "@/features/ui";
 
@@ -8,6 +10,11 @@ export default function MePage() {
     <>
       <PageTitle>나</PageTitle>
       <MeView />
+      <div className="mt-5">
+        <Suspense fallback={null}>
+          <AccountCard />
+        </Suspense>
+      </div>
     </>
   );
 }
