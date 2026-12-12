@@ -5,6 +5,17 @@ import { createSupabaseServer } from "./server";
 const BUCKET = "figures";
 const URL_TTL_SECONDS = 60 * 60;
 
+type SupabaseServer = NonNullable<Awaited<ReturnType<typeof createSupabaseServer>>>;
+
+/** 비공개 버킷 그림의 서명 URL (1시간). Storage 정책상 figures 행이 보이는 사용자만 서명된다. 경로 → URL */
+export async function signFigureUrls(supabase: SupabaseServer, paths: string[]): Promise<Map<string, string>> {
+  const urls = new Map<string, string>();
+  if (paths.length === 0) return urls;
+  const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrls(paths, URL_TTL_SECONDS);
+  for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
+  return urls;
+}
+
 export const supabaseFigureReader: FigureReader = {
   async listEventFigures(opisEventSeqn) {
     const supabase = await createSupabaseServer();
@@ -28,11 +39,7 @@ export const supabaseFigureReader: FigureReader = {
     if (error || !rows?.length) return [];
 
     const figureRows = rows as FigureRow[];
-    const { data: signed } = await supabase.storage
-      .from(BUCKET)
-      .createSignedUrls(figureRows.map((r) => r.storage_path), URL_TTL_SECONDS);
-    const urls = new Map<string, string>();
-    for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
+    const urls = await signFigureUrls(supabase, figureRows.map((r) => r.storage_path));
     return toEventFigures(figureRows, urls);
   },
 };

@@ -21,9 +21,14 @@ export async function AccountCard() {
             </form>
           </div>
           {admin && (
-            <Link href="/admin/invites" className="inline-flex min-h-12 items-center text-primary">
-              초대 관리 →
-            </Link>
+            <div className="flex flex-wrap gap-x-5">
+              <Link href="/admin/invites" className="inline-flex min-h-12 items-center text-primary">
+                초대 관리 →
+              </Link>
+              <Link href="/admin/figures" className="inline-flex min-h-12 items-center text-primary">
+                그림 검수 →
+              </Link>
+            </div>
           )}
         </div>
       ) : (
