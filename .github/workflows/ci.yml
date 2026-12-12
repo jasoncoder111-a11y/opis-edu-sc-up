@@ -24,7 +24,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      # 모바일 E2E: Pixel 7(Chromium) 전체 + iPhone 14(WebKit) 기본 흐름 (S1.6)
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run e2e
         env:
           CI: "true"
