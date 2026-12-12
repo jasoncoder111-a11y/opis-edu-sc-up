@@ -14,11 +14,14 @@ export function HomeView({
   events,
   scenarios,
   daily,
+  team,
 }: {
   events: OpisEvent[];
   scenarios: Scenario[];
   /** 오늘의 3분 도전 카드 (서버에서 게시 시나리오를 읽어 Suspense로 넘긴다) */
   daily?: ReactNode;
+  /** 이번 주 팀 목표 카드 (T5.6, 세션을 읽으므로 Suspense로 넘긴다) */
+  team?: ReactNode;
 }) {
   const [progress] = useProgress();
   // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
@@ -77,6 +80,8 @@ export function HomeView({
       </Card>
 
       {daily}
+
+      {team}
 
       {notDone.length > 0 && (
         <section>

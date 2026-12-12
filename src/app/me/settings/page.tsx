@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { SoundToggle } from "@/features/reward/SoundToggle";
+import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
 
 export const metadata = { title: "설정 · OPIS-EDU" };
@@ -27,6 +29,16 @@ export default function SettingsPage() {
         <SoundToggle />
         <p className="mt-2 text-caption text-ink-sub">진동은 지원하는 기기에서만 짧게 울려요.</p>
       </Card>
+      <Suspense
+        fallback={
+          <Card>
+            <h2 className="mb-2 font-semibold">팀 목표</h2>
+            <p className="text-ink-sub">불러오는 중…</p>
+          </Card>
+        }
+      >
+        <LeagueSettingsCard />
+      </Suspense>
       <Card>
         <h2 className="mb-2 font-semibold">정보</h2>
         <ul className="list-disc space-y-1 pl-5 text-ink-sub">

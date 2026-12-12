@@ -10,6 +10,7 @@ import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
 import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
+import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
 import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
@@ -19,6 +20,7 @@ import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
 import type { ProgressStore } from "@/ports/progressStore";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
+import type { TeamLeague } from "@/ports/teamLeague";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
@@ -28,6 +30,8 @@ export const progressStore: ProgressStore | null = serverMode === "supabase" ? s
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
 export const scenarioReview: ScenarioReviewAdmin | null = serverMode === "supabase" ? supabaseScenarioReview : null;
+/** 팀 목표·팀 리그 (T5.6). 로컬 모드는 null → "로그인하면 팀 목표가 보여요" (지어낸 동료 없음) */
+export const teamLeague: TeamLeague | null = serverMode === "supabase" ? supabaseTeamLeague : null;
 
 /**
  * 학습자 콘텐츠: 저장소(사건·예시) + 서버에 사람이 게시한 시나리오. 로컬 모드는 저장소만.

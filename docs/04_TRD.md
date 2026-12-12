@@ -83,8 +83,11 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 ```sql
 -- 사용자
 profiles(id uuid PK=auth.users.id, display_name, job_mode text check in ('operator','maintenance','other'),
-         team_id, role text check in ('learner','reviewer','admin') default 'learner', created_at)
-teams(id, name, plant)
+         team_id, role text check in ('learner','reviewer','admin') default 'learner', created_at,
+         league_opt_in bool default false)                                  -- 팀 순위에 내 이름 보이기 (013)
+teams(id, name, plant, weekly_goal int null)                              -- 비우면 앱 기본 목표 (013)
+weekly_activity(user_id, week_start date(월), xp, scenario_ids text[], daily_days, last_daily_on, xp_mark, updated_at)
+  -- PK(user_id, week_start). learner_progress 저장 트리거만 쓴다. 본인만 읽음. 8주 보존 (013)
 invitations(email text PK check (email = lower(email)), role text check in ('learner','reviewer','admin') default 'learner',
             invited_by uuid → auth.users, created_at, accepted_at)          -- 관리자 초대 (T1.7)
 allowed_email_domains(domain text PK check (domain = lower(domain)), created_at)  -- 허용 메일 도메인 (처음엔 비어 있음)
@@ -139,6 +142,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 ```
 
 - 집계: `scene_choice_stats(scene_id)` 함수(동료 선택 비율, 로그인 사용자만), `user_mastery` 뷰(원인유형별 진척)
+- 팀 리그(T5.6, 013): `my_team_week()`(내 팀 이번 주 합계 + 내 값, 팀원 개인 값 없음), `my_team_ranking()`(이름 공개한 내 팀원 중 이번 주 XP>0만: 이름·XP·is_me), `set_member_team(user, team)`(관리자만). 셋 다 security definer·`search_path=''`, 비로그인 실행 불가.
+  원천 선택: 진도 스냅샷(jsonb)에는 주별 시각이 없어 함수로 다시 계산할 수 없다 → 저장 트리거 `record_weekly_activity()`가 직전 스냅샷과의 증가분만 사용자·주 1행에 더한다(별도 이벤트 로그 없음, 클라이언트 코드 변경 없음). 스냅샷은 클라이언트가 쓰므로 위조 가능 — 저장 1회 상한(XP 500·시나리오 10)으로 사고 피해만 줄이고, 학습 기록을 서버가 쓰는 정규 표로 옮길 때 원천을 바꾼다. 집계 실패는 진도 저장을 막지 않는다(경고만).
 - 콘텐츠 테이블(scenarios, scenes, choices, lessons, figures 등) 공통 컬럼: `status`(draft/review/published), `qa_status`, `qa_iterations` (6-1절)
 
 ## 5. 보안·권한 (RLS)
@@ -148,9 +153,12 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | events/scenarios 등 콘텐츠 | `status='published'`만 읽기 | 전체 읽기, 검수 쓰기 | 전체 |
 | attempts/answers/notes/streaks 등 | 본인 행만 | 본인 | 전체 읽기 |
 | ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지) |
+| weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
+| 팀 합계·이름 공개 팀원 | `my_team_week()`·`my_team_ranking()`으로 내 팀만 | 같음 | 같음 (`set_member_team`으로 소속 지정) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
+- 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
