@@ -1,0 +1,397 @@
+# 04. TRD: OPIS-EDU 기술 요구사항
+
+- 버전: v0.7 (2026-12-12)
+- 근거: 03_PRD.md v0.6
+- 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.4
+- 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
+
+---
+
+## 1. 아키텍처 개요
+
+```
+[사용자 모바일/PC 브라우저 (PWA)]
+          │ HTTPS
+[Vercel: Next.js 앱]  ── 서버 라우트(/api/*) ──▶ [AI 제공자: OpenRouter 등 / 사내망 엔드포인트]
+          │ supabase-js (RLS 적용)
+[Supabase]
+  ├─ Auth (매직링크, 초대, 도메인 제한)
+  ├─ Postgres (+ pgvector, pg_trgm)
+  ├─ Storage (PDF, 추출 이미지)
+  └─ Vault (AI API 키 암호화)
+
+[GitHub]
+  ├─ 코드 저장소, PR, Vercel 자동 배포
+  └─ GitHub Actions: OPIS 수집 · PDF 처리 · AI 사전 생성 · DB 마이그레이션 · 백업 · Supabase 휴면 방지 핑 (cron)
+```
+
+- **원칙**: 무거운 작업(수집, PDF 파싱, AI 사전 생성)은 GitHub Actions에서 배치로 처리하고, 앱은 저장된 결과만 읽는다. 실시간 AI는 RAG Q&A만 (보조).
+- 무료 한도·요금 수치는 2026-12 확인 기준이며, 구현 착수 시 각 서비스 공식 문서로 재확인한다.
+
+## 2. 기술 스택
+
+| 영역 | 선택 | 이유 |
+|---|---|---|
+| 프론트/서버 | Next.js (App Router) + TypeScript | Vercel 최적, 서버 라우트로 AI 키 보호 |
+| UI | Tailwind CSS + shadcn/ui | 모바일 우선 반응형, 빠른 개발 |
+| PWA | next-pwa(또는 Serwist) | 홈화면 설치, 최근 콘텐츠 오프라인 캐시 |
+| 상태/데이터 | TanStack Query + supabase-js | 캐시, 낙관적 업데이트 |
+| DB | Supabase Postgres + pgvector + pg_trgm | 관계형 + 벡터·키워드 하이브리드 검색 |
+| 인증 | Supabase Auth (매직링크) | 무료, 비밀번호 관리 불필요 |
+| 파일 | Supabase Storage | PDF·이미지, RLS 정책 |
+| 배치 | GitHub Actions (Python 3.12) | 무료 분 단위 실행, 크론 |
+| PDF 처리 | PyMuPDF(fitz) + pdfplumber | 텍스트·표·이미지 추출 |
+| AI 호출 | OpenAI 호환 REST (fetch / openai SDK, baseURL 교체) | OpenRouter·사내망(vLLM, Ollama 등) 공통 |
+| 메일 | 무료 SMTP(Brevo, Resend 등) | Supabase 기본 SMTP는 시간당 2통·팀원만 수신 가능 |
+
+### 2-1. 사용 도구·서비스 선언
+| 구분 | 도구/서비스 | 용도 | 플랜 |
+|---|---|---|---|
+| 코드·CI | GitHub, GitHub Actions | 저장소, 배치(수집·파싱·생성·핑·백업) | Free |
+| 호스팅 | Vercel | Next.js 웹앱 | Hobby |
+| 백엔드 | Supabase (Postgres, Auth, Storage, Vault, pgvector) | DB·인증·파일·키 보관·벡터검색 | Free |
+| 메일 | 무료 SMTP (Brevo 등, 구현 시 확정) | 매직링크 | Free |
+| AI 게이트웨이 | OpenRouter | 생성·평가·RAG·비전·임베딩 | 무료 모델 (충전 계정, 일 1,000회) |
+| 임베딩 | nvidia/nemotron-3.5-embed-1b:free (대체 baai/bge-m3) | 한국어 검색 | 무료 / 저가 |
+| 생성·평가 모델 | OpenRouter 무료 LLM 중 구현 시 선정, 생성·평가는 서로 다른 모델 | 콘텐츠 생성·검수루프 | 무료 |
+| PDF 처리 | PyMuPDF, pdfplumber | 텍스트·이미지 추출 | 오픈소스 |
+| 원천 데이터 | KINS OPIS (opis.kins.re.kr) | 사건조사보고서·의결안건 | 공개 자료 |
+
+### 2-2. AI 출처 메타데이터 (도구사용 선언 구현)
+```sql
+ai_provenance(id, target_type, target_id, model, profile_id, purpose,
+              source_refs jsonb,        -- [{document_id, page, chunk_id}]
+              prompt_version text, generated_at timestamptz,
+              qa_iterations int, qa_scores jsonb, review_status text, reviewed_by_role text)
+```
+- 모든 생성 콘텐츠·RAG 답변 저장 시 1행 기록 (RAG 답변은 `rag_cache`와 연결)
+- `review_status`·`reviewed_by_role`은 `reviews` 테이블(4절)의 최신 결정을 반영
+- API: `GET /api/provenance/:type/:id` → UI의 ⓘ 패널
+
+## 3. 무료 플랜 제약과 대응
+
+| 서비스 | 무료 한도(확인 2026-12) | 영향 | 대응 |
+|---|---|---|---|
+| Supabase Free | MAU 5만, DB 500MB, 파일 1GB, 이그레스 5GB, 프로젝트 2개, **7일 미사용 시 일시정지** | 파일럿 20명은 충분 | GitHub Actions 크론으로 매일 핑. PDF는 35건(약 87MB)만 저장, 전체 기간 확장 시 이미지 압축·PDF 외부 보관 검토 |
+| Supabase Auth 메일 | 기본 SMTP 시간당 2통 | 매직링크 발송 불가 수준 | 무료 SMTP 연결(시간당 30통으로 상향) |
+| Vercel Hobby | 함수 최대 300초, 일 배포 100회, 1시간 로그 | 기능상 충분 | **개인·비상업용 정책** → 기관 공식 운영 시 Pro($20/월) 전환 필요성 검토 |
+| OpenRouter `:free` | 분당 20회, **일 1,000회** (10크레딧 이상 충전 계정, 적용 중) | 파일럿 20명 실시간 RAG에 충분 | 사전 생성은 Actions에서 분당 20회 이하로 분산, 임베딩은 배열 입력으로 묶어 호출 수 절감, RAG 응답 캐시 + 대체 프로필 |
+| GitHub Actions | 공개 저장소 무제한, 비공개 월 2,000분 | 배치 충분 | 작업 단위 분할 |
+
+## 4. 데이터 모델 (Postgres)
+
+```sql
+-- 사용자
+profiles(id uuid PK=auth.users.id, display_name, job_mode text check in ('operator','maintenance','other'),
+         team_id, role text check in ('learner','reviewer','admin') default 'learner', created_at)
+teams(id, name, plant)
+
+-- 사건 원천
+events(id, opis_event_seqn int unique, event_date date, event_time time, unit text, reactor_type text,
+       title text, ines_grade int, safety_culture_upgrade bool, report_no text, agenda_no text, report_basis text,
+       status text check in ('draft','review','published'), created_at)
+documents(id, event_id FK, kind text check in ('investigation','grade'), storage_path, page_count, sha256)
+chunks(id, document_id FK, page int, section text, content text, embedding vector(1024), embedding_model text, tsv tsvector)
+figures(id, event_id FK, document_id FK, page int, figure_no text, caption text, storage_path,
+        equipment_tags text[], ai_description text)
+
+-- 구조화 콘텐츠
+timeline_items(id, event_id, seq, occurred_at timestamptz, actor, description, is_decision_point bool, source_page)
+causes(id, event_id, level text check in ('direct','contributing','root'), description,
+       analyst text check in ('operator','kins'), cause_tags text[], source_page)
+actions(id, event_id, term text check in ('short','long'), description, due_text)
+lessons(id, event_id, text, cause_tags text[], job_modes text[])
+
+-- 시뮬레이션
+scenarios(id, event_id, job_mode, title, summary, difficulty int, status, version int)
+scenes(id, scenario_id, seq, clock_label, narrative, visible_info jsonb, figure_ids uuid[])
+choices(id, scene_id, label, is_best bool, outcome_text, why_plausible text, missed_cues text,
+        correct_action text, citations jsonb)  -- [{document_id, page}]
+
+-- 학습 기록·게이미피케이션
+attempts(id, user_id, scenario_id, started_at, finished_at, score int)
+answers(id, attempt_id, choice_id, answered_at)
+notes(id, user_id, event_id, scene_id, kind text check in ('mistake','memo'), body)   -- 오답·함정 노트
+collection(user_id, event_id, card_rarity text, acquired_at)                          -- 사건 도감
+badges(id, code, name, cause_tag, rule jsonb); user_badges(user_id, badge_id, earned_at)
+xp_ledger(id, user_id, amount, reason, ref_id, created_at)
+streaks(user_id, current int, best int, last_active date, rest_tokens int)
+seasons(id, name, starts_on, ends_on); season_progress(user_id, season_id, progress int)
+recommendations(id, from_user, to_user, event_id, message, created_at)
+
+-- AI 설정
+ai_profiles(id, name, provider_type text check in ('external','internal'), base_url, model,
+            purpose text[] check (purpose <@ array['generate','evaluate','rag','embedding','vision']),
+            priority int, vault_secret_id uuid, daily_limit int, enabled bool)
+ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
+rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
+
+-- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
+reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes'),
+        reason_code text, comment, created_at)
+
+-- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
+```
+
+- 집계 뷰: `scene_choice_stats`(동료 선택 비율), `user_mastery`(원인유형별 진척)
+- 콘텐츠 테이블(scenarios, scenes, choices, lessons, figures 등) 공통 컬럼: `status`(draft/review/published), `qa_status`, `qa_iterations` (6-1절)
+
+## 5. 보안·권한 (RLS)
+
+| 테이블 | learner | reviewer | admin |
+|---|---|---|---|
+| events/scenarios 등 콘텐츠 | `status='published'`만 읽기 | 전체 읽기, 검수 쓰기 | 전체 |
+| attempts/answers/notes/streaks 등 | 본인 행만 | 본인 | 전체 읽기 |
+| ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지) |
+| documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
+
+- 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거)
+- AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
+- 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
+
+## 6. 콘텐츠 파이프라인 (GitHub Actions)
+
+```
+① collect   : OPIS 목록 → 신규 eventSeqn 감지 → 상세 → PDF 2종 다운로드 (하나로 제외)
+② parse     : PyMuPDF로 쪽별 텍스트·이미지 추출, 섹션 분할(1. 개요 / 2. 사건경위 / 3.x …)
+③ chunk     : 섹션·쪽 단위 500~800자 청크, 임베딩 생성, tsvector 생성
+④ structure : LLM(generate 프로필)으로 메타·타임라인·원인·조치·교훈 JSON 추출 (JSON 스키마 검증)
+⑤ author    : 직무 모드별 시나리오·장면·선택지·해설 초안, 그림 캡션(vision 프로필)
+⑤' qa-loop  : 생성 → 평가 → 개선 → 재생성 (6-1절)
+⑥ upload    : Supabase에 status='review'로 저장 (루프 점수·플래그 포함)
+⑦ review    : 관리자 화면에서 2인 승인 → published / 반려 시 사유와 함께 ⑤'로 재진입
+```
+
+### 6-1. AI 검수루프
+
+```
+generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ──(승인)──▶ published
+   ▲            │(미달)                    │(반려 + 사유)
+   └── refine ◀─┘◀─────────────────────────┘
+   최대 3회 → 초과 시 needs_attention 플래그로 사람에게
+```
+
+- **평가 루브릭** (각 1~5점, JSON 출력)
+  | 항목 | 기준 | 통과선 |
+  |---|---|---|
+  | 근거 인용 | 모든 사실 문장에 source_page, 실제 청크에 존재 | 5 (필수) |
+  | 원문 일치 | 수치·시각·기기태그가 원문과 일치 | 5 (필수) |
+  | 사후편향 방지 | 장면에 미래 정보 누출 없음, "왜 그럴듯했나" 포함 | ≥4 |
+  | 직무 적합성 | 선택한 직무 모드 관점의 결정인지 | ≥4 |
+  | 선택지 품질 | 오답도 그럴듯함, 정답이 하나로 명확 | ≥4 |
+  | 문체 | 짧은 문장, 비난 표현 없음 | ≥4 |
+- **규칙 기반 사전 검사** (LLM 호출 전, 무료): JSON 스키마, 인용 쪽 존재 여부, 원문 숫자 대조(정규식), 금칙어(비난 표현) → 실패 시 LLM 평가 없이 바로 refine
+- **평가자 분리**: 생성 모델과 다른 무료 모델을 평가 프로필로 지정 권장 (자기 평가 편향 감소). AI 프로필 용도에 `evaluate` 추가
+- **refine 입력**: 원본 초안 + 평가 JSON(낮은 항목·이유) + 관련 원문 청크 + (있으면) 사람 반려 사유
+- **한도 관리** (OpenRouter 무료 일 1,000회, 분당 20회)
+  - 사건 1건 ≈ 생성 6~10회 + 평가 6~10회 + 재생성 평균 1회 → 약 20~30회
+  - 배치는 하루 최대 20건, 분당 15회 이하로 스로틀, RAG용 여유 200회/일 확보
+  - 429 응답 시 지수 백오프, 일일 한도 도달 시 다음 실행으로 이어서 처리(체크포인트)
+- **저장**
+  ```sql
+  qa_runs(id, target_type, target_id, iteration int, generator_profile, evaluator_profile,
+          scores jsonb, feedback text, passed bool, created_at)
+  -- 콘텐츠 테이블 공통 컬럼: qa_status text check in ('pending','passed','needs_attention'), qa_iterations int
+  content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고
+  ```
+- 반려 사유는 `reviews.reason_code`·`comment`(4절)에서 읽어 refine 입력으로 사용
+- **학습자 신호** (P2): 장면 정답률 10% 미만 또는 95% 초과, 신고 3건 이상 → `needs_attention`으로 재검토 대기열 등록 (주 1회 Actions)
+- **검수 화면**: 회차별 점수 변화, 마지막 평가 피드백, 원문 대조 하이라이트 표시
+
+### 6-2. 워크플로·운영 규칙
+
+| 워크플로 | 주기 | 내용 |
+|---|---|---|
+| `collect.yml` | 주 1회 | ① collect |
+| `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
+| `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
+| `backup.yml` | 주 1회 | `pg_dump` → 비공개 아티팩트 (11절) |
+| `migrate.yml` | main push | DB 마이그레이션 선적용 (9-1절) |
+| `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
+
+- OPIS 접근: `--http1.1`, 요청 간 1~2초 간격, 재시도 3~4회 (서버 응답 느림 확인)
+- 실패해도 재실행 가능하도록 단계별 멱등성(sha256, opis_event_seqn 기준)
+- 생성물에는 반드시 `source_page` 인용 포함, 인용 없는 항목은 검수 화면에서 경고
+
+## 7. RAG 설계
+
+- 검색: **하이브리드** = pgvector 코사인 유사도 + pg_trgm/키워드 점수, 사건 범위 필터(현재 보고 있는 사건 우선)
+- 임베딩 모델 (한국어 필수, OpenRouter 무료 범위 검토 결과)
+  - **채택: `nvidia/nemotron-3.5-embed-1b:free`**
+    - OpenRouter 임베딩 모델 중 무료는 Nemotron 3.5 Embed 1B/8B 두 개뿐 (2026-12 확인)
+    - 한국어 포함 34개 언어 텍스트 검색 지원, 문맥 32K 토큰, 이미지 검색도 지원(그림 검색 확장 가능)
+    - 기본 2048차원 → **1024차원으로 잘라 L2 정규화 후 저장** (pgvector HNSW 인덱스 한도 2,000차원 이내, 저장공간 절약)
+    - 8B는 4096차원·더 무거움 → 35~460건 규모에는 1B로 충분
+  - 주의: 무료 엔드포인트는 NVIDIA가 로그를 보관 → 공개 OPIS 문서는 문제없으나, 사용자 질문에 개인정보 입력 금지 안내
+  - 대체(fallback): `baai/bge-m3` (다국어, 1024차원, 100만 토큰당 $0.01 → 35건 전체 임베딩 수 센트 수준, 충전 크레딧에서 차감)
+    - **같은 벡터 공간이 아니므로** 대체 모델로 바꾸면 전체 재임베딩 필요 → `chunks.embedding_model` 컬럼으로 모델 기록
+  - 구현 초기에 한국어 질의 20개로 검색 품질(상위 5개 적중률) 비교 테스트 후 확정
+  - 임베딩 장애 시: 키워드·트라이그램 검색만으로 동작
+- 생성: 상위 5~8개 청크를 근거로 답변, 프롬프트에 "근거 밖 내용 금지, 각 문장에 [문서, 쪽] 인용, 근거 없으면 '보고서에서 확인되지 않음'"
+- 후처리: 인용 쪽 번호가 검색된 청크에 실제 있는지 검증, 없으면 답변 폐기 후 재시도 1회
+- 한도: 사용자당 하루 20회, 동일 질문은 `rag_cache` 재사용, 실패 시 대체 프로필 → 그래도 실패하면 "잠시 후 다시" 안내(학습 흐름 유지)
+
+## 8. AI 프로필 기능
+
+- 등록 필드: 이름, 유형(external/internal), Base URL, 모델, API 키, 용도, 우선순위, 일일 한도
+- 연결 테스트: 서버 라우트에서 짧은 요청 전송 → 지연·성공 여부 표시
+- 라우팅: 용도별로 활성 프로필을 우선순위 순서로 시도, 실패·한도 초과 시 다음 프로필
+- 호출 로그: 성공률, 지연, 토큰, 오류 (관리자 대시보드)
+- 프롬프트는 저장소 `prompts/*.md`로 버전 관리
+
+## 9. 배포 환경
+
+| 환경 | 구성 | AI |
+|---|---|---|
+| 인터넷(우선) | Vercel + Supabase Cloud | 외부 프로필(OpenRouter 등) |
+| 사내망(향후) | 같은 Next.js 앱을 Docker로 사내 서버 배포 + Supabase 셀프호스팅 | internal 프로필(사내 LLM 서버) |
+
+- 코드는 동일, 환경변수(`SUPABASE_URL`, 키 등)만 교체. 플랫폼 종속 기능(Vercel 전용 API) 사용 최소화
+- 브랜치 전략: `main`(운영), PR마다 프리뷰 배포
+
+### 9-1. 배포 방식 (기본안 / 옵션)
+
+| 구분 | A. Vercel Git 연동 (**기본**) | B. GitHub Actions → Vercel CLI (**옵션**) |
+|---|---|---|
+| 동작 | push·PR 시 Vercel이 직접 빌드·배포 | Actions에서 lint·테스트·계약 테스트 통과 후 `vercel build` → `vercel deploy --prebuilt` |
+| 장점 | 설정 거의 없음, PR 코멘트·프리뷰 자동 | **테스트 실패 시 배포 차단**, DB 마이그레이션→배포 순서 제어, 배포 조건(경로·라벨·수동 승인) 자유 |
+| 단점 | 테스트 실패해도 배포됨(CI는 별도 확인), 마이그레이션 순서 제어 어려움 | 워크플로 관리 필요, Actions 분 소모, 프리뷰 URL PR 코멘트는 직접 구현 |
+| 무료 한도 | Vercel Hobby 일 100회 배포, 빌드 2 vCPU | 동일 + GitHub Actions: 비공개 저장소 월 2,000분(공개 무제한). 1회 약 4~6분 → 월 300회 이상 여유 (파이프라인 배치와 분 공유 주의) |
+| 추천 시점 | MVP 초기 | 마이그레이션·테스트가 늘어나는 M3 이후 또는 파일럿 운영 시 |
+
+**옵션 B 구성**
+- `vercel.json`: `{"git": {"deploymentEnabled": false}}` (이중 배포 방지)
+- GitHub Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF`(운영), `SUPABASE_PROJECT_REF_STAGING`(선택)
+- 앱 런타임 환경변수(Supabase URL·키 등)는 Vercel 프로젝트 설정에 두고 `vercel pull`로 내려받음 (저장소·Actions 로그에 노출 금지)
+
+**워크플로**
+```
+deploy-preview.yml  (pull_request)
+  lint → typecheck → unit/계약 테스트 → (선택) staging DB에 migration
+  → vercel pull --environment=preview → vercel build → vercel deploy --prebuilt
+  → PR에 프리뷰 URL 코멘트
+
+deploy-prod.yml  (push to main, 선택: environment 수동 승인)
+  lint → test → supabase db push (운영 마이그레이션)
+  → vercel pull --environment=production → vercel build --prod → vercel deploy --prebuilt --prod
+  → 스모크 테스트(헬스체크·로그인 페이지) → 실패 시 이전 배포로 `vercel rollback`
+```
+
+**DB 마이그레이션 순서 원칙**
+1. 마이그레이션은 `supabase/migrations/*.sql`로 버전 관리, 앱 배포 **전에** 적용
+2. **확장 → 배포 → 정리**(expand/contract): 컬럼 추가·새 테이블은 먼저, 기존 컬럼 삭제·이름 변경은 새 버전 배포 후 다음 릴리스에서
+3. 마이그레이션 실패 시 배포 중단 (앱은 이전 버전 유지)
+4. Supabase 무료 프로젝트 2개 한도 → 운영 1 + 스테이징 1 사용 가능 (스테이징도 7일 미사용 시 일시정지, keepalive 대상에 포함)
+5. 옵션 A 사용 시에도 마이그레이션은 Actions(`migrate.yml`, main push)에서 먼저 실행하고, Vercel 배포는 "Ignored Build Step"으로 마이그레이션 성공 후에만 진행하도록 구성 가능
+
+## 10. 화면·라우트 (요약, 상세는 05_UXUI 3·5절)
+
+| 경로 | 화면 |
+|---|---|
+| `/login` | 매직링크 로그인 |
+| `/onboarding` | 직무 모드 선택 |
+| `/` | 홈: 오늘의 사건, 이어하기, 연속일·시즌(P2) |
+| `/events`, `/events/[id]` | 사건 라이브러리·상세(요약, 타임라인, 원인, 그림, 원문) |
+| `/sim/[scenarioId]` | 시뮬레이션 진행 |
+| `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
+| `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
+| `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
+| `/admin/events`, `/admin/review` | 콘텐츠·검수 |
+| `/admin/ai-profiles` | AI 프로필 |
+| `/admin/users`, `/admin/stats` | 사용자·역할, 학습 통계 |
+| `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
+
+## 11. 비기능 요구사항
+
+- 성능: 모바일 LCP 3초 이내, 시뮬레이션 장면 전환 300ms 이내(다음 장면 미리 로드)
+- 오프라인: 최근 학습한 사건 3개와 진행 중 시나리오 캐시
+- 접근성: WCAG 2.1 AA 목표, 글자 크기 조절
+- 로깅: 학습 이벤트(시작·선택·완료) 테이블 기록, 개인 식별 최소화
+- 백업: 무료 플랜은 자동 백업 제한 → GitHub Actions로 주 1회 `pg_dump` 비공개 아티팩트 보관
+
+## 12. 테스트
+
+- 단위: 점수·XP·연속일 규칙, AI 라우팅·대체
+- 통합: RLS 정책(역할별 접근), RAG 인용 검증
+- E2E: Playwright 모바일 뷰포트로 로그인 → 시뮬레이션 완료 흐름
+- 콘텐츠 품질: 생성 JSON 스키마 검증, 인용 누락 검사
+
+## 13. 결정 필요 / 리스크
+
+| 항목 | 내용 |
+|---|---|
+| 임베딩 모델 | Nemotron 3.5 Embed 1B(무료) 채택, 한국어 품질 테스트로 최종 확인. 무료 모델 중단 시 bge-m3로 재임베딩 |
+| Vercel Hobby 정책 | 기관 업무 사용 해석 → 파일럿 후 Pro 전환 여부 결정 |
+| OPIS 이용 조건 | robots.txt 없음(404). 공개 자료지만 출처 표기, 재배포 범위는 KINS 정책 확인 권장 |
+| Supabase 일시정지 | keepalive 크론으로 대응, 실패 시 대시보드에서 수동 재개 |
+
+## 14. 설계 원칙: SOLID 적용 (Next.js/TS 함수형 스타일)
+
+클래스 상속 대신 **TypeScript 타입(인터페이스) + 순수 함수 + 레지스트리(Map)** 로 적용한다. Python 배치도 같은 구조(Protocol + 등록 함수).
+
+### 14.1 모듈 구조
+```
+src/
+  domain/            # 순수 타입·규칙 (외부 의존 없음)
+    event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
+  ports/             # 인터페이스 (DIP의 "추상")
+    llm.ts  embedder.ts  eventSource.ts  contentRepo.ts  progressRepo.ts  evaluator.ts
+  adapters/          # 구현 (교체 가능)
+    llm/openaiCompatible.ts        # OpenRouter·사내망 공통
+    embedder/openaiCompatible.ts
+    repo/supabase*.ts
+  content-types/     # 학습 형식 플러그인 (OCP)
+    simulation/  microcard/  tutor/   (각각 index.ts에서 register)
+  features/          # 화면 단위 (app/ 라우트가 사용)
+  app/               # Next.js 라우트 (얇게: 입력 검증 → 유스케이스 호출 → 응답)
+pipeline/            # Python: collect/ parse/ chunk/ structure/ author/ qa/ upload/ (단계별 패키지)
+```
+
+### 14.2 원칙별 적용
+| 원칙 | 적용 위치 | 구체 설계 |
+|---|---|---|
+| **SRP** 단일 책임 | 파이프라인 단계, 라우트, 게이미피케이션 규칙 | 단계 하나 = 패키지 하나(collect·parse·…·qa), 입력·출력은 파일/DB 레코드로만 연결. API 라우트는 검증·호출·응답만. XP·연속일·배지 규칙을 각각 별도 순수 함수로 |
+| **OCP** 개방·폐쇄 | 학습 형식, 사건 소스, 평가 루브릭, 배지 | `ContentType` 레지스트리: 시뮬레이션 → 마이크로카드 → 튜터를 **새 폴더 추가 + register**로 확장, 기존 코드 수정 없음. 루브릭·배지 규칙은 데이터(JSON/DB)로 정의해 코드 변경 없이 추가 |
+| **LSP** 치환 | AI 어댑터, 사건 소스 어댑터 | 모든 `LlmProvider` 구현은 같은 계약(입력·출력·오류 타입)을 지킨다: 실패 시 throw 대신 `Result{ok:false, code:'rate_limit'|'timeout'|'bad_output'}` 반환. 라우터가 구현 종류와 무관하게 대체(fallback) 가능. **계약 테스트**를 모든 어댑터에 동일 적용 |
+| **ISP** 인터페이스 분리 | AI 용도, 저장소, 역할 | 거대한 `AiService` 대신 `TextGenerator`, `Evaluator`, `Embedder`, `VisionDescriber` 분리 (임베딩만 되는 모델이 generate를 구현할 필요 없음). 저장소도 `ContentReader`(학습자) / `ContentWriter`(파이프라인) / `ReviewRepo`(검수자) / `ProgressRepo`로 분리. 역할별 화면은 필요한 포트만 주입 |
+| **DIP** 의존성 역전 | 유스케이스 ↔ 외부 서비스 | `runRag(deps:{retriever, generator, cache})`, `runQaLoop(deps:{generator, evaluator, rules})`처럼 **함수 인자로 포트 주입**. OpenRouter·사내망·Supabase는 adapters에만 존재. 조립은 `composition.ts` 한 곳에서 AI 프로필 설정을 읽어 수행 |
+
+### 14.3 핵심 포트 (예시)
+```ts
+// ports/llm.ts
+type Result<T> = { ok: true; value: T } | { ok: false; code: 'rate_limit'|'timeout'|'bad_output'|'unavailable'; message: string };
+interface TextGenerator { generate(req: { system: string; prompt: string; jsonSchema?: object }): Promise<Result<{ text: string; model: string }>> }
+interface Evaluator     { evaluate(req: { draft: unknown; rubric: Rubric; sources: Chunk[] }): Promise<Result<QaScores>> }
+interface Embedder      { embed(texts: string[]): Promise<Result<{ vectors: number[][]; model: string; dim: number }>> }
+
+// ports/eventSource.ts  (OPIS 외 소스 확장: 해외 OE, 사내 보고서 등)
+interface EventSource { id: string; listNew(since: Date): Promise<EventRef[]>; fetchDocuments(ref: EventRef): Promise<RawDoc[]> }
+
+// content-types/registry.ts
+interface ContentType<T> { kind: 'simulation'|'microcard'|'tutor'|string; generate: (e: StructuredEvent, deps) => Promise<T>; rubric: Rubric; Player: React.FC<{ item: T }> }
+```
+- AI 프로필(DB)의 `provider_type`·`purpose` → `composition.ts`가 해당 어댑터 생성 → 유스케이스는 어떤 벤더인지 모름
+
+### 14.4 테스트 연계
+- 포트별 **가짜 구현(fake)** 으로 유스케이스 단위 테스트 (네트워크·무료 한도 소모 없음)
+- 어댑터 계약 테스트: 같은 테스트 묶음을 OpenRouter·사내망 어댑터에 실행
+- 새 ContentType 추가 시 기존 테스트 무변경 통과가 OCP 준수 기준
+
+### 14.5 과설계 방지 (실용 기준)
+- 구현이 1개뿐이고 교체 계획이 없으면 포트를 만들지 않는다 (예: Storage는 Supabase 직접 사용)
+- 포트는 **2번째 구현이 실제로 필요하거나 테스트 대역이 필요할 때** 도입: LLM·임베딩(외부/사내망), 사건 소스(확장 예정), 콘텐츠 유형(로드맵 확정)
+- DI 컨테이너·추상 클래스 계층 도입 금지, 함수 인자 주입으로 충분
+- 파일 하나에 인터페이스 하나 강제 금지, 관련 타입은 모아 둔다
+
+## 15. 가정과 한계 (기술)
+**가정**
+- OPIS 사이트 구조(목록·상세·다운로드 엔드포인트)가 크게 바뀌지 않는다
+- Supabase·Vercel·OpenRouter 무료 정책이 파일럿 기간 유지된다
+- 35건 규모에서 DB 500MB·파일 1GB 안에 들어간다 (현재 PDF 약 87MB)
+
+**한계**
+- Vercel(인터넷)에서는 사내망 AI 엔드포인트에 접근할 수 없다. 사내망 프로필은 사내 배포 시에만 동작
+- 무료 모델은 예고 없이 중단·변경될 수 있다. 임베딩 모델 교체 시 전체 재임베딩 필요
+- 무료 플랜은 자동 백업·SLA가 없다 (주 1회 pg_dump로 보완)
+- PDF 내 이미지 일부는 품질이 낮거나 분할돼 있어 자동 추출 후 수작업 보정이 필요할 수 있다
+- 기술 안티패턴은 03_PRD 14절 참조
