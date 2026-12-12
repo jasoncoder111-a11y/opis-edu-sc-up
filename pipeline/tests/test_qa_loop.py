@@ -90,3 +90,88 @@ def test_점수가_빠지면_미달() -> None:
     rubric = load_rubric("scenario")
     assert failed_criteria({"citation": 5}, rubric)
     assert failed_criteria({k: v["min"] for k, v in rubric.items()}, rubric) == []
+
+
+def test_개선_응답에_빠진_키는_이전_값_유지(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    partial = {k: v for k, v in _leaky(scenario_draft).items() if k != "lessons"}
+    partial["scenes"] = scenario_draft["scenes"]  # 누출만 고치고 lessons는 빼고 돌려준 응답
+    gen = ScriptedGenerator("m/gen", [partial])
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    out = run_qa_loop("scenario", "x", _leaky(scenario_draft), GEN, _deps(gen, ev, parsed, structured))
+    assert out.qa_status == "passed" and out.draft["lessons"] == scenario_draft["lessons"]
+    assert any("'lessons'는 이전 초안 값 유지" in n for n in out.runs[1].normalized)
+
+
+def test_정규화로_고칠_수_있으면_개선_호출_없이_평가(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.normalize import normalize_scenario
+
+    draft = copy.deepcopy(scenario_draft)
+    draft["lessons"] = [f"교훈 {i}" for i in range(6)]
+    draft["extra"] = 1
+    gen = ScriptedGenerator("m/gen", [])
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    deps = _deps(gen, ev, parsed, structured)
+    idx = PageIndex(parsed)
+    deps.normalize = lambda d: normalize_scenario(d, idx)
+    out = run_qa_loop("scenario", "x", draft, GEN, deps)
+    assert out.qa_status == "passed" and out.iterations == 1 and not gen.requests
+    assert len(out.draft["lessons"]) == 3 and "extra" not in out.draft
+    assert out.runs[0].normalized
+
+
+def test_개선이_더_나빠지면_가장_나았던_초안을_남긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    low = _good_scores()
+    low["scores"]["citation"] = 4
+    low["issues"] = ["s1a: 인용 쪽에 없는 내용"]
+    broken = {**scenario_draft, "scenes": [{"id": "s1"}]}  # 스키마가 깨진 개선 결과
+    gen = ScriptedGenerator("m/gen", [broken, {**broken, "title": "y"}])
+    ev = ScriptedGenerator("m/eval", [low])
+    out = run_qa_loop("scenario", "x", scenario_draft, GEN, _deps(gen, ev, parsed, structured), max_rounds=3)
+    assert out.qa_status == "needs_attention" and out.iterations == 3
+    assert out.best_iteration == 1 and out.draft == scenario_draft and out.scores == low["scores"]
+
+
+def test_개선_입력에_경고_평가_추가정보가_모두_들어간다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    low = _good_scores()
+    low["scores"]["choice_quality"] = 2
+    low["issues"] = ["s3·s4 정답이 같음"]
+    gen = ScriptedGenerator("m/gen", [_revised(scenario_draft)])
+    ev = ScriptedGenerator("m/eval", [low, _good_scores()])
+    deps = _deps(gen, ev, parsed, structured)
+    deps.warnings = lambda d: ["s2: 경고 예시"]
+    deps.extra_for = lambda d: {"scene_limits": {"7": {"forbidden": ["04:00"]}}}
+    out = run_qa_loop("scenario", "x", scenario_draft, GEN, deps)
+    assert out.qa_status == "passed"
+    refine_prompt = gen.requests[0].prompt
+    for needle in ('"warnings"', "s2: 경고 예시", "s3·s4 정답이 같음", '"scene_limits"', "choice_quality"):
+        assert needle in refine_prompt
+    eval_prompt = ev.requests[0].prompt
+    assert '"auto_check_warnings"' in eval_prompt and "s2: 경고 예시" in eval_prompt and '"scene_limits"' in eval_prompt
+    assert out.runs[0].warnings == ["s2: 경고 예시"]
+
+
+def test_고친_장면만_돌려주면_나머지_장면은_유지(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    from pipeline.qa.loop import carry_over
+
+    only_s1 = {**scenario_draft, "scenes": [copy.deepcopy(scenario_draft["scenes"][0])]}
+    only_s1["scenes"][0]["question"] = "고친 질문"
+    merged, notes = carry_over(only_s1, scenario_draft)
+    assert [s["id"] for s in merged["scenes"]] == [s["id"] for s in scenario_draft["scenes"]]
+    assert merged["scenes"][0]["question"] == "고친 질문" and merged["scenes"][1] == scenario_draft["scenes"][1]
+    assert notes and "이전 초안 값 유지" in notes[0]
+    renamed = {**scenario_draft, "scenes": [{**scenario_draft["scenes"][0], "id": "n1"}]}  # 새로 짠 장면은 건드리지 않는다
+    assert carry_over(renamed, scenario_draft)[0]["scenes"] == renamed["scenes"]
+    added = {**scenario_draft, "scenes": [only_s1["scenes"][0], {**scenario_draft["scenes"][1], "id": "s9", "asOfSeq": 999}]}
+    ids = [s["id"] for s in carry_over(added, scenario_draft)[0]["scenes"]]  # 고친 장면 + 새 장면 → 합치고 시점순
+    assert ids == [s["id"] for s in scenario_draft["scenes"]] + ["s9"]
+
+
+def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.normalize import normalize_scenario
+
+    scenario_draft["scenes"][-1]["seq"] = 9
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
+    assert [s["seq"] for s in fixed["scenes"]] == list(range(1, len(fixed["scenes"]) + 1))
+    assert check_scenario(fixed, parsed, structured["timeline"]) == [] and any("seq" in n for n in notes)

@@ -11,8 +11,10 @@ from typing import Any
 
 from .ai.router import Routed, Router
 from .config import EventRef
+from .grounding import compact
+from .normalize import schema_brief
 from .prompt_loader import build_request
-from .schemas import ParsedEvent
+from .schemas import Action, Cause, Lesson, ParsedEvent, StructuredEvent, TimelineItem
 
 # (문서, 섹션 제목 정규식). 맞는 섹션이 없으면 그 문서 전체를 쓴다.
 TIMELINE_SECTIONS = [("investigation", r"표지|개요|경위|전개과정|전개 과정")]
@@ -34,9 +36,14 @@ def event_brief(ref: EventRef) -> dict[str, Any]:
     }
 
 
-def _compact(text: str) -> str:
-    # 줄 끝 공백 하나는 남긴다: PDF 줄바꿈이 낱말 경계인지(공백 있음) 낱말 중간인지 알려 준다
-    return "\n".join(re.sub(r"[ \t]+", " ", ln) for ln in text.splitlines() if ln.strip())
+_compact = compact
+
+STRUCTURE_SCHEMA_EXCLUDE = ("status", "qa_status", "qa_iterations")
+META_EXTRACT_KEYS = "metadata에는 report_no, reactor_type, report_basis, citations 네 키만 쓴다."
+
+
+def structure_schema() -> str:
+    return schema_brief(StructuredEvent, by_alias=False, exclude=STRUCTURE_SCHEMA_EXCLUDE)
 
 
 def select_sources(parsed: ParsedEvent, spec: list[tuple[str, str]]) -> list[dict[str, Any]]:
@@ -66,16 +73,6 @@ def select_sources(parsed: ParsedEvent, spec: list[tuple[str, str]]) -> list[dic
     return out
 
 
-def pages_text(parsed: ParsedEvent, refs: list[tuple[str, int]], limit: int = 12) -> list[dict[str, Any]]:
-    """인용된 쪽 원문 (평가·개선 입력용)."""
-    out = []
-    for kind, page in sorted(set(refs))[:limit]:
-        t = parsed.page_text(kind, page)
-        if t:
-            out.append({"document": kind, "page": page, "text": _compact(t)})
-    return out
-
-
 def merge_structure(ref: EventRef, timeline_part: dict[str, Any], analysis_part: dict[str, Any]) -> dict[str, Any]:
     extracted = timeline_part.get("metadata") or {}
     metadata = {
@@ -99,11 +96,17 @@ def merge_structure(ref: EventRef, timeline_part: dict[str, Any], analysis_part:
 
 def generate_structure(router: Router, ref: EventRef, parsed: ParsedEvent) -> tuple[dict[str, Any], list[Routed], dict[str, str]]:
     brief = event_brief(ref)
-    req1, v1 = build_request("structure_timeline", {"event": brief, "sources": select_sources(parsed, TIMELINE_SECTIONS)})
+    req1, v1 = build_request("structure_timeline", {
+        "event": brief,
+        "output_schema": schema_brief(TimelineItem, by_alias=False) + "\n" + META_EXTRACT_KEYS,
+        "sources": select_sources(parsed, TIMELINE_SECTIONS),
+    })
     part1, r1 = router.generate_json("generate", req1)
     req2, v2 = build_request(
         "structure_analysis",
-        {"event": brief, "timeline": part1.get("timeline", []), "sources": select_sources(parsed, ANALYSIS_SECTIONS)},
+        {"event": brief, "timeline": part1.get("timeline", []),
+         "output_schema": "\n".join(schema_brief(m, by_alias=False) for m in (Cause, Action, Lesson)),
+         "sources": select_sources(parsed, ANALYSIS_SECTIONS)},
     )
     part2, r2 = router.generate_json("generate", req2)
     return merge_structure(ref, part1, part2), [r1, r2], {**v1, **v2}

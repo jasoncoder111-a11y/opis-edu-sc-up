@@ -10,6 +10,21 @@ _QTY = re.compile(
 )
 
 
+# 기기번호: 숫자-영문(3221-V1, 7314-PV71) 또는 영문+숫자(ME-28, FR1, SG1)
+_TAG = re.compile(r"(?<![A-Za-z0-9-])(?:\d{3,5}-[A-Z]{1,4}\d{0,3}|[A-Z]{1,4}-?\d{1,3})(?![A-Za-z0-9])")
+# 영문 약어(COG, HPJB). 흔한 약어는 문서 빈도로 거른다 (grounding.PageIndex)
+_ACRONYM = re.compile(r"(?<![A-Za-z0-9-])[A-Z]{2,6}(?![A-Za-z0-9]|-\d)")
+
+
+def tags_in(text: str) -> set[str]:
+    """기기번호 '3211-P4', 'ME-28' → 하이픈을 없앤 표기 {'3211P4', 'ME28'} (원문 표기 차이 흡수)."""
+    return {t.replace("-", "") for t in _TAG.findall(text or "")}
+
+
+def acronyms_in(text: str) -> set[str]:
+    return set(_ACRONYM.findall(text or ""))
+
+
 def times_in(text: str) -> set[str]:
     """'4:00', '04:00' → {'04:00'}. 범위 '18:20~18:41'은 두 시각 모두."""
     out = set()
@@ -27,3 +42,8 @@ def quantities_in(text: str) -> set[str]:
 def squash(text: str) -> str:
     """원문 포함 여부 비교용: 공백·쉼표 제거."""
     return re.sub(r"[\s,]+", "", text or "").replace("°C", "℃")
+
+
+def squash_loose(text: str) -> str:
+    """기한·기기번호 대조용: squash + 하이픈·따옴표 제거 ("'26.4" ≈ "’26.4", "ME-28" ≈ "ME28")."""
+    return re.sub(r"[-'‘’`\"“”]", "", squash(text))

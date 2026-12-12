@@ -8,8 +8,21 @@ from __future__ import annotations
 from typing import Any
 
 from .ai.router import Routed, Router
+from .grounding import PageIndex, budget_sources
+from .normalize import schema_brief
 from .prompt_loader import build_request
+from .provenance import collect_citations
+from .qa.rules import scene_limits
 from .schemas import AppScenario, AuthorDraft, SceneAnchor
+
+# 작성 입력에 넣는 원문 분량 (월성2 기준 구조화 인용 쪽 전체 ≈ 2.5만 자)
+AUTHOR_SOURCE_BUDGET = 32000
+SCENARIO_RULES = ("추가 규칙: 장면마다 choices 2~4개, isBest=true 정확히 1개, lessons 정확히 3개, "
+                  "모든 선택지 citations에 page 필수, evidence는 인용 쪽 원문을 글자 그대로 옮긴 짧은 구절 1~2개.")
+
+
+def scenario_schema() -> str:
+    return schema_brief(AuthorDraft) + "\n" + SCENARIO_RULES
 
 JOB_MODE_GUIDE = {
     "operator": "운전원(교대근무, 주제어실). 경보·운전변수(수위·온도·압력) 변화를 언제 어떻게 알아챘는지, "
@@ -26,16 +39,24 @@ def structured_for_author(structured: dict[str, Any]) -> dict[str, Any]:
     return {k: structured.get(k) for k in keys}
 
 
-def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any], event: dict[str, Any]) -> tuple[dict[str, Any], Routed, dict[str, str]]:
-    req, versions = build_request(
-        "author_scenario",
-        {
-            "job_mode": job_mode,
-            "job_mode_guide": JOB_MODE_GUIDE[job_mode],
-            "event": event,
-            "structured": structured_for_author(structured),
-        },
-    )
+def author_sources(structured: dict[str, Any], index: PageIndex, budget: int = AUTHOR_SOURCE_BUDGET) -> list[dict[str, Any]]:
+    """구조화 자료가 인용한 쪽의 원문 (작성자가 인용할 수 있는 쪽 = 이 목록)."""
+    return budget_sources(index, collect_citations(structured_for_author(structured)), budget)
+
+
+def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any], event: dict[str, Any],
+                      index: PageIndex | None = None) -> tuple[dict[str, Any], Routed, dict[str, str]]:
+    payload: dict[str, Any] = {
+        "job_mode": job_mode,
+        "job_mode_guide": JOB_MODE_GUIDE[job_mode],
+        "event": event,
+        "output_schema": scenario_schema(),
+        "structured": structured_for_author(structured),
+        "scene_limits": scene_limits(structured.get("timeline") or []),
+    }
+    if index is not None:
+        payload["sources"] = author_sources(structured, index)
+    req, versions = build_request("author_scenario", payload)
     draft, routed = router.generate_json("generate", req)
     return draft, routed, versions
 
@@ -46,7 +67,7 @@ def scenario_id(event_id: str, job_mode: str) -> str:
 
 def export_scenario(draft: AuthorDraft, event_id: str, job_mode: str, qa_status: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """초안 → 앱 Scenario(JSON, camelCase) + 장면 시점 앵커. 모든 생성물은 status=draft로 시작한다."""
-    scenes = [s.model_dump(exclude={"as_of_seq"}) for s in draft.scenes]
+    scenes = [s.model_dump(exclude={"as_of_seq": True, "choices": {"__all__": {"evidence"}}}) for s in draft.scenes]
     app = AppScenario.model_validate({
         "id": scenario_id(event_id, job_mode),
         "event_id": event_id,
