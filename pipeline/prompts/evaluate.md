@@ -5,7 +5,8 @@
 입력 읽는 법
 - `sources`의 각 쪽은 인용된 쪽 원문이다. `omitted: true`인 쪽은 분량 때문에 본문을 생략한 것이므로 "원문에 없음"으로 판정하지 않는다.
 - `auto_check_warnings`는 자동 검사 결과(참고용)다. 직접 원문으로 확인해 맞는 것만 반영한다.
-- 시나리오: `timeline_brief`는 사건 타임라인, `scene_limits[asOfSeq].forbidden`은 그 장면 시점에 아직 알 수 없던 값이다.
+- 시나리오: `timeline_brief`는 사건 타임라인, `scene_limits[asOfSeq].forbidden`은 그 장면 시점에 아직 알 수 없던 값이다. 선택지의 `evidence`는 작성자가 인용 쪽에서 옮겼다는 원문 구절이다 (원문과 실제로 같은지 확인한다).
+- 구조화: metadata의 event_id·title·unit·event_date·event_time·ines_grade·safety_culture_upgrade·agenda_no는 원천 목록(index.csv) 값이라 인용 대조 대상이 아니다. metadata 인용은 report_no·reactor_type·report_basis만 확인한다.
 
 채점 기준
 - 5: 문제 없음 · 4: 사소한 표현 문제 · 3: 고쳐야 할 문제 1~2개 · 2: 여러 문제 · 1: 대부분 문제

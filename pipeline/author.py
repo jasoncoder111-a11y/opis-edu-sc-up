@@ -17,7 +17,8 @@ from .schemas import AppScenario, AuthorDraft, SceneAnchor
 
 # 작성 입력에 넣는 원문 분량 (월성2 기준 구조화 인용 쪽 전체 ≈ 2.5만 자)
 AUTHOR_SOURCE_BUDGET = 32000
-SCENARIO_RULES = "추가 규칙: 장면마다 choices 2~4개, isBest=true 정확히 1개, lessons 정확히 3개, 모든 선택지 citations에 page 필수."
+SCENARIO_RULES = ("추가 규칙: 장면마다 choices 2~4개, isBest=true 정확히 1개, lessons 정확히 3개, "
+                  "모든 선택지 citations에 page 필수, evidence는 인용 쪽 원문을 글자 그대로 옮긴 짧은 구절 1~2개.")
 
 
 def scenario_schema() -> str:
@@ -66,7 +67,7 @@ def scenario_id(event_id: str, job_mode: str) -> str:
 
 def export_scenario(draft: AuthorDraft, event_id: str, job_mode: str, qa_status: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """초안 → 앱 Scenario(JSON, camelCase) + 장면 시점 앵커. 모든 생성물은 status=draft로 시작한다."""
-    scenes = [s.model_dump(exclude={"as_of_seq"}) for s in draft.scenes]
+    scenes = [s.model_dump(exclude={"as_of_seq": True, "choices": {"__all__": {"evidence"}}}) for s in draft.scenes]
     app = AppScenario.model_validate({
         "id": scenario_id(event_id, job_mode),
         "event_id": event_id,

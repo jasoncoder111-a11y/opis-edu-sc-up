@@ -184,10 +184,17 @@ class AppScenario(AppModel):
     scenes: list[AppScene]
 
 
+class DraftChoice(AppChoice):
+    """생성 초안의 선택지. evidence = 인용 쪽 원문 그대로 발췌(근거 대조용). 앱 내보내기 때 뺀다."""
+
+    evidence: list[str] = Field(default_factory=list, max_length=3)
+
+
 class DraftScene(AppScene):
     """생성 초안의 장면. as_of_seq = 이 장면이 보여 주는 시점(타임라인 seq). 앱 내보내기 때 뺀다."""
 
     as_of_seq: int = Field(ge=1)
+    choices: list[DraftChoice]  # type: ignore[assignment]
 
 
 class AuthorDraft(AppModel):

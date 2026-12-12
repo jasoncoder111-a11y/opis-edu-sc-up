@@ -96,9 +96,12 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex) -> tuple[dict[st
     if isinstance(lessons, list) and len(lessons) > MAX_LESSONS:
         notes.append(f"lessons {len(lessons)}개 → 앞의 {MAX_LESSONS}개만 남김")
         d["lessons"] = lessons[:MAX_LESSONS]
-    for scene in d.get("scenes") or []:
-        if not isinstance(scene, dict):
-            continue
+    scenes = [x for x in d.get("scenes") or [] if isinstance(x, dict)]
+    if [x.get("seq") for x in scenes] != list(range(1, len(scenes) + 1)):
+        for i, x in enumerate(scenes):
+            x["seq"] = i + 1
+        notes.append("장면 seq를 순서대로 1부터 다시 매김")
+    for scene in scenes:
         sid = scene.get("id", "?")
         for c in scene.get("choices") or []:
             if isinstance(c, dict) and isinstance(c.get("citations"), list):

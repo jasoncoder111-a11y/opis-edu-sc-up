@@ -5,6 +5,7 @@
 
 근거 규칙 (가장 중요)
 - `sources`는 인용할 수 있는 쪽의 원문이다. 모든 선택지의 citations는 이 쪽들 중 **해설(whyPlausible·missedCues·correctAction)과 outcomeText 내용이 실제로 적힌 쪽**이다. page는 필수.
+- 선택지마다 `evidence`에 해설의 근거가 되는 원문 구절 1~2개를 **인용한 쪽에서 글자 그대로** 옮긴다 (각 10~60자). 해설은 이 구절에서 벗어나지 않게 쓴다.
 - 원문에 없는 내용은 쓰지 않는다. 일반적인 비상절차·보고 규정·설비 상식처럼 그럴듯해도 `sources`에 없으면 쓰지 않는다.
 - 수치·시각·기기번호는 원문 표기 그대로.
 
@@ -30,16 +31,23 @@
 - causeChain: 원인 사슬 3~6단계(짧은 구), lessons: 이 직무에 맞는 핵심 교훈 **정확히 3개**.
 - difficulty: 1~5 (보통 2).
 
-출력 형식
+출력 형식 (선택지는 장면마다 2~4개. 아래는 3개 예시)
 {
   "title": "...", "summary": "...", "difficulty": 2,
   "causeChain": ["..."], "lessons": ["...", "...", "..."],
   "scenes": [
-    {"id": "s1", "seq": 1, "asOfSeq": 7, "clockLabel": "18:10", "narrative": "...",
-     "visibleInfo": ["..."], "question": "다음 행동은?",
+    {"id": "s1", "seq": 1, "asOfSeq": 7, "clockLabel": "17:40", "narrative": "...",
+     "visibleInfo": ["...", "..."], "question": "다음 행동은?",
      "choices": [
-       {"id": "s1a", "label": "...", "isBest": false, "outcomeText": "...", "whyPlausible": "...",
-        "missedCues": "...", "correctAction": "...", "citations": [{"document": "investigation", "page": 12, "section": "3.2.2"}]}
+       {"id": "s1a", "label": "(행동 A)", "isBest": false, "outcomeText": "...", "whyPlausible": "...",
+        "missedCues": "...", "correctAction": "...", "citations": [{"document": "investigation", "page": 12, "section": "3.2.2"}],
+        "evidence": ["(12쪽 원문 구절 그대로)"]},
+       {"id": "s1b", "label": "(행동 B)", "isBest": true, "outcomeText": "...", "whyPlausible": "...",
+        "missedCues": "...", "correctAction": "...", "citations": [{"document": "investigation", "page": 13}],
+        "evidence": ["(13쪽 원문 구절 그대로)"]},
+       {"id": "s1c", "label": "(행동 C)", "isBest": false, "outcomeText": "...", "whyPlausible": "...",
+        "missedCues": "...", "correctAction": "...", "citations": [{"document": "investigation", "page": 12}],
+        "evidence": ["(12쪽 원문 구절 그대로)"]}
      ]}
   ]
 }

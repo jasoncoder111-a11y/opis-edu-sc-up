@@ -149,3 +149,26 @@ def test_개선_입력에_경고_평가_추가정보가_모두_들어간다(scen
     eval_prompt = ev.requests[0].prompt
     assert '"auto_check_warnings"' in eval_prompt and "s2: 경고 예시" in eval_prompt and '"scene_limits"' in eval_prompt
     assert out.runs[0].warnings == ["s2: 경고 예시"]
+
+
+def test_고친_장면만_돌려주면_나머지_장면은_유지(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    from pipeline.qa.loop import carry_over
+
+    only_s1 = {**scenario_draft, "scenes": [copy.deepcopy(scenario_draft["scenes"][0])]}
+    only_s1["scenes"][0]["question"] = "고친 질문"
+    merged, notes = carry_over(only_s1, scenario_draft)
+    assert [s["id"] for s in merged["scenes"]] == [s["id"] for s in scenario_draft["scenes"]]
+    assert merged["scenes"][0]["question"] == "고친 질문" and merged["scenes"][1] == scenario_draft["scenes"][1]
+    assert notes and "이전 초안 값 유지" in notes[0]
+    renamed = {**scenario_draft, "scenes": [{**scenario_draft["scenes"][0], "id": "n1"}]}  # 새로 짠 장면은 건드리지 않는다
+    assert carry_over(renamed, scenario_draft)[0]["scenes"] == renamed["scenes"]
+
+
+def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.normalize import normalize_scenario
+
+    scenario_draft["scenes"][-1]["seq"] = 9
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
+    assert [s["seq"] for s in fixed["scenes"]] == list(range(1, len(fixed["scenes"]) + 1))
+    assert check_scenario(fixed, parsed, structured["timeline"]) == [] and any("seq" in n for n in notes)

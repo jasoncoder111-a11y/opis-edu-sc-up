@@ -122,9 +122,19 @@ def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: 
 
 
 def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
-    """개선 응답에 빠진 최상위 키를 이전 초안에서 채운다 (모델이 고친 부분만 돌려주는 경우)."""
+    """개선 응답에 빠진 최상위 키와 장면(id 기준)을 이전 초안에서 채운다 (모델이 고친 부분만 돌려주는 경우)."""
     missing = [k for k in old if k not in new]
-    return ({**new, **{k: old[k] for k in missing}}, [f"개선 응답에 없는 '{k}'는 이전 초안 값 유지" for k in missing])
+    out = {**new, **{k: old[k] for k in missing}}
+    notes = [f"개선 응답에 없는 '{k}'는 이전 초안 값 유지" for k in missing]
+    new_scenes, old_scenes = new.get("scenes"), old.get("scenes")
+    if isinstance(new_scenes, list) and isinstance(old_scenes, list) and new_scenes is not old_scenes:
+        new_by_id = {s.get("id"): s for s in new_scenes if isinstance(s, dict)}
+        old_ids = [s.get("id") for s in old_scenes if isinstance(s, dict)]
+        lost = [i for i in old_ids if i not in new_by_id]
+        if lost and all(i in old_ids for i in new_by_id):  # 고친 장면만 돌려준 경우에만 (장면을 새로 짠 경우는 그대로)
+            out["scenes"] = [new_by_id.get(s.get("id"), s) for s in old_scenes if isinstance(s, dict)]
+            notes.append(f"개선 응답에 없는 장면 {', '.join(map(str, lost))}은(는) 이전 초안 값 유지")
+    return out, notes
 
 
 def _rank(problems: list[str], evaluation: Evaluation | None, rubric: dict[str, Any], warnings: list[str]) -> tuple[int, int, int]:

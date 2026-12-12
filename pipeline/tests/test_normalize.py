@@ -45,7 +45,7 @@ def test_strip_unknown은_alias와_필드명을_모두_허용() -> None:
 
 def test_스키마_요약() -> None:
     brief = schema_brief(AuthorDraft)
-    assert "lessons: [문자열] 1~3개" in brief and "asOfSeq: 정수(≥1)" in brief and "AppChoice {" in brief
+    assert "lessons: [문자열] 1~3개" in brief and "asOfSeq: 정수(≥1)" in brief and "DraftChoice {" in brief and "evidence?" in brief
     st = schema_brief(StructuredEvent, by_alias=False, exclude=("status", "qa_status", "qa_iterations"))
     assert "qa_status" not in st and "EventMetadata {" in st and "total_leakage_kg" not in st
     assert '"direct" | "contributing" | "root"' in st

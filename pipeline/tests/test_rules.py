@@ -136,3 +136,25 @@ def test_시나리오_경고_중복_선택지와_같은_정답(scenario_draft: d
     ws = scenario_warnings(scenario_draft, PageIndex(parsed))
     assert any(w.startswith("s1: 선택지 label이 중복") for w in ws)
     assert any("최선 선택지가 s1와 같습니다" in w for w in ws)  # 가짜 초안은 장면마다 같은 정답 문구
+
+
+def test_근거_발췌가_인용_쪽에_없으면_경고(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.qa.rules import scenario_warnings
+
+    idx = PageIndex(parsed)
+    assert not any("evidence" in w for w in scenario_warnings(scenario_draft, idx))  # 가짜 초안의 발췌는 원문 그대로
+    c = scenario_draft["scenes"][0]["choices"][0]
+    c["evidence"] = ["누설감지기(ME-28) 이설 설치"]
+    c["citations"] = [{"document": "investigation", "page": 11}]
+    scenario_draft["scenes"][0]["choices"][1]["evidence"] = ["원문에 전혀 없는 문장입니다"]
+    ws = scenario_warnings(scenario_draft, idx)
+    assert any(f"s1/{c['id']}: evidence" in w and "investigation 24쪽" in w for w in ws)
+    assert any("원문 어디에도 없음" in w for w in ws)
+
+
+def test_원문에_없는_수치는_필드_위치까지(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    scenario_draft["scenes"][0]["choices"][1]["missedCues"] += " 볼트 22개"
+    cid = scenario_draft["scenes"][0]["choices"][1]["id"]
+    problems = check_scenario(scenario_draft, parsed, structured["timeline"])
+    assert f"s1 {cid} missedCues: 원문에 없는 수치 '22개' → 지우거나 원문 값으로 고치세요" in problems

@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -187,7 +188,8 @@ def check_scenario(draft: dict[str, Any], parsed: ParsedEvent, timeline: list[di
             problems.append(f"{scene.id}: 최선 선택지는 1개여야 합니다 ({best}개)")
         if not scene.visible_info:
             problems.append(f"{scene.id}: 가용 정보(visibleInfo)가 없습니다")
-        texts = [scene.narrative, scene.question, *scene.visible_info]
+        fields: list[tuple[str, str]] = [("narrative", scene.narrative), ("question", scene.question)]
+        fields += [(f"visibleInfo[{j}]", v) for j, v in enumerate(scene.visible_info)]
         for c in scene.choices:
             where = f"{scene.id}/{c.id}"
             if not c.citations:
@@ -195,10 +197,13 @@ def check_scenario(draft: dict[str, Any], parsed: ParsedEvent, timeline: list[di
             problems += _citation_problems(where, c.citations, parsed)
             if not (c.why_plausible and c.missed_cues and c.correct_action and c.outcome_text):
                 problems.append(f"{where}: 결과·해설 3요소가 비어 있습니다")
-            texts += [c.label, c.outcome_text, c.why_plausible, c.missed_cues, c.correct_action]
-        joined = "\n".join(texts)
-        problems += _blame_problems(scene.id, joined)
-        problems += _number_problems(scene.id, joined, src)
+            fields += [(f"{c.id} label", c.label), (f"{c.id} outcomeText", c.outcome_text),
+                       (f"{c.id} whyPlausible", c.why_plausible), (f"{c.id} missedCues", c.missed_cues),
+                       (f"{c.id} correctAction", c.correct_action)]
+        problems += _blame_problems(scene.id, "\n".join(t for _, t in fields))
+        for name, text in fields:
+            problems += [f"{scene.id} {name}: 원문에 없는 수치 '{q}' → 지우거나 원문 값으로 고치세요"
+                         for q in sorted(quantities_in(text)) if q not in src]
     problems += _blame_problems("summary·lessons", "\n".join([d.summary, *d.lessons]))
     problems += future_leak_problems(d, timeline)
     return problems
@@ -237,6 +242,12 @@ def structure_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
     return out
 
 
+def evidence_found(quote: str, refs: list[tuple[str, int]], index: PageIndex) -> bool:
+    """발췌가 인용 쪽 원문에 있는가. 공백·쉼표·따옴표 차이는 무시, '…'로 줄인 발췌는 조각마다 확인."""
+    parts = [p for p in re.split(r"…|\.\.\.", quote) if len(squash(p)) >= 4]
+    return bool(parts) and all(squashed_in(p, refs, index) for p in parts)
+
+
 def _norm_label(text: str) -> str:
     return squash(text).rstrip(".")
 
@@ -260,6 +271,14 @@ def scenario_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
                     out.append(f"{scene.id}: 최선 선택지가 {best_by_label[key]}와 같습니다. 장면마다 다른 판단을 묻도록 바꾸세요")
                 else:
                     best_by_label[key] = scene.id
+            refs = _refs(c.citations)
+            if not c.evidence:
+                out.append(f"{scene.id}/{c.id}: evidence(인용 쪽 원문 발췌)가 없습니다")
+            for q in c.evidence:
+                if not evidence_found(q, refs, index):
+                    where = [f"{d} {p}쪽" for d, p in index.refs if evidence_found(q, [(d, p)], index)][:2]
+                    hint = f" (원문 위치: {', '.join(where)} → 그 쪽을 인용하세요)" if where else " (원문 어디에도 없음 → 원문 그대로 옮기세요)"
+                    out.append(f"{scene.id}/{c.id}: evidence '{q[:40]}'이(가) 인용한 쪽 원문에 없습니다{hint}")
             claim = " ".join([c.why_plausible, c.missed_cues, c.correct_action])
             w = support_warning(f"{scene.id}/{c.id} 해설", claim, _refs(c.citations), index, SUPPORT_MIN_CHOICE)
             if w:
