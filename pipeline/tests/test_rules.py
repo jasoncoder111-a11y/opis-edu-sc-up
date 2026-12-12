@@ -99,3 +99,40 @@ def test_비난_표현과_쪽_없는_인용(scenario_draft: dict[str, Any], stru
 def test_스키마가_틀리면_스키마_문제만(structured: dict[str, Any], parsed: ParsedEvent) -> None:
     problems = check_scenario({"title": "x"}, parsed, structured["timeline"])
     assert problems and all("스키마" in p for p in problems)
+
+
+def test_장면_시점별_금지값(structured: dict[str, Any]) -> None:
+    from pipeline.qa.rules import scene_limits
+
+    seq_1810 = next(t["seq"] for t in structured["timeline"] if t["time_label"] == "18:10")
+    lim = scene_limits(structured["timeline"])[str(seq_1810)]
+    assert lim["known_until"] == "2025-09-18 18:10"
+    assert "04:00" in lim["forbidden"] and "7436mm" in lim["forbidden"] and "265.4kg" in lim["forbidden"]
+    assert "18:10" not in lim["forbidden"] and "17:40" not in lim["forbidden"]
+    assert list(scene_limits(structured["timeline"], [seq_1810, 999])) == [str(seq_1810)]
+
+
+def test_구조화_경고_기한과_내용_일치율(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.qa.rules import structure_warnings
+
+    idx = PageIndex(parsed)
+    assert structure_warnings(structured, idx) == []
+    structured["actions"][0]["due_text"] = "'27.12"
+    structured["causes"][0]["description"] = "감속재정화계통 누설감지기(ME-28)를 설계도면과 일치되도록 이설 설치"
+    structured["causes"][0]["citations"] = [{"document": "investigation", "page": 11}]
+    ws = structure_warnings(structured, idx)
+    assert any("actions[0]" in w and "'27.12" in w for w in ws)
+    assert any("causes[0]" in w and "일치율" in w for w in ws)
+    assert check_structure(structured, parsed) == []  # 경고는 규칙 실패가 아니다
+
+
+def test_시나리오_경고_중복_선택지와_같은_정답(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
+    from pipeline.grounding import PageIndex
+    from pipeline.qa.rules import scenario_warnings
+
+    s1 = scenario_draft["scenes"][0]
+    s1["choices"][1]["label"] = s1["choices"][2]["label"]
+    ws = scenario_warnings(scenario_draft, PageIndex(parsed))
+    assert any(w.startswith("s1: 선택지 label이 중복") for w in ws)
+    assert any("최선 선택지가 s1와 같습니다" in w for w in ws)  # 가짜 초안은 장면마다 같은 정답 문구

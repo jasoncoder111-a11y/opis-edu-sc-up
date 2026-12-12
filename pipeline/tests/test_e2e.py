@@ -66,3 +66,16 @@ def test_CLI_키가_없으면_호출_없이_종료(tmp_path: Path, monkeypatch: 
 
 def test_CLI_없는_사건(tmp_path: Path) -> None:
     assert main(["run", "--event", "1999-01-01_없음", "--out", str(tmp_path)]) == 2
+
+
+def test_작성_입력에_원문과_장면_시점_제한(tmp_path: Path, parsed: ParsedEvent) -> None:
+    router = fake_router()
+    run_event(EVENT_ID, router, tmp_path, now=lambda: FIXED_NOW, job_modes=("operator",))
+    gen = router.profiles[0].generator
+    author = next(r for r in gen.requests if r.task == "author_scenario")  # type: ignore[attr-defined]
+    srcs = author.payload["sources"]
+    assert srcs and all("text" in s for s in srcs)
+    assert ("investigation", 24) in {(s["document"], s["page"]) for s in srcs}  # 재발방지대책 쪽(조치 인용)
+    assert author.payload["scene_limits"] and "output_schema" in author.payload
+    ev = next(r for r in router.profiles[1].generator.requests if r.payload.get("kind") == "scenario")  # type: ignore[attr-defined]
+    assert "timeline_brief" in ev.payload and "scene_limits" in ev.payload and "auto_check_warnings" in ev.payload

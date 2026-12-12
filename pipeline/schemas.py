@@ -224,6 +224,8 @@ class QaRun(Strict):
     evaluator_profile: str | None = None
     evaluator_model: str | None = None
     rule_problems: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)  # 평가를 막지 않는 자동 검사 경고
+    normalized: list[str] = Field(default_factory=list)  # 이 회차 전에 적용한 결정적 보정 기록
     scores: dict[str, int] | None = None
     feedback: str | None = None
     passed: bool

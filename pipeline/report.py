@@ -21,17 +21,30 @@ def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
     lines.append(f"사건: {run.get('event_id')} · 구조화: {run.get('structure_status')} · 시나리오: {run.get('scenarios')}")
     for err in run.get("errors", []):
         lines.append(f"오류: {err}")
-    for c in run.get("call_log", []):
-        if c.get("error"):
-            lines.append(f"호출 오류: {c.get('purpose')} {c.get('profile')} {c.get('model')}: {str(c.get('error'))[:200]}")
+    if run.get("selected_rounds"):
+        lines.append(f"미달 항목에 남긴 초안(가장 나았던 회차): {run.get('selected_rounds')}")
+    calls = run.get("call_log", [])
+    if calls:
+        lines.append(f"AI 호출: {run.get('calls')}회 (캐시 {run.get('cached_calls')}회)")
+    for c in calls:
+        if c.get("error") or c.get("ok") is False:  # CallLog: ok=False, code=rate_limit|timeout|...
+            lines.append(f"호출 오류: {c.get('purpose')} {c.get('profile')} {c.get('model')}: {str(c.get('error') or c.get('code'))[:200]}")
     for r in _load(out / "qa_runs.json") or []:
         mark = "통과" if r.get("passed") else "미통과"
         lines.append(
             f"[{r.get('target_type')} {r.get('target_id')} #{r.get('iteration')}] {mark}"
             f" · 생성 {r.get('generator_model')} · 평가 {r.get('evaluator_model')} · 점수 {r.get('scores')}"
         )
+        for p in r.get("normalized", [])[:5]:
+            lines.append(f"    보정: {str(p)[:160]}")
+        if len(r.get("normalized", [])) > 5:
+            lines.append(f"    보정: … 외 {len(r['normalized']) - 5}건")
         for p in r.get("rule_problems", [])[:10]:
             lines.append(f"    규칙: {str(p)[:200]}")
+        for p in r.get("warnings", [])[:5]:
+            lines.append(f"    경고: {str(p)[:200]}")
+        if len(r.get("warnings", [])) > 5:
+            lines.append(f"    경고: … 외 {len(r['warnings']) - 5}건")
         if r.get("feedback"):
             lines.append(f"    평가 요지: {str(r['feedback'])[:feedback_chars]}")
     invalid = sorted(p.name for p in (out / "scenarios").glob("*.invalid.json")) if (out / "scenarios").exists() else []

@@ -1,26 +1,34 @@
 # 작업: 직무 모드별 사건 재구성 시뮬레이션 초안
 
-`job_mode`(직무)와 `job_mode_guide`(그 직무가 판단하는 것)에 맞춰, 구조화 자료(`structured`)로 시나리오를 만든다.
+`job_mode`(직무)와 `job_mode_guide`(그 직무가 판단하는 것)에 맞춰, 구조화 자료(`structured`)와 보고서 원문(`sources`)으로 시나리오를 만든다.
+`output_schema`의 키·개수만 쓴다.
 
-장면(scenes) 규칙
+근거 규칙 (가장 중요)
+- `sources`는 인용할 수 있는 쪽의 원문이다. 모든 선택지의 citations는 이 쪽들 중 **해설(whyPlausible·missedCues·correctAction)과 outcomeText 내용이 실제로 적힌 쪽**이다. page는 필수.
+- 원문에 없는 내용은 쓰지 않는다. 일반적인 비상절차·보고 규정·설비 상식처럼 그럴듯해도 `sources`에 없으면 쓰지 않는다.
+- 수치·시각·기기번호는 원문 표기 그대로.
+
+장면(scenes) 규칙 — 사후편향 금지
 - 3~5개 장면을 시간순으로. 타임라인의 의사결정 지점(is_decision_point)을 중심으로, 이 직무가 실제로 판단할 수 있는 순간을 고른다.
-- 각 장면의 `asOfSeq`는 그 장면이 보여 주는 시점의 타임라인 seq다. **narrative·visibleInfo·question·선택지 label에는 seq ≤ asOfSeq 인 타임라인 항목에서 알 수 있는 정보만** 쓴다. 이후의 시각·수치·결과(누설량, 원인 판명 등)는 절대 쓰지 않는다.
-- clockLabel은 그 시점의 시각("18:10").
+- 각 장면의 `asOfSeq`는 그 장면이 보여 주는 시점의 타임라인 seq다. narrative·visibleInfo·question·선택지 label에는 **seq ≤ asOfSeq 인 타임라인 항목에서 알 수 있는 정보만** 쓴다.
+- `scene_limits[asOfSeq]`의 `forbidden` 값(그 시점에 아직 알 수 없는 시각·수치)은 clockLabel·narrative·visibleInfo·question·선택지 label에 절대 쓰지 않는다.
+- 사후 조사로 밝혀진 사실(causes에 있는 원인, 예: 밸브 내부누설·오링 손상, 최종 누설량)은 장면과 선택지 label에 쓰지 않는다. 선택 후 공개되는 outcomeText와 해설에서만 쓴다.
+- clockLabel은 그 시점의 시각(`scene_limits[asOfSeq].known_until`의 시각).
 - visibleInfo는 그때 볼 수 있던 계기·로그·보고 2~4개.
 - question은 짧게 ("다음 행동은?", "가장 먼저 할 일은?").
 
 선택지(choices) 규칙
-- 장면마다 2~4개, isBest=true는 정확히 1개. 오답도 당시엔 그럴듯해야 한다.
+- **모든 직무(기타 포함), 모든 장면에 2~4개**, isBest=true는 정확히 1개.
+- 선택지는 그 시점에 실제로 할 수 있는 서로 다른 행동이다. 오답끼리 뜻이 겹치지 않게 하고, 오답도 당시엔 그럴듯해야 한다.
+- 장면마다 다른 판단을 묻는다. 여러 장면의 정답 label이 같으면 안 된다.
 - id는 장면 id + a/b/c (예: "s1a").
-- 해설 순서: whyPlausible(당시엔 왜 그럴듯했나) → missedCues(놓친 단서) → correctAction(이렇게 하면 돼요, 보고서 근거).
+- 해설 순서: whyPlausible(당시엔 왜 그럴듯했나) → missedCues(놓친 단서, 그 시점에 보였던 것) → correctAction(이렇게 하면 돼요, 보고서 근거).
 - outcomeText는 선택 후 공개되는 실제 경과다 (여기에는 이후 정보를 써도 된다).
-- citations: 해설 근거 쪽 `{"document": ..., "page": ..., "section": "3.2 원인평가"}` 1개 이상. 구조화 자료에 있는 인용을 쓴다.
 - 문체: 짧은 문장, 친근한 존댓말, 비난 금지. "틀렸다" 대신 "이 함정을 이제 피할 수 있어요".
 
 기타
-- causeChain: 원인 사슬 3~6단계(짧은 구), lessons: 이 직무에 맞는 핵심 교훈 3개.
+- causeChain: 원인 사슬 3~6단계(짧은 구), lessons: 이 직무에 맞는 핵심 교훈 **정확히 3개**.
 - difficulty: 1~5 (보통 2).
-- 원문에 없는 수치·시각을 만들지 않는다.
 
 출력 형식
 {

@@ -1,0 +1,167 @@
+"""결정적 정규화 (AI 호출 없음). 규칙 검사 전에 초안을 다듬어 AI 개선 회차를 아낀다.
+
+- strip_unknown: 스키마에 없는 키를 지우고 기록한다 (예: metadata.total_leakage_kg → "Extra inputs" 실패 방지).
+- normalize_structure: + 원천 목록(index.csv) 값으로 메타 고정 필드 복원, 인용 보정(grounding.repair_citations).
+- normalize_scenario: + 교훈 3개 초과분 자르기(각 교훈은 독립 항목이라 앞의 3개만 남겨도 다른 필드가 깨지지 않는다), 인용 보정.
+- schema_brief: pydantic 스키마를 프롬프트용 한 줄 요약으로 (허용 키·개수·범위).
+"""
+from __future__ import annotations
+
+import copy
+import types
+from typing import Any, Union, get_args, get_origin
+
+from pydantic import BaseModel
+
+from .grounding import PageIndex, repair_citations
+from .schemas import AuthorDraft, StructuredEvent
+
+MAX_LESSONS = 3
+
+
+def _unwrap(tp: Any) -> tuple[str | None, type[BaseModel] | None]:
+    origin = get_origin(tp)
+    if origin in (Union, types.UnionType):
+        args = [a for a in get_args(tp) if a is not type(None)]
+        return _unwrap(args[0]) if len(args) == 1 else (None, None)
+    if origin is list:
+        kind, model = _unwrap(get_args(tp)[0])
+        return ("list", model) if kind == "model" else (None, None)
+    if isinstance(tp, type) and issubclass(tp, BaseModel):
+        return ("model", tp)
+    return (None, None)
+
+
+def strip_unknown(model: type[BaseModel], data: Any, path: str = "", dropped: list[str] | None = None) -> list[str]:
+    """data(dict)를 제자리에서 고쳐 model에 없는 키를 지운다. 지운 경로 목록을 돌려준다."""
+    dropped = [] if dropped is None else dropped
+    if not isinstance(data, dict):
+        return dropped
+    fields: dict[str, Any] = {}
+    for name, f in model.model_fields.items():
+        fields[name] = f
+        if f.alias:
+            fields[f.alias] = f
+    for key in list(data):
+        where = f"{path}.{key}" if path else key
+        f = fields.get(key)
+        if f is None:
+            del data[key]
+            dropped.append(where)
+            continue
+        kind, sub = _unwrap(f.annotation)
+        if kind == "model" and sub is not None:
+            strip_unknown(sub, data[key], where, dropped)
+        elif kind == "list" and sub is not None and isinstance(data[key], list):
+            for i, item in enumerate(data[key]):
+                strip_unknown(sub, item, f"{where}[{i}]", dropped)
+    return dropped
+
+
+def _g(d: dict[str, Any], *keys: str) -> str:
+    return " ".join(str(d.get(k) or "") for k in keys)
+
+
+def _repair_items(items: Any, label: str, claim_keys: tuple[str, ...], index: PageIndex) -> list[str]:
+    notes: list[str] = []
+    if not isinstance(items, list):
+        return notes
+    for i, it in enumerate(items):
+        if isinstance(it, dict) and isinstance(it.get("citations"), list):
+            where = f"{label}[{it['seq']}]" if label == "timeline" and "seq" in it else f"{label}[{i}]"
+            notes += repair_citations(where, _g(it, *claim_keys), it["citations"], index)
+    return notes
+
+
+def normalize_structure(draft: dict[str, Any], fixed_metadata: dict[str, Any], index: PageIndex) -> tuple[dict[str, Any], list[str]]:
+    d = copy.deepcopy(draft)
+    notes = [f"스키마에 없는 키 삭제: {p}" for p in strip_unknown(StructuredEvent, d)]
+    meta = d.get("metadata")
+    if isinstance(meta, dict):
+        for k, v in fixed_metadata.items():
+            if k in meta and meta[k] != v:
+                notes.append(f"metadata.{k}: 원천 목록 값으로 복원")
+            meta[k] = v
+    notes += _repair_items(d.get("timeline"), "timeline", ("time_label", "description"), index)
+    notes += _repair_items(d.get("causes"), "causes", ("description",), index)
+    notes += _repair_items(d.get("actions"), "actions", ("description", "due_text"), index)
+    notes += _repair_items(d.get("lessons"), "lessons", ("text",), index)
+    return d, notes
+
+
+def normalize_scenario(draft: dict[str, Any], index: PageIndex) -> tuple[dict[str, Any], list[str]]:
+    d = copy.deepcopy(draft)
+    notes = [f"스키마에 없는 키 삭제: {p}" for p in strip_unknown(AuthorDraft, d)]
+    lessons = d.get("lessons")
+    if isinstance(lessons, list) and len(lessons) > MAX_LESSONS:
+        notes.append(f"lessons {len(lessons)}개 → 앞의 {MAX_LESSONS}개만 남김")
+        d["lessons"] = lessons[:MAX_LESSONS]
+    for scene in d.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        sid = scene.get("id", "?")
+        for c in scene.get("choices") or []:
+            if isinstance(c, dict) and isinstance(c.get("citations"), list):
+                claim = _g(c, "outcomeText", "outcome_text", "whyPlausible", "why_plausible", "missedCues",
+                           "missed_cues", "correctAction", "correct_action")
+                notes += repair_citations(f"{sid}/{c.get('id', '?')}", claim, c["citations"], index)
+    return d, notes
+
+
+# ---------- 프롬프트용 스키마 요약 ----------
+
+_TIME_PATTERN_HINT = {r"^\d{4}-\d{2}-\d{2}$": "YYYY-MM-DD", r"^\d{1,2}:\d{2}(~\d{1,2}:\d{2})?$": "HH:MM 또는 HH:MM~HH:MM"}
+
+
+def _type(v: dict[str, Any], queue: list[str]) -> str:
+    if "$ref" in v:
+        name = v["$ref"].split("/")[-1]
+        queue.append(name)
+        return name
+    if "anyOf" in v:
+        opts = [_type(o, queue) for o in v["anyOf"]]
+        return " | ".join(dict.fromkeys(opts))
+    if "enum" in v:
+        return " | ".join(f'"{e}"' for e in v["enum"])
+    if "const" in v:
+        return f'"{v["const"]}"'
+    t = v.get("type")
+    if t == "array":
+        inner = _type(v.get("items", {}), queue)
+        lo, hi = v.get("minItems"), v.get("maxItems")
+        cnt = f" {lo}~{hi}개" if lo is not None and hi is not None else (f" {lo}개 이상" if lo else (f" 최대 {hi}개" if hi else ""))
+        return f"[{inner}]{cnt}"
+    if t == "integer":
+        lo, hi = v.get("minimum"), v.get("maximum")
+        return f"정수 {lo}~{hi}" if lo is not None and hi is not None else (f"정수(≥{lo})" if lo is not None else "정수")
+    if t == "string":
+        if "pattern" in v:
+            return f"문자열({_TIME_PATTERN_HINT.get(v['pattern'], v['pattern'])})"
+        return "문자열"
+    if t == "boolean":
+        return "true|false"
+    if t == "null":
+        return "null"
+    return str(t or "값")
+
+
+def schema_brief(model: type[BaseModel], by_alias: bool = True, exclude: tuple[str, ...] = ()) -> str:
+    """'Model {키: 형식, 선택키?: 형식} ...' 형태. 여기 없는 키는 쓰면 안 된다."""
+    js = model.model_json_schema(by_alias=by_alias)
+    defs = js.get("$defs", {})
+    lines: list[str] = []
+    seen: set[str] = set()
+
+    def render(name: str, sch: dict[str, Any], skip: tuple[str, ...] = ()) -> None:
+        queue: list[str] = []
+        req = set(sch.get("required", []))
+        parts = [f"{k}{'' if k in req else '?'}: {_type(v, queue)}" for k, v in sch.get("properties", {}).items() if k not in skip]
+        lines.append(f"{name} {{{', '.join(parts)}}}")
+        for q in queue:
+            if q not in seen and q in defs:
+                seen.add(q)
+                render(q, defs[q])
+
+    seen.add(model.__name__)
+    render(model.__name__, js, exclude)
+    return "\n".join(lines) + "\n(?는 생략 가능. 여기에 없는 키는 쓰지 않는다)"

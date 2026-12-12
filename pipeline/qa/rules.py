@@ -10,8 +10,13 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from ..grounding import PageIndex, squashed_in, support_warning
 from ..schemas import AuthorDraft, ParsedEvent, StructuredEvent
 from ..textutil import quantities_in, squash, times_in
+
+# 인용 쪽 내용 일치율(한글 2글자 묶음) 경고 기준. 경고는 평가를 막지 않고 평가자·개선 입력에만 들어간다
+SUPPORT_MIN_STRUCTURE = 0.5
+SUPPORT_MIN_CHOICE = 0.35
 
 # src/domain/scenario.ts BLAME_WORDS와 같게 유지 + 파이프라인 추가어
 BLAME_WORDS = ["틀렸습니다", "실수했", "잘못했", "부주의", "한심", "작업자 실수", "안일"]
@@ -99,20 +104,43 @@ def _visible_text(scene: Any) -> list[tuple[str, str]]:
     return parts
 
 
+def _facts(items: Iterable[dict[str, Any]]) -> tuple[set[str], set[str]]:
+    ts: set[str] = set()
+    qs: set[str] = set()
+    for t in items:
+        text = f"{t.get('time_label') or ''} {t.get('description', '')}"
+        ts |= times_in(text)
+        qs |= quantities_in(text)
+    return ts, qs
+
+
+def future_tokens(timeline: list[dict[str, Any]], seq: int) -> tuple[set[str], set[str]]:
+    """seq 시점에 아직 알 수 없는 (시각, 수치): seq 뒤 항목에만 나오는 값."""
+    known_t, known_q = _facts(t for t in timeline if int(t["seq"]) <= seq)
+    fut_t, fut_q = _facts(t for t in timeline if int(t["seq"]) > seq)
+    return fut_t - known_t, fut_q - known_q
+
+
+def scene_limits(timeline: list[dict[str, Any]], seqs: Iterable[int] | None = None) -> dict[str, dict[str, Any]]:
+    """작성·개선 입력용: 시점(seq)별 그때 알려진 마지막 경과와 장면에 쓰면 안 되는 값(시각·수치)."""
+    by_seq = {int(t["seq"]): t for t in timeline}
+    out: dict[str, dict[str, Any]] = {}
+    for k in sorted(set(seqs) if seqs is not None else by_seq):
+        if k not in by_seq:
+            continue
+        ft, fq = future_tokens(timeline, k)
+        t = by_seq[k]
+        out[str(k)] = {
+            "known_until": f"{t.get('date')} {t.get('time_label') or ''}".strip(),
+            "forbidden": sorted(ft) + sorted(fq),
+        }
+    return out
+
+
 def future_leak_problems(draft: AuthorDraft, timeline: list[dict[str, Any]]) -> list[str]:
     """장면 시점(as_of_seq) 뒤에야 알려지는 시각·수치가 장면에 보이면 누출."""
     problems: list[str] = []
     by_seq = {int(t["seq"]): t for t in timeline}
-
-    def facts(items: Iterable[dict[str, Any]]) -> tuple[set[str], set[str]]:
-        ts: set[str] = set()
-        qs: set[str] = set()
-        for t in items:
-            text = f"{t.get('time_label') or ''} {t.get('description', '')}"
-            ts |= times_in(text)
-            qs |= quantities_in(text)
-        return ts, qs
-
     prev = 0
     for scene in draft.scenes:
         k = scene.as_of_seq
@@ -122,18 +150,15 @@ def future_leak_problems(draft: AuthorDraft, timeline: list[dict[str, Any]]) -> 
         if k < prev:
             problems.append(f"{scene.id}: 장면 시점이 앞 장면보다 이릅니다")
         prev = k
-        known_t, known_q = facts(t for s, t in by_seq.items() if s <= k)
-        fut_t, fut_q = facts(t for s, t in by_seq.items() if s > k)
-        fut_t -= known_t
-        fut_q -= known_q
+        fut_t, fut_q = future_tokens(timeline, k)
         clock = times_in(scene.clock_label)
         if clock & fut_t:
             problems.append(f"{scene.id}: 장면 시각 {scene.clock_label}은(는) 아직 일어나지 않은 경과의 시각입니다 (미래 정보)")
         for where, text in _visible_text(scene):
             for t in sorted(times_in(text) & fut_t):
-                problems.append(f"{scene.id} {where}: 이후 경과의 시각 {t}이(가) 보입니다 (미래 정보)")
+                problems.append(f"{scene.id} {where}: 이후 경과의 시각 {t}이(가) 보입니다 (미래 정보, asOfSeq {k} 이후 값)")
             for q in sorted(quantities_in(text) & fut_q):
-                problems.append(f"{scene.id} {where}: 이후에야 알려진 수치 '{q}'가 보입니다 (미래 정보)")
+                problems.append(f"{scene.id} {where}: 이후에야 알려진 수치 '{q}'가 보입니다 (미래 정보, asOfSeq {k} 이후 값)")
     return problems
 
 
@@ -177,3 +202,66 @@ def check_scenario(draft: dict[str, Any], parsed: ParsedEvent, timeline: list[di
     problems += _blame_problems("summary·lessons", "\n".join([d.summary, *d.lessons]))
     problems += future_leak_problems(d, timeline)
     return problems
+
+
+# ---------- 경고 (평가를 막지 않음: 평가자·개선 입력에 참고로 넣는다) ----------
+
+
+def _refs(citations: Iterable[Any]) -> list[tuple[str, int]]:
+    out = []
+    for c in citations:
+        doc = c.get("document") if isinstance(c, dict) else getattr(c, "document", None)
+        page = c.get("page") if isinstance(c, dict) else getattr(c, "page", None)
+        if isinstance(doc, str) and isinstance(page, int):
+            out.append((doc, page))
+    return out
+
+
+def structure_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
+    """인용 쪽 내용 일치율이 낮은 항목, 기한(due_text)이 인용 쪽에 없는 조치."""
+    try:
+        st = StructuredEvent.model_validate(draft)
+    except ValidationError:
+        return []
+    out: list[str] = []
+    for label, items, attr in (("timeline", st.timeline, "description"), ("causes", st.causes, "description"),
+                               ("actions", st.actions, "description")):
+        for i, it in enumerate(items):
+            where = f"{label}[{it.seq}]" if label == "timeline" else f"{label}[{i}]"  # type: ignore[attr-defined]
+            w = support_warning(where, getattr(it, attr), _refs(it.citations), index, SUPPORT_MIN_STRUCTURE)
+            if w:
+                out.append(w)
+    for i, a in enumerate(st.actions):
+        if a.due_text and not squashed_in(a.due_text, _refs(a.citations), index):
+            out.append(f"actions[{i}]: 기한 '{a.due_text}'이(가) 인용한 쪽 원문에 없습니다. 원문 표기대로 쓰거나 null로 두세요")
+    return out
+
+
+def _norm_label(text: str) -> str:
+    return squash(text).rstrip(".")
+
+
+def scenario_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
+    """선택지 품질(중복 label·장면 간 같은 정답)과 해설-인용 일치율. outcomeText는 실제 경과라 선택지끼리 같아도 된다."""
+    try:
+        d = AuthorDraft.model_validate(draft)
+    except ValidationError:
+        return []
+    out: list[str] = []
+    best_by_label: dict[str, str] = {}
+    for scene in d.scenes:
+        labels = [_norm_label(c.label) for c in scene.choices]
+        if len(set(labels)) != len(labels):
+            out.append(f"{scene.id}: 선택지 label이 중복됩니다. 서로 다른 행동으로 바꾸세요")
+        for c in scene.choices:
+            if c.is_best:
+                key = _norm_label(c.label)
+                if key in best_by_label:
+                    out.append(f"{scene.id}: 최선 선택지가 {best_by_label[key]}와 같습니다. 장면마다 다른 판단을 묻도록 바꾸세요")
+                else:
+                    best_by_label[key] = scene.id
+            claim = " ".join([c.why_plausible, c.missed_cues, c.correct_action])
+            w = support_warning(f"{scene.id}/{c.id} 해설", claim, _refs(c.citations), index, SUPPORT_MIN_CHOICE)
+            if w:
+                out.append(w)
+    return out
