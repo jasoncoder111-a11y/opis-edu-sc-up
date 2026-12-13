@@ -86,3 +86,44 @@ def test_최상위로_빠진_장면은_scenes로_옮긴다(scenario_draft: dict[
     scenario_draft["s9"] = {k: v for k, v in stray.items() if k != "id"}
     fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
     assert "s9" not in fixed and fixed["scenes"][-1]["id"] == "s9" and any("'s9'" in n for n in notes)
+
+
+def test_미래_값이_든_narrative_missedCues_문장만_뺀다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                    structured: dict[str, Any]) -> None:
+    """운영 실행에서 검수루프를 가장 많이 막은 규칙(미래 정보 누출)을 AI 호출 없이 먼저 지운다."""
+    tl = structured["timeline"]
+    seq_1810 = next(t["seq"] for t in tl if t["time_label"] == "18:10")
+    s1 = scenario_draft["scenes"][0]
+    s1["asOfSeq"], s1["clockLabel"] = seq_1810, "18:10"
+    s1["narrative"] = "지금 배수 작업이 끝나갑니다. 04:32에 감속재 펌프가 정지했습니다."
+    s1["choices"][0]["missedCues"] = "수위 표시를 다시 볼 수 있었습니다. 04:32 정지는 이때 알 수 없습니다."
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    fs1 = fixed["scenes"][0]
+    assert fs1["narrative"] == "지금 배수 작업이 끝나갑니다."
+    assert fs1["choices"][0]["missedCues"] == "수위 표시를 다시 볼 수 있었습니다."
+    assert any("narrative: 이후 값·원문에 없는 수치가 든 문장 1개 삭제" in n for n in notes)
+    assert any("missedCues: 이후 값·원문에 없는 수치가 든 문장 1개 삭제" in n for n in notes)
+
+
+def test_문장이_다_미래_값이면_그대로_두고_규칙에_맡긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                   structured: dict[str, Any]) -> None:
+    tl = structured["timeline"]
+    seq_1810 = next(t["seq"] for t in tl if t["time_label"] == "18:10")
+    s1 = scenario_draft["scenes"][0]
+    s1["asOfSeq"], s1["clockLabel"] = seq_1810, "18:10"
+    s1["narrative"] = "04:32에 감속재 펌프가 정지했습니다."
+    fixed, _ = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    assert fixed["scenes"][0]["narrative"] == s1["narrative"]
+
+
+def test_원문에_없는_수치가_든_문장도_뺀다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                      structured: dict[str, Any]) -> None:
+    """모델이 시각 차이를 계산해 넣은 값('약 44분간')은 원문에 없어 규칙 검사를 막는다."""
+    tl = structured["timeline"]
+    s1 = scenario_draft["scenes"][0]
+    s1["asOfSeq"], s1["clockLabel"] = tl[0]["seq"], tl[0]["time_label"]
+    s1["narrative"] = "수위가 내려가는 중입니다. 누설은 약 44분간 이어졌습니다."
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    assert fixed["scenes"][0]["narrative"] == "수위가 내려가는 중입니다."
+    assert any("원문에 없는 수치가 든 문장 1개 삭제" in n for n in notes)
+    assert not [p for p in check_scenario(fixed, parsed, tl) if "44분" in p]

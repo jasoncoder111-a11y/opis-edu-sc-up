@@ -39,6 +39,14 @@ def quantities_in(text: str) -> set[str]:
     return {num.replace(",", "") + unit.replace("°C", "℃") for num, unit in _QTY.findall(text or "")}
 
 
+def sentences(text: str) -> list[str]:
+    """문장 단위 분리: 종결부호(. ! ?) 뒤 공백, 줄바꿈, 가운뎃점 구분자 기준. 빈 조각은 버린다.
+
+    시각('04:32')은 콜론이라 종결부호에 걸리지 않는다."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+|\s·\s", text or "")
+    return [p.strip() for p in parts if p.strip()]
+
+
 def squash(text: str) -> str:
     """원문 포함 여부 비교용: 공백·쉼표 제거."""
     return re.sub(r"[\s,]+", "", text or "").replace("°C", "℃")

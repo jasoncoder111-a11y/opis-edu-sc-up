@@ -175,3 +175,17 @@ def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, A
     fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed))
     assert [s["seq"] for s in fixed["scenes"]] == list(range(1, len(fixed["scenes"]) + 1))
     assert check_scenario(fixed, parsed, structured["timeline"]) == [] and any("seq" in n for n in notes)
+
+
+def test_지적된_장면을_개선_입력에_알리고_패치에_빠지면_기록한다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                           structured: dict[str, Any]) -> None:
+    """운영 실행에서 refine이 문제 장면을 빠뜨려 같은 규칙 위반이 회차마다 되살아났다."""
+    bad = _leaky(scenario_draft)
+    patch = copy.deepcopy(bad)
+    patch["scenes"] = [s for s in patch["scenes"] if s["id"] != "s1"]  # 문제 장면(s1)을 빠뜨린 패치
+    gen = ScriptedGenerator("m/gen", [patch])
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    out = run_qa_loop("scenario", "x", bad, GEN, _deps(gen, ev, parsed, structured))
+    assert '"must_fix_scenes"' in gen.requests[0].prompt and '"s1"' in gen.requests[0].prompt
+    assert any("지적된 장면 s1" in n for n in out.runs[1].normalized)
+    assert out.qa_status == "needs_attention" and len(ev.requests) == 0  # 평가까지 못 간다
