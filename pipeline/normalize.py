@@ -3,7 +3,7 @@
 - strip_unknown: 스키마에 없는 키를 지우고 기록한다 (예: metadata.total_leakage_kg → "Extra inputs" 실패 방지).
 - normalize_structure: + 원천 목록(index.csv) 값으로 메타 고정 필드 복원, 인용 보정(grounding.repair_citations).
 - normalize_scenario: + 교훈 3개 초과분 자르기(각 교훈은 독립 항목이라 앞의 3개만 남겨도 다른 필드가 깨지지 않는다), 인용 보정,
-  근거 발췌(evidence)를 원문 구간으로 맞추기(조금 바뀐 발췌만), 미래 값이 든 visibleInfo 항목 빼기(깨끗한 항목이 남을 때만).
+  근거 발췌(evidence)를 원문 구간으로 맞추기(조금 바뀐 발췌만), 미래 값이 든 visibleInfo 항목 빼기, 미래 값·원문에 없는 수치가 든 narrative·missedCues 문장 빼기(깨끗한 것이 남을 때만).
 - schema_brief: pydantic 스키마를 프롬프트용 한 줄 요약으로 (허용 키·개수·범위).
 """
 from __future__ import annotations
@@ -15,9 +15,9 @@ from typing import Any, Union, get_args, get_origin
 from pydantic import BaseModel
 
 from .grounding import PageIndex, evidence_found, repair_citations, snap_quote
-from .qa.rules import future_tokens
+from .qa.rules import future_tokens, source_index
 from .schemas import AuthorDraft, StructuredEvent
-from .textutil import quantities_in, times_in
+from .textutil import quantities_in, sentences, times_in
 
 MAX_LESSONS = 3
 
@@ -129,6 +129,38 @@ def _drop_leaky_visible_info(scene: dict[str, Any], timeline: list[dict[str, Any
     return [f"{scene.get('id', '?')}: 이후 값이 든 visibleInfo {len(leaky)}개 삭제 (깨끗한 {len(clean)}개 유지)"]
 
 
+def _drop_leaky_sentences(scene: dict[str, Any], timeline: list[dict[str, Any]], src: str) -> list[str]:
+    """장면 narrative와 선택지 missedCues에서 믿을 수 없는 문장만 뺀다 (깨끗한 문장이 남을 때만).
+
+    - 장면 시점 뒤에야 알려지는 시각·수치 (사후편향)
+    - 원문에 없는 수치 (모델이 시각 차이를 계산해 넣은 '44분' 같은 값)
+    선택지 label·outcomeText처럼 지우면 뜻이 사라지는 곳은 손대지 않고 규칙 검사·개선에 맡긴다."""
+    k = scene.get("asOfSeq", scene.get("as_of_seq"))
+    if not isinstance(k, int) or not any(int(t["seq"]) == k for t in timeline):
+        return []
+    fut_t, fut_q = future_tokens(timeline, k)
+    sid = scene.get("id", "?")
+    notes: list[str] = []
+    targets: list[tuple[dict[str, Any], tuple[str, str], str]] = [(scene, ("narrative", "narrative"), "narrative")]
+    for c in scene.get("choices") or []:
+        if isinstance(c, dict):
+            targets.append((c, ("missedCues", "missed_cues"), f"{c.get('id', '?')} missedCues"))
+    for holder, (alias, field), where in targets:
+        key = alias if alias in holder else field
+        text = holder.get(key)
+        if not isinstance(text, str):
+            continue
+        parts = sentences(text)
+        clean = [x for x in parts if not (times_in(x) & fut_t or quantities_in(x) & fut_q
+                                          or any(q not in src for q in quantities_in(x)))]
+        if len(clean) == len(parts) or not clean:
+            continue
+        holder[key] = " ".join(clean)
+        notes.append(f"{sid} {where}: 이후 값·원문에 없는 수치가 든 문장 {len(parts) - len(clean)}개 삭제"
+                     f" (깨끗한 {len(clean)}개 유지)")
+    return notes
+
+
 def _lift_stray_scenes(d: dict[str, Any]) -> list[str]:
     """모델이 장면을 scenes 배열 밖 최상위 키("s16": {...})로 쓴 경우 scenes로 옮긴다."""
     if not isinstance(d.get("scenes"), list):
@@ -163,6 +195,7 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex,
         sid = scene.get("id", "?")
         if timeline:
             notes += _drop_leaky_visible_info(scene, timeline)
+            notes += _drop_leaky_sentences(scene, timeline, source_index(index.parsed))
         for c in scene.get("choices") or []:
             if isinstance(c, dict) and isinstance(c.get("citations"), list):
                 claim = _g(c, "outcomeText", "outcome_text", "whyPlausible", "why_plausible", "missedCues",

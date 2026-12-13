@@ -12,6 +12,7 @@
 수렴을 돕는 장치 (AI 호출 없음):
 - 회차마다 규칙 검사 전에 결정적 정규화(normalize: 스키마 밖 키 삭제, 인용 보정 등)
 - 개선 결과에서 빠진 최상위 키는 이전 초안 값으로 채운다 (부분 응답 대비)
+- 지적받은 장면 id를 개선 입력에 must_fix_scenes로 넘기고, 패치에 빠지면 기록한다 (같은 문제 반복 방지)
 - 경고(warnings)는 평가를 막지 않고 평가자·개선 입력에 함께 넣는다
 - 끝내 미달이면 마지막이 아니라 **가장 나았던 회차의 초안**을 돌려준다 (개선이 다른 문제를 만든 경우 대비)
 
@@ -106,10 +107,11 @@ def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], gener
 
 
 def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: list[str],
-            evaluation: Evaluation | None) -> tuple[dict[str, Any], Routed, dict[str, str]]:
+            evaluation: Evaluation | None, must_fix: list[str] | None = None) -> tuple[dict[str, Any], Routed, dict[str, str]]:
     payload = {
         "draft": draft,
         "rule_problems": problems,
+        **({"must_fix_scenes": must_fix} if must_fix else {}),
         "warnings": warnings,
         "evaluation": evaluation.model_dump() if evaluation else None,
         "sources": (deps.refine_sources_for or deps.sources_for)(draft),
@@ -119,6 +121,12 @@ def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: 
     req, versions = build_request(f"refine_{deps.kind}", payload)
     new, routed = deps.router.generate_json("generate", req)
     return new, routed, versions
+
+
+def problem_scenes(draft: dict[str, Any], problems: list[str]) -> list[str]:
+    """규칙 문제에 등장한 장면 id. refine이 패치에 반드시 넣어야 할 장면이다 (빠지면 같은 문제가 되살아난다)."""
+    ids = [s["id"] for s in draft.get("scenes") or [] if isinstance(s, dict) and isinstance(s.get("id"), str)]
+    return [i for i in ids if any(p.startswith((f"{i} ", f"{i}/", f"{i}:")) for p in problems)]
 
 
 def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
@@ -209,11 +217,16 @@ def run_qa_loop(
             best = (rank, rnd, current, evaluation.scores if evaluation else None)
         if rnd == max_rounds or any(p.startswith("평가 불가") for p in problems):
             break
+        must_fix = problem_scenes(current, problems)
         try:
-            new, gen, v = _refine(deps, current, problems, warnings, evaluation)
+            new, gen, v = _refine(deps, current, problems, warnings, evaluation, must_fix)
         except AllProfilesFailed:
             break
         current, pending_notes = carry_over(new, current)
+        patched = {s["id"] for s in new.get("scenes") or [] if isinstance(s, dict) and isinstance(s.get("id"), str)}
+        lost = [i for i in must_fix if i not in patched]
+        if lost:
+            pending_notes.append(f"지적된 장면 {', '.join(lost)}이(가) 개선 응답에 없습니다 (같은 문제가 그대로 남습니다)")
         versions.update(v)
         routed.append(gen)
     assert best is not None
