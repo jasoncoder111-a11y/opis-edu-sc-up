@@ -78,12 +78,14 @@ def test_평가_미달이면_피드백으로_개선(scenario_draft: dict[str, An
 
 def test_3회_후에도_미달이면_needs_attention(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
     leaky = _leaky(scenario_draft)
-    gen = ScriptedGenerator("m/gen", [_leaky(scenario_draft, 1), _leaky(scenario_draft, 2), _leaky(scenario_draft, 3)])
+    gen = ScriptedGenerator("m/gen", [_leaky(scenario_draft, n) for n in range(1, 7)])
     ev = ScriptedGenerator("m/eval", [])
     out = run_qa_loop("scenario", "x", leaky, GEN, _deps(gen, ev, parsed, structured), max_rounds=3)
     assert out.qa_status == "needs_attention" and out.iterations == 3
     assert [r.iteration for r in out.runs] == [1, 2, 3]
-    assert len(gen.requests) == 2  # 개선은 최대 2번 (3회차 뒤에는 하지 않는다)
+    # 개선은 2회차·3회차 앞에서만 (3회차 뒤에는 하지 않는다). 문제가 그대로면 같은 회차에서 다시 묻고,
+    # 오류 내용이 같으면 프롬프트도 같아 세 번째는 응답 캐시가 받으므로 실제 호출은 회차당 2번이다
+    assert len(gen.requests) == 2 * 2
 
 
 def test_점수가_빠지면_미달() -> None:
@@ -125,7 +127,7 @@ def test_개선이_더_나빠지면_가장_나았던_초안을_남긴다(scenari
     low["scores"]["citation"] = 4
     low["issues"] = ["s1a: 인용 쪽에 없는 내용"]
     broken = {**scenario_draft, "scenes": [{"id": "s1"}]}  # 스키마가 깨진 개선 결과
-    gen = ScriptedGenerator("m/gen", [broken, {**broken, "title": "y"}])
+    gen = ScriptedGenerator("m/gen", [broken, *({**broken, "title": f"y{i}"} for i in range(3))])
     ev = ScriptedGenerator("m/eval", [low])
     out = run_qa_loop("scenario", "x", scenario_draft, GEN, _deps(gen, ev, parsed, structured), max_rounds=3)
     assert out.qa_status == "needs_attention" and out.iterations == 3
@@ -183,7 +185,7 @@ def test_지적된_장면을_개선_입력에_알리고_패치에_빠지면_기�
     bad = _leaky(scenario_draft)
     patch = copy.deepcopy(bad)
     patch["scenes"] = [s for s in patch["scenes"] if s["id"] != "s1"]  # 문제 장면(s1)을 빠뜨린 패치
-    gen = ScriptedGenerator("m/gen", [patch])
+    gen = ScriptedGenerator("m/gen", [patch, patch, patch])  # 2번 다시 물어도 그대로면 마지막을 받아들인다
     ev = ScriptedGenerator("m/eval", [_good_scores()])
     out = run_qa_loop("scenario", "x", bad, GEN, _deps(gen, ev, parsed, structured))
     assert '"must_fix_scenes"' in gen.requests[0].prompt and '"s1"' in gen.requests[0].prompt

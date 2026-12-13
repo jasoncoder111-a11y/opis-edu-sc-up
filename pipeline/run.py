@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .ai.router import Router
+from .ai.router import AllProfilesFailed, Router
 from .author import (
     AUTHOR_SOURCE_BUDGET,
     JOB_MODE_GUIDE,
@@ -143,7 +143,11 @@ def run_event(
         timeline = structured["timeline"]
         for mode in job_modes:
             sid = scenario_id(ref.id, mode)
-            draft, routed, versions = generate_scenario(router, mode, structured, event_brief(ref), index)
+            try:
+                draft, routed, versions = generate_scenario(router, mode, structured, event_brief(ref), index)
+            except AllProfilesFailed as e:  # 한 직무가 실패해도 남은 직무는 처리한다
+                summary.errors.append(f"{mode} 시나리오 작성 실패: {e}")
+                continue
             allowed = collect_citations(structured_for_author(structured))
             deps = QaDeps(
                 router, "scenario", lambda d: check_scenario(d, parsed, timeline), _sources_for(index),

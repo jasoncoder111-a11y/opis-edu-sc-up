@@ -13,6 +13,7 @@
 - 회차마다 규칙 검사 전에 결정적 정규화(normalize: 스키마 밖 키 삭제, 인용 보정 등)
 - 개선 결과에서 빠진 최상위 키는 이전 초안 값으로 채운다 (부분 응답 대비)
 - 지적받은 장면 id를 개선 입력에 must_fix_scenes로 넘기고, 패치에 빠지면 기록한다 (같은 문제 반복 방지)
+- 개선 응답에 지적한 규칙 문제가 그대로면 그 내용을 붙여 다시 요청한다 (AI 호출은 늘지만 회차를 아낀다)
 - 경고(warnings)는 평가를 막지 않고 평가자·개선 입력에 함께 넣는다
 - 끝내 미달이면 마지막이 아니라 **가장 나았던 회차의 초안**을 돌려준다 (개선이 다른 문제를 만든 경우 대비)
 
@@ -31,6 +32,9 @@ from ..ai.router import AllProfilesFailed, Routed, Router
 from ..config import RUBRICS_FILE
 from ..prompt_loader import build_request
 from ..schemas import Evaluation, QaRun
+
+# 개선 응답에 지적한 문제가 그대로일 때 다시 묻는 횟수 (넘으면 마지막 응답을 받아들인다)
+REFINE_RETRIES = 2
 
 Rules = Callable[[dict[str, Any]], list[str]]
 Normalize = Callable[[dict[str, Any]], tuple[dict[str, Any], list[str]]]
@@ -119,7 +123,27 @@ def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: 
         **_extra(deps, draft),
     }
     req, versions = build_request(f"refine_{deps.kind}", payload)
-    new, routed = deps.router.generate_json("generate", req)
+
+    tries = {"n": 0}
+
+    def unresolved(data: Any) -> Any:
+        """고치라고 한 규칙 문제가 그대로면 ValueError → 라우터가 그 내용을 붙여 다시 요청한다.
+
+        패치 병합(carry_over)과 정규화까지 적용해 본 결과로 판단한다. 새로 생긴 문제는 막지 않고
+        (부분 개선도 받아들인다), REFINE_RETRIES번 다시 물어도 그대로면 마지막 응답을 받아들인다
+        (회차를 통째로 잃지 않게)."""
+        tries["n"] += 1
+        if not problems or not isinstance(data, dict) or tries["n"] > REFINE_RETRIES:
+            return data
+        merged, _ = carry_over(data, draft)
+        if deps.normalize:
+            merged, _ = deps.normalize(merged)
+        still = [p for p in deps.rules(merged) if p in problems]
+        if still:
+            raise ValueError("고쳐 달라고 한 문제가 그대로 남아 있습니다: " + " / ".join(still[:5]))
+        return data
+
+    new, routed = deps.router.generate_json("generate", req, validate=unresolved)
     return new, routed, versions
 
 
