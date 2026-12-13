@@ -12,7 +12,7 @@ from .grounding import PageIndex, budget_sources
 from .normalize import schema_brief
 from .prompt_loader import build_request
 from .provenance import collect_citations
-from .qa.rules import scene_limits
+from .qa.rules import MAX_SCENES, MIN_SCENES, scene_limits
 from .schemas import AppScenario, AuthorDraft, SceneAnchor
 
 # 작성 입력에 넣는 원문 분량 (월성2 기준 구조화 인용 쪽 전체 ≈ 2.5만 자)
@@ -57,8 +57,28 @@ def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any],
     if index is not None:
         payload["sources"] = author_sources(structured, index)
     req, versions = build_request("author_scenario", payload)
-    draft, routed = router.generate_json("generate", req)
+    draft, routed = router.generate_json("generate", req, validate=require_scene_count)
     return draft, routed, versions
+
+
+def count_scenes(data: Any) -> int:
+    """응답의 장면 수. 모델이 scenes 밖 최상위 키로 쓴 장면도 센다 (정규화가 scenes로 옮겨 준다)."""
+    if not isinstance(data, dict):
+        return 0
+    scenes = data.get("scenes")
+    stray = [k for k, v in data.items() if isinstance(v, dict) and "choices" in v and "narrative" in v]
+    return (len(scenes) if isinstance(scenes, list) else 0) + len(stray)
+
+
+def require_scene_count(data: Any) -> Any:
+    """장면 수가 모자라면 ValueError. 라우터가 이 메시지를 붙여 다시 요청한다 (프롬프트 지시만으로는 안 지켜졌다)."""
+    n = count_scenes(data)
+    if not MIN_SCENES <= n <= MAX_SCENES:
+        raise ValueError(
+            f"scenes가 {n}개입니다. 이 직무가 판단할 수 있는 다른 의사결정 지점을 더해"
+            f" {MIN_SCENES}~{MAX_SCENES}개 장면을 (기존 장면까지 모두) 출력하세요."
+        )
+    return data
 
 
 def scenario_id(event_id: str, job_mode: str) -> str:
