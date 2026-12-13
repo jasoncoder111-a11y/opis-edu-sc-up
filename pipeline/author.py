@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from .ai.router import Routed, Router
@@ -17,6 +18,8 @@ from .schemas import AppScenario, AuthorDraft, SceneAnchor
 
 # 작성 입력에 넣는 원문 분량 (월성2 기준 구조화 인용 쪽 전체 ≈ 2.5만 자)
 AUTHOR_SOURCE_BUDGET = 32000
+# 장면 수가 모자랄 때 다시 묻는 횟수 (넘으면 마지막 응답을 받아 검수루프에 맡긴다)
+AUTHOR_RETRIES = 2
 SCENARIO_RULES = ("추가 규칙: 장면마다 choices 2~4개, isBest=true 정확히 1개, lessons 정확히 3개, "
                   "모든 선택지 citations에 page 필수, evidence는 인용 쪽 원문을 글자 그대로 옮긴 짧은 구절 1~2개.")
 
@@ -53,12 +56,33 @@ def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any],
         "output_schema": scenario_schema(),
         "structured": structured_for_author(structured),
         "scene_limits": scene_limits(structured.get("timeline") or []),
+        "decision_points": decision_points(structured.get("timeline") or []),
     }
     if index is not None:
         payload["sources"] = author_sources(structured, index)
     req, versions = build_request("author_scenario", payload)
-    draft, routed = router.generate_json("generate", req, validate=require_scene_count)
+    draft, routed = router.generate_json("generate", req, validate=require_scene_count({"n": 0}))
     return draft, routed, versions
+
+
+# 작성 입력에 넣는 장면 후보 개수 상한 (월성2 = 12개)
+MAX_DECISION_POINTS = 12
+
+
+def decision_points(timeline: list[dict[str, Any]], limit: int = MAX_DECISION_POINTS) -> list[dict[str, Any]]:
+    """장면 후보: 타임라인의 의사결정 지점만 추린 짧은 목록.
+
+    타임라인 30건 안에 섞어 두면 모델이 장면을 한두 개만 고르고 끝내서, 고를 거리를 따로 보여 준다."""
+    out = []
+    for t in timeline:
+        if not t.get("is_decision_point"):
+            continue
+        when = f"{t.get('date') or ''} {t.get('time_label') or ''}".strip()
+        out.append({"seq": t.get("seq"), "when": when, "what": (t.get("description") or "")[:120],
+                    "actor": t.get("actor")})
+        if len(out) >= limit:
+            break
+    return out
 
 
 def count_scenes(data: Any) -> int:
@@ -70,15 +94,22 @@ def count_scenes(data: Any) -> int:
     return (len(scenes) if isinstance(scenes, list) else 0) + len(stray)
 
 
-def require_scene_count(data: Any) -> Any:
-    """장면 수가 모자라면 ValueError. 라우터가 이 메시지를 붙여 다시 요청한다 (프롬프트 지시만으로는 안 지켜졌다)."""
-    n = count_scenes(data)
-    if not MIN_SCENES <= n <= MAX_SCENES:
+def require_scene_count(tries: dict[str, int], retries: int = AUTHOR_RETRIES) -> Callable[[Any], Any]:
+    """장면 수가 모자라면 ValueError → 라우터가 그 내용을 붙여 다시 요청한다 (프롬프트 지시만으로는 안 지켜졌다).
+
+    retries번 다시 물어도 그대로면 마지막 응답을 받아들인다. 장면 수 부족은 규칙 검사에 다시 걸려
+    검수루프가 한 번 더 고치게 두는 편이, 그 직무를 통째로 버리는 것보다 낫다."""
+    def check(data: Any) -> Any:
+        tries["n"] += 1
+        n = count_scenes(data)
+        if MIN_SCENES <= n <= MAX_SCENES or tries["n"] > retries:
+            return data
         raise ValueError(
-            f"scenes가 {n}개입니다. 이 직무가 판단할 수 있는 다른 의사결정 지점을 더해"
+            f"scenes가 {n}개입니다. `decision_points`에서 이 직무가 판단할 수 있는 지점을 더 골라"
             f" {MIN_SCENES}~{MAX_SCENES}개 장면을 (기존 장면까지 모두) 출력하세요."
         )
-    return data
+
+    return check
 
 
 def scenario_id(event_id: str, job_mode: str) -> str:

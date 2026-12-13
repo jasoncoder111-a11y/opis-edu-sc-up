@@ -7,7 +7,7 @@
 고칠 것 (우선순위 순)
 1. `rule_problems`: 규칙 검사 실패. 모두 반드시 고친다. 위치(장면 id·필드)와 문제 값이 적혀 있다.
    - 미래 정보 누출: 그 위치에서 해당 값을 지운다 (필요하면 outcomeText·whyPlausible·correctAction으로 옮긴다). `scene_limits[asOfSeq].forbidden`의 값은 clockLabel·narrative·visibleInfo·question·선택지 label·missedCues에 쓰지 않는다.
-   - 장면 수 부족: 이 직무가 판단할 수 있는 다른 의사결정 지점을 새 장면으로 더해 3~5개를 맞춘다. 기존 장면 id는 그대로 두고 새 장면은 다음 번호 id("s2", "s3"…)를 쓰며, 이때는 **scenes에 기존 장면과 새 장면을 모두** 넣는다.
+   - 장면 수 부족: `decision_points`(장면 후보)에서 이 직무가 판단할 수 있는 지점을 골라 새 장면으로 더해 3~5개를 맞춘다. 기존 장면 id는 그대로 두고 새 장면은 다음 번호 id("s2", "s3"…)를 쓰며, 이때는 **scenes에 기존 장면과 새 장면을 모두** 넣는다.
    - 스키마 문제: `output_schema`대로 고친다.
 2. `evaluation.issues`·`evaluation.feedback`: 평가자 지적. 점수가 통과선 미만인 항목부터.
    - 인용 지적: `sources`에서 그 내용이 실제로 적힌 쪽으로 citations와 evidence(그 쪽 원문 구절 그대로)를 바꾸고, 원문에 없는 내용이면 문장을 지우거나 원문대로 고친다.

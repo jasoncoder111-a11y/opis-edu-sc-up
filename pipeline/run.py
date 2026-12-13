@@ -21,6 +21,7 @@ from typing import Any
 from .ai.router import AllProfilesFailed, Router
 from .author import (
     AUTHOR_SOURCE_BUDGET,
+    decision_points,
     JOB_MODE_GUIDE,
     export_scenario,
     generate_scenario,
@@ -153,6 +154,7 @@ def run_event(
                 router, "scenario", lambda d: check_scenario(d, parsed, timeline), _sources_for(index),
                 context={"job_mode": mode, "job_mode_guide": JOB_MODE_GUIDE[mode], "output_schema": scenario_schema(),
                          "timeline_brief": timeline_brief(timeline),
+                         "decision_points": decision_points(timeline),
                          "structured": structured_for_author(structured)},
                 now=now,
                 normalize=lambda d: normalize_scenario(d, index, timeline),

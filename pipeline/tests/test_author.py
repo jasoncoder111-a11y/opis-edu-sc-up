@@ -8,9 +8,10 @@ import pytest
 
 from pipeline.ai.fake import ScriptedGenerator
 from pipeline.ai.router import AllProfilesFailed, Profile, Router
-from pipeline.author import count_scenes, generate_scenario
+from pipeline.author import MAX_DECISION_POINTS, count_scenes, decision_points, generate_scenario
 from pipeline.config import EventRef
 from pipeline.grounding import PageIndex
+from pipeline.qa.rules import check_scenario
 from pipeline.schemas import ParsedEvent
 from pipeline.structure import event_brief
 
@@ -39,10 +40,28 @@ def test_장면이_모자라면_다시_요청해_채운다(parsed: ParsedEvent, 
     assert "scenes가 1개입니다" in gen.requests[1].prompt  # 무엇을 고칠지 알려 주고 다시 묻는다
 
 
-def test_끝내_모자라면_AllProfilesFailed(parsed: ParsedEvent, structured: dict[str, Any], ref: EventRef) -> None:
-    router, _ = _router([_draft(1), _draft(2), _draft(1)])
-    with pytest.raises(AllProfilesFailed):
-        generate_scenario(router, "operator", structured, event_brief(ref), PageIndex(parsed))
+def test_끝내_모자라면_마지막_응답을_받아_검수루프에_맡긴다(parsed: ParsedEvent, structured: dict[str, Any],
+                                                        ref: EventRef) -> None:
+    """그 직무를 통째로 버리면 검수 대기열에서도 사라진다. 장면 수 부족은 규칙 검사에 다시 걸린다."""
+    router, gen = _router([_draft(1), _draft(2), _draft(1)])
+    draft, _, _ = generate_scenario(router, "operator", structured, event_brief(ref), PageIndex(parsed))
+    assert len(draft["scenes"]) == 1 and len(gen.requests) == 3
+    assert check_scenario(draft, parsed, structured["timeline"])  # 규칙 검사가 장면 수를 다시 지적한다
+
+
+def test_작성_입력에_장면_후보가_들어간다(parsed: ParsedEvent, structured: dict[str, Any], ref: EventRef) -> None:
+    router, gen = _router([_draft(3)])
+    generate_scenario(router, "operator", structured, event_brief(ref), PageIndex(parsed))
+    assert '"decision_points"' in gen.requests[0].prompt
+
+
+def test_장면_후보는_의사결정_지점만_추린다(structured: dict[str, Any]) -> None:
+    tl = structured["timeline"]
+    dp = decision_points(tl)
+    assert dp and len(dp) < len(tl)
+    points = [t["seq"] for t in tl if t.get("is_decision_point")]
+    assert [x["seq"] for x in dp] == points[:MAX_DECISION_POINTS]  # 많으면 앞에서 자른다
+    assert all({"seq", "when", "what"} <= set(x) for x in dp)
 
 
 def test_scenes_밖_최상위_장면도_센다() -> None:

@@ -10,7 +10,8 @@
 - 수치·시각·기기번호는 원문 표기 그대로.
 
 장면(scenes) 규칙 — 사후편향 금지
-- 3~5개 장면을 시간순으로. 타임라인의 의사결정 지점(is_decision_point)을 중심으로, 이 직무가 실제로 판단할 수 있는 순간을 고른다.
+- **`decision_points`가 장면 후보다**(타임라인의 의사결정 지점만 추린 목록). 이 중 이 직무가 실제로 판단할 수 있는 지점을 **3~5개 골라 각각 장면으로** 만든다. 장면의 `asOfSeq`는 고른 후보의 `seq`를 그대로 쓴다.
+- 장면은 시간순으로. 후보가 모자라면 타임라인의 다른 순간을 써도 되지만, 장면 수는 반드시 3~5개다.
 - 각 장면의 `asOfSeq`는 그 장면이 보여 주는 시점의 타임라인 seq다. narrative·visibleInfo·question·선택지 label에는 **seq ≤ asOfSeq 인 타임라인 항목에서 알 수 있는 정보만** 쓴다.
 - `scene_limits[asOfSeq]`의 `forbidden` 값(그 시점에 아직 알 수 없는 시각·수치)은 clockLabel·narrative·visibleInfo·question·선택지 label·missedCues에 절대 쓰지 않는다.
 - 사후 조사로 밝혀진 사실(causes에 있는 원인, 예: 밸브 내부누설·오링 손상, 최종 누설량)은 장면과 선택지 label에 쓰지 않는다. 선택 후 공개되는 outcomeText와 해설에서만 쓴다.
