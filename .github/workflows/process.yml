@@ -78,6 +78,8 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           EVENT_ID: ${{ inputs.event }}
         run: |
+          set -o pipefail
+          bash scripts/check-db-url.sh
           if [ -d "pipeline/out/$EVENT_ID" ]; then
             python -m pipeline.load "pipeline/out/$EVENT_ID" | tee -a "$GITHUB_STEP_SUMMARY"
           else
