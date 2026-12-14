@@ -53,6 +53,17 @@ python3 -m pytest pipeline
 종료 코드: 0 완료(`needs_attention` 포함) · 2 설정 오류(키 없음 등, 호출 안 함) · 3 일일 한도 도달(다음 실행에서 이어서) · 4 AI 호출 실패 · 5 시간 제한으로 중단(SIGTERM·Ctrl+C. 요약 파일은 남기고, 응답 캐시가 있어 다음 실행에서 이어서).
 process 워크플로는 작업 제한 120분, 파이프라인은 100분에 스스로 멈춘다(`timeout`). `run.json`의 호출 기록에 응답 시간(`seconds`)이 남고 `pipeline.report`가 합계·작업별 시간을 보여 준다.
 
+### 청크·임베딩 (T2.6, RAG 준비)
+
+```bash
+python3 -m pipeline.chunk --event 2025-09-19_월성2호기 --dry-run     # 청크 수·크기만 (DB·AI 호출 없음)
+SUPABASE_DB_URL=... OPENROUTER_API_KEY=... python3 -m pipeline.chunk --event 2025-09-19_월성2호기 --model openrouter
+```
+
+보고서 쪽을 800자 이내 청크로 나누고(쪽을 넘지 않음, 200자 미만 끝 조각은 앞에 붙임) `chunks` 표에 문서 단위로 지우고 다시 넣는다.
+임베딩은 `profiles.json`의 `embedding.model`을 배열 입력으로 묶어 호출하고, 앞 1024차원으로 잘라 정규화해 저장한다(`embedding_model` 기록).
+임베딩이 실패하면 비운 채 넣어 키워드 검색은 동작한다. 대체 모델은 벡터 공간이 달라 자동으로 넘어가지 않는다. 아직 `process.yml`에는 연결하지 않았다.
+
 `--model fake`는 프롬프트 입력을 정규식으로 읽어 그럴듯한 JSON을 만드는 **결정적 가짜**입니다. 흐름·스키마·규칙 검증용이며 AI 생성물이 아닙니다(출처에 `fake/*`로 남음).
 
 ### 출력 (`pipeline/out/<사건ID>/`)
@@ -158,7 +169,8 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 
 - 사람 검수 반려 사유(`reviews.comment`, `/admin/scenarios`에서 입력)를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
 - 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
-- 그림 추출(T2.4)·청크·임베딩(T2.6~T2.7)·캡션(T2.10)
+- 그림 추출(T2.4)·캡션(T2.10)
+- 청크·임베딩(T2.6): 코드와 단위 테스트까지. 실제 임베딩 호출·운영 적재·`process.yml` 연결, 품질 비교(T2.7)는 아직
 - 텍스트가 없는 스캔 쪽은 OCR하지 않음 (예: 2022-12-22 고리3호기 앞부분은 섹션이 잡히지 않음)
 - TODO: author 단계가 장면마다 `causeTags`(원인유형 태그, `CauseTag` 값)를 채우기 — 앱 배지 진척 근거. `AppScene` 스키마에도 추가 필요. 지금은 예시 시나리오만 `data/samples/*.cause-tags.json` 사이드카로 보충
 - 실제 모델 출력 품질 확인: 월성2로 3회 실행해 다듬는 중. 구조화는 source_match 5·completeness·style 통과선까지 왔지만 citation(5 필수)이 3~4에 머물고,

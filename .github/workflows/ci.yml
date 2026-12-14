@@ -25,7 +25,8 @@ jobs:
       - run: npm test
       - run: npm run build
       # 모바일 E2E: Pixel 7(Chromium) 전체 + iPhone 14(WebKit) 기본 흐름 (S1.6)
-      - run: npx playwright install --with-deps chromium webkit
+      # 외부 패키지 저장소가 가끔 403을 낸다 (12-14 main CI 실패) → 한 번 더 시도
+      - run: npx playwright install --with-deps chromium webkit || (sleep 30 && npx playwright install --with-deps chromium webkit)
       - run: npm run e2e
         env:
           CI: "true"
@@ -34,8 +35,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 마이그레이션·RLS 테스트 (로컬 Postgres, 운영 DB 미접속)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: 마이그레이션·RLS 테스트 + 파이프라인 DB 적재 통합 테스트 (로컬 Postgres, 운영 DB 미접속)
         run: bash scripts/db-test.sh
+        env:
+          DB_TEST_PYTEST: "1"
 
   pipeline:
     runs-on: ubuntu-latest
