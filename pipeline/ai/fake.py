@@ -28,7 +28,7 @@ class FakeGenerator:
             return Err("bad_output", f"가짜 응답기 없음: {req.task}", retryable=False)
         out = fn(req.payload)
         text = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
-        return Ok(Completion(text=text, model=self.model))
+        return Ok(Completion(text=text, model=self.model, finish_reason="stop"))
 
 
 class ScriptedGenerator:
@@ -47,7 +47,7 @@ class ScriptedGenerator:
         if isinstance(item, (Ok, Err)):
             return item
         text = item if isinstance(item, str) else json.dumps(item, ensure_ascii=False)
-        return Ok(Completion(text=text, model=self.model))
+        return Ok(Completion(text=text, model=self.model, finish_reason="stop"))
 
 
 # ---------------- 기본 응답기 (보고서 정규식 휴리스틱) ----------------

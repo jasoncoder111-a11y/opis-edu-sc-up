@@ -10,7 +10,7 @@ import pytest
 
 from pipeline.ai.fake import ScriptedGenerator
 from pipeline.ai.openai_compat import OpenAICompatibleGenerator
-from pipeline.ai.port import Err, GenerateRequest
+from pipeline.ai.port import Completion, Err, GenerateRequest, Ok
 from pipeline.ai.profiles import ConfigError, openrouter_router
 from pipeline.ai.router import (
     AllProfilesFailed,
@@ -170,6 +170,28 @@ def test_어댑터_성공_요청_형식() -> None:
     assert isinstance(body, dict)
     assert body["model"] == "vendor/model:free" and body["response_format"] == {"type": "json_object"}
     assert body["messages"][0] == {"role": "system", "content": "sys"}
+
+
+def test_어댑터는_finish_reason을_담는다() -> None:
+    """응답이 잘렸는지(length) 알아야 장면·선택지가 모자란 원인을 가린다."""
+    def handler(_r: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"model": "vendor/model:free",
+                                         "choices": [{"message": {"content": '{"ok": true}'}, "finish_reason": "length"}]})
+
+    res = _adapter(handler).generate(REQ)
+    assert res.ok and res.value.finish_reason == "length"
+
+
+def test_잘린_응답은_호출_기록과_캐시에_남는다(tmp_path: Path) -> None:
+    gen = ScriptedGenerator("m/gen", [Ok(Completion(text='{"a": 1}', model="m/gen", finish_reason="length"))])
+    cache = tmp_path / "calls.jsonl"
+    router = Router(profiles=[Profile("gen", ("generate",), "m/gen", 1, gen)], cache=ResponseCache(cache),
+                    sleep=lambda _s: None)
+    routed = router.generate("generate", REQ)
+    assert routed.finish_reason == "length" and router.log[-1].finish_reason == "length"
+    again = Router(profiles=[Profile("gen", ("generate",), "m/gen", 1, ScriptedGenerator("m/gen", []))],
+                   cache=ResponseCache(cache), sleep=lambda _s: None).generate("generate", REQ)
+    assert again.cached and again.finish_reason == "length"  # 체크포인트로 이어가도 남는다
 
 
 @pytest.mark.parametrize(

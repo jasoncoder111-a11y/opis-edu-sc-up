@@ -43,6 +43,7 @@ class Routed:
     model: str
     profile: str
     cached: bool = False
+    finish_reason: str | None = None
 
 
 class DailyLimitReached(Exception):
@@ -136,7 +137,8 @@ class ResponseCache:
         return self._data.get(key)
 
     def put(self, key: str, profile: str, completion: Completion) -> None:
-        rec = {"key": key, "profile": profile, "model": completion.model, "text": completion.text}
+        rec = {"key": key, "profile": profile, "model": completion.model, "text": completion.text,
+               "finish_reason": completion.finish_reason or ""}
         self._data[key] = rec
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,6 +155,7 @@ class CallLog:
     ok: bool
     code: str | None = None
     cached: bool = False
+    finish_reason: str | None = None  # "length"면 응답이 잘린 것 (장면이 모자란 원인 판별용)
 
 
 @dataclass
@@ -186,8 +189,9 @@ class Router:
         for p in cands:  # 이전 실행의 응답이 있으면 호출하지 않는다 (체크포인트)
             hit = self.cache.get(ResponseCache.key(p.model, req))
             if hit:
-                self.log.append(CallLog(purpose, req.task, p.name, hit["model"], True, cached=True))
-                return Routed(text=hit["text"], model=hit["model"], profile=p.name, cached=True)
+                fin = hit.get("finish_reason") or None
+                self.log.append(CallLog(purpose, req.task, p.name, hit["model"], True, cached=True, finish_reason=fin))
+                return Routed(text=hit["text"], model=hit["model"], profile=p.name, cached=True, finish_reason=fin)
         errors: list[str] = []
         for p in cands:
             for attempt in range(self.max_retries + 1):
@@ -199,9 +203,11 @@ class Router:
                     self.ledger.add()
                 res = p.generator.generate(req)
                 if res.ok:
-                    self.log.append(CallLog(purpose, req.task, p.name, res.value.model, True))
+                    self.log.append(CallLog(purpose, req.task, p.name, res.value.model, True,
+                                            finish_reason=res.value.finish_reason))
                     self.cache.put(ResponseCache.key(p.model, req), p.name, res.value)
-                    return Routed(text=res.value.text, model=res.value.model, profile=p.name)
+                    return Routed(text=res.value.text, model=res.value.model, profile=p.name,
+                                  finish_reason=res.value.finish_reason)
                 self.log.append(CallLog(purpose, req.task, p.name, p.model, False, res.code))
                 errors.append(f"{p.name}: {res.code} {res.message}")
                 if not res.retryable:

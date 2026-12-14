@@ -27,6 +27,7 @@ class GenerateRequest:
 class Completion:
     text: str
     model: str
+    finish_reason: str | None = None  # "stop" | "length"(잘림) | … 제공자 값 그대로
 
 
 @dataclass(frozen=True)

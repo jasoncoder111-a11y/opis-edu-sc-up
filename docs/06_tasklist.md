@@ -43,7 +43,7 @@
 | T2.2 | [ ] 기존 수집본(`/opis_reports`, index.csv) DB·Storage 적재, 안전문화 플래그 포함 | P1 | S | T1.8 | 35건·70파일 적재 |
 | T2.3 | [x] `parse`: PyMuPDF 쪽별 텍스트·섹션 분할 | P1 | M | T2.2 | 섹션 번호 기준 분할 |
 | T2.4 | [ ] 이미지 추출·필터링(아이콘·조각 제거)·figures 저장 | P1 | M | T2.3 | 사건당 주요 그림 추출 |
-| T2.5 | [~] AI 프로필 라우터(Python, Protocol 기반 포트): OpenAI 호환, 우선순위·대체, 스로틀(분당 15), 429 백오프, 일일 체크포인트 _(진행: 프로필은 `pipeline/profiles.json`, 키는 환경변수. DB `ai_profiles`·`ai_call_logs` 연동 제외)_ | P1 | M | T1.4 | 한도 초과 시 다음 실행 이어서 |
+| T2.5 | [~] AI 프로필 라우터(Python, Protocol 기반 포트): OpenAI 호환, 우선순위·대체, 스로틀(분당 15), 429 백오프, 일일 체크포인트 _(진행: 프로필은 `pipeline/profiles.json`, 키는 환경변수. DB `ai_profiles`·`ai_call_logs` 연동 제외. 12-14: 응답의 `finish_reason`을 담아 호출 기록·응답 캐시·실행 요약에 남긴다 — 장면·선택지가 모자란 것이 응답 잘림(length) 때문인지 모델이 스스로 끝낸 것인지 구분하려고)_ | P1 | M | T1.4 | 한도 초과 시 다음 실행 이어서 |
 | T2.6 | [ ] `chunk+embed`: 청크·Nemotron 임베딩(1024 절단·정규화)·tsvector | P1 | M | T2.3, T2.5 | chunks 채움 |
 | T2.7 | [ ] 임베딩 품질 테스트: 한국어 질의 20개, 상위5 적중률 Nemotron vs bge-m3 | P1 | S | T2.6 | 모델 확정 기록 |
 | T2.8 | [~] `structure`: 메타·타임라인·원인·조치·교훈 JSON 추출 + 스키마 검증 _(진행: 프롬프트·스키마·규칙 검사, 가짜 모델로 월성2 관통. 실제 모델 추출 확인은 OpenRouter 키 등록 후)_ | P1 | L | T2.5 | 월성2 사건 정확 추출 |
