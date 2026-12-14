@@ -53,4 +53,6 @@ def openrouter_router(state_dir: Path, cache_path: Path, profiles_file: Path = P
         ledger=UsageLedger(int(cfg.get("daily_budget", 800)), state_dir=state_dir),
         cache=ResponseCache(cache_path),
         max_retries=int(cfg.get("max_retries", 3)),
+        backoff_base=float(cfg.get("backoff_base", 2.0)),
+        backoff_cap=float(cfg.get("backoff_cap", 60.0)),
     )
