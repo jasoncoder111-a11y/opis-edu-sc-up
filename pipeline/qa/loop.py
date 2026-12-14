@@ -153,12 +153,23 @@ def problem_scenes(draft: dict[str, Any], problems: list[str]) -> list[str]:
     return [i for i in ids if any(p.startswith((f"{i} ", f"{i}/", f"{i}:")) for p in problems)]
 
 
+SCENE_KEYS = ("id", "seq", "asOfSeq", "clockLabel", "narrative", "visibleInfo", "question", "choices")
+
+
 def as_patch(new: dict[str, Any], old: dict[str, Any]) -> dict[str, Any]:
     """개선 응답이 장면 하나를 최상위 객체로 돌려준 경우({"id": "s3", "narrative": …, "choices": […]})
     {"scenes": [그 장면]} 패치로 감싼다. 그대로 두면 정규화가 스키마 밖 키로 보고 전부 지워 고친 내용이 사라진다."""
-    if isinstance(old.get("scenes"), list) and "scenes" not in new and "narrative" in new and "choices" in new:
+    if not isinstance(old.get("scenes"), list) or "narrative" not in new or "choices" not in new:
+        return new
+    if "scenes" not in new:
         return {"scenes": [new]}
-    return new
+    # 장면 필드와 scenes가 함께 온 응답 (run 49199954589): 최상위 장면을 scenes로 옮긴다 (같은 id가 있으면 scenes 쪽 유지)
+    scene = {k: new[k] for k in SCENE_KEYS if k in new}
+    rest = {k: v for k, v in new.items() if k not in SCENE_KEYS}
+    inside = [s for s in rest["scenes"] if isinstance(s, dict)] if isinstance(rest["scenes"], list) else []
+    if scene.get("id") not in {s.get("id") for s in inside}:
+        inside.append(scene)
+    return {**rest, "scenes": inside}
 
 
 def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:

@@ -20,6 +20,7 @@ from .schemas import AuthorDraft, StructuredEvent
 from .textutil import quantities_in, sentences, times_in
 
 MAX_LESSONS = 3
+MAX_EVIDENCE = 3  # schemas.DraftChoice.evidence의 max_length
 
 
 def _unwrap(tp: Any) -> tuple[str | None, type[BaseModel] | None]:
@@ -134,7 +135,8 @@ def _drop_leaky_sentences(scene: dict[str, Any], timeline: list[dict[str, Any]],
 
     - 장면 시점 뒤에야 알려지는 시각·수치 (사후편향)
     - 원문에 없는 수치 (모델이 시각 차이를 계산해 넣은 '44분' 같은 값)
-    선택지 label·outcomeText처럼 지우면 뜻이 사라지는 곳은 손대지 않고 규칙 검사·개선에 맡긴다."""
+    선택 후 공개되는 글(outcomeText·whyPlausible·correctAction)은 이후 값을 써도 되므로 원문에 없는 수치만 본다.
+    선택지 label처럼 지우면 뜻이 사라지는 곳과, 문장이 하나뿐인 곳은 손대지 않고 규칙 검사·개선에 맡긴다."""
     k = scene.get("asOfSeq", scene.get("as_of_seq"))
     if not isinstance(k, int) or not any(int(t["seq"]) == k for t in timeline):
         return []
@@ -145,13 +147,18 @@ def _drop_leaky_sentences(scene: dict[str, Any], timeline: list[dict[str, Any]],
     for c in scene.get("choices") or []:
         if isinstance(c, dict):
             targets.append((c, ("missedCues", "missed_cues"), f"{c.get('id', '?')} missedCues"))
-    for holder, (alias, field), where in targets:
+    after = len(targets)  # 여기부터는 선택 후 공개되는 글
+    for c in scene.get("choices") or []:
+        if isinstance(c, dict):
+            for names in (("outcomeText", "outcome_text"), ("whyPlausible", "why_plausible"), ("correctAction", "correct_action")):
+                targets.append((c, names, f"{c.get('id', '?')} {names[0]}"))
+    for n, (holder, (alias, field), where) in enumerate(targets):
         key = alias if alias in holder else field
         text = holder.get(key)
         if not isinstance(text, str):
             continue
         parts = sentences(text)
-        clean = [x for x in parts if not (times_in(x) & fut_t or quantities_in(x) & fut_q
+        clean = [x for x in parts if not ((n < after and (times_in(x) & fut_t or quantities_in(x) & fut_q))
                                           or any(q not in src for q in quantities_in(x)))]
         if len(clean) == len(parts) or not clean:
             continue
@@ -201,6 +208,9 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex,
                 claim = _g(c, "outcomeText", "outcome_text", "whyPlausible", "why_plausible", "missedCues",
                            "missed_cues", "correctAction", "correct_action")
                 where = f"{sid}/{c.get('id', '?')}"
+                if isinstance(c.get("evidence"), list) and len(c["evidence"]) > MAX_EVIDENCE:
+                    notes.append(f"{where}: evidence {len(c['evidence'])}개 → 앞의 {MAX_EVIDENCE}개만 남김")
+                    c["evidence"] = c["evidence"][:MAX_EVIDENCE]
                 notes += repair_citations(where, claim, c["citations"], index, acronyms=False)
                 notes += _snap_evidence(where, c, index)
                 ev = c.get("evidence")

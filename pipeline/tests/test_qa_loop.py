@@ -181,6 +181,12 @@ def test_장면_하나를_최상위_객체로_돌려줘도_패치로_받는다(s
     # 새 장면 하나만 와도 기존 장면을 버리지 않는다
     extra = {**copy.deepcopy(scenario_draft["scenes"][0]), "id": "s9", "asOfSeq": 999}
     assert [s["id"] for s in carry_over(extra, scenario_draft)[0]["scenes"]] == [s["id"] for s in scenario_draft["scenes"]] + ["s9"]
+    # 장면 필드와 scenes가 함께 온 응답 (run 49199954589): 최상위 장면도 살린다
+    both = {**copy.deepcopy(scenario_draft["scenes"][1]), "question": "고친 질문 2",
+            "scenes": [{**copy.deepcopy(scenario_draft["scenes"][0]), "question": "고친 질문 1"}]}
+    merged, _ = carry_over(both, scenario_draft)
+    assert [s["question"] for s in merged["scenes"][:2]] == ["고친 질문 1", "고친 질문 2"]
+    assert "narrative" not in merged and len(merged["scenes"]) == len(scenario_draft["scenes"])
     # 구조화 초안(장면 없음)은 건드리지 않는다
     assert carry_over({"narrative": "n", "choices": []}, {"timeline": []})[0] == {"narrative": "n", "choices": [], "timeline": []}
 

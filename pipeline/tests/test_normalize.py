@@ -127,3 +127,28 @@ def test_원문에_없는_수치가_든_문장도_뺀다(scenario_draft: dict[st
     assert fixed["scenes"][0]["narrative"] == "수위가 내려가는 중입니다."
     assert any("원문에 없는 수치가 든 문장 1개 삭제" in n for n in notes)
     assert not [p for p in check_scenario(fixed, parsed, tl) if "44분" in p]
+
+
+def test_선택_후_공개되는_글도_원문에_없는_수치가_든_문장은_뺀다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                         structured: dict[str, Any]) -> None:
+    """run 49199954589: outcomeText의 '1시간' 하나로 other 직무가 두 회차 내내 평가를 못 받았다."""
+    tl = structured["timeline"]
+    c = scenario_draft["scenes"][0]["choices"][0]
+    kept = "13:43에 작업오더가 승인됐습니다."
+    c["outcomeText"] = kept + " 그 뒤 약 44분간 누설이 이어졌습니다."
+    c["correctAction"] = "44분 안에 다시 확인해요."  # 문장이 하나뿐이면 지우지 않는다
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed), tl)
+    f = fixed["scenes"][0]["choices"][0]
+    assert f["outcomeText"] == kept and f["correctAction"] == "44분 안에 다시 확인해요."  # 이후 시각이 든 원래 문장은 남는다
+    assert any("outcomeText: 이후 값·원문에 없는 수치가 든 문장 1개 삭제" in n for n in notes)
+    assert [p for p in check_scenario(fixed, parsed, tl) if "44분" in p]  # 남은 것은 규칙 검사가 지적한다
+
+
+def test_evidence는_3개까지만_남긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    """run 49199954589: evidence 4개(스키마는 최대 3개) 때문에 maintenance 한 회차가 평가 없이 지나갔다."""
+    c = scenario_draft["scenes"][0]["choices"][0]
+    c["evidence"] = [f"발췌 {i}" for i in range(4)]
+    assert any("at most 3" in p for p in check_scenario(scenario_draft, parsed, structured["timeline"]))
+    fixed, notes = normalize_scenario(scenario_draft, PageIndex(parsed), structured["timeline"])
+    assert len(fixed["scenes"][0]["choices"][0]["evidence"]) == 3 and any("evidence 4개" in n for n in notes)
+    assert not any("at most 3" in p for p in check_scenario(fixed, parsed, structured["timeline"]))
