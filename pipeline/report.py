@@ -29,6 +29,13 @@ def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
     for c in calls:
         if c.get("error") or c.get("ok") is False:  # CallLog: ok=False, code=rate_limit|timeout|...
             lines.append(f"호출 오류: {c.get('purpose')} {c.get('profile')} {c.get('model')}: {str(c.get('error') or c.get('code'))[:200]}")
+    # finish_reason이 stop이 아니면 응답이 중간에 끊긴 것 (장면·선택지가 모자란 원인 판별)
+    cut = [c for c in calls if c.get("ok") is not False and (c.get("finish_reason") or "stop") != "stop"]
+    for c in cut:
+        lines.append(f"응답 잘림: {c.get('task')} {c.get('model')} finish_reason={c.get('finish_reason')}")
+    if calls:
+        reasons = sorted({(c.get("finish_reason") or "(없음)") for c in calls if c.get("ok") is not False})
+        lines.append(f"응답 종료 사유: {', '.join(reasons)}")
     for r in _load(out / "qa_runs.json") or []:
         mark = "통과" if r.get("passed") else "미통과"
         lines.append(

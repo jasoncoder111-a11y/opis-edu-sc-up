@@ -73,9 +73,12 @@ class OpenAICompatibleGenerator:
                 return Err("rate_limit", "요청 한도 초과(본문)", retryable=True)
             return Err("unavailable", f"제공자 오류({code})", retryable=True)
         try:
-            text = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            text = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
             return Err("bad_output", "choices가 없는 응답", retryable=True)
         if not text:
             return Err("bad_output", "빈 응답", retryable=True)
-        return Ok(Completion(text=text, model=str(data.get("model") or self.model)))
+        finish = choice.get("finish_reason") if isinstance(choice, dict) else None
+        return Ok(Completion(text=text, model=str(data.get("model") or self.model),
+                             finish_reason=str(finish) if finish else None))

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from pipeline.report import summarize
 
@@ -21,3 +22,16 @@ def test_summarize_reads_runs(tmp_path):
 
 def test_summarize_empty_dir(tmp_path):
     assert summarize(tmp_path)[0].startswith("사건: None")
+
+
+def test_잘린_응답과_종료_사유를_요약에_보인다(tmp_path: Path) -> None:
+    (tmp_path / "run.json").write_text(json.dumps({
+        "event_id": "e", "calls": 2, "cached_calls": 0,
+        "call_log": [
+            {"purpose": "generate", "task": "author_scenario", "model": "m/gen", "ok": True, "finish_reason": "length"},
+            {"purpose": "evaluate", "task": "evaluate", "model": "m/eval", "ok": True, "finish_reason": "stop"},
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+    lines = summarize(tmp_path)
+    assert any("응답 잘림: author_scenario m/gen finish_reason=length" in x for x in lines)
+    assert any("응답 종료 사유: length, stop" in x for x in lines)
