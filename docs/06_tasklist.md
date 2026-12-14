@@ -19,7 +19,7 @@
 | T0.7 | [x] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 _(완료: `.env` 미커밋, 서버 키는 Vercel·GitHub Secrets에만)_ | P1 | S | T0.4 | 저장소에 키 없음 |
 | T0.8 | [x] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
 | T0.9 | [x] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
-| T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
+| T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) _(12-14: 첫 실제 어댑터 `src/adapters/llm/openaiCompatible.ts`·`src/adapters/embedder/openaiCompatible.ts`(OpenRouter·사내망 공통, 임베딩은 1024차원 절단·정규화)에 같은 묶음 적용. 키는 인자로만 받고 오류에 남기지 않는다. 프로필 조립(`composition.ts`)·라우트 연결은 T4.1·T6.4)_ | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
 | T0.11 | [~] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) _(진행: 마이그레이션 파일 체계와 운영 적용 완료(수동 확인 후 적용). `migrate.yml` 미착수)_ | P1 | S | T0.4 | main push 시 마이그레이션 선적용 |
 | T0.12 | [ ] (옵션) Actions → Vercel CLI 배포: deploy-preview/prod.yml, `git.deploymentEnabled=false`, 시크릿 등록, 스모크 테스트·롤백 | P2 | M | T0.6, T0.11 | 테스트 실패 시 배포 차단 확인 |
 | T0.13 | [ ] (옵션) 스테이징 Supabase 프로젝트 + keepalive 포함 | P2 | S | T0.11 | 프리뷰가 스테이징 DB 사용 |
