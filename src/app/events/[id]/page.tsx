@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { contentReader } from "@/composition";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
+import { EventStructureView } from "@/features/library/EventStructureView";
 import { Card, EventChips, formatDate } from "@/features/ui";
 
 const REPO_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
@@ -40,6 +41,16 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
           <EventScenarioList eventId={event.id} />
         </Suspense>
       </Card>
+
+      <Suspense
+        fallback={
+          <Card>
+            <p className="text-ink-sub">사건 분석을 불러오는 중…</p>
+          </Card>
+        }
+      >
+        <EventStructureView eventId={event.id} />
+      </Suspense>
 
       <Card>
         <h2 className="mb-2 font-semibold">보고서 그림</h2>
