@@ -5,18 +5,24 @@
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from typing import Any
 
 from pydantic import ValidationError
 
-from ..grounding import PageIndex, evidence_found, squashed_in, support_warning
+from ..grounding import PageIndex, bigrams, evidence_found, squashed_in, support_warning
 from ..schemas import AuthorDraft, ParsedEvent, StructuredEvent
-from ..textutil import quantities_in, squash, times_in
+from ..textutil import quantities_in, sentences, squash, times_in
 
 # 인용 쪽 내용 일치율(한글 2글자 묶음) 경고 기준. 경고는 평가를 막지 않고 평가자·개선 입력에만 들어간다
 SUPPORT_MIN_STRUCTURE = 0.5
 SUPPORT_MIN_CHOICE = 0.35
+# 문장 하나가 인용 쪽과 이보다 덜 겹치면 경고 (지난 초안에서 이 아래는 모두 지어낸 절차·규정 문장이었다)
+SUPPORT_MIN_SENTENCE = 0.30
+SENTENCE_MIN_BIGRAMS = 6
+# 가정·예상 결과 표현: "~했다면", "~더라면", "~할 수 있습니다/있었어요"
+_HYPOTHETICAL = re.compile(r"(았|었|였|했)다면|더라면|수 있(습니다|어요|다|음|었)")  # "~할 수 없다"는 사실 서술이 많아 뺀다
 MIN_SCENES, MAX_SCENES = 3, 5
 
 # src/domain/scenario.ts BLAME_WORDS와 같게 유지 + 파이프라인 추가어
@@ -253,6 +259,28 @@ def _norm_label(text: str) -> str:
     return squash(text).rstrip(".")
 
 
+def _sentence_warnings(where: str, c: Any, refs: list[tuple[str, int]], index: PageIndex) -> list[str]:
+    """문장 단위 경고 (run 49206097636: 평가자의 인용 지적 대부분이 이 두 가지였다).
+
+    - outcomeText가 가정·예상 결과다: 오답을 골랐다면 벌어졌을 일은 보고서에 없으므로 인용할 수 없다
+    - missedCues·correctAction·outcomeText의 문장이 인용 쪽과 거의 겹치지 않는다 (지어낸 보고 시한·권한·절차)
+    whyPlausible은 당시 판단에 대한 설명이라 문장 단위로는 보지 않는다."""
+    out: list[str] = []
+    for name, text in (("outcomeText", c.outcome_text), ("missedCues", c.missed_cues), ("correctAction", c.correct_action)):
+        for s in sentences(text or ""):
+            if name == "outcomeText" and _HYPOTHETICAL.search(s):
+                out.append(f"{where} {name}: 가정·예상 결과로 보입니다 ('{s[:40]}'). 보고서에 적힌 실제 경과로 바꾸세요")
+                continue
+            b = bigrams(s)
+            if len(b) < SENTENCE_MIN_BIGRAMS:
+                continue
+            support = index.support(s, refs)
+            if support is not None and support < SUPPORT_MIN_SENTENCE:
+                out.append(f"{where} {name}: 인용한 쪽에 없는 내용으로 보입니다 ('{s[:40]}', 일치율 {support:.2f})."
+                           " 원문에 있는 내용으로 바꾸거나 문장을 빼세요")
+    return out
+
+
 def scenario_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
     """선택지 품질(중복 label·장면 간 같은 정답)과 해설-인용 일치율. outcomeText는 실제 경과라 선택지끼리 같아도 된다."""
     try:
@@ -280,6 +308,7 @@ def scenario_warnings(draft: dict[str, Any], index: PageIndex) -> list[str]:
                     where = [f"{d} {p}쪽" for d, p in index.refs if evidence_found(q, [(d, p)], index)][:2]
                     hint = f" (원문 위치: {', '.join(where)} → 그 쪽을 인용하세요)" if where else " (원문 어디에도 없음 → 원문 그대로 옮기세요)"
                     out.append(f"{scene.id}/{c.id}: evidence '{q[:40]}'이(가) 인용한 쪽 원문과 다릅니다{hint}")
+            out += _sentence_warnings(f"{scene.id}/{c.id}", c, refs, index)
             claim = " ".join([c.why_plausible, c.missed_cues, c.correct_action])
             w = support_warning(f"{scene.id}/{c.id} 해설", claim, _refs(c.citations), index, SUPPORT_MIN_CHOICE)
             if w:

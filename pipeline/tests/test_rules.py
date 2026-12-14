@@ -145,6 +145,23 @@ def test_시나리오_경고_중복_선택지와_같은_정답(scenario_draft: d
     assert any("최선 선택지가 s1와 같습니다" in w for w in ws)  # 가짜 초안은 장면마다 같은 정답 문구
 
 
+def test_가정_결과와_인용_쪽에_없는_문장은_문장_단위로_경고(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
+    """run 49206097636: 오답의 outcomeText를 가정으로 쓰거나, 원문에 없는 보고 시한·권한을 지어낸 문장이 인용 감점의 대부분이었다."""
+    from pipeline.grounding import PageIndex
+    from pipeline.qa.rules import scenario_warnings
+
+    idx = PageIndex(parsed)
+    before = [w for w in scenario_warnings(scenario_draft, idx) if "가정·예상" in w or "인용한 쪽에 없는 내용" in w]
+    a, b = scenario_draft["scenes"][0]["choices"][:2]
+    a["outcomeText"] = "비상조치계획을 확인했더라면 누설 확대를 막을 수 있었어요."
+    b["missedCues"] = "내부 결재만으로는 법적 보고 의무를 충족하지 못한다는 점을 간과하기 쉬워요."
+    b["whyPlausible"] = "내부 결재만으로는 법적 보고 의무를 충족하지 못한다는 점을 간과하기 쉬워요."  # whyPlausible은 보지 않는다
+    ws = [w for w in scenario_warnings(scenario_draft, idx) if w not in before]
+    assert any(w.startswith(f"s1/{a['id']} outcomeText: 가정·예상 결과") for w in ws)
+    assert any(w.startswith(f"s1/{b['id']} missedCues: 인용한 쪽에 없는 내용") for w in ws)
+    assert not any("whyPlausible" in w for w in ws)
+
+
 def test_근거_발췌가_인용_쪽에_없으면_경고(scenario_draft: dict[str, Any], parsed: ParsedEvent) -> None:
     from pipeline.grounding import PageIndex
     from pipeline.qa.rules import scenario_warnings
