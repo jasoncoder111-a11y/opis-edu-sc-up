@@ -97,13 +97,14 @@ def _extra(deps: QaDeps, draft: dict[str, Any]) -> dict[str, Any]:
 
 
 def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], generator_model: str,
-              warnings: list[str]) -> tuple[Evaluation, Routed, dict[str, str]]:
+              warnings: list[str], auto_added: list[str] | None = None) -> tuple[Evaluation, Routed, dict[str, str]]:
     payload = {
         "kind": deps.kind,
         "rubric": rubric,
         "draft": draft,
         "sources": deps.sources_for(draft),
         "auto_check_warnings": warnings,
+        **({"auto_added_citations": auto_added} if auto_added else {}),
         **{k: v for k, v in deps.context.items() if k in deps.eval_context_keys},
         **_extra(deps, draft),
     }
@@ -363,6 +364,7 @@ def run_qa_loop(
     versions = dict(prompt_versions or {})
     current, gen = draft, generated_by
     pending_notes: list[str] = []
+    auto_added: list[str] = []
     best: tuple[tuple[int, int, int], int, dict[str, Any], dict[str, int] | None] | None = None
     for rnd in range(1, max_rounds + 1):
         notes = pending_notes
@@ -370,6 +372,8 @@ def run_qa_loop(
         if deps.normalize:
             current, more = deps.normalize(current)
             notes = notes + more
+        # 자동 보정이 덧붙인 인용(수치·시각이 적힌 쪽)은 평가자에게 알린다: 발췌가 없다는 이유로 감점됐다
+        auto_added += [n for n in notes if "인용 추가" in n and n not in auto_added]
         problems = deps.rules(current)
         warnings = deps.warnings(current) if deps.warnings else []
         evaluation: Evaluation | None = None
@@ -377,7 +381,7 @@ def run_qa_loop(
         passed = False
         if not problems:
             try:
-                evaluation, ev_routed, v = _evaluate(deps, rubric, current, gen.model, warnings)
+                evaluation, ev_routed, v = _evaluate(deps, rubric, current, gen.model, warnings, auto_added)
                 versions.update(v)
                 below = failed_criteria(evaluation.scores, rubric)
                 passed = not below

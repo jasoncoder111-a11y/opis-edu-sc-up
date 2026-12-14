@@ -9,7 +9,7 @@
    - 스키마 문제: `output_schema`의 DraftScene·DraftChoice대로 고친다.
 2. `issues`: 평가자가 이 장면에 대해 지적한 것. `general_issues`·`feedback`은 시나리오 전체에 대한 지적이니 이 장면에 해당하는 만큼 반영한다.
    - 인용 지적: `sources`에서 그 내용이 실제로 적힌 쪽으로 citations와 evidence(그 쪽 원문 구절 그대로)를 바꾼다. **원문에 없는 내용이면 그 문장을 지운다** (일반적인 절차·규정·설비 상식을 덧붙이지 않는다).
-   - 사후편향 지적: 장면(narrative·visibleInfo·question)·선택지 label·missedCues에서 사후 조사 결과(원인 분석, 설치 위치 부적합, 내부누설, 손상 진단 등)와 그 시점 이후 사실을 뺀다. missedCues에는 **그 시점에 이미 보였던 것만** 남긴다. 사후 결과는 outcomeText·correctAction에만 쓴다.
+   - 사후편향 지적: 장면(narrative·visibleInfo·question)·선택지 label·missedCues에서 사후 조사 결과(원인 분석, 설치 위치 부적합, 내부누설, 손상 진단 등)와 그 시점 이후 사실을 뺀다. `post_investigation_findings`(사후 조사로 밝혀진 원인)의 내용은 다른 말로 바꿔서도 쓰지 않는다. missedCues에는 **그 시점에 이미 보였던 것만** 남긴다. 사후 결과는 outcomeText·correctAction에만 쓴다.
    - 직무 지적: `job_mode_guide`의 관점으로 고친다 (다른 직무의 작업을 직접 수행하는 대신 이 직무의 확인·요청·보고·판단으로).
    - 선택지 품질 지적: 오답끼리 겹치지 않게 고친다. `other_scenes`의 `best`(다른 장면의 정답)와 같은 판단이 이 장면의 정답·오답으로 반복되지 않게 한다. whyPlausible은 **그 선택지가** 당시에 왜 그럴듯했는지를 설명한다.
    - 문체 지적: 모든 문장을 짧은 친근한 존댓말("~해요", "~합니다")로 통일한다. "~한다/~함/~임" 평서·명사형과 평가·비난 표현("성급한 조치", "지적받는다")은 쓰지 않는다.

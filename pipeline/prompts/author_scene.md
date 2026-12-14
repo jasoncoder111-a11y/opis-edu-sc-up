@@ -15,9 +15,11 @@
 - `taken_best_labels`는 앞 장면들의 정답이다. 이 장면의 정답 label은 그것들과 **다른 행동**이어야 한다. `other_scenes`(다른 장면의 시점·질문)와 겹치지 않는, 이 시점만의 판단을 묻는다.
 - id는 장면 id + a/b/c (예: `scene.id`가 "s2"면 "s2a", "s2b", "s2c").
 - 사후편향 금지: label과 missedCues에는 **seq ≤ scene.asOfSeq 인 타임라인 항목에서 알 수 있는 정보만** 쓴다. `scene_limits`의 `forbidden` 값(그 시점에 아직 알 수 없는 시각·수치)과 사후 조사로 밝혀진 사실(causes의 원인, 최종 누설량 등)은 label·missedCues에 절대 쓰지 않는다.
-- 해설 순서: whyPlausible(당시엔 왜 그럴듯했나) → missedCues(놓친 단서: **그 시점에 이미 보였던 것만**) → correctAction(이렇게 하면 돼요, 보고서 근거).
+- `post_investigation_findings`는 **사후 조사로 밝혀진 원인**이다. 그 시점의 사람은 몰랐던 내용이므로 label·missedCues에 쓰지 않는다 (같은 뜻을 다른 말로 바꿔 써도 안 된다). missedCues에는 `scene.visibleInfo`와 seq ≤ scene.asOfSeq 타임라인에 나온, 그때 눈에 보였던 것만 쓴다. 원인은 outcomeText·correctAction에서만 설명한다.
+- 직무: 선택지는 `job_mode`가 **직접 하는 일**(`job_mode_guide`)이어야 한다. 다른 직무의 작업은 그 직무에 요청·확인·보고하는 행동으로 쓴다 (예: 운전원이 정비 작업을 직접 하지 않는다).
+- 해설 순서: whyPlausible(**이 선택지가** 당시엔 왜 그럴듯했나) → missedCues(놓친 단서: **그 시점에 이미 보였던 것만**) → correctAction(이렇게 하면 돼요, 보고서 근거).
 - outcomeText는 선택 후 공개되는 실제 경과다 (여기에는 이후 정보를 써도 되지만, 원문에 적힌 값만 쓴다).
-- 문체: 짧은 문장, 친근한 존댓말, 비난 금지. "틀렸다" 대신 "이 함정을 이제 피할 수 있어요".
+- 문체: **모든 문장**을 짧은 친근한 존댓말("~해요", "~했어요", "~합니다")로 쓴다. "~한다/~했다" 평서체와 "~함/~임/~필요" 명사형으로 끝내지 않는다 (label도 "~해요"/"~하기"처럼 한 가지로 통일). 비난·평가 표현("성급한", "안일한", "지적받는다") 금지. "틀렸다" 대신 "이 함정을 이제 피할 수 있어요".
 
 출력 형식 (JSON 객체 하나. choices만 담고, 장면·다른 키는 쓰지 않는다)
 {
