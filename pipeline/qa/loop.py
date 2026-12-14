@@ -153,8 +153,17 @@ def problem_scenes(draft: dict[str, Any], problems: list[str]) -> list[str]:
     return [i for i in ids if any(p.startswith((f"{i} ", f"{i}/", f"{i}:")) for p in problems)]
 
 
+def as_patch(new: dict[str, Any], old: dict[str, Any]) -> dict[str, Any]:
+    """개선 응답이 장면 하나를 최상위 객체로 돌려준 경우({"id": "s3", "narrative": …, "choices": […]})
+    {"scenes": [그 장면]} 패치로 감싼다. 그대로 두면 정규화가 스키마 밖 키로 보고 전부 지워 고친 내용이 사라진다."""
+    if isinstance(old.get("scenes"), list) and "scenes" not in new and "narrative" in new and "choices" in new:
+        return {"scenes": [new]}
+    return new
+
+
 def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     """개선 응답에 빠진 최상위 키와 장면(id 기준)을 이전 초안에서 채운다 (모델이 고친 부분만 돌려주는 경우)."""
+    new = as_patch(new, old)
     missing = [k for k in old if k not in new]
     out = {**new, **{k: old[k] for k in missing}}
     notes = [f"개선 응답에 없는 '{k}'는 이전 초안 값 유지" for k in missing]
@@ -163,8 +172,9 @@ def carry_over(new: dict[str, Any], old: dict[str, Any]) -> tuple[dict[str, Any]
         new_by_id = {s.get("id"): s for s in new_scenes if isinstance(s, dict)}
         old_by_id = {s.get("id"): s for s in old_scenes if isinstance(s, dict)}
         lost = [i for i in old_by_id if i not in new_by_id]
+        lone = set(new) == {"scenes"} and len(new_scenes) == 1  # 장면 하나만 온 응답은 새로 짠 것일 수 없다
         # 장면 id가 하나라도 겹치면 '고친 장면만 보낸 패치'로 보고 id로 합친다. 하나도 안 겹치면 새로 짠 것으로 보고 그대로 둔다.
-        if lost and any(i in old_by_id for i in new_by_id):
+        if lost and (lone or any(i in old_by_id for i in new_by_id)):
             merged = [new_by_id.get(i, s) for i, s in old_by_id.items()] + [s for i, s in new_by_id.items() if i not in old_by_id]
             merged.sort(key=lambda s: (s.get("asOfSeq", s.get("as_of_seq")) if isinstance(s.get("asOfSeq", s.get("as_of_seq")), int) else 10**6))
             out["scenes"] = merged
@@ -246,6 +256,7 @@ def run_qa_loop(
             new, gen, v = _refine(deps, current, problems, warnings, evaluation, must_fix)
         except AllProfilesFailed:
             break
+        new = as_patch(new, current)
         current, pending_notes = carry_over(new, current)
         patched = {s["id"] for s in new.get("scenes") or [] if isinstance(s, dict) and isinstance(s.get("id"), str)}
         lost = [i for i in must_fix if i not in patched]
