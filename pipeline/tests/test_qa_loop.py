@@ -191,6 +191,16 @@ def test_장면_하나를_최상위_객체로_돌려줘도_패치로_받는다(s
     assert carry_over({"narrative": "n", "choices": []}, {"timeline": []})[0] == {"narrative": "n", "choices": [], "timeline": []}
 
 
+def test_자동으로_덧붙인_인용은_평가자에게_알린다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
+    """run 49199954589: 수치 때문에 덧붙인 쪽(12:28이 적힌 7쪽)을 평가자가 '발췌가 없다'고 감점했다."""
+    note = "s1a: '12:28'이(가) 적힌 investigation 7쪽 인용 추가"
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    deps = _deps(ScriptedGenerator("m/gen", []), ev, parsed, structured)
+    deps.normalize = lambda d: (d, [note, "s1: 스키마 밖 키 삭제"])
+    out = run_qa_loop("scenario", "x", scenario_draft, GEN, deps)
+    assert out.qa_status == "passed" and ev.requests[0].payload["auto_added_citations"] == [note]
+
+
 def _scene_deps(gen: ScriptedGenerator, ev: ScriptedGenerator, parsed: ParsedEvent, structured: dict[str, Any]) -> QaDeps:
     deps = _deps(gen, ev, parsed, structured)
     deps.refine_by_scene = True

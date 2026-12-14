@@ -49,6 +49,15 @@ def structured_for_author(structured: dict[str, Any]) -> dict[str, Any]:
     return {k: structured.get(k) for k in keys}
 
 
+def post_investigation_findings(structured: dict[str, Any]) -> list[str]:
+    """사후 조사로 밝혀진 것(원인 분석). 장면·선택지 label·missedCues에 쓰면 사후편향이다.
+
+    structured.causes 안에 섞어 두기만 하니 모델이 missedCues에 '설치 위치 부적합', '밸브 내부누설'을
+    당시 단서처럼 썼다 (run 49199954589 hindsight 2점). 금지 목록으로 따로 보여 준다."""
+    return [str(c.get("description"))[:120] for c in structured.get("causes") or []
+            if isinstance(c, dict) and c.get("description")]
+
+
 def author_sources(structured: dict[str, Any], index: PageIndex, budget: int = AUTHOR_SOURCE_BUDGET) -> list[dict[str, Any]]:
     """구조화 자료가 인용한 쪽의 원문 (작성자가 인용할 수 있는 쪽 = 이 목록)."""
     return budget_sources(index, collect_citations(structured_for_author(structured)), budget)
@@ -66,6 +75,7 @@ def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any],
         "job_mode_guide": JOB_MODE_GUIDE[job_mode],
         "event": event,
         "structured": structured_for_author(structured),
+        "post_investigation_findings": post_investigation_findings(structured),
     }
     if index is not None:
         base["sources"] = author_sources(structured, index)
