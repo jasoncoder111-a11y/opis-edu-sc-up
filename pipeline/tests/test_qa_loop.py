@@ -191,6 +191,89 @@ def test_장면_하나를_최상위_객체로_돌려줘도_패치로_받는다(s
     assert carry_over({"narrative": "n", "choices": []}, {"timeline": []})[0] == {"narrative": "n", "choices": [], "timeline": []}
 
 
+def _scene_deps(gen: ScriptedGenerator, ev: ScriptedGenerator, parsed: ParsedEvent, structured: dict[str, Any]) -> QaDeps:
+    deps = _deps(gen, ev, parsed, structured)
+    deps.refine_by_scene = True
+    return deps
+
+
+def test_지적을_장면별_최상위_그밖으로_나눈다() -> None:
+    from pipeline.qa.loop import split_feedback
+
+    ids = ["s1", "s2", "s10"]
+    rules = ["s1 choice s1c label: 미래 정보", "s2/s2a: 인용에 쪽 번호가 없습니다", "s10: seq 순서가 맞지 않습니다",
+             "scenario 스키마: scenes.1.choices.0.evidence List should have at most 3 items",
+             "summary·lessons: 비난 표현", "장면은 3~5개여야 합니다 (2개)"]
+    by, top, other = split_feedback(rules, ids)
+    assert by["s1"] == rules[:1] and by["s2"] == [rules[1], rules[3]] and by["s10"] == [rules[2]]
+    assert top == [rules[4]] and other == [rules[5]]
+    # 경고 "s2: 최선 선택지가 s1와 같습니다"는 s2 것이다 (줄 머리만 본다). 평가자 지적은 줄 어디든 본다
+    assert split_feedback(["s2: 최선 선택지가 s1와 같습니다"], ids)[0] == {"s1": [], "s2": ["s2: 최선 선택지가 s1와 같습니다"], "s10": []}
+    by, top, other = split_feedback(["s1b·s2c choice_quality: 오답이 겹침", "causeChain[0]: 원문에 없음", "style 전체: 문체 혼재"],
+                                    ids, anywhere=True)
+    assert by["s1"] and by["s2"] and not by["s10"] and top == ["causeChain[0]: 원문에 없음"] and other == ["style 전체: 문체 혼재"]
+
+
+def test_평가_미달이면_지적받은_장면만_따로_개선한다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                structured: dict[str, Any]) -> None:
+    """run 49199954589: 시나리오 전체를 한 번에 고치게 하니 지적 12~13건 중 일부만 반영되고 장면이 응답에서 빠졌다."""
+    low = _good_scores()
+    low["scores"]["citation"] = 2
+    low["feedback"] = "인용이 맞지 않는 선택지가 있어요"
+    low["issues"] = ["s2a citations: 6쪽에 해당 내용 없음 → 6쪽 인용 삭제", "causeChain[0]: 원문에 없는 표현 → 삭제",
+                     "style 전체: 문체 혼재 → 존댓말로 통일"]
+    fixed_scene = {**copy.deepcopy(scenario_draft["scenes"][1]), "question": "고친 질문"}
+    gen = ScriptedGenerator("m/gen", [{"scene": fixed_scene}, {"causeChain": ["고친 원인"]}])
+    ev = ScriptedGenerator("m/eval", [low, _good_scores()])
+    out = run_qa_loop("scenario", "x", scenario_draft, GEN, _scene_deps(gen, ev, parsed, structured))
+    assert out.qa_status == "passed" and out.iterations == 2
+    assert [r.task for r in gen.requests] == ["refine_scene", "refine_summary"]  # s2만, 그리고 최상위 필드
+    p = gen.requests[0].payload
+    assert p["scene"]["id"] == "s2" and p["issues"] == low["issues"][:1] and low["issues"][2] in p["general_issues"]
+    assert all(o["id"] != "s2" and "best" in o for o in p["other_scenes"]) and p["feedback"] == low["feedback"]
+    assert gen.requests[1].payload["problems"] == low["issues"][1:2]
+    assert out.draft["scenes"][1]["question"] == "고친 질문" and out.draft["causeChain"] == ["고친 원인"]
+    assert out.draft["scenes"][0] == scenario_draft["scenes"][0] and out.draft["title"] == scenario_draft["title"]
+    assert len(out.routed) == 3 and "refine_scene" in out.prompt_versions
+
+
+def test_장면_개선은_규칙_문제가_남으면_그_장면만_다시_묻는다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                      structured: dict[str, Any]) -> None:
+    leaky = _leaky(scenario_draft)
+    clean = scenario_draft["scenes"][0]
+    gen = ScriptedGenerator("m/gen", [{"scene": leaky["scenes"][0]}, clean])  # 두 번째는 장면 객체 그대로 온 응답
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    out = run_qa_loop("scenario", "x", leaky, GEN, _scene_deps(gen, ev, parsed, structured))
+    assert out.qa_status == "passed" and out.iterations == 2
+    assert [r.task for r in gen.requests] == ["refine_scene", "refine_scene"]
+    assert gen.requests[0].payload["scene"]["id"] == "s1" and any("미래 정보" in p for p in gen.requests[0].payload["rule_problems"])
+    assert "그대로 남아 있습니다" in gen.requests[1].prompt
+
+
+def test_장면에_속하지_않는_규칙_문제는_전체_개선으로_고친다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                                     structured: dict[str, Any]) -> None:
+    short = {**scenario_draft, "scenes": scenario_draft["scenes"][:2]}  # 장면 수 부족은 장면 하나로 못 고친다
+    gen = ScriptedGenerator("m/gen", [scenario_draft])
+    ev = ScriptedGenerator("m/eval", [_good_scores()])
+    out = run_qa_loop("scenario", "x", short, GEN, _scene_deps(gen, ev, parsed, structured))
+    assert out.qa_status == "passed" and [r.task for r in gen.requests] == ["refine_scenario"]
+
+
+def test_한_장면_개선이_실패해도_남은_장면은_고친다(scenario_draft: dict[str, Any], parsed: ParsedEvent,
+                                              structured: dict[str, Any]) -> None:
+    from pipeline.ai.port import Err
+
+    low = _good_scores()
+    low["scores"]["style"] = 2
+    low["issues"] = ["s1 narrative: 문장이 김 → 나누기", "s2 narrative: 문장이 김 → 나누기"]
+    fixed_scene = {**copy.deepcopy(scenario_draft["scenes"][1]), "narrative": "짧게 고쳤어요."}
+    gen = ScriptedGenerator("m/gen", [Err("unavailable", "거부", retryable=False), {"scene": fixed_scene}])
+    ev = ScriptedGenerator("m/eval", [low, _good_scores()])
+    out = run_qa_loop("scenario", "x", scenario_draft, GEN, _scene_deps(gen, ev, parsed, structured))
+    assert out.qa_status == "passed" and out.draft["scenes"][1]["narrative"] == "짧게 고쳤어요."
+    assert any("장면 s1 개선 실패" in n for n in out.runs[1].normalized)
+
+
 def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
     from pipeline.grounding import PageIndex
     from pipeline.normalize import normalize_scenario
