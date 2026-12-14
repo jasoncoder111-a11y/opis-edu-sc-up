@@ -96,9 +96,10 @@ def test_청크를_문서_단위로_다시_적재한다(parsed: ParsedEvent) -> 
                 total, embedded, models = cur.fetchone()
             assert not any("건너뜀" in line for line in log) and total == len(chunks)  # 다시 넣어도 늘지 않는다
             assert embedded == (total if vecs else 0) and models == (1 if vecs else 0)
-        with conn.cursor() as cur:  # 벡터 검색이 실제로 돈다
-            q = vector_literal(FakeEmbedder().embed([chunks[0].content])[0])
-            cur.execute("select content from public.chunks order by embedding <=> %s::extensions.vector limit 1", (q,))
+        with conn.cursor() as cur:  # 벡터 검색이 실제로 돈다. pgvector가 extensions 스키마에 있어 연산자에 스키마를 적는다
+            q = vector_literal(FakeEmbedder().embed([embed_text(chunks[0])])[0])
+            cur.execute("""select content from public.chunks
+                           order by embedding operator(extensions.<=>) %s::extensions.vector limit 1""", (q,))
             assert cur.fetchone()[0] == chunks[0].content
     finally:
         conn.rollback()
