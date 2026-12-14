@@ -7,7 +7,7 @@ import {
   timelineByDate,
   type EventStructure,
 } from "@/domain/eventStructure";
-import { ButtonLink, Card, Chip, ReviewedLabel, formatDate } from "@/features/ui";
+import { ButtonLink, Card, Chip, ContentLabel, formatDate } from "@/features/ui";
 
 const PageRef = ({ page }: { page: number | null }) =>
   page ? <span className="ml-1 whitespace-nowrap text-caption text-ink-sub">조사보고서 {page}쪽</span> : null;
@@ -44,7 +44,8 @@ function Notice({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function StructureSections({ structure }: { structure: EventStructure }) {
+/** reviewed=false는 검수 화면의 게시 전 내용: "사람 검수" 표시 대신 미검수 표시를 단다 */
+export function StructureSections({ structure, reviewed = true }: { structure: EventStructure; reviewed?: boolean }) {
   const { timeline, causes, actions, lessons } = structure;
   return (
     <>
@@ -52,7 +53,7 @@ export function StructureSections({ structure }: { structure: EventStructure }) 
         <Card>
           <h2 className="font-semibold">타임라인</h2>
           <div className="mb-3 mt-1">
-            <ReviewedLabel />
+            <ContentLabel reviewed={reviewed} />
           </div>
           <div className="space-y-4">
             {timelineByDate(timeline).map((group, i) => (
