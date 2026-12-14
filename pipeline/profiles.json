@@ -7,7 +7,10 @@
   },
   "throttle_per_minute": 15,
   "daily_budget": 800,
-  "max_retries": 3,
+  "_retry_comment": "재시도 대기: backoff_base×2^n초(상한 backoff_cap). 4·8·16·32·60 = 프로필당 최대 2분. 평가 모델의 503이 수십 초씩 이어져 14초(2·4·8)로는 한 회차 평가를 통째로 잃었다 (run 49212593834).",
+  "max_retries": 5,
+  "backoff_base": 4,
+  "backoff_cap": 60,
   "embedding": { "_comment": "04_TRD 7절. 모델을 바꾸면 벡터 공간이 달라 전체 재임베딩이 필요하다 (chunks.embedding_model에 기록).", "model": "nvidia/nemotron-3.5-embed-1b:free", "batch_size": 32 },
   "profiles": [
     { "name": "generate-primary", "purposes": ["generate"], "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "priority": 1 },
