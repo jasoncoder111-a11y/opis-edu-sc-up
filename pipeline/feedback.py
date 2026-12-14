@@ -1,0 +1,91 @@
+"""사람 검수 반려 사유를 다음 작성·개선 입력으로 가져온다 (03_PRD F-ADM-03, 04_TRD 6-1 refine 입력).
+
+사용: python -m pipeline.feedback --event 2025-09-19_월성2호기 [--out pipeline/out]
+연결: SUPABASE_DB_URL (pipeline.load와 같다). 없으면 안내만 출력하고 종료 코드 0.
+
+/admin/scenarios에서 반려하면 reviews(decision='request_changes', comment)에 사유가 남는다.
+그 사건의 **아직 게시되지 않은** 시나리오에 달린 사유를 직무별로 최근 것부터 모아
+pipeline/out/<사건ID>/reviewer_notes.json 에 쓴다. run_event가 이 파일을 읽어 `reviewer_notes`로 프롬프트에 넣는다.
+읽기만 한다 (DB를 바꾸지 않는다). 사유 글은 AI 제공자에게 전달되므로 개인정보를 적지 않는다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+from .config import DEFAULT_OUT_DIR
+
+NOTES_FILE = "reviewer_notes.json"
+MAX_NOTES = 3  # 직무당 최근 반려 사유 수
+MAX_CHARS = 500
+
+
+def fetch_notes(conn: Any, event_id: str) -> dict[str, list[str]]:
+    """직무 → 반려 사유(최근 것부터, 같은 글은 한 번만)."""
+    with conn.cursor() as cur:
+        cur.execute(
+            """select s.job_mode, r.comment
+               from public.reviews r
+               join public.scenarios s on s.id = r.target_id
+               join public.events e on e.id = s.event_id
+               where r.target_type = 'scenario' and r.decision = 'request_changes'
+                 and e.source_folder = %s and s.status <> 'published'
+                 and nullif(btrim(r.comment), '') is not null
+               order by r.created_at desc""",
+            (event_id,),
+        )
+        rows = cur.fetchall()
+    out: dict[str, list[str]] = {}
+    for mode, comment in rows:
+        note = " ".join(str(comment).split())[:MAX_CHARS]
+        notes = out.setdefault(str(mode), [])
+        if note not in notes and len(notes) < MAX_NOTES:
+            notes.append(note)
+    return out
+
+
+def read_notes(out: Path) -> dict[str, list[str]]:
+    """실행 폴더의 반려 사유 파일. 없거나 모양이 다르면 빈 값 (작성은 그대로 진행한다)."""
+    path = out / NOTES_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {str(k): [str(x) for x in v if isinstance(x, str) and x.strip()][:MAX_NOTES]
+            for k, v in data.items() if isinstance(v, list)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m pipeline.feedback", description="사람 검수 반려 사유 가져오기 (읽기만)")
+    ap.add_argument("--event", required=True)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR)
+    args = ap.parse_args(argv)
+    url = os.environ.get("SUPABASE_DB_URL", "").strip()
+    if not url:
+        print("::notice::SUPABASE_DB_URL이 없어 반려 사유를 가져오지 않습니다.")
+        return 0
+    import psycopg
+
+    try:
+        with psycopg.connect(url, autocommit=True, connect_timeout=20, application_name="opis-edu-pipeline-feedback") as conn:
+            conn.read_only = True
+            notes = fetch_notes(conn, args.event)
+    except psycopg.Error as e:
+        print(f"반려 사유 조회 실패: {type(e).__name__} (sqlstate {getattr(e, 'sqlstate', None)})", file=sys.stderr)
+        return 1
+    target = args.out / args.event
+    target.mkdir(parents=True, exist_ok=True)
+    (target / NOTES_FILE).write_text(json.dumps(notes, ensure_ascii=False, indent=2), encoding="utf-8")
+    counts = ", ".join(f"{m} {len(v)}건" for m, v in sorted(notes.items())) or "없음"
+    print(f"[{args.event}] 반려 사유: {counts}")  # 사유 본문은 로그에 남기지 않는다
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

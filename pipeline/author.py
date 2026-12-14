@@ -64,7 +64,8 @@ def author_sources(structured: dict[str, Any], index: PageIndex, budget: int = A
 
 
 def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any], event: dict[str, Any],
-                      index: PageIndex | None = None) -> tuple[dict[str, Any], list[Routed], dict[str, str]]:
+                      index: PageIndex | None = None,
+                      reviewer_notes: list[str] | None = None) -> tuple[dict[str, Any], list[Routed], dict[str, str]]:
     """2단계 작성: ① 장면 뼈대(3~5개) → ② 장면마다 따로 선택지·해설.
 
     한 번에 전부 쓰게 하면 모델이 장면 1개만 쓰고 스스로 끝냈다 (finish_reason=stop, 응답 잘림 아님).
@@ -79,6 +80,8 @@ def generate_scenario(router: Router, job_mode: str, structured: dict[str, Any],
     }
     if index is not None:
         base["sources"] = author_sources(structured, index)
+    if reviewer_notes:  # 사람 검수 반려 사유 (있을 때만 넣는다: 없으면 프롬프트·응답 캐시가 그대로다)
+        base["reviewer_notes"] = list(reviewer_notes)
 
     req, versions = build_request("author_outline", {
         **base, "scene_limits": scene_limits(timeline), "decision_points": decision_points(timeline)})
