@@ -169,6 +169,22 @@ def test_고친_장면만_돌려주면_나머지_장면은_유지(scenario_draft
     assert ids == [s["id"] for s in scenario_draft["scenes"]] + ["s9"]
 
 
+def test_장면_하나를_최상위_객체로_돌려줘도_패치로_받는다(scenario_draft: dict[str, Any]) -> None:
+    """run 49185056814: 개선 응답이 장면 객체 하나였고, 정규화가 스키마 밖 키로 보고 전부 지워 고친 내용이 사라졌다."""
+    from pipeline.qa.loop import carry_over
+
+    bare = {**copy.deepcopy(scenario_draft["scenes"][1]), "question": "고친 질문"}
+    merged, notes = carry_over(bare, scenario_draft)
+    assert [s["id"] for s in merged["scenes"]] == [s["id"] for s in scenario_draft["scenes"]]
+    assert merged["scenes"][1]["question"] == "고친 질문" and merged["scenes"][0] == scenario_draft["scenes"][0]
+    assert merged["title"] == scenario_draft["title"] and "narrative" not in merged and notes
+    # 새 장면 하나만 와도 기존 장면을 버리지 않는다
+    extra = {**copy.deepcopy(scenario_draft["scenes"][0]), "id": "s9", "asOfSeq": 999}
+    assert [s["id"] for s in carry_over(extra, scenario_draft)[0]["scenes"]] == [s["id"] for s in scenario_draft["scenes"]] + ["s9"]
+    # 구조화 초안(장면 없음)은 건드리지 않는다
+    assert carry_over({"narrative": "n", "choices": []}, {"timeline": []})[0] == {"narrative": "n", "choices": [], "timeline": []}
+
+
 def test_장면_seq는_정규화로_다시_매긴다(scenario_draft: dict[str, Any], parsed: ParsedEvent, structured: dict[str, Any]) -> None:
     from pipeline.grounding import PageIndex
     from pipeline.normalize import normalize_scenario
