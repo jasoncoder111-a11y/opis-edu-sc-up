@@ -50,7 +50,8 @@ python3 -m pytest pipeline
 ```
 
 옵션: `--modes operator,maintenance` (일부 직무만), `--max-rounds 3`, `--out <폴더>`, `--profiles <json>`.
-종료 코드: 0 완료(`needs_attention` 포함) · 2 설정 오류(키 없음 등, 호출 안 함) · 3 일일 한도 도달(다음 실행에서 이어서) · 4 AI 호출 실패.
+종료 코드: 0 완료(`needs_attention` 포함) · 2 설정 오류(키 없음 등, 호출 안 함) · 3 일일 한도 도달(다음 실행에서 이어서) · 4 AI 호출 실패 · 5 시간 제한으로 중단(SIGTERM·Ctrl+C. 요약 파일은 남기고, 응답 캐시가 있어 다음 실행에서 이어서).
+process 워크플로는 작업 제한 120분, 파이프라인은 100분에 스스로 멈춘다(`timeout`). `run.json`의 호출 기록에 응답 시간(`seconds`)이 남고 `pipeline.report`가 합계·작업별 시간을 보여 준다.
 
 `--model fake`는 프롬프트 입력을 정규식으로 읽어 그럴듯한 JSON을 만드는 **결정적 가짜**입니다. 흐름·스키마·규칙 검증용이며 AI 생성물이 아닙니다(출처에 `fake/*`로 남음).
 

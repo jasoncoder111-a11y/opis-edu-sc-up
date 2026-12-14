@@ -156,6 +156,7 @@ class CallLog:
     code: str | None = None
     cached: bool = False
     finish_reason: str | None = None  # "length"면 응답이 잘린 것 (장면이 모자란 원인 판별용)
+    seconds: float = 0.0  # 응답까지 걸린 시간 (실행이 시간 제한에 걸리는 원인 판별용)
 
 
 @dataclass
@@ -201,14 +202,16 @@ class Router:
                     self.throttle.wait()
                 if self.ledger is not None:
                     self.ledger.add()
+                started = time.monotonic()
                 res = p.generator.generate(req)
+                took = round(time.monotonic() - started, 1)
                 if res.ok:
                     self.log.append(CallLog(purpose, req.task, p.name, res.value.model, True,
-                                            finish_reason=res.value.finish_reason))
+                                            finish_reason=res.value.finish_reason, seconds=took))
                     self.cache.put(ResponseCache.key(p.model, req), p.name, res.value)
                     return Routed(text=res.value.text, model=res.value.model, profile=p.name,
                                   finish_reason=res.value.finish_reason)
-                self.log.append(CallLog(purpose, req.task, p.name, p.model, False, res.code))
+                self.log.append(CallLog(purpose, req.task, p.name, p.model, False, res.code, seconds=took))
                 errors.append(f"{p.name}: {res.code} {res.message}")
                 if not res.retryable:
                     break

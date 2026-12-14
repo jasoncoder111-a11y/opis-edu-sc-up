@@ -36,6 +36,15 @@ def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
     if calls:
         reasons = sorted({(c.get("finish_reason") or "(없음)") for c in calls if c.get("ok") is not False})
         lines.append(f"응답 종료 사유: {', '.join(reasons)}")
+    timed = [c for c in calls if c.get("seconds")]
+    if timed:  # 실행이 시간 제한에 걸릴 때 어디서 시간이 가는지 본다
+        slow = max(timed, key=lambda c: c["seconds"])
+        by_task: dict[str, float] = {}
+        for c in timed:
+            by_task[c.get("task")] = by_task.get(c.get("task"), 0.0) + c["seconds"]
+        parts = ", ".join(f"{k} {v / 60:.1f}분" for k, v in sorted(by_task.items(), key=lambda x: -x[1]))
+        lines.append(f"AI 응답 시간: 합계 {sum(c['seconds'] for c in timed) / 60:.1f}분 ({parts})"
+                     f" · 가장 느린 호출 {slow.get('task')} {slow.get('model')} {slow['seconds']:.0f}초")
     for r in _load(out / "qa_runs.json") or []:
         mark = "통과" if r.get("passed") else "미통과"
         lines.append(

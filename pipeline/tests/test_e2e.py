@@ -60,6 +60,20 @@ def test_CLI_fake(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert (tmp_path / EVENT_ID / "scenarios" / "operator.json").exists()
 
 
+def test_CLI_시간_제한으로_중단돼도_요약을_남긴다(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """run 49192574767: 작업이 통째로 취소돼 run.json·qa_runs.json이 없었다 (호출 기록·점수를 볼 수 없었다)."""
+    from pipeline import run as run_mod
+
+    def interrupted(*_a: object, **_kw: object) -> None:
+        raise KeyboardInterrupt  # 워크플로의 timeout이 보낸 SIGTERM
+
+    monkeypatch.setattr(run_mod, "generate_scenario", interrupted)
+    assert main(["run", "--event", EVENT_ID, "--model", "fake", "--out", str(tmp_path)]) == 5
+    run = json.loads((tmp_path / EVENT_ID / "run.json").read_text(encoding="utf-8"))
+    assert run["structure_status"] == "passed" and run["scenarios"] == {} and len(run["call_log"]) == 3
+    assert len(json.loads((tmp_path / EVENT_ID / "qa_runs.json").read_text(encoding="utf-8"))) == 1
+
+
 def test_CLI_키가_없으면_호출_없이_종료(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert main(["run", "--event", EVENT_ID, "--model", "openrouter", "--out", str(tmp_path)]) == 2
