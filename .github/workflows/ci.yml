@@ -34,8 +34,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 마이그레이션·RLS 테스트 (로컬 Postgres, 운영 DB 미접속)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: 마이그레이션·RLS 테스트 + 파이프라인 DB 적재 통합 테스트 (로컬 Postgres, 운영 DB 미접속)
         run: bash scripts/db-test.sh
+        env:
+          DB_TEST_PYTEST: "1"
 
   pipeline:
     runs-on: ubuntu-latest
