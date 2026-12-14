@@ -122,7 +122,7 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
 
 - 라우터는 평가 때 **그 초안을 만든 모델을 후보에서 뺍니다** (`exclude_models`). 생성·평가 프로필이 같은 모델로 설정돼도 자기평가가 되지 않습니다.
 - 공통: Base URL `https://openrouter.ai/api/v1`, 키는 `OPENROUTER_API_KEY` 환경변수, `response_format: json_object`, temperature 0.2.
-- 한도: 분당 15회 스로틀, 하루 800회 예산(OpenRouter 무료 일 1,000회 중 RAG용 200회 남김, 04_TRD 6-1). 429·5xx·시간 초과는 2·4·8초(최대 60초, `Retry-After` 우선) 백오프로 3회 재시도 후 다음 프로필로.
+- 한도: 분당 15회 스로틀, 하루 800회 예산(OpenRouter 무료 일 1,000회 중 RAG용 200회 남김, 04_TRD 6-1). 429·5xx·시간 초과는 4·8·16·32·60초(`Retry-After` 우선, `profiles.json`의 `max_retries`·`backoff_base`·`backoff_cap`) 백오프로 5회 재시도 후 다음 프로필로. 프로필당 최대 2분을 기다린다 — 평가 모델의 503이 수십 초씩 이어져 14초로는 한 회차 평가를 통째로 잃었다(run 49212593834).
 - 사내망 엔드포인트도 같은 형식으로 `profiles.json`에 `base_url`·`api_key_env`만 바꿔 추가할 수 있습니다.
 
 ## 사건 1건당 AI 호출 수 (추정)

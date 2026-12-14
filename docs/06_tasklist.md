@@ -19,7 +19,7 @@
 | T0.7 | [x] 키 관리 원칙: `.env` 커밋 금지, 서버 전용 키 분리 _(완료: `.env` 미커밋, 서버 키는 Vercel·GitHub Secrets에만)_ | P1 | S | T0.4 | 저장소에 키 없음 |
 | T0.8 | [x] 폴더 구조(domain/ports/adapters/content-types/features/app) + `composition.ts` 뼈대 | P1 | S | T0.2 | TRD 14.1 반영 |
 | T0.9 | [x] 핵심 포트 정의(TextGenerator·Evaluator·Embedder·EventSource·ContentType, Result 타입) + fake 구현 | P1 | S | T0.8 | 유스케이스 테스트에서 fake 사용 |
-| T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
+| T0.10 | [x] 어댑터 계약 테스트 묶음(LSP) _(12-14: 첫 실제 어댑터 `src/adapters/llm/openaiCompatible.ts`·`src/adapters/embedder/openaiCompatible.ts`(OpenRouter·사내망 공통, 임베딩은 1024차원 절단·정규화)에 같은 묶음 적용. 키는 인자로만 받고 오류에 남기지 않는다. 프로필 조립(`composition.ts`)·라우트 연결은 T4.1·T6.4)_ | P1 | S | T0.9 | 모든 LLM 어댑터에 동일 적용 |
 | T0.11 | [~] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) _(진행: 마이그레이션 파일 체계와 운영 적용 완료(수동 확인 후 적용). `migrate.yml` 미착수)_ | P1 | S | T0.4 | main push 시 마이그레이션 선적용 |
 | T0.12 | [ ] (옵션) Actions → Vercel CLI 배포: deploy-preview/prod.yml, `git.deploymentEnabled=false`, 시크릿 등록, 스모크 테스트·롤백 | P2 | M | T0.6, T0.11 | 테스트 실패 시 배포 차단 확인 |
 | T0.13 | [ ] (옵션) 스테이징 Supabase 프로젝트 + keepalive 포함 | P2 | S | T0.11 | 프리뷰가 스테이징 DB 사용 |
@@ -75,8 +75,8 @@
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
 | T4.1 | [ ] `/api/rag`: 하이브리드 검색(벡터+트라이그램, 사건 우선 필터) | P1 | M | T2.6 | |
-| T4.2 | [ ] 답변 생성 프롬프트(근거만, 문장별 인용, 없으면 "확인되지 않음") | P1 | M | T4.1 | |
-| T4.3 | [ ] 인용 검증 후처리·재시도 1회·폐기 | P1 | S | T4.2 | 근거 없는 인용 0 |
+| T4.2 | [~] 답변 생성 프롬프트(근거만, 문장별 인용, 없으면 "확인되지 않음") _(진행: `src/domain/rag.ts`의 `buildRagPrompt` — 근거를 번호로 주고 문장마다 `[n]` 인용. 실제 모델 답변 품질은 `/api/rag` 연결 후 확인)_ | P1 | M | T4.1 | |
+| T4.3 | [~] 인용 검증 후처리·재시도 1회·폐기 _(진행: `checkAnswer`(검색되지 않은 번호·인용 없는 문장이면 실패) + `src/features/rag/answer.ts`(문제를 알려 1회 재시도, 다시 실패하면 폐기, 근거 0건이면 호출 없이 "확인되지 않음"). 단위 테스트 20개. 문장 내용이 근거와 맞는지는 검사하지 않음. 라우트 연결은 T4.1 뒤)_ | P1 | S | T4.2 | 근거 없는 인용 0 |
 | T4.4 | [ ] 사용자 일일 한도(20회)·rag_cache·대체 프로필·장애 시 안내 | P1 | S | T4.2 | |
 | T4.5 | [ ] RAG 바텀시트 UI(추천 질문, 출처 칩→원문 쪽, 한도·개인정보 안내) | P1 | M | T4.3 | |
 

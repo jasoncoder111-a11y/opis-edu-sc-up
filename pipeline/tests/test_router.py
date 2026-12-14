@@ -249,3 +249,6 @@ def test_기본_프로필은_생성과_평가_모델이_다르다(tmp_path: Path
     ev = {p.model for p in r.candidates("evaluate")}
     assert gen and ev and not gen & ev
     assert r.throttle is not None and r.throttle.max == 15
+    # 장애가 수십 초 이어져도 한 프로필에서 2분까지 기다린다 (run 49212593834: 14초로는 평가 한 회차를 잃었다)
+    waits = [r._backoff(n, None) for n in range(r.max_retries)]
+    assert 90 <= sum(waits) <= 180 and max(waits) <= 60
