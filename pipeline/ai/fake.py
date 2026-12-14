@@ -312,6 +312,18 @@ def fake_author_scenario(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def fake_author_outline(payload: dict[str, Any]) -> dict[str, Any]:
+    """2단계 작성 ①: 장면 뼈대 (선택지 없음)."""
+    full = fake_author_scenario(payload)
+    return {**full, "scenes": [{k: v for k, v in s.items() if k != "choices"} for s in full["scenes"]]}
+
+
+def fake_author_scene(payload: dict[str, Any]) -> dict[str, Any]:
+    """2단계 작성 ②: 장면 하나의 선택지."""
+    scene = next(s for s in fake_author_scenario(payload)["scenes"] if s["asOfSeq"] == payload["scene"]["asOfSeq"])
+    return {"choices": scene["choices"]}
+
+
 def fake_evaluate(payload: dict[str, Any]) -> dict[str, Any]:
     rubric: dict[str, Any] = payload.get("rubric", {})
     return {
@@ -328,7 +340,8 @@ def fake_refine(payload: dict[str, Any]) -> Any:
 DEFAULT_RESPONDERS: dict[str, Responder] = {
     "structure_timeline": fake_structure_timeline,
     "structure_analysis": fake_structure_analysis,
-    "author_scenario": fake_author_scenario,
+    "author_outline": fake_author_outline,
+    "author_scene": fake_author_scene,
     "evaluate": fake_evaluate,
     "refine_structure": fake_refine,
     "refine_scenario": fake_refine,

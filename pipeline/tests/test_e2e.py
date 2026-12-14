@@ -21,8 +21,8 @@ def test_가짜_모델로_끝까지(tmp_path: Path, parsed: ParsedEvent) -> None
     assert summary.errors == []
     assert summary.structure_status == "passed"
     assert summary.scenarios == {"operator": "passed", "maintenance": "passed", "other": "passed"}
-    # 구조화 2 + 평가 1 + 직무별(생성 1 + 평가 1) × 3 = 9
-    assert summary.calls == 9
+    # 구조화 2 + 평가 1 + 직무별(뼈대 1 + 장면 4 + 평가 1) × 3 = 21
+    assert summary.calls == 21
 
     st = StructuredEvent.model_validate_json((out / "structured.json").read_text(encoding="utf-8"))
     assert st.status == "draft" and st.qa_status == "passed" and st.qa_iterations == 1
@@ -74,10 +74,14 @@ def test_작성_입력에_원문과_장면_시점_제한(tmp_path: Path, parsed:
     router = fake_router()
     run_event(EVENT_ID, router, tmp_path, now=lambda: FIXED_NOW, job_modes=("operator",))
     gen = router.profiles[0].generator
-    author = next(r for r in gen.requests if r.task == "author_scenario")  # type: ignore[attr-defined]
+    outline = next(r for r in gen.requests if r.task == "author_outline")  # type: ignore[attr-defined]
+    assert outline.payload["scene_limits"] and outline.payload["decision_points"]
+    author = next(r for r in gen.requests if r.task == "author_scene")  # type: ignore[attr-defined]
     srcs = author.payload["sources"]
     assert srcs and all("text" in s for s in srcs)
     assert ("investigation", 24) in {(s["document"], s["page"]) for s in srcs}  # 재발방지대책 쪽(조치 인용)
-    assert author.payload["scene_limits"] and "output_schema" in author.payload
+    # 장면 요청에는 그 장면 시점의 제한만 넣는다
+    assert list(author.payload["scene_limits"]) == [str(author.payload["scene"]["asOfSeq"])]
+    assert "output_schema" in author.payload
     ev = next(r for r in router.profiles[1].generator.requests if r.payload.get("kind") == "scenario")  # type: ignore[attr-defined]
     assert "timeline_brief" in ev.payload and "scene_limits" in ev.payload and "auto_check_warnings" in ev.payload

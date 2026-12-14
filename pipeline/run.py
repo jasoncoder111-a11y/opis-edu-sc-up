@@ -163,7 +163,8 @@ def run_event(
                 eval_context_keys=("job_mode", "job_mode_guide", "timeline_brief"),
                 refine_sources_for=_sources_for(index, allowed, AUTHOR_SOURCE_BUDGET),
             )
-            outcome = run_qa_loop("scenario", sid, draft, routed, deps, versions, max_rounds)
+            outcome = run_qa_loop("scenario", sid, draft, routed[-1], deps, versions, max_rounds)
+            outcome.routed[:0] = routed[:-1]  # 뼈대·앞 장면 응답도 출처에 남긴다
             qa_runs += outcome.runs
             summary.scenarios[mode] = outcome.qa_status
             if outcome.qa_status != "passed":
