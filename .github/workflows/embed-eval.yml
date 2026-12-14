@@ -1,0 +1,35 @@
+name: embed-eval (임베딩 품질 테스트)
+
+# T2.7 (04_TRD 7절): 한국어 질의 20개의 상위 5개 적중률을 모델별로 잰다. 수동 실행.
+# DB를 쓰지 않는다. 호출 수는 모델당 4회(청크 묶음 3 + 질의 1).
+# ':free'가 아닌 모델(예: baai/bge-m3)은 충전 크레딧에서 차감된다 → 담당자 확인 후 입력한다.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "쉼표 구분 모델 ID"
+        required: true
+        default: "nvidia/nemotron-3.5-embed-1b:free"
+
+permissions:
+  contents: read
+
+jobs:
+  embed-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: 적중률 측정
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODELS: ${{ inputs.models }}
+        run: |
+          set -o pipefail
+          python -m pipeline.embed_eval --models "$MODELS" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
