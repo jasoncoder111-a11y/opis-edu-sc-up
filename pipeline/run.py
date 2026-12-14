@@ -162,6 +162,7 @@ def run_event(
                 extra_for=_scenario_extra(timeline),
                 eval_context_keys=("job_mode", "job_mode_guide", "timeline_brief"),
                 refine_sources_for=_sources_for(index, allowed, AUTHOR_SOURCE_BUDGET),
+                refine_by_scene=True,
             )
             outcome = run_qa_loop("scenario", sid, draft, routed[-1], deps, versions, max_rounds)
             outcome.routed[:0] = routed[:-1]  # 뼈대·앞 장면 응답도 출처에 남긴다

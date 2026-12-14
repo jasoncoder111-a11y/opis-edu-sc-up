@@ -345,4 +345,6 @@ DEFAULT_RESPONDERS: dict[str, Responder] = {
     "evaluate": fake_evaluate,
     "refine_structure": fake_refine,
     "refine_scenario": fake_refine,
+    "refine_scene": lambda payload: {"scene": payload.get("scene", {})},
+    "refine_summary": lambda payload: payload.get("summary_fields", {}),
 }

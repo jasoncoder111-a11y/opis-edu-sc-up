@@ -13,6 +13,8 @@
 - 회차마다 규칙 검사 전에 결정적 정규화(normalize: 스키마 밖 키 삭제, 인용 보정 등)
 - 개선 결과에서 빠진 최상위 키는 이전 초안 값으로 채운다 (부분 응답 대비)
 - 지적받은 장면 id를 개선 입력에 must_fix_scenes로 넘기고, 패치에 빠지면 기록한다 (같은 문제 반복 방지)
+- 시나리오는 장면별로 개선한다 (refine_by_scene): 지적받은 장면마다 그 장면과 그 장면의 지적만 주고 고치게 한다.
+  장면에 속하지 않는 규칙 문제(장면 수 부족 등)가 있을 때만 시나리오 전체를 한 번에 고친다
 - 개선 응답에 지적한 규칙 문제가 그대로면 그 내용을 붙여 다시 요청한다 (AI 호출은 늘지만 회차를 아낀다)
 - 경고(warnings)는 평가를 막지 않고 평가자·개선 입력에 함께 넣는다
 - 끝내 미달이면 마지막이 아니라 **가장 나았던 회차의 초안**을 돌려준다 (개선이 다른 문제를 만든 경우 대비)
@@ -22,6 +24,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -74,6 +77,7 @@ class QaDeps:
     extra_for: Callable[[dict[str, Any]], dict[str, Any]] | None = None  # 초안별 추가 입력(장면 시점 제한 등)
     eval_context_keys: tuple[str, ...] = ("job_mode", "job_mode_guide")
     refine_sources_for: SourcesFor | None = None  # 개선 입력 원문 (없으면 sources_for)
+    refine_by_scene: bool = False  # 시나리오: 지적받은 장면마다 따로 개선 (refine_scene·refine_summary 프롬프트)
 
 
 @dataclass
@@ -108,6 +112,148 @@ def _evaluate(deps: QaDeps, rubric: dict[str, Any], draft: dict[str, Any], gener
         "evaluate", req, exclude_models=[generator_model], validate=Evaluation.model_validate
     )
     return ev, routed, versions
+
+
+_TOP_FIELDS = re.compile(r"causeChain|cause_chain|lessons|summary|title|difficulty")
+_SCENE_PATH = re.compile(r"scenes\.(\d+)\.")
+_SUMMARY_KEYS = ("title", "summary", "difficulty", "causeChain", "lessons")
+
+
+def split_feedback(lines: list[str], scene_ids: list[str], anywhere: bool = False
+                   ) -> tuple[dict[str, list[str]], list[str], list[str]]:
+    """지적을 (장면별, 최상위 필드, 그 밖)으로 나눈다.
+
+    장면은 줄 머리의 장면 id("s2 …", "s2/s2a …", "s2: …")나 스키마 경로("scenes.1.")로 찾는다.
+    anywhere=True(평가자 지적)면 줄 어디든 나온 id("s3c·s4c: …")도 그 장면 것으로 본다."""
+    by_scene: dict[str, list[str]] = {i: [] for i in scene_ids}
+    top: list[str] = []
+    general: list[str] = []
+    for line in lines:
+        hit = [i for i in scene_ids
+               if re.search(rf"(?<![A-Za-z0-9]){re.escape(i)}(?![0-9])", line if anywhere else line[: len(i) + 1])]
+        for m in _SCENE_PATH.finditer(line):
+            n = int(m.group(1))
+            if n < len(scene_ids) and scene_ids[n] not in hit:
+                hit.append(scene_ids[n])
+        for i in hit:
+            by_scene[i].append(line)
+        if not hit:
+            (top if _TOP_FIELDS.search(line) else general).append(line)
+    return by_scene, top, general
+
+
+def _scene_from(data: Any) -> dict[str, Any] | None:
+    """장면 개선 응답에서 장면을 꺼낸다 ({"scene": {…}} · 장면 객체 그대로 · {"scenes": [{…}]})."""
+    if not isinstance(data, dict):
+        return None
+    if isinstance(data.get("scene"), dict):
+        return data["scene"]
+    if isinstance(data.get("scenes"), list) and data["scenes"] and isinstance(data["scenes"][0], dict):
+        return data["scenes"][0]
+    return data if "choices" in data or "narrative" in data else None
+
+
+def _with_scene(draft: dict[str, Any], sid: str, scene: dict[str, Any]) -> dict[str, Any]:
+    return {**draft, "scenes": [scene if isinstance(s, dict) and s.get("id") == sid else s for s in draft["scenes"]]}
+
+
+def _refine_by_scene(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: list[str],
+                     evaluation: Evaluation | None) -> tuple[dict[str, Any], list[Routed], dict[str, str], list[str]] | None:
+    """장면별 개선: 지적받은 장면마다 그 장면과 그 장면의 지적만 주고 고치게 한다.
+
+    시나리오 전체를 한 번에 고치게 하면 지적 12~13건 중 일부만 반영되고 지적받은 장면이 응답에서 빠지기도 했다.
+    장면에 속하지 않는 규칙 문제(장면 수 부족 등)가 있으면 None → 전체 개선으로 처리한다."""
+    scenes = [s for s in draft.get("scenes") or [] if isinstance(s, dict) and isinstance(s.get("id"), str)]
+    ids = [s["id"] for s in scenes]
+    if not ids or len(scenes) != len(draft.get("scenes") or []) or len(set(ids)) != len(ids):
+        return None
+    p_scene, p_top, p_other = split_feedback(problems, ids)
+    if p_other:
+        return None
+    w_scene, _, _ = split_feedback(warnings, ids)
+    issues = list(evaluation.issues) if evaluation else []
+    i_scene, i_top, i_general = split_feedback(issues, ids, anywhere=True)
+    flagged = [i for i in ids if p_scene[i] or i_scene[i]]
+    if not flagged and not p_top and not i_top:
+        flagged = ids  # 장면을 짚지 않은 지적(문체 전체 등)만 있으면 모든 장면을 본다
+
+    current = draft
+    routed: list[Routed] = []
+    versions: dict[str, str] = {}
+    notes: list[str] = []
+    sources_for = deps.refine_sources_for or deps.sources_for
+    for sid in flagged:
+        scene = next(s for s in current["scenes"] if s.get("id") == sid)
+        mine = p_scene[sid]
+        k = scene.get("asOfSeq", scene.get("as_of_seq"))
+        payload = {
+            "scene": scene,
+            "rule_problems": mine,
+            "warnings": w_scene[sid],
+            "issues": i_scene[sid],
+            "general_issues": i_general,
+            "feedback": evaluation.feedback if evaluation else None,
+            "other_scenes": [{"id": s.get("id"), "asOfSeq": s.get("asOfSeq"), "question": s.get("question"),
+                              "best": next((c.get("label") for c in s.get("choices") or []
+                                            if isinstance(c, dict) and c.get("isBest") is True), None)}
+                             for s in current["scenes"] if s.get("id") != sid],
+            "sources": sources_for({"scenes": [scene]}),
+            **deps.context,
+            **_extra(deps, {"scenes": [scene]}),
+        }
+        req, v = build_request("refine_scene", payload)
+        versions.update(v)
+        tries = {"n": 0}
+
+        def fixed(data: Any, sid: str = sid, scene: dict[str, Any] = scene, mine: list[str] = mine,
+                  base: dict[str, Any] = current, tries: dict[str, int] = tries) -> Any:
+            """장면이 없는 응답과, 고치라고 한 규칙 문제가 그대로인 응답은 다시 요청한다 (REFINE_RETRIES번까지)."""
+            tries["n"] += 1
+            new = _scene_from(data)
+            if new is None:
+                raise ValueError('고친 장면이 없습니다. {"scene": {…}} 형식으로 장면 전체를 출력하세요.')
+            if not mine or tries["n"] > REFINE_RETRIES:
+                return data
+            merged = _with_scene(base, sid, {**scene, **new, "id": sid})
+            if deps.normalize:
+                merged, _ = deps.normalize(merged)
+            still = [p for p in deps.rules(merged) if p in mine]
+            if still:
+                raise ValueError("고쳐 달라고 한 문제가 그대로 남아 있습니다: " + " / ".join(still[:5]))
+            return data
+
+        try:
+            data, r = deps.router.generate_json("generate", req, validate=fixed)
+        except AllProfilesFailed:
+            notes.append(f"장면 {sid} 개선 실패 (이전 초안 값 유지)")
+            continue
+        routed.append(r)
+        new = {**scene, **(_scene_from(data) or {}), "id": sid}
+        if isinstance(new.get("choices"), list):  # 선택지 id는 작성 때처럼 장면 id로 다시 매긴다
+            new["choices"] = [{**c, "id": f"{sid}{'abcd'[j]}"} if isinstance(c, dict) and j < 4 else c
+                              for j, c in enumerate(new["choices"])]
+        current = _with_scene(current, sid, new)
+
+    top = p_top + i_top
+    if top:
+        payload = {
+            "summary_fields": {k: current.get(k) for k in _SUMMARY_KEYS},
+            "problems": top,
+            "feedback": evaluation.feedback if evaluation else None,
+            "sources": sources_for(current),
+            **{k: v for k, v in deps.context.items() if k in ("job_mode", "job_mode_guide", "structured")},
+        }
+        req, v = build_request("refine_summary", payload)
+        versions.update(v)
+        try:
+            data, r = deps.router.generate_json("generate", req)
+            routed.append(r)
+            current = {**current, **{k: data[k] for k in _SUMMARY_KEYS if k in data}}
+        except AllProfilesFailed:
+            notes.append("제목·요약·원인 사슬·교훈 개선 실패 (이전 초안 값 유지)")
+    if not routed:
+        raise AllProfilesFailed("generate", notes or ["개선할 장면이 없습니다"])
+    return current, routed, versions, notes
 
 
 def _refine(deps: QaDeps, draft: dict[str, Any], problems: list[str], warnings: list[str],
@@ -264,6 +410,13 @@ def run_qa_loop(
             break
         must_fix = problem_scenes(current, problems)
         try:
+            by_scene = _refine_by_scene(deps, current, problems, warnings, evaluation) if deps.refine_by_scene else None
+            if by_scene is not None:
+                current, gens, v, pending_notes = by_scene
+                gen = gens[-1]
+                versions.update(v)
+                routed += gens
+                continue
             new, gen, v = _refine(deps, current, problems, warnings, evaluation, must_fix)
         except AllProfilesFailed:
             break
