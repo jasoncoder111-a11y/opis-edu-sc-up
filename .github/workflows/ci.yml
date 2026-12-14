@@ -25,7 +25,8 @@ jobs:
       - run: npm test
       - run: npm run build
       # 모바일 E2E: Pixel 7(Chromium) 전체 + iPhone 14(WebKit) 기본 흐름 (S1.6)
-      - run: npx playwright install --with-deps chromium webkit
+      # 외부 패키지 저장소가 가끔 403을 낸다 (12-14 main CI 실패) → 한 번 더 시도
+      - run: npx playwright install --with-deps chromium webkit || (sleep 30 && npx playwright install --with-deps chromium webkit)
       - run: npm run e2e
         env:
           CI: "true"
