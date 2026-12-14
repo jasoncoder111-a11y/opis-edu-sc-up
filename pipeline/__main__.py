@@ -1,10 +1,12 @@
 """CLI: python -m pipeline run --event 2025-09-19_월성2호기 --model fake
 
 종료 코드: 0 완료(needs_attention 포함) · 2 설정 오류(호출 안 함) · 3 일일 한도 도달(다음 실행에서 이어서) · 4 AI 호출 실패
+· 5 시간 제한으로 중단(다음 실행에서 이어서)
 """
 from __future__ import annotations
 
 import argparse
+import signal
 import sys
 from pathlib import Path
 
@@ -12,6 +14,10 @@ from .ai.profiles import ConfigError, fake_router, openrouter_router
 from .ai.router import AllProfilesFailed, DailyLimitReached
 from .config import DEFAULT_OUT_DIR, JOB_MODES, PROFILES_FILE, load_event
 from .run import run_event
+
+
+def _interrupt(_signum: int, _frame: object) -> None:
+    raise KeyboardInterrupt
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,8 +53,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"설정 오류: {e}", file=sys.stderr)
             return 2
 
+    # 시간 제한(워크플로의 timeout)이 보내는 SIGTERM도 Ctrl+C처럼 받아, run_event가 요약 파일을 쓰고 끝나게 한다
+    signal.signal(signal.SIGTERM, _interrupt)
     try:
         s = run_event(ref.id, router, args.out, job_modes=modes, max_rounds=args.max_rounds, ref=ref)
+    except KeyboardInterrupt:
+        print("시간 제한으로 중단했습니다. 응답은 캐시에 저장됐으니 다음 실행에서 이어서 처리합니다.", file=sys.stderr)
+        return 5
     except DailyLimitReached as e:
         print(f"일일 한도 도달: {e}. 응답은 캐시에 저장됐으니 다음 실행에서 이어서 처리합니다.", file=sys.stderr)
         return 3
