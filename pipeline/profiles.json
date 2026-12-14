@@ -8,6 +8,7 @@
   "throttle_per_minute": 15,
   "daily_budget": 800,
   "max_retries": 3,
+  "embedding": { "_comment": "04_TRD 7절. 모델을 바꾸면 벡터 공간이 달라 전체 재임베딩이 필요하다 (chunks.embedding_model에 기록).", "model": "nvidia/nemotron-3.5-embed-1b:free", "batch_size": 32 },
   "profiles": [
     { "name": "generate-primary", "purposes": ["generate"], "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "priority": 1 },
     { "name": "generate-fallback", "purposes": ["generate"], "model": "google/gemma-4-31b-it:free", "priority": 2 },
