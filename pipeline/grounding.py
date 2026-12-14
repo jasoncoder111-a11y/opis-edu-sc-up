@@ -74,13 +74,19 @@ class PageIndex:
 
     # ---- 핵심 토큰 ----
 
-    def key_tokens(self, claim: str) -> set[str]:
-        """원문 대조에 쓰는 토큰. 접두어로 종류를 구분한다 (t: 시각, q: 수치, g: 기기번호·약어)."""
+    def key_tokens(self, claim: str, acronyms: bool = True) -> set[str]:
+        """원문 대조에 쓰는 토큰. 접두어로 종류를 구분한다 (t: 시각, q: 수치, g: 기기번호·약어).
+
+        acronyms=False면 드문 영문 약어는 뺀다 (HPJB처럼 요약 쪽에도 나오는 말은 해설의 근거 쪽을 가리키지 못한다)."""
         toks = {f"t:{t}" for t in times_in(claim)}
         toks |= {f"q:{q}" for q in quantities_in(claim)}
         toks |= {f"g:{g}" for g in tags_in(claim)}
-        toks |= {f"g:{a}" for a in acronyms_in(claim) if a in self.rare_acronyms}
+        if acronyms:
+            toks |= {f"g:{a}" for a in acronyms_in(claim) if a in self.rare_acronyms}
         return toks
+
+    def page_bigrams(self, ref: Ref) -> set[str]:
+        return self._bi.get(ref, set())
 
     def has(self, ref: Ref, token: str) -> bool:
         kind, val = token.split(":", 1)
@@ -91,9 +97,9 @@ class PageIndex:
     def pages_with(self, token: str) -> list[Ref]:
         return [r for r in self.refs if self.has(r, token)]
 
-    def missing_tokens(self, claim: str, refs: Iterable[Ref]) -> list[str]:
+    def missing_tokens(self, claim: str, refs: Iterable[Ref], acronyms: bool = True) -> list[str]:
         refs = [r for r in refs if self.exists(r)]
-        return sorted(t for t in self.key_tokens(claim) if not any(self.has(r, t) for r in refs))
+        return sorted(t for t in self.key_tokens(claim, acronyms) if not any(self.has(r, t) for r in refs))
 
     # ---- 내용 일치율 ----
 
@@ -126,7 +132,8 @@ def _nearest(cands: list[Ref], cited: list[Ref]) -> Ref:
     return min(cands, key=key)
 
 
-def repair_citations(where: str, claim: str, citations: list[dict[str, Any]], index: PageIndex) -> list[str]:
+def repair_citations(where: str, claim: str, citations: list[dict[str, Any]], index: PageIndex,
+                     acronyms: bool = True) -> list[str]:
     """claim의 핵심 토큰이 인용 쪽에 없으면, 그 토큰이 적힌 가장 가까운 쪽 인용을 덧붙인다 (citations를 직접 고친다).
 
     원문 어디에도 없는 토큰은 고치지 않는다 (규칙 검사가 '원문에 없는 수치'로 잡는다). 돌려주는 값은 보정 기록.
@@ -135,7 +142,7 @@ def repair_citations(where: str, claim: str, citations: list[dict[str, Any]], in
     cited = [(c.get("document"), c.get("page")) for c in citations if isinstance(c, dict)]
     cited = [r for r in cited if isinstance(r[1], int)]
     added = 0
-    for tok in index.missing_tokens(claim, cited):
+    for tok in index.missing_tokens(claim, cited, acronyms):
         if any(index.has(r, tok) for r in cited):  # 앞에서 덧붙인 쪽이 이미 충족
             continue
         cands = index.pages_with(tok)
@@ -146,6 +153,51 @@ def repair_citations(where: str, claim: str, citations: list[dict[str, Any]], in
         cited.append(ref)
         added += 1
         notes.append(f"{where}: '{tok.split(':', 1)[1]}'이(가) 적힌 {ref[0]} {ref[1]}쪽 인용 추가")
+    return notes
+
+
+# 발췌가 없는 인용 쪽이 해설의 한글 2글자 묶음 중 이 비율 이상을 혼자 설명하면 남긴다
+PRUNE_MIN_GAIN = 0.10
+
+
+def prune_citations(where: str, claim: str, citations: list[dict[str, Any]], evidence: list[str],
+                    index: PageIndex, min_gain: float = PRUNE_MIN_GAIN) -> list[str]:
+    """근거가 없는 인용 쪽을 뺀다 (citations를 직접 고친다). 평가자 감점이 누락보다 과잉 인용에 몰려 있었다.
+
+    발췌(evidence)가 글자 그대로 적힌 쪽을 기준 쪽으로 본다. 기준 쪽이 하나도 없으면 아무것도 빼지 않는다.
+    기준 쪽이 아닌 쪽은 다음 둘 다 아닐 때만 뺀다:
+    - 해설의 시각·수치·기기번호 중 그 쪽에만 있는 것이 있다 (repair_citations가 덧붙인 쪽)
+    - 다른 인용 쪽에 없는 해설 내용(한글 2글자 묶음)을 min_gain 이상 혼자 설명한다
+    같은 쪽을 두 번 인용한 것도 하나로 줄인다."""
+    notes: list[str] = []
+    seen: set[Ref] = set()
+    for c in list(citations):
+        ref = (c.get("document"), c.get("page")) if isinstance(c, dict) else None
+        if ref is None or not isinstance(ref[1], int):
+            continue
+        if ref in seen:
+            citations.remove(c)
+            notes.append(f"{where}: {ref[0]} {ref[1]}쪽 중복 인용 삭제")
+        seen.add(ref)
+    refs = [r for r in seen if index.exists(r)]
+    anchored = {r for r in refs if any(evidence_found(q, [r], index) for q in evidence if isinstance(q, str))}
+    b = bigrams(claim)
+    if not anchored or len(b) < 4:
+        return notes
+    tokens = index.key_tokens(claim, acronyms=False)
+    kept = sorted(refs)
+    for r in sorted(set(refs) - anchored):
+        others = [o for o in kept if o != r]
+        if any(index.has(r, t) and not any(index.has(o, t) for o in others) for t in tokens):
+            continue
+        pool: set[str] = set()
+        for o in others:
+            pool |= index.page_bigrams(o)
+        if len((b & index.page_bigrams(r)) - pool) / len(b) >= min_gain:
+            continue
+        kept.remove(r)
+        citations[:] = [c for c in citations if not (isinstance(c, dict) and (c.get("document"), c.get("page")) == r)]
+        notes.append(f"{where}: 발췌·해설 근거가 없는 {r[0]} {r[1]}쪽 인용 삭제")
     return notes
 
 
@@ -242,5 +294,6 @@ def snap_quote(quote: str, refs: Iterable[Ref], index: PageIndex, min_ratio: flo
 
 
 __all__ = [
-    "PageIndex", "bigrams", "budget_sources", "compact", "repair_citations", "squash", "squashed_in", "support_warning",
+    "PageIndex", "bigrams", "budget_sources", "compact", "prune_citations", "repair_citations", "squash", "squashed_in",
+    "support_warning",
 ]

@@ -14,7 +14,7 @@ from typing import Any, Union, get_args, get_origin
 
 from pydantic import BaseModel
 
-from .grounding import PageIndex, evidence_found, repair_citations, snap_quote
+from .grounding import PageIndex, evidence_found, prune_citations, repair_citations, snap_quote
 from .qa.rules import future_tokens, source_index
 from .schemas import AuthorDraft, StructuredEvent
 from .textutil import quantities_in, sentences, times_in
@@ -200,8 +200,11 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex,
             if isinstance(c, dict) and isinstance(c.get("citations"), list):
                 claim = _g(c, "outcomeText", "outcome_text", "whyPlausible", "why_plausible", "missedCues",
                            "missed_cues", "correctAction", "correct_action")
-                notes += repair_citations(f"{sid}/{c.get('id', '?')}", claim, c["citations"], index)
-                notes += _snap_evidence(f"{sid}/{c.get('id', '?')}", c, index)
+                where = f"{sid}/{c.get('id', '?')}"
+                notes += repair_citations(where, claim, c["citations"], index, acronyms=False)
+                notes += _snap_evidence(where, c, index)
+                ev = c.get("evidence")
+                notes += prune_citations(where, claim, c["citations"], ev if isinstance(ev, list) else [], index)
     return d, notes
 
 
