@@ -1,0 +1,26 @@
+{
+  "_comment": "T2.7 임베딩 품질 테스트용 한국어 질의 20개 (04_TRD 7절). expect는 답이 실제로 적힌 [문서, 쪽] 목록이고, 상위 5개 청크 중 하나라도 그 쪽이면 적중이다. keywords는 expect의 모든 쪽에 그중 하나가 실제로 있는지 테스트가 확인한다(정답표가 원문과 어긋나지 않게). 질의는 학습자가 물을 법한 말로 쓰고, 원문 표현을 그대로 베끼지 않는다.",
+  "event": "2025-09-19_월성2호기",
+  "queries": [
+    { "q": "운전원이 감속재 수위가 줄어드는 것을 처음 알아챈 때는 언제인가요?", "expect": [["investigation", 6], ["grade", 5]], "keywords": ["02:10"] },
+    { "q": "감속재 펌프를 세운 뒤 수위는 얼마에서 멈췄나요?", "expect": [["investigation", 7], ["grade", 5]], "keywords": ["7,436"] },
+    { "q": "처음 회수한 누설 중수는 몇 kg이었나요?", "expect": [["investigation", 3], ["investigation", 5], ["investigation", 7], ["investigation", 20], ["grade", 2], ["grade", 5]], "keywords": ["265.4"] },
+    { "q": "규제기관에 구두로 보고한 시각은 언제인가요?", "expect": [["investigation", 7]], "keywords": ["12:28"] },
+    { "q": "이 사건이 왜 보고 대상 사건이 되었나요?", "expect": [["investigation", 5], ["investigation", 7], ["grade", 5]], "keywords": ["200 kg"] },
+    { "q": "투시경은 필터 덮개보다 얼마나 높은 곳에 있었나요?", "expect": [["investigation", 13], ["grade", 8]], "keywords": ["3.3"] },
+    { "q": "배수가 끝났다고 판단한 근거는 무엇이었나요?", "expect": [["investigation", 6], ["investigation", 10], ["grade", 4]], "keywords": ["5mm", "5 mm"] },
+    { "q": "작업 방법이 바뀌었는데 문서에는 왜 남지 않았나요?", "expect": [["investigation", 13], ["grade", 8]], "keywords": ["반영하는 절차"] },
+    { "q": "작업 전 회의에서 무엇이 부족했나요?", "expect": [["investigation", 14], ["grade", 8]], "keywords": ["중요작업전회의"] },
+    { "q": "오링은 어쩌다 망가졌나요?", "expect": [["investigation", 3], ["investigation", 26], ["grade", 9]], "keywords": ["눌려"] },
+    { "q": "필터 앞쪽 밸브가 안에서 새던 까닭은 무엇인가요?", "expect": [["investigation", 16], ["investigation", 17], ["grade", 7]], "keywords": ["부식"] },
+    { "q": "예전에 밸브가 새는 것을 알고도 시정조치를 하지 않은 일이 있었나요?", "expect": [["investigation", 17], ["investigation", 18], ["grade", 7]], "keywords": ["CAP"] },
+    { "q": "해외 중수로 원전에서도 비슷한 밸브 재질 문제가 있었나요?", "expect": [["investigation", 17], ["investigation", 33]], "keywords": ["COG"] },
+    { "q": "새어 나온 중수는 모두 합쳐 얼마로 평가됐나요?", "expect": [["investigation", 3], ["investigation", 20], ["investigation", 34], ["grade", 2], ["grade", 9]], "keywords": ["1,311"] },
+    { "q": "작업자 한 사람이 받은 가장 큰 피폭선량은 얼마인가요?", "expect": [["investigation", 4], ["investigation", 22], ["investigation", 23], ["grade", 10], ["grade", 12]], "keywords": ["3.63"] },
+    { "q": "삼중수소는 연간 제한치의 몇 퍼센트나 나갔나요?", "expect": [["investigation", 3], ["investigation", 22], ["investigation", 23], ["grade", 10], ["grade", 12]], "keywords": ["0.08"] },
+    { "q": "중수가 새는데 왜 경보가 울리지 않았나요?", "expect": [["investigation", 18], ["investigation", 19], ["investigation", 20]], "keywords": ["누설감시기", "누설감지기"] },
+    { "q": "오래 걸리는 재발방지 대책에는 어떤 것이 있나요?", "expect": [["investigation", 25], ["grade", 11]], "keywords": ["중장기조치"] },
+    { "q": "얼릴 수 없어서 고치지 못한 밸브는 어떤 것인가요?", "expect": [["investigation", 25], ["investigation", 30]], "keywords": ["결빙 불가", "결빙이 불가"] },
+    { "q": "사건 등급이 한 단계 올라간 이유는 무엇인가요?", "expect": [["grade", 12], ["grade", 17], ["grade", 18]], "keywords": ["안전문화 결여"] }
+  ]
+}
