@@ -64,6 +64,7 @@ export type MascotSituation =
   | { screen: "team"; state: "ready" | "signedOut" | "noTeam" | "error"; reached?: boolean }
   | { screen: "rag"; view: "idle" | "answer" | "limit" | "login" | "error" }
   | { screen: "notFound" }
+  | { screen: "serverError" }
   | { screen: "admin" };
 
 /** 밤 교대(22시~6시 전)에는 앉아있기, 그 밖에는 손흔들며 인사 */
@@ -105,6 +106,9 @@ export function mascotFor(s: MascotSituation): MascotPlacement | null {
       return s.view === "limit" ? { pose: POSE.recharge, size: "M" } : null;
     case "notFound":
       return { pose: POSE.peek, size: "L" };
+    case "serverError":
+      // 10 계획 4.4 "서버 장애·잠시 후 다시": 앉아있기(쉬었다 다시). 오류를 탓하는 표정은 쓰지 않는다
+      return { pose: POSE.sit, size: "M" };
     case "admin":
       return null;
   }
