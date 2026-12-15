@@ -9,7 +9,7 @@ import pytest
 
 from pipeline import authored
 from pipeline.config import EventRef
-from pipeline.load import read_output, scenario_row
+from pipeline.load import provenance_row, qa_run_row, read_output, scenario_row
 from pipeline.schemas import ParsedEvent
 
 EVENT_ID = "2025-09-19_월성2호기"
@@ -52,9 +52,13 @@ def test_writes_load_ready_output(tmp_path: Path) -> None:
         assert run["generator_model"] == authored.DEFAULT_MODEL and run["generator_profile"] == "authored"
         assert run["rule_problems"] == [] and run["scores"] is None and run["evaluator_model"] is None
         assert "직접 작성" in run["feedback"] and "평가 모델 없음" in run["feedback"]
+        # 검수 화면 배지 "Claude 작성 · 규칙 통과"는 DB qa_runs.details.generator_profile + evaluator_model 없음으로 가린다
+        row = qa_run_row(run, "t")
+        assert json.loads(row["details"])["generator_profile"] == "authored" and row["evaluator_model"] is None
     for p in data.provenance:
         assert p["model"] == authored.DEFAULT_MODEL and p["models_used"] == [authored.DEFAULT_MODEL]
         assert p["source_refs"] and set(p["prompt_version"]) == {"authored"}
+        assert provenance_row(p, "t")["profile_name"] == "authored"  # 학습자 ⓘ 패널 표시
 
 
 def test_rule_problem_blocks_output(tmp_path: Path) -> None:

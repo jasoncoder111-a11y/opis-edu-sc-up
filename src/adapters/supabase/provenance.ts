@@ -3,7 +3,7 @@ import { toProvenance } from "@/domain/provenance";
 import type { ProvenanceReader } from "@/ports/provenance";
 import { createSupabaseServer } from "./server";
 
-const COLUMNS = "model, models_used, generated_at, source_refs, qa_iterations, qa_scores";
+const COLUMNS = "model, profile_name, models_used, generated_at, source_refs, qa_iterations, qa_scores";
 
 async function session() {
   const supabase = await createSupabaseServer();
