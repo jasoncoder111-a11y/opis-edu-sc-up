@@ -4,6 +4,7 @@ import { useReducer, useState } from "react";
 import type { OpisEvent } from "@/domain/event";
 import { isHumanReviewed, type Scenario } from "@/domain/scenario";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
+import { newlyEarnedTiers, type EarnedTier, type TaggedScenario } from "@/domain/gamification/badges";
 import {
   bestCount,
   currentScene,
@@ -14,6 +15,8 @@ import {
   type SimState,
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
+import { BadgeToast } from "@/features/gamification/BadgeToast";
+import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
 import type { Provenance } from "@/domain/provenance";
 import { Card } from "@/features/ui";
@@ -24,10 +27,13 @@ import { CompletionScreen } from "./CompletionScreen";
 export function SimPlayer({
   scenario,
   event,
+  badgeScenarios,
   provenance,
 }: {
   scenario: Scenario;
   event: OpisEvent;
+  /** 배지 진척 계산용 시나리오 목록 (/me·도감과 같은 목록) */
+  badgeScenarios: TaggedScenario[];
   /** ⓘ 출처 패널 (사람 게시 시나리오만, 예시는 null) */
   provenance: Provenance | null;
 }) {
@@ -51,6 +57,7 @@ export function SimPlayer({
   const [started, setStarted] = useState(false);
   const [progress, save] = useProgress();
   const [outcome, setOutcome] = useState<CompletionOutcome | null>(null);
+  const [earnedBadges, setEarnedBadges] = useState<EarnedTier[]>([]);
   const scene = currentScene(scenario, state);
   const choice = lastChoice(scenario, state);
   const total = scenario.scenes.length;
@@ -82,6 +89,8 @@ export function SimPlayer({
     });
     save(r.progress);
     setOutcome(r);
+    // 저장 전·후 진도 스냅샷을 비교해 새로 오른 배지 등급만, 이 기기에서 아직 알리지 않은 것만 토스트로
+    setEarnedBadges(takeUnseenTiers(newlyEarnedTiers(progress, r.progress, badgeScenarios)));
     rewardFeedback("complete");
     // 보상 순간이 화면 위에서 시작하도록 (결과 보기 버튼은 화면 아래쪽에 있다)
     window.scrollTo({ top: 0 });
@@ -113,16 +122,19 @@ export function SimPlayer({
 
   if (state.phase === "done") {
     return (
-      <CompletionScreen
-        total={total}
-        found={bestCount(state)}
-        outcome={outcome}
-        rare={progress.collection[event.id]?.rarity === "rare"}
-        card={event}
-        causeChain={scenario.causeChain}
-        lessons={scenario.lessons}
-        label={label(true)}
-      />
+      <>
+        <BadgeToast earned={earnedBadges} />
+        <CompletionScreen
+          total={total}
+          found={bestCount(state)}
+          outcome={outcome}
+          rare={progress.collection[event.id]?.rarity === "rare"}
+          card={event}
+          causeChain={scenario.causeChain}
+          lessons={scenario.lessons}
+          label={label(true)}
+        />
+      </>
     );
   }
 
