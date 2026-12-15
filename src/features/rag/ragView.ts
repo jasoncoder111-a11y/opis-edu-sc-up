@@ -5,7 +5,7 @@
  */
 import { reportFileUrl, type OpisEvent } from "@/domain/event";
 import { sourceFile } from "@/domain/provenance";
-import { citationLabel, type RagCitation } from "@/domain/rag";
+import { citationLabel, RAG_UNAVAILABLE_MESSAGE, type RagCitation } from "@/domain/rag";
 import type { RagResponseBody } from "./ragRequest";
 
 /** 원문 PDF를 찾는 데 필요한 사건 정보 (폴더명·날짜·파일 목록) */
@@ -41,8 +41,8 @@ export type RagView =
   /** 입력 오류(400)·미설정·장애(503) 등: 서버 안내 문구 그대로, 학습은 계속 */
   | { kind: "error"; message: string; remaining: number | null };
 
-export const RAG_FALLBACK_MESSAGE =
-  "AI 조사관이 지금은 답하기 어려워요. 잠시 후 다시 물어봐 주세요. 학습은 그대로 이어서 할 수 있어요.";
+/** 응답을 못 읽었을 때 (서버의 장애 안내와 같은 문장) */
+export const RAG_FALLBACK_MESSAGE = RAG_UNAVAILABLE_MESSAGE;
 
 /** 출처 칩 하나: 칩의 사건(eventFolder)으로 원문을 찾고, 보고 있는 사건과 다르면 사건 이름을 붙인다 */
 export function sourceChip(

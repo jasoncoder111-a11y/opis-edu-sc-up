@@ -9,7 +9,7 @@
  *   (청크가 적재·임베딩되면 더 나은 답이 나올 수 있어서).
  * - 모델을 부르기 전에 한 번 쓴다(하루 20회, 서울 날짜). 답변이 실패해도 되돌리지 않는다.
  */
-import { normalizeQuestion, RAG_DAILY_LIMIT, sourceLabel, type RagCitation, type RagEventRef, type RagSentence } from "@/domain/rag";
+import { normalizeQuestion, RAG_DAILY_LIMIT, RAG_UNAVAILABLE_MESSAGE, sourceLabel, type RagCitation, type RagEventRef, type RagSentence } from "@/domain/rag";
 import type { ErrorCode } from "@/domain/result";
 import type { AuthReader } from "@/ports/auth";
 import type { EventIdResolver } from "@/ports/chunkSearch";
@@ -60,9 +60,6 @@ export interface RagRequestDeps {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** 폴더명(YYYY-MM-DD_호기) 길이 상한. 넘으면 입력 오류 */
 const MAX_EVENT_ID = 100;
-
-export const RAG_UNAVAILABLE_MESSAGE =
-  "AI 조사관이 지금은 답하기 어려워요. 잠시 후 다시 물어봐 주세요. 학습은 그대로 이어서 할 수 있어요.";
 
 const FAILURE_MESSAGE: Record<ErrorCode, string> = {
   rate_limit: "지금 질문이 많아 AI 조사관이 쉬고 있어요. 잠시 후 다시 물어봐 주세요. 학습은 그대로 이어서 할 수 있어요.",
