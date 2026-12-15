@@ -18,6 +18,7 @@ import { supabaseUserRoleAdmin } from "@/adapters/supabase/userRoles";
 import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supabase/chunkSearch";
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
+import { readMascotImage } from "@/adapters/supabase/mascot";
 import { ragAiEnv } from "@/adapters/llm/env";
 import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
 import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
@@ -61,6 +62,9 @@ export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" 
 export const scenarioReview: ScenarioReviewAdmin | null = serverMode === "supabase" ? supabaseScenarioReview : null;
 /** 팀 목표·팀 리그 (T5.6). 로컬 모드는 null → "로그인하면 팀 목표가 보여요" (지어낸 동료 없음) */
 export const teamLeague: TeamLeague | null = serverMode === "supabase" ? supabaseTeamLeague : null;
+
+/** 웅찌 이미지 (T10.3, 비공개 버킷 mascot). 로컬 모드는 null → 라우트가 404 (화면은 문구만) */
+export const mascotImage: typeof readMascotImage | null = serverMode === "supabase" ? readMascotImage : null;
 
 /**
  * 학습자 콘텐츠: 저장소(사건·예시) + 서버에 사람이 게시한 시나리오. 로컬 모드는 저장소만.

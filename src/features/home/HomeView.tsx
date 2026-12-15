@@ -3,11 +3,14 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { eventOfTheDay, type OpisEvent } from "@/domain/event";
 import type { Scenario } from "@/domain/scenario";
+import { mascotFor } from "@/domain/mascot";
 import { LevelChip } from "@/features/gamification/Level";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
 
 const noop = () => () => {};
+const localHour = () => new Date().getHours();
 const JOB_LABEL = { operator: "운전원", maintenance: "정비원", other: "기타" } as const;
 
 export function HomeView({
@@ -26,6 +29,8 @@ export function HomeView({
   const [progress] = useProgress();
   // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
   const today = useSyncExternalStore(noop, localToday, () => null);
+  // 인사 웅찌: 기기 시간 기준 (밤 교대에는 앉아있기)
+  const hour = useSyncExternalStore(noop, localHour, () => null);
 
   // 오늘의 사건: 시나리오가 있는 사건을 우선 추천
   const withScenario = events.filter((e) => scenarios.some((s) => s.eventId === e.id));
@@ -38,9 +43,12 @@ export function HomeView({
   return (
     <div className="space-y-5">
       <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-2">
+          {hour !== null && <MascotSlot placement={mascotFor({ screen: "home", hour })} />}
+          <div className="min-w-0">
           <h1 className="text-title">안녕하세요{progress.jobMode ? `, ${JOB_LABEL[progress.jobMode]}님` : ""}</h1>
           <p className="text-ink-sub">오늘도 3분이면 충분해요</p>
+          </div>
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
           <LevelChip xp={progress.xp} />

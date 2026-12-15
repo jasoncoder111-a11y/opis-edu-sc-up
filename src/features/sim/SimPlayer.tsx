@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useReducer, useState } from "react";
 import type { OpisEvent } from "@/domain/event";
 import { isHumanReviewed, type Scenario } from "@/domain/scenario";
+import { mascotFor } from "@/domain/mascot";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
 import { newlyEarnedTiers, type EarnedTier, type TaggedScenario } from "@/domain/gamification/badges";
 import {
@@ -134,6 +135,7 @@ export function SimPlayer({
           found={bestCount(state)}
           outcome={outcome}
           rare={progress.collection[event.id]?.rarity === "rare"}
+          mascot={mascotFor({ screen: "sim", phase: "done", rare: progress.collection[event.id]?.rarity === "rare" })}
           card={event}
           causeChain={scenario.causeChain}
           lessons={scenario.lessons}

@@ -165,6 +165,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
 | 팀 합계·이름 공개 팀원 | `my_team_week()`·`my_team_ranking()`으로 내 팀만 | 같음 | 같음 (`set_member_team`으로 소속 지정) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
+| mascot Storage (웅찌, 022) | 로그인 사용자 읽기만(`/api/mascot/[name]`이 사용자 세션으로 내려받음). 비로그인 불가 | 같음 | 같음 (업로드는 담당자가 대시보드에서, 쓰기 정책 없음) |
 | ai_provenance (AI 출처, 020) | 게시 대상(게시 시나리오·게시 구조화가 있는 게시 사건)의 출처만 읽기 | 전체 읽기 | 전체 읽기 (쓰기는 적재·service_role만) |
 | figures (그림 검수, 020) | 게시 사건의 게시 그림만 읽기 | 전체 읽기, 쓰기 불가 | 전체 읽기, 상태 변경(`/admin/figures`). 넣기·지우기는 가져오기(service_role)만 |
 
@@ -172,6 +173,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
 - 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·이메일·역할·가입일). 별도 변경 기록 표는 없다
 - 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
+- 웅찌 버킷(022, T10.3): 캐릭터 이미지는 공개 저장소에 두지 않는다(공식 페이지 "무단 복제·배포 불가"). 비공개 Storage 버킷 `mascot`(public=false, webp만, 1MB 이하)에 `storage.objects` SELECT 정책 `mascot_objects_read`(authenticated, `bucket_id='mascot'`)만 둔다. 넣기·바꾸기·지우기 정책이 없어 앱에서는 못 쓰고, 담당자가 Supabase 대시보드로 올린다
 - 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
@@ -361,6 +363,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
+| `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
 
 ## 11. 비기능 요구사항
 

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { cardRarity, type OpisEvent } from "@/domain/event";
 import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
+import { mascotFor } from "@/domain/mascot";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { BadgeStrip } from "@/features/gamification/BadgeProgress";
 import { useProgress } from "@/features/progress/useProgress";
 import { CardArt } from "./CardArt";
@@ -48,6 +50,12 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
       <p className="mb-4 text-title">
         {owned} / {events.length}
       </p>
+      {owned === 0 && (
+        <div className="mb-4 flex items-center gap-3 rounded-card border border-dashed border-line p-3">
+          <MascotSlot placement={mascotFor({ screen: "collection", owned })} />
+          <p className="text-ink-sub">첫 시나리오를 끝내면 카드가 생겨요</p>
+        </div>
+      )}
       <ul className="grid grid-cols-3 gap-3">
         {events.map((e) => {
           const got = !!progress.collection[e.id];

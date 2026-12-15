@@ -10,8 +10,10 @@ import {
   type DailyCard,
 } from "@/domain/gamification/daily";
 import { xpForDailyTotal } from "@/domain/gamification/xp";
+import { mascotFor } from "@/domain/mascot";
 import { applyDailyAnswer, type DailyOutcome } from "@/domain/progress";
 import { isHumanReviewed, type Scenario } from "@/domain/scenario";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { useProgress } from "@/features/progress/useProgress";
 import { rewardFeedback } from "@/features/reward/feedback";
 import { ChoiceExplanation, ChoiceList } from "@/features/sim/ChoiceFeedback";
@@ -437,6 +439,7 @@ function DoneScreen({
       <p className="animate-reward-pop text-5xl" aria-hidden>
         🌱
       </p>
+      <MascotSlot placement={mascotFor({ screen: "daily", phase: "done" })} className="mx-auto block w-fit" />
       <h1 className="animate-reward-rise text-display" style={{ animationDelay: "80ms" }}>
         오늘의 3분 도전 완료
       </h1>

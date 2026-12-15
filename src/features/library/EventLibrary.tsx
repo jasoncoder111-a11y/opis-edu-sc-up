@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { filterEvents, type EventFilter, type OpisEvent } from "@/domain/event";
+import { mascotFor } from "@/domain/mascot";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { useProgress } from "@/features/progress/useProgress";
 import { EventChips, formatDate } from "@/features/ui";
 
@@ -84,7 +86,13 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
           </li>
         ))}
       </ul>
-      {list.length === 0 && <p className="py-10 text-center text-ink-sub">조건에 맞는 사건이 없어요</p>}
+      {list.length === 0 && (
+        <div className="flex flex-col items-center gap-2 py-10 text-center text-ink-sub">
+          <MascotSlot placement={mascotFor({ screen: "library", resultCount: 0 })} />
+          <p>조건에 맞는 사건이 없어요</p>
+          <p className="text-caption">조건을 바꿔 다시 찾아볼까요?</p>
+        </div>
+      )}
     </div>
   );
 }
