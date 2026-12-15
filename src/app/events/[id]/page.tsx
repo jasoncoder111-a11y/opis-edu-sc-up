@@ -5,6 +5,8 @@ import { contentReader } from "@/composition";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
+import { RagSheet } from "@/features/rag/RagSheet";
+import { ragEventFiles } from "@/features/rag/ragView";
 import { reportFileUrl } from "@/domain/event";
 import { Card, EventChips, formatDate } from "@/features/ui";
 
@@ -17,6 +19,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
   const { id } = await params;
   const event = await contentReader.getEvent(decodeURIComponent(id));
   if (!event) notFound();
+  const events = ragEventFiles(await contentReader.listEvents());
 
   return (
     <div className="space-y-5">
@@ -32,6 +35,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
           <EventChips event={event} />
         </div>
       </header>
+
+      {/* F-RAG-01: 사건 상세에서 AI 조사관에게 묻기 (05_UXUI 5.8) */}
+      <RagSheet eventId={event.id} events={events} loginNext={`/events/${encodeURIComponent(event.id)}`} />
 
       <Card>
         <h2 className="mb-2 font-semibold">시뮬레이션</h2>
