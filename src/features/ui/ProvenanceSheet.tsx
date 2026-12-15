@@ -97,7 +97,9 @@ export function ProvenanceSheet({
             <dd>
               {reviewed ? `✓ 사람 검수 후 게시${reviewedDate ? ` (${reviewedDate})` : ""}` : "🤖 예시 · 미검수"}
               {qaStatus && reviewed && (
-                <span className="block text-caption text-ink-sub">AI 검수루프: {QA_LOOP_LABEL[qaStatus]}</span>
+                <span className="block text-caption text-ink-sub">
+                  AI 검수루프: {p?.authored && !p.qaScores ? "평가 모델 없음 (Claude 작성 · 규칙 검사만 통과)" : QA_LOOP_LABEL[qaStatus]}
+                </span>
               )}
             </dd>
             {p && (

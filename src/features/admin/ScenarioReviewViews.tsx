@@ -2,13 +2,15 @@ import Link from "next/link";
 import rubrics from "../../../pipeline/rubrics.json";
 import { scenarioReview } from "@/composition.server";
 import type { ContentStatus } from "@/domain/event";
-import type { Citation, QaStatus } from "@/domain/scenario";
+import type { Citation } from "@/domain/scenario";
 import {
   belowCount,
   JOB_MODE_LABEL,
   parseScenarioId,
   parseScenarioListStatus,
-  QA_STATUS_LABEL,
+  QA_BADGE_LABEL,
+  qaBadge,
+  type QaBadge,
   REVIEW_STATUS_LABEL,
   REVIEW_STATUSES,
   reviewActions,
@@ -33,7 +35,12 @@ import { ScenarioReviewActions } from "./ScenarioReviewActions";
 const RUBRIC = rubrics.scenario as Record<string, { label: string; min: number }>;
 
 const STATUS_TONE: Record<ContentStatus, "neutral" | "caution" | "xp"> = { draft: "neutral", review: "caution", published: "xp" };
-const QA_TONE: Record<QaStatus, "neutral" | "caution" | "xp"> = { pending: "neutral", needs_attention: "caution", passed: "xp" };
+const QA_TONE: Record<QaBadge, "neutral" | "caution" | "xp" | "rare"> = {
+  pending: "neutral",
+  needs_attention: "caution",
+  passed: "xp",
+  authored: "rare",
+};
 const DOC_LABEL: Record<Citation["document"], string> = { investigation: "조사보고서", grade: "등급평가" };
 
 function eventLabel(e: ReviewEventInfo): string {
@@ -83,13 +90,14 @@ function Scores({ cells }: { cells: ScoreCell[] }) {
   );
 }
 
-function StatusChips({ item }: { item: Pick<ScenarioReviewListItem, "status" | "qaStatus" | "qaIterations" | "version"> }) {
+function StatusChips({ item }: { item: Pick<ScenarioReviewListItem, "status" | "qaStatus" | "qaIterations" | "version" | "lastRun"> }) {
+  const badge = qaBadge(item.qaStatus, item.lastRun);
   return (
     <span className="flex flex-wrap items-center gap-1.5">
       <Chip tone={STATUS_TONE[item.status]}>{REVIEW_STATUS_LABEL[item.status]}</Chip>
-      <Chip tone={QA_TONE[item.qaStatus]}>
-        {QA_STATUS_LABEL[item.qaStatus]}
-        {item.qaIterations > 0 ? ` · ${item.qaIterations}회차` : ""}
+      <Chip tone={QA_TONE[badge]}>
+        {QA_BADGE_LABEL[badge]}
+        {badge !== "authored" && item.qaIterations > 0 ? ` · ${item.qaIterations}회차` : ""}
       </Chip>
       <Chip>v{item.version}</Chip>
     </span>
@@ -167,10 +175,12 @@ async function ScenarioReviewList({ params }: { params: SearchParams }) {
                         {" · "}
                         통과선 미달 <strong className={below ? "text-danger" : ""}>{below === null ? "-" : `${below}항목`}</strong>
                       </p>
-                      {item.lastRun?.scores && (
+                      {item.lastRun?.scores ? (
                         <p className="mt-1 text-ink-sub">
                           마지막 점수 {cells.map((c) => `${c.score ?? "-"}`).join("·")}
                         </p>
+                      ) : (
+                        qaBadge(item.qaStatus, item.lastRun) === "authored" && <p className="mt-1 text-ink-sub">마지막 점수 —</p>
                       )}
                       {!item.event.published && <p className="mt-1 text-ink-sub">사건 게시 전</p>}
                     </div>
@@ -202,6 +212,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
     );
   }
   const last = d.runs.at(-1);
+  const authored = qaBadge(d.qaStatus, d.lastRun) === "authored";
   const lastCells = scoreCells(last?.scores ?? null, RUBRIC);
   const published = d.status === "published";
 
@@ -348,9 +359,12 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
         <section aria-label="AI 검수 기록" className="space-y-4">
           <Card>
             <h3 className="font-semibold">마지막 AI 평가</h3>
+            {authored && (
+              <p className="mt-1 font-semibold text-purple-700 dark:text-purple-300">평가 모델 없음 · 사람 검수 필요</p>
+            )}
             {last ? (
               <div className="mt-2 space-y-2">
-                <Scores cells={lastCells} />
+                {authored && !last.scores ? <p className="text-caption text-ink-sub">점수 —</p> : <Scores cells={lastCells} />}
                 {last.feedback && <p className="whitespace-pre-line text-caption">{last.feedback}</p>}
               </div>
             ) : (
@@ -386,7 +400,11 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
                       <strong>{r.iteration}회차</strong> {r.passed ? "통과" : "미통과"}
                       {r.ruleProblems.length > 0 ? ` · 규칙 문제 ${r.ruleProblems.length}건` : ""}
                     </p>
-                    {r.scores ? <Scores cells={scoreCells(r.scores, RUBRIC)} /> : <p className="text-caption text-ink-sub">평가 전 (규칙 검사 실패)</p>}
+                    {r.scores ? (
+                      <Scores cells={scoreCells(r.scores, RUBRIC)} />
+                    ) : (
+                      <p className="text-caption text-ink-sub">{r.passed ? "평가 모델 없음 (규칙 검사만 통과)" : "평가 전 (규칙 검사 실패)"}</p>
+                    )}
                     <p className="text-caption text-ink-sub">
                       생성 {r.generatorModel ?? "-"} · 평가 {r.evaluatorModel ?? "-"}
                     </p>
