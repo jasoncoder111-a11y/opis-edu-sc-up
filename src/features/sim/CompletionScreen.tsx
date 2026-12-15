@@ -58,11 +58,13 @@ export function CompletionScreen({
 }) {
   return (
     <div className="space-y-5 text-center">
-      <p className="animate-reward-pop text-5xl" aria-hidden>
-        🎉
-      </p>
-      {/* 웅찌가 없어도(설정 끔·비로그인) 🎉와 문구만으로 화면이 성립한다 */}
-      <MascotSlot placement={mascot} className="mx-auto block w-fit" />
+      {/* 웅찌는 🎉 옆 작은 포인트. 없어도(설정 끔·비로그인) 🎉와 문구만으로 화면이 성립한다 */}
+      <div className="flex items-end justify-center gap-2">
+        <p className="animate-reward-pop text-5xl" aria-hidden>
+          🎉
+        </p>
+        <MascotSlot placement={mascot} />
+      </div>
       <h1 className="animate-reward-rise text-display" style={delay(80)}>
         {total}개 장면 중 {found}개를 짚었어요
       </h1>

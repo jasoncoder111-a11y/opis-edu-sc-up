@@ -40,8 +40,11 @@ export const POSE = {
 
 export type MascotSize = "S" | "M" | "L";
 
-/** 원본 해상도가 작아(가로 95~190px) 더 크게 그리면 흐려진다. CSS px 상한 */
-export const MASCOT_PX: Record<MascotSize, number> = { S: 40, M: 80, L: 120 };
+/**
+ * 작고 앙증맞게: 주인공이 아니라 문구 옆 포인트. S 줄 옆(제목·한 줄 안내) · M 빈 상태·카드 머리 · L 완료 축하·빈 도감·404.
+ * 원본(가로 95~190px)보다 작아 고해상도 화면에서도 흐려지지 않는다. CSS px
+ */
+export const MASCOT_PX: Record<MascotSize, number> = { S: 32, M: 48, L: 80 };
 
 export interface MascotPlacement {
   pose: MascotId;
@@ -98,7 +101,8 @@ export function mascotFor(s: MascotSituation): MascotPlacement | null {
       return null;
     case "rag":
       // AI 답변 옆에는 두지 않는다 (웅찌가 답하는 것처럼 보이지 않게). 하루 한도 안내에만
-      return s.view === "limit" ? { pose: POSE.recharge, size: "S" } : null;
+      // 에너지 충전 그림은 가로로 넓어 S에서는 알아보기 어렵다 → M
+      return s.view === "limit" ? { pose: POSE.recharge, size: "M" } : null;
     case "notFound":
       return { pose: POSE.peek, size: "L" };
     case "admin":
