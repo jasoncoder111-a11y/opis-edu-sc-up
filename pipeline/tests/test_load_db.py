@@ -95,3 +95,12 @@ def test_적재_재적재_게시본_보호(conn: Any, out_dir: Path) -> None:
     assert _one(conn, "select count(*) from public.scenes where scenario_id = %s and status = 'published'", sid)[0] == n_scenes
     assert _one(conn, "select count(*) from public.qa_runs where target_id = %s", sid)[0] == 1  # 게시본 기록도 그대로
     assert any("timeline_items: 게시된 행이 있어 건너뜀" in line for line in log)
+    # 구조화 출처·검수 기록: 타임라인이 게시된 동안은 재적재가 지우거나 바꾸지 않는다 (ⓘ 패널이 게시 내용 아래에 보여 줌)
+    event_uuid = _one(conn, "select id from public.events where source_folder = %s", EVENT_ID)[0]
+    with conn.cursor() as cur:
+        cur.execute("update public.ai_provenance set model = 'published/model' where target_type = 'event_structure' and target_id = %s", (event_uuid,))
+        cur.execute("update public.qa_runs set feedback = '게시 때 기록' where target_type = 'event_structure' and target_id = %s", (event_uuid,))
+    log = load(conn, data)
+    assert _one(conn, "select count(*), min(model) from public.ai_provenance where target_type = 'event_structure' and target_id = %s", event_uuid) == (1, "published/model")
+    assert _one(conn, "select bool_and(feedback = '게시 때 기록') from public.qa_runs where target_type = 'event_structure' and target_id = %s", event_uuid)[0]
+    assert any("출처·검수 기록을 바꾸지 않음" in line for line in log)
