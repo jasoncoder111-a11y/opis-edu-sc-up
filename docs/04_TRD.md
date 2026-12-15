@@ -144,8 +144,10 @@ rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
-reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish'),
-        reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012에서 추가
+reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit'),
+        reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012, 'edit'(검수 화면에서 내용 고침)은 023에서 추가.
+  -- edit 행: target은 시나리오('scenario') 또는 사건 구조화('event_structure'), reason_code='표.열', comment={"id","before","after"} JSON 글자.
+  -- 반려 재생성(pipeline/feedback.py, request_changes만)·재적재 승인 판정(pipeline/load.py, approve만)은 edit을 읽지 않는다
 
 -- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
 ```
@@ -175,6 +177,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
 - 웅찌 버킷(022, T10.3): 캐릭터 이미지는 공개 저장소에 두지 않는다(공식 페이지 "무단 복제·배포 불가"). 비공개 Storage 버킷 `mascot`(public=false, webp만, 1MB 이하)에 `storage.objects` SELECT 정책 `mascot_objects_read`(authenticated, `bucket_id='mascot'`)만 둔다. 넣기·바꾸기·지우기 정책이 없어 앱에서는 못 쓰고, 담당자가 Supabase 대시보드로 올린다
 - 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
+- 학습자 사건 메타데이터(T3.4·T6.2): 사건 목록·상세·홈·도감·시뮬레이션의 사건 값은 저장소 `data/index.csv`(빌드 때 `src/generated/events.json`) 위에, Supabase 모드에서 `events` 표의 관리자 보정 값(`safety_culture_upgrade`)을 덮어쓴다(`withEventCorrections`, 조립 `learnerEvents`). 보정 대상은 안전문화 결여 상향 여부 하나이고 제목·등급 등 원천 값은 index.csv 그대로다. 사건 목록 자체는 저장소 그대로라 학습자에게 보이는 사건은 바뀌지 않는다(DB에 없거나 게시 전인 사건도 저장소 값으로 계속 보임). 읽는 것은 `status='published'` 행의 `source_folder`·`safety_culture_upgrade` 두 열뿐(학습자 RLS `events_read` 범위와 같음)이고, 쿠키 없이 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 읽어 `use cache`(태그 `learner-events`, 기본 수명: 15분 재검증)로 캐시한다 — 사건 화면이 정적 셸 그대로라 홈 LCP(T8.3)에 영향이 없다. `/admin/events`에서 안전문화 보정·사건 상태를 바꾸면 서버 액션이 `updateTag('learner-events')`로 바로 비운다. 키가 없거나 읽기에 실패하면 저장소 값만 쓴다(로컬 모드도 같음)
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -204,6 +207,11 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   스태프가 아니면 42501·비로그인 실행 불가, 잘못된 입력 22023)가 그 사건의 네 표 행을 잠근 뒤(`for update`, 동시 게시는 차례로) 상태와 `reviews` 1행(`target_type='event_structure'`, approve·unpublish)을
 >   한 트랜잭션으로 바꾸고 바뀐 행 수를 돌려준다. 게시 = draft/review → published, 내리기 = published → review. 바뀐 행이 없으면 기록하지 않는다.
 >   중간에 실패하면 아무것도 바뀌지 않는다(일부 표만 게시돼 옛 출처 아래 새 내용이 섞이는 일 방지). 019 적용 전 DB에서는 게시·내리기가 실패로 끝나고 아무것도 바꾸지 않는다(배포 전 019 적용 필요).
+> - 내용 고치기(T6.3, 023): 검수 화면 우측에서 생성 내용 한 칸을 고치면 DB 함수 `edit_content(table, id, column, value jsonb)`(security **invoker**·`search_path=''`, 스태프가 아니면 42501·비로그인 실행 불가,
+>   목록 밖 표·열 22023, 없는 행 P0002)가 그 행을 잠그고 값을 바꾼 뒤 `reviews`에 `edit` 1행(이전·새 값)을 한 트랜잭션으로 남긴다. 같은 값이면 아무것도 안 한다(false).
+>   invoker라 기존 `*_staff_write` RLS·게시 상태 가드(021)가 그대로 걸린다. 고칠 수 있는 열: `scenes.narrative·question·visible_info`, `choices.label·outcome_text·why_plausible·missed_cues·correct_action·evidence·citations`,
+>   `timeline_items.description·source_page`, `causes.description·source_page`, `actions.description·due_text`, `lessons.text` (앱 `domain/contentEdit.ts` `EDIT_FIELDS`와 같게). `status`·`reviewed_at`은 없다.
+>   게시 중인 항목도 고칠 수 있고 학습자에게 바로 반영된다(화면에서 한 번 더 확인). 주의: 게시 승인 이력이 없는 미게시 시나리오는 재적재 때 제자리 교체되므로 고친 내용이 새 초안으로 덮인다(고친 기록은 남음).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
 ### 6-1. AI 검수루프
@@ -357,13 +365,14 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
-| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그 보정·상태 변경(확인 단계), 관리자만 (T6.2) |
+| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필 |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
+| `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). 얇은 스트리밍 프록시: `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 원본 주소는 사건 목록의 파일 이름으로만 만들어(요청 글자로 경로를 만들지 않음) `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(기준 주소는 `domain/reportViewer.ts` `REPORTS_RAW_BASE` 한 곳)을 서버에서 받아 본문을 그대로 흘려보낸다: `application/pdf`·`inline`·`Cache-Control: private, max-age=3600`. GitHub 주소를 직접 iframe에 넣을 수 없어서(`X-Frame-Options: deny`) 같은 출처로 내준다. 배포 함수에 PDF를 싣지 않는다. Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 목록 밖·권한 없음·원본 404는 본문 없는 404, 원본 오류는 502. 나중에 PDF를 Supabase Storage(비공개 버킷)+서명 URL로 옮기면 `REPORTS_RAW_BASE`·`reportRawUrl`만 바꾼다 |
 | `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
 | `/icon.svg`, `/favicon.ico`, `/apple-icon.png`, `/icons/*.png` | 앱 아이콘(12_브랜딩 4절). `app/icon.svg`(라이트·다크) 원본에서 `npm run gen:icons`로 PNG·ICO 생성. 로고는 시안 A 잠정 |
 | `/manifest.webmanifest` | `app/manifest.ts`: 이름·아이콘·색만. 서비스 워커·오프라인 캐시는 T3.12(P2) |
@@ -392,6 +401,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | Vercel Hobby 정책 | 기관 업무 사용 해석 → 파일럿 후 Pro 전환 여부 결정 |
 | OPIS 이용 조건 | robots.txt 없음(404). 공개 자료지만 출처 표기, 재배포 범위는 KINS 정책 확인 권장 |
 | Supabase 일시정지 | keepalive 크론으로 대응, 실패 시 대시보드에서 수동 재개 |
+| 게시 내린 사건의 라이브러리 노출 (T6.2) | 학습자 사건 목록은 저장소(index.csv) 기준이라, 관리자가 사건 게시를 내려도 라이브러리·도감에서 사건 자체는 남는다(시나리오·분석·그림·AI 근거만 사라짐, `/admin/events` 안내 문구와 같음). DB 게시 사건만 보이게 바꾸면 아직 적재·게시되지 않은 사건이 학습자에게서 사라지므로, 전체 사건 게시 후 기준을 DB로 옮길지 결정 필요(KO) |
 
 ## 14. 설계 원칙: SOLID 적용 (Next.js/TS 함수형 스타일)
 
@@ -403,7 +413,7 @@ src/
   domain/            # 순수 타입·규칙 (외부 의존 없음)
     event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
   ports/             # 인터페이스 (DIP의 "추상")
-    llm.ts  embedder.ts  eventSource.ts  contentRepo.ts  progressRepo.ts  evaluator.ts
+    llm.ts(TextGenerator·Embedder)  contentRepo.ts  progressRepo.ts  …   # EventSource·Evaluator는 파이프라인(Python)에 둔다
   adapters/          # 구현 (교체 가능)
     llm/openaiCompatible.ts        # OpenRouter·사내망 공통
     embedder/openaiCompatible.ts
@@ -432,7 +442,7 @@ interface TextGenerator { generate(req: { system: string; prompt: string; jsonSc
 interface Evaluator     { evaluate(req: { draft: unknown; rubric: Rubric; sources: Chunk[] }): Promise<Result<QaScores>> }
 interface Embedder      { embed(texts: string[]): Promise<Result<{ vectors: number[][]; model: string; dim: number }>> }
 
-// ports/eventSource.ts  (OPIS 외 소스 확장: 해외 OE, 사내 보고서 등)
+// pipeline/collect.py EventSource(Protocol)  (OPIS 외 소스 확장: 해외 OE, 사내 보고서 등. 수집은 파이프라인만 하므로 앱 쪽 포트는 두지 않는다)
 interface EventSource { id: string; listNew(since: Date): Promise<EventRef[]>; fetchDocuments(ref: EventRef): Promise<RawDoc[]> }
 
 // content-types/registry.ts
@@ -444,6 +454,7 @@ interface ContentType<T> { kind: 'simulation'|'microcard'|'tutor'|string; genera
 - 포트별 **가짜 구현(fake)** 으로 유스케이스 단위 테스트 (네트워크·무료 한도 소모 없음)
 - 어댑터 계약 테스트: 같은 테스트 묶음을 OpenRouter·사내망 어댑터에 실행
 - 새 ContentType 추가 시 기존 테스트 무변경 통과가 OCP 준수 기준
+- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)를 `app/api`·`adapters` 밖에서 읽는지)
 
 ### 14.5 과설계 방지 (실용 기준)
 - 구현이 1개뿐이고 교체 계획이 없으면 포트를 만들지 않는다 (예: Storage는 Supabase 직접 사용)

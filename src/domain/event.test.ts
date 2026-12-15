@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  applyEventCorrections,
   cardRarity,
   eventOfTheDay,
   filterEvents,
@@ -37,6 +38,18 @@ describe("index.csv", () => {
 });
 
 describe("사건 규칙", () => {
+  it("관리자 보정은 안전문화 값만 덮어쓰고, 서버에 없는 사건도 목록에 남긴다", () => {
+    const [a, b] = events;
+    const r = applyEventCorrections([a, b], [
+      { id: a.id, safetyCultureUpgrade: !a.safetyCultureUpgrade },
+      { id: "없는-사건", safetyCultureUpgrade: true },
+    ]);
+    expect(r).toHaveLength(2);
+    expect(r[0]).toEqual({ ...a, safetyCultureUpgrade: !a.safetyCultureUpgrade });
+    expect(r[1]).toBe(b);
+    expect(applyEventCorrections([a, b], [])).toEqual([a, b]);
+  });
+
   it("희귀 카드 = 1등급 또는 안전문화 상향", () => {
     expect(cardRarity({ inesGrade: 1, safetyCultureUpgrade: false })).toBe("rare");
     expect(cardRarity({ inesGrade: 0, safetyCultureUpgrade: true })).toBe("rare");

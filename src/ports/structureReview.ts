@@ -1,6 +1,7 @@
 /** 사건 구조화 내용 검수·게시 포트 (T6.3 일부). 스태프(검수자·관리자)만. DB RLS가 한 번 더 막는다. */
 import type { EventStructure } from "@/domain/eventStructure";
-import type { StructureAction, StructureCounts } from "@/domain/structureReview";
+import type { StructureAction, StructureCounts, StructureEditRow } from "@/domain/structureReview";
+import type { ReviewHistoryItem } from "./scenarioReview";
 
 export interface StructureReviewEvent {
   /** 사건 DB id */
@@ -23,6 +24,10 @@ export interface StructureReviewDetail {
   published: EventStructure;
   /** AI 검수루프 결과가 통과가 아닌 게시 전 행이 있는지 */
   needsAttention: boolean;
+  /** 고칠 줄 (게시 전·게시 모두, 검수 화면 우측) */
+  rows: StructureEditRow[];
+  /** 이 사건 구조화의 게시·내림·고친 기록 (최신순, 최대 50) */
+  history: ReviewHistoryItem[];
 }
 
 export type StructureWriteResult = { ok: true; changed: number } | { ok: false; reason: "denied" | "failed" };

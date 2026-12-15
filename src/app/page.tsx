@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
-import { learnerContent } from "@/composition.server";
+import { learnerContent, learnerEvents } from "@/composition.server";
 import { DailyHomeCard, DailyHomeCardSkeleton } from "@/features/daily/DailyHomeCard";
 import { HomeView } from "@/features/home/HomeView";
 import { TeamHomeCard, TeamHomeCardSkeleton } from "@/features/team/TeamViews";
@@ -11,7 +11,7 @@ async function DailySlot() {
 }
 
 export default async function HomePage() {
-  const [events, scenarios] = await Promise.all([contentReader.listEvents(), contentReader.listScenarios()]);
+  const [events, scenarios] = await Promise.all([learnerEvents.listEvents(), contentReader.listScenarios()]);
   return (
     <HomeView
       events={events}

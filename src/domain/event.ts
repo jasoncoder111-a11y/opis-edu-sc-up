@@ -15,6 +15,25 @@ export interface OpisEvent {
   status: ContentStatus;
 }
 
+/**
+ * 관리자가 사건 관리(T6.2)에서 보정한 값. 서버 events 표의 게시된 사건만 온다.
+ * 보정 대상은 안전문화 결여 상향 여부 하나 — 제목·등급 등 원천 값은 index.csv 그대로 둔다.
+ */
+export interface EventCorrection {
+  id: string; // events.source_folder = 앱 사건 id
+  safetyCultureUpgrade: boolean;
+}
+
+/** 저장소 사건 목록에 서버 보정 값을 덮어쓴다. 보정이 없는 사건·서버에 없는 사건은 그대로 (목록에서 빼지 않는다) */
+export function applyEventCorrections(events: OpisEvent[], corrections: EventCorrection[]): OpisEvent[] {
+  if (corrections.length === 0) return events;
+  const byId = new Map(corrections.map((c) => [c.id, c.safetyCultureUpgrade]));
+  return events.map((e) => {
+    const sc = byId.get(e.id);
+    return sc === undefined || sc === e.safetyCultureUpgrade ? e : { ...e, safetyCultureUpgrade: sc };
+  });
+}
+
 export type CardRarity = "rare" | "common";
 
 /** 희귀 카드 = 1등급 이상 또는 안전문화 결여로 등급 상향 (UX 6절, T5.3). */

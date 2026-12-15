@@ -39,6 +39,7 @@ export const REVIEW_DECISION_LABEL: Record<string, string> = {
   approve: "게시",
   request_changes: "반려",
   unpublish: "게시 내림",
+  edit: "고침",
 };
 
 export function parseReviewStatus(raw: unknown): ReviewStatus | null {

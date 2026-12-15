@@ -17,11 +17,11 @@ const TABS = [
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const focus = path.startsWith("/sim") || path.startsWith("/onboarding") || path.startsWith("/daily");
-  // 관리자 화면은 PC 우선(좌측 사이드바)이라 넓게 (모바일은 그대로 한 단, UX 5.9)
+  // 관리자 화면은 PC 우선(좌측 사이드바·검수 원문 PDF 분할)이라 넓게 (모바일은 그대로 한 단, UX 5.9)
   const wide = path.startsWith("/admin");
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
-    <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
+    <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? "max-w-7xl" : "max-w-xl"}`}>
       <WebFont />
       <main className={`flex-1 px-4 pt-6 ${focus ? "pb-6" : "pb-24"}`}>{children}</main>
       {!focus && (
