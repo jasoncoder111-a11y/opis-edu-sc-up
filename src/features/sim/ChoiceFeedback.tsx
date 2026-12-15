@@ -1,4 +1,5 @@
 "use client";
+import { displayOrder } from "@/domain/choiceOrder";
 import type { Choice, Citation } from "@/domain/scenario";
 import { rewardFeedback } from "@/features/reward/feedback";
 
@@ -23,7 +24,8 @@ export function ChoiceList({
 }) {
   return (
     <ul className="space-y-2">
-      {choices.map((c, i) => {
+      {/* 작성 순서 대신 섞은 순서로 (정답이 한 자리에 몰리지 않게, domain/choiceOrder) */}
+      {displayOrder(choices).map((c, i) => {
         const picked = chosen?.id === c.id;
         const better = !!chosen && !chosen.isBest && c.isBest;
         const tone = picked
