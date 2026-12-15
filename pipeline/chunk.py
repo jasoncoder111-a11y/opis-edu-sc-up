@@ -1,6 +1,6 @@
 """T2.6 chunk + embed: 보고서 쪽을 500~800자 청크로 나누고 임베딩을 만들어 chunks 표를 채운다 (04_TRD 6절 ③, 7절).
 
-사용: python -m pipeline.chunk --event 2025-09-19_월성2호기 [--model fake|openrouter] [--dry-run]
+사용: python -m pipeline.chunk (--event 2025-09-19_월성2호기 | --all) [--model fake|openrouter] [--dry-run]
 연결: SUPABASE_DB_URL (pipeline.load와 같다). 없으면 안내만 출력하고 종료 코드 0.
 
 - 청크는 쪽을 넘지 않는다 (chunks.page가 인용 쪽 번호다). section은 그 쪽에서 가장 뒤에 시작한 절.
@@ -20,7 +20,7 @@ from typing import Any
 
 from .ai.embed import EmbedError, Embedder, FakeEmbedder, OpenAICompatibleEmbedder
 from .ai.openai_compat import DEFAULT_BASE_URL
-from .config import PROFILES_FILE, load_event
+from .config import PROFILES_FILE, list_event_ids, load_event
 from .parse import parse_event
 from .schemas import ParsedDocument, ParsedEvent
 
@@ -141,33 +141,31 @@ def openrouter_embedder(profiles_file: Any = PROFILES_FILE) -> Embedder:
                                     batch_size=int(emb.get("batch_size", 32)))
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m pipeline.chunk", description="보고서 청크·임베딩을 chunks 표에 적재")
-    ap.add_argument("--event", required=True)
-    ap.add_argument("--model", choices=["fake", "openrouter"], default="fake")
-    ap.add_argument("--dry-run", action="store_true", help="DB에 쓰지 않고 청크 수만 출력 (임베딩 호출도 하지 않는다)")
-    args = ap.parse_args(argv)
+def run_event(event_id: str, model_name: str, dry_run: bool) -> tuple[int, int, int, str | None]:
+    """사건 1건. (종료 코드, 청크 수, 임베딩 수, 문제) — 문제는 요약에 적을 짧은 글(없으면 None)."""
     try:
-        ref = load_event(args.event)
+        ref = load_event(event_id)
     except KeyError as e:
         print(f"오류: {e}", file=sys.stderr)
-        return 2
+        return 2, 0, 0, "index.csv에 없음"
     chunks = chunk_event(parse_event(ref))
     sizes = [len(c.content) for c in chunks]
     print(f"[{ref.id}] 청크 {len(chunks)}개 · 평균 {sum(sizes) // max(1, len(sizes))}자 · 최대 {max(sizes, default=0)}자")
-    if args.dry_run:
-        return 0
+    if dry_run:
+        return 0, len(chunks), 0, None
     url = os.environ.get("SUPABASE_DB_URL", "").strip()
     if not url:
         print("::notice::SUPABASE_DB_URL이 없어 청크 적재를 건너뜁니다.")
-        return 0
+        return 0, len(chunks), 0, None
     vectors: list[list[float]] | None = None
     model: str | None = None
+    problem: str | None = None
     try:
-        embedder: Embedder = FakeEmbedder() if args.model == "fake" else openrouter_embedder()
+        embedder: Embedder = FakeEmbedder() if model_name == "fake" else openrouter_embedder()
         vectors, model = embedder.embed([embed_text(c) for c in chunks]), embedder.model
     except EmbedError as e:
         print(f"::warning::임베딩 실패({e}) → 임베딩 없이 적재합니다 (키워드 검색만 동작).")
+        problem = "임베딩 실패 (임베딩 없이 적재)"
     import psycopg
 
     try:
@@ -175,10 +173,27 @@ def main(argv: list[str] | None = None) -> int:
             log = load_chunks(conn, ref.id, chunks, vectors, model)
     except psycopg.Error as e:
         print(f"청크 적재 실패: {type(e).__name__} (sqlstate {getattr(e, 'sqlstate', None)})", file=sys.stderr)
-        return 1
+        return 1, len(chunks), 0, "적재 실패"
     for line in log:
         print(f"  {line}")
-    return 0
+    return 0, len(chunks), len(vectors or []), problem
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m pipeline.chunk", description="보고서 청크·임베딩을 chunks 표에 적재")
+    target = ap.add_mutually_exclusive_group(required=True)
+    target.add_argument("--event")
+    target.add_argument("--all", action="store_true", help="index.csv의 모든 사건 (한 건이 실패해도 나머지는 계속)")
+    ap.add_argument("--model", choices=["fake", "openrouter"], default="fake")
+    ap.add_argument("--dry-run", action="store_true", help="DB에 쓰지 않고 청크 수만 출력 (임베딩 호출도 하지 않는다)")
+    args = ap.parse_args(argv)
+    ids = list_event_ids() if args.all else [args.event]
+    results = [run_event(i, args.model, args.dry_run) for i in ids]
+    problems = [f"{i}: {r[3]}" for i, r in zip(ids, results) if r[3]]
+    print(f"합계: 사건 {len(ids)}건 · 청크 {sum(r[1] for r in results)}개 · 임베딩 {sum(r[2] for r in results)}개 · 문제 {len(problems)}건")
+    for p in problems:
+        print(f"  문제 — {p}")
+    return max((r[0] for r in results), default=0)
 
 
 if __name__ == "__main__":

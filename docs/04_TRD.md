@@ -137,7 +137,7 @@ ai_profiles(id, name, provider_type text check in ('external','internal'), base_
 ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
   -- 키 unique nulls not distinct (question_hash, event_id) — 사건 없이 물은 질문도 캐시 (015). service_role만:
-  -- rag_cache_get·rag_cache_put 함수로 읽고 쓴다. question_hash = sha256(공백 정리·소문자 질문), citations = 답변 문장 배열
+  -- rag_cache_get·rag_cache_put 함수로 읽고 쓴다. question_hash = sha256(공백 정리·소문자 질문), citations = 답변 문장 배열(인용마다 사건·문서·쪽, 017)
   -- [{text, citations:[{n, documentKind, page}]}]. 검수자·관리자 답변은 저장 안 함, 게시 사건이 게시 취소되면 전체 비움
 rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
@@ -167,7 +167,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
-- 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·역할·가입일, profiles RLS: 관리자는 전체). 별도 변경 기록 표는 없다
+- 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·이메일·역할·가입일). 별도 변경 기록 표는 없다
+- 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -189,6 +190,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   상태: AI 통과·미달(`needs_attention`) 모두 `status='review'`, 그 밖 `draft`. **통과선은 그대로** 두고, 미달 초안도 버리지 않고 사람 검수로 넘긴다(결정 12-13).
 >   재적재: 같은 사건·직무에 게시 승인 이력 없는 미게시 행이 있으면 제자리 교체(id·version·반려 기록 유지), 없으면 새 행 `version+1`. 게시본·게시 이력 행은 건드리지 않는다.
 >   구조화(타임라인·원인·조치·교훈)는 표별로 그 사건의 게시 행이 있으면 건너뛰고, `events`는 빈 열만 채운다.
+>   구조화의 `qa_runs`·`ai_provenance`(`event_structure`, 사건당 한 벌)는 네 표 중 하나라도 게시 행이 있으면 교체하지 않는다(게시 내용의 출처 보호).
 > - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
 >   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
@@ -237,6 +239,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 |---|---|---|
 | `collect.yml` | 주 1회 | ① collect |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
+| `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | main push | DB 마이그레이션 선적용 (9-1절) |
@@ -250,6 +253,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 
 - 검색: **하이브리드** = pgvector 코사인 유사도 + pg_trgm/키워드 점수, 사건 범위 필터(현재 보고 있는 사건 우선)
   - 구현: DB 함수 `search_chunks(p_query, p_embedding, p_event_id, p_limit)` (마이그레이션 014). 점수 = 0.7×벡터 + 0.3×`word_similarity`(임베딩 없는 청크·질문은 키워드만), 같은 사건 +0.1, 최대 20개. security invoker라 RLS(`chunks_read`)를 그대로 탄다. 가중치는 초기값이며 T2.7 질의로 조정한다
+  - "사건 범위 필터(현재 보고 있는 사건 우선)"의 해석: **우선(가산점)이지 차단이 아니다.** 보고 있는 사건의 청크를 앞에 두되 다른 사건의 청크도 근거가 될 수 있다(비슷한 사건을 묻는 질문, 사건 없이 묻는 질문). 그래서 근거·인용·출처마다 **어느 사건의 보고서인지**를 함께 싣는다(F-RAG-02 출처 추적). 마이그레이션 017이 `search_chunks`가 돌려주는 열에 `event_folder`(`events.source_folder` = 앱 사건 id)·`event_date`·`event_unit`·`event_title`을 더했다(점수·인자·권한·RLS는 014와 같음). 사건 정보가 없는 행(017 전 함수)은 앱이 근거로 쓰지 않는다 → **017은 014·015 뒤, 이 코드 배포 전에 적용**
 - 임베딩 모델 (한국어 필수, OpenRouter 무료 범위 검토 결과)
   - **채택: `nvidia/nemotron-3.5-embed-1b:free`**
     - OpenRouter 임베딩 모델 중 무료는 Nemotron 3.5 Embed 1B/8B 두 개뿐 (2026-12 확인)
@@ -265,12 +269,15 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
   - 임베딩 장애 시: 키워드·트라이그램 검색만으로 동작
 - 생성: 상위 5~8개 청크를 근거로 답변, 프롬프트에 "근거 밖 내용 금지, 각 문장에 [문서, 쪽] 인용, 근거 없으면 '보고서에서 확인되지 않음'"
 - 후처리: 인용 쪽 번호가 검색된 청크에 실제 있는지 검증, 없으면 답변 폐기 후 재시도 1회
-  - 구현(`src/domain/rag.ts`, `src/features/rag/answer.ts`): 모델은 검색된 청크의 순번 `[n]`으로 인용하고, 화면에는 그 청크의 문서·쪽으로 바꿔 보여 준다. 검색되지 않은 번호나 인용 없는 문장이 하나라도 있으면 실패 → 문제를 알려 1회 재시도 → 다시 실패하면 폐기. 근거가 0건이면 모델을 부르지 않고 "보고서에서 확인되지 않음"
-- 라우트(T4.1): `POST /api/rag` `{question, eventId?}` → `{sentences, notFound, sources[문서·쪽], keywordOnly, model, cached, remaining}`(T4.4: `cached`·`remaining`). 로그인 필수(401), 입력 오류 400, 일일 한도 초과 429(T4.4), 키·모델 미설정·제공자 장애·인용 검증 실패는 503 + 안내 문구(스택·키 비노출, F-RAG-04). `eventId`는 사건 DB id(uuid)
+  - 구현(`src/domain/rag.ts`, `src/features/rag/answer.ts`): 모델은 검색된 청크의 순번 `[n]`으로 인용하고, 화면에는 그 청크의 사건·문서·쪽으로 바꿔 보여 준다. 프롬프트의 근거마다 사건을 적고(`[1] (2025.09.19 · 월성2호기 · 조사보고서 7쪽, 절)`), 근거가 여러 사건에서 왔으면 문장에 어느 사건인지 밝히게 한다. 검색되지 않은 번호나 인용 없는 문장이 하나라도 있으면 실패 → 문제를 알려 1회 재시도 → 다시 실패하면 폐기. 근거가 0건이면 모델을 부르지 않고 "보고서에서 확인되지 않음"
+- 라우트(T4.1): `POST /api/rag` `{question, eventId?}` → `{sentences, notFound, sources[사건·문서·쪽], keywordOnly, model, cached, remaining}`(T4.4: `cached`·`remaining`). 로그인 필수(401), 입력 오류 400, 일일 한도 초과 429(T4.4), 키·모델 미설정·제공자 장애·인용 검증 실패는 503 + 안내 문구(스택·키 비노출, F-RAG-04)
+  - `eventId`: 화면이 아는 **앱 사건 id(폴더명, `/events/[id]`의 id, 예 `2025-09-19_월성2호기`)** 를 그대로 보낸다. 서버가 사용자 권한(RLS `events_read`)으로 사건 DB id로 바꿔 검색·캐시 키에 쓴다. 사건 DB id(uuid)도 받는다. 없거나 볼 수 없는 사건이면 사건 우선 없이 답한다(오류 아님). 글이 아니거나 100자를 넘으면 400
+  - 출처 모양: `sources[]` = `{eventId(사건 DB id), eventFolder(앱 사건 id), eventLabel("2025.09.19 · 월성2호기"), documentKind("investigation"|"grade"), page, label("2025.09.19 · 월성2호기 · 조사보고서 7쪽")}` — 같은 사건·문서·쪽은 한 번만. `sentences[].citations[]` = `{n, eventId, eventFolder, eventLabel, documentKind, page}`
+  - 화면(T4.5): 출처 칩은 **칩의 `eventFolder`** 로 사건을 찾아 그 사건의 원문 쪽을 연다(보고 있는 사건으로 열지 않는다). `eventFolder`가 보고 있는 사건과 다르면 칩에 `eventLabel`을 함께 보인다
   - 환경변수(서버 전용, T6.4 AI 프로필 전까지): `OPENROUTER_API_KEY`(파이프라인과 같은 키), `RAG_MODEL`(답변 모델 ID). 임베딩 모델은 위 채택 모델로 고정(저장된 벡터와 같은 공간)
 - 한도: 사용자당 하루 20회, 동일 질문은 `rag_cache` 재사용, 실패 시 대체 프로필 → 그래도 실패하면 "잠시 후 다시" 안내(학습 흐름 유지)
   - 구현(T4.4, 마이그레이션 015, `src/features/rag/ragRequest.ts`): 순서 = 캐시 → 한도 → 검색·답변 → 캐시 저장
-    - 캐시: 같은 질문(공백·대소문자 무시)·같은 사건(`eventId`, 없으면 없음끼리)의 저장된 답을 한도를 쓰지 않고 돌려준다(`cached: true`, `model: null`). 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다(청크 적재·임베딩 후 더 나은 답이 나올 수 있음). 캐시 함수는 service_role 전용이라 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`가 있을 때만 쓰고, 없으면 캐시 없이 답한다(학습자 세션으로 열면 남이 볼 답을 지어 넣을 수 있음)
+    - 캐시: 같은 질문(공백·대소문자 무시)·같은 사건(`eventId`, 없으면 없음끼리)의 저장된 답을 한도를 쓰지 않고 돌려준다(`cached: true`, `model: null`). 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다(청크 적재·임베딩 후 더 나은 답이 나올 수 있음). 저장된 인용도 사건(`eventId`·`eventFolder`·`eventLabel`)을 갖는다. 사건 없는 예전 답은 읽을 때 캐시 없음으로 보고, 017이 캐시를 한 번 비우며 `rag_cache_put`이 그런 행을 새 답으로 바꾼다. 캐시 함수는 service_role 전용이라 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`가 있을 때만 쓰고, 없으면 캐시 없이 답한다(학습자 세션으로 열면 남이 볼 답을 지어 넣을 수 있음)
     - 한도: 모델을 부르기 전에 `rag_use()`가 늘리고 확인을 한 문장으로 해 동시에 불러도 20회를 넘지 않는다. 날짜는 서울 기준. 다 쓰면 429 `daily_limit` + "오늘 … 모두 쓰셨어요. 내일 다시 물어봐 주세요" (모델 호출 없음). 답변이 실패해도 되돌리지 않는다(되돌리는 함수를 열면 한도를 비울 수 있음). 응답의 `remaining`으로 "오늘 17회 남음"을 보인다
     - 대체 프로필: 선택 환경변수 `RAG_FALLBACK_MODEL`(서버 전용, 같은 OpenRouter 키). 답변 모델이 장애·인용 검증 실패로 끝나면 같은 근거로 대체 모델에게 한 번 더 묻는다(검색은 다시 하지 않음). DB AI 프로필 라우팅은 T6.4
 
@@ -341,7 +348,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
 | `/admin/events`, `/admin/review` | 콘텐츠·검수 |
 | `/admin/ai-profiles` | AI 프로필 |
-| `/admin/users` | 가입한 사용자 역할 변경 (T6.6) |
+| `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |

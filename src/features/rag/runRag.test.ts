@@ -5,7 +5,8 @@ import type { ChunkSearcher, FoundChunk } from "@/ports/chunkSearch";
 import type { Embedder } from "@/ports/llm";
 import { runRag } from "./runRag";
 
-const chunk: FoundChunk = { documentKind: "investigation", page: 7, content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." };
+const event = { eventId: "e1", eventFolder: "2025-09-19_월성2호기", eventLabel: "2025.09.19 · 월성2호기" };
+const chunk: FoundChunk = { ...event, documentKind: "investigation", page: 7, content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." };
 
 function searcher(result: Result<FoundChunk[]>) {
   const calls: Parameters<ChunkSearcher["search"]>[0][] = [];
@@ -25,7 +26,7 @@ describe("RAG 유스케이스", () => {
     const { s, calls } = searcher(ok([chunk]));
     const r = await runRag({ embedder: fakeEmbedder(), searcher: s, generator: answer }, { question: " 펌프 정지 후? ", eventId: "e1" });
     expect(r.ok && r.value).toMatchObject({ keywordOnly: false, attempts: 1, answer: { notFound: false } });
-    expect(r.ok && r.value.answer.sentences[0].citations).toEqual([{ n: 1, documentKind: "investigation", page: 7 }]);
+    expect(r.ok && r.value.answer.sentences[0].citations).toEqual([{ n: 1, ...event, documentKind: "investigation", page: 7 }]);
     expect(calls[0]).toMatchObject({ query: "펌프 정지 후?", eventId: "e1", limit: 8 });
     expect(calls[0].embedding).toHaveLength(8);
   });

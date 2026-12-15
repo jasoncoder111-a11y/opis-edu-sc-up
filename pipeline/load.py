@@ -18,6 +18,8 @@
   - events 행은 source_folder(=사건ID)로 찾고, 비어 있는 열(event_time·reactor_type·report_no·report_basis)만 채운다.
     없으면 status='draft' 사건으로 만든다. 사건 status는 바꾸지 않는다.
   - 표마다 그 사건의 게시 행이 하나라도 있으면 그 표는 건너뛴다(안내 출력). 아니면 미게시 행을 지우고 다시 넣는다.
+  - 구조화의 qa_runs·ai_provenance(target = 사건, 한 벌)는 네 표 어디에도 게시 행이 없을 때만 교체한다.
+    게시 행이 하나라도 있으면 그 기록은 게시 내용의 출처이므로 그대로 둔다(안내 출력).
 """
 from __future__ import annotations
 
@@ -356,19 +358,29 @@ def _structure(cur: Any, event_uuid: str, data: RunOutput, log: list[str]) -> No
         log.append("구조화: structured.json 없음 → 건너뜀")
         return
     rows = structure_rows(data.structured)
-    loaded = []
+    loaded, protected = [], []
     for table in STRUCTURE_TABLES:
         cur.execute(f"select count(*) from public.{table} where event_id = %s and status = 'published'", (event_uuid,))
         if cur.fetchone()[0]:
             log.append(f"구조화 {table}: 게시된 행이 있어 건너뜀 (게시본 보호)")
+            protected.append(table)
             continue
         cur.execute(f"delete from public.{table} where event_id = %s", (event_uuid,))
         for r in rows[table]:
             _insert(cur, table, {"event_id": event_uuid, **r}, returning=None)
         loaded.append(f"{table} {len(rows[table])}")
-    if loaded:
-        n_runs, _ = _replace_records(cur, STRUCTURE_TARGET, event_uuid, data.event_id, data)
-        log.append(f"구조화: {', '.join(loaded)} (status={scenario_status(data.structured.get('qa_status'))}, 검수 기록 {n_runs}회차)")
+    if not loaded:
+        return
+    summary = f"구조화: {', '.join(loaded)} (status={scenario_status(data.structured.get('qa_status'))}"
+    if protected:
+        # 출처·검수 기록은 사건당 한 벌(target = 사건)이라 게시 행이 기대는 기록과 새 초안의 기록을 함께 둘 수 없다.
+        # 학습 화면 ⓘ 패널이 게시 내용 아래에 이 기록을 보여 주므로 게시 행이 있는 동안은 그대로 둔다.
+        log.append(f"{summary}, 검수 기록·출처는 그대로)")
+        log.append(f"구조화 출처·검수 기록을 바꾸지 않음: 게시된 행({', '.join(protected)})이 기존 기록을 쓰고 있음."
+                   " 이번 실행의 기록까지 적재하려면 /admin/structure에서 게시본을 내린 뒤 다시 적재")
+        return
+    n_runs, _ = _replace_records(cur, STRUCTURE_TARGET, event_uuid, data.event_id, data)
+    log.append(f"{summary}, 검수 기록 {n_runs}회차)")
 
 
 def _doc_ids(cur: Any, event_uuid: str) -> dict[str, str]:
