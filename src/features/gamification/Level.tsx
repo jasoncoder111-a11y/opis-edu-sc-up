@@ -7,7 +7,7 @@ export function LevelChip({ xp }: { xp: number }) {
   return (
     <span
       aria-label={`레벨 ${l.name}`}
-      className="whitespace-nowrap rounded-chip bg-xp/15 px-3 py-1 font-semibold text-green-700 dark:text-green-300"
+      className="whitespace-nowrap rounded-chip bg-xp/15 px-3 py-1 font-semibold text-green-800 dark:text-green-300"
     >
       {l.name}
     </span>

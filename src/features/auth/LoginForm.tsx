@@ -33,7 +33,7 @@ export function LoginForm({ next }: { next?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-white disabled:opacity-60"
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-on-primary disabled:opacity-60"
       >
         {pending ? "보내는 중…" : "로그인 링크 받기"}
       </button>

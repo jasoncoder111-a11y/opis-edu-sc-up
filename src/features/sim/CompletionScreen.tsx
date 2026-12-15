@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { CompletionOutcome } from "@/domain/progress";
 import type { CardArtInput } from "@/domain/cardArt";
 import { CardArt } from "@/features/collection/CardArt";
@@ -97,7 +97,7 @@ export function CompletionScreen({
         </Link>
         <Link
           href="/"
-          className="flex min-h-12 flex-1 items-center justify-center rounded-button bg-primary font-semibold text-white"
+          className="flex min-h-12 flex-1 items-center justify-center rounded-button bg-primary font-semibold text-on-primary"
         >
           홈
         </Link>
@@ -109,13 +109,19 @@ export function CompletionScreen({
 /** +N XP 카운트업. 화면에는 움직이는 숫자, 스크린리더에는 최종값만 한 번 읽힌다 */
 export function XpGain({ xp }: { xp: number }) {
   const shown = useCountUp(xp, { delayMs: XP_START_MS });
+  // 완료 화면과 함께 생긴 라이브 영역은 처음 내용을 읽지 않는 스크린리더가 있어, 빈 채로 두었다가 채운다 (T8.2)
+  const [announce, setAnnounce] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setAnnounce(true), XP_START_MS);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div className="animate-reward-pop" style={delay(XP_START_MS - 100)}>
       <p className="text-title text-green-700 tabular-nums dark:text-green-300" aria-hidden>
         +{shown} XP
       </p>
       <p className="sr-only" role="status">
-        경험치 {xp}점을 얻었어요
+        {announce && `경험치 ${xp}점을 얻었어요`}
       </p>
     </div>
   );

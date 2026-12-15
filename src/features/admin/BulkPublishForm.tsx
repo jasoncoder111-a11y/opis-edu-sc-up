@@ -61,7 +61,7 @@ export function BulkPublishForm({
         학습자에게 보여요.
       </p>
       <div className="flex gap-2">
-        <button type="submit" disabled={pending} className={`${buttonCls} flex-1 bg-primary text-white`}>
+        <button type="submit" disabled={pending} className={`${buttonCls} flex-1 bg-primary text-on-primary`}>
           {pending ? "게시 중…" : `${pendingCount}장 모두 게시`}
         </button>
         <button type="button" onClick={() => setConfirming(false)} className={`${buttonCls} border border-line`}>

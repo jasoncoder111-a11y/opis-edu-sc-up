@@ -140,7 +140,7 @@ export function RagSheet({
               <button
                 type="submit"
                 disabled={loading || limited || question.trim() === ""}
-                className="min-h-12 shrink-0 rounded-button bg-primary px-4 font-semibold text-white disabled:opacity-50"
+                className="min-h-12 shrink-0 rounded-button bg-primary px-4 font-semibold text-on-primary disabled:opacity-50"
               >
                 묻기
               </button>
