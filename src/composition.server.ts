@@ -13,10 +13,19 @@ import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
+import { supabaseUserRoleAdmin } from "@/adapters/supabase/userRoles";
+import { supabaseChunkSearcher } from "@/adapters/supabase/chunkSearch";
+import { supabaseRagCache } from "@/adapters/supabase/ragCache";
+import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
+import { ragAiEnv } from "@/adapters/llm/env";
+import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
+import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
+import type { RagDeps } from "@/features/rag/runRag";
 import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
+import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import type { EventStructureReader } from "@/ports/eventStructure";
 import type { StructureReviewAdmin } from "@/ports/structureReview";
@@ -27,6 +36,7 @@ import type { ProvenanceReader } from "@/ports/provenance";
 import type { ProgressStore } from "@/ports/progressStore";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
+import type { UserRoleAdmin } from "@/ports/userRoles";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
@@ -40,6 +50,8 @@ export const provenanceReader: ProvenanceReader | null = serverMode === "supabas
 export const structureReview: StructureReviewAdmin | null = serverMode === "supabase" ? supabaseStructureReview : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
+/** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
+export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? supabaseUserRoleAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
 export const scenarioReview: ScenarioReviewAdmin | null = serverMode === "supabase" ? supabaseScenarioReview : null;
 /** 팀 목표·팀 리그 (T5.6). 로컬 모드는 null → "로그인하면 팀 목표가 보여요" (지어낸 동료 없음) */
@@ -51,3 +63,26 @@ export const teamLeague: TeamLeague | null = serverMode === "supabase" ? supabas
  */
 export const learnerContent: ContentReader =
   serverMode === "supabase" ? withPublishedScenarios(contentReader, supabaseScenarioReader) : contentReader;
+
+/**
+ * RAG Q&A (T4.1). 키·답변 모델이 없거나 로컬 모드면 null → 라우트가 "준비되지 않음" 안내(503).
+ * 요청마다 환경변수를 읽는다. RAG_FALLBACK_MODEL이 있으면 대체 답변 모델(T4.4). DB의 AI 프로필은 T6.4.
+ */
+export function ragDeps(): RagDeps | null {
+  const ai = serverMode === "supabase" ? ragAiEnv() : null;
+  if (!ai) return null;
+  return {
+    embedder: openAICompatibleEmbedder({ apiKey: ai.apiKey, model: ai.embeddingModel }),
+    searcher: supabaseChunkSearcher,
+    generator: openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.model }),
+    fallbackGenerator: ai.fallbackModel ? openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.fallbackModel }) : null,
+  };
+}
+
+/** RAG 일일 한도 (T4.4, DB 함수 rag_use). 로컬 모드는 null */
+export const ragQuota: RagQuota | null = serverMode === "supabase" ? supabaseRagQuota : null;
+
+/** RAG 답변 캐시 (T4.4). 서버 전용 키 SUPABASE_SERVICE_ROLE_KEY가 없으면 null → 캐시 없이 답한다 */
+export function ragCache(): RagCache | null {
+  return serverMode === "supabase" ? supabaseRagCache() : null;
+}
