@@ -6,7 +6,14 @@ import type { TextGenerator } from "@/ports/llm";
 import { answerWithCitations } from "./answer";
 
 const sources = numberSources([
-  { documentKind: "investigation", page: 7, content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." },
+  {
+    eventId: "e-1",
+    eventFolder: "2025-09-19_월성2호기",
+    eventLabel: "2025.09.19 · 월성2호기",
+    documentKind: "investigation",
+    page: 7,
+    content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다.",
+  },
 ]);
 
 /** 정해 둔 답을 차례로 돌려주고 받은 프롬프트를 기록한다 */
@@ -29,7 +36,8 @@ describe("인용 검증을 거친 답변", () => {
     const r = await answerWithCitations(generator, "펌프를 정지한 뒤 어떻게 됐나요?", sources);
     expect(r.ok && r.value.attempts).toBe(1);
     expect(r.ok && r.value.model).toBe("fake-gen");
-    expect(r.ok && r.value.answer.sentences[0].citations[0].page).toBe(7);
+    expect(r.ok && r.value.answer.sentences[0].citations[0]).toMatchObject({ page: 7, eventFolder: "2025-09-19_월성2호기" });
+    expect(prompts[0]).toContain("2025.09.19 · 월성2호기 · 조사보고서 7쪽");
     expect(prompts).toHaveLength(1);
   });
   it("검증에 실패하면 문제를 알려 한 번 다시 묻는다", async () => {

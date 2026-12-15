@@ -1,6 +1,6 @@
--- RAG 일일 한도·답변 캐시 테스트 (T4.4, 마이그레이션 20261212000015). 실패하면 예외로 중단된다. 실행: npm run db:test
+-- RAG 일일 한도·답변 캐시 테스트 (T4.4, 마이그레이션 20261212000015 + 017의 rag_cache_put). 실패하면 예외로 중단된다. 실행: npm run db:test
 -- 확인: 하루 20회를 넘지 않고 자기 것만 쓴다, 캐시는 서버(service_role)만 읽고 쓴다, 검수자 답변은 저장하지 않는다,
---       게시 취소되면 캐시가 비워진다. search_chunks(014)에는 기대지 않는다.
+--       게시 취소되면 캐시가 비워진다, 인용에 사건이 없는 예전 답은 새 답으로 바뀐다. search_chunks(014)에는 기대지 않는다.
 \set ON_ERROR_STOP on
 \o /dev/null
 begin;
@@ -80,12 +80,27 @@ select pg_temp.assert((select day from public.rag_usage where user_id = '0000000
 -- 답변 캐시: 서버(service_role) ---------------------------------------------
 set local role service_role;
 select pg_temp.assert(public.rag_cache_put('00000000-0000-0000-0000-0000000002a1', '펌프는  왜 멈췄나요?', null,
-  '펌프를 정지했습니다.', '[{"text":"펌프를 정지했습니다.","citations":[{"n":1,"documentKind":"investigation","page":7}]}]'),
+  '펌프를 정지했습니다.', '[{"text":"펌프를 정지했습니다.","citations":[{"n":1,"eventId":"40000000-0000-0000-0000-0000000000e1","eventFolder":"2025-09-19_월성2호기","eventLabel":"2025.09.19 · 월성2호기","documentKind":"investigation","page":7}]}]'),
   '학습자 답변은 저장한다 (사건 없이)');
+select pg_temp.assert(public.rag_cache_get('펌프는 왜 멈췄나요?') -> 0 -> 'citations' -> 0 ->> 'eventFolder' = '2025-09-19_월성2호기',
+  '인용의 사건(폴더명)도 그대로 저장한다');
 select pg_temp.assert(public.rag_cache_get('펌프는 왜 멈췄나요?') ->> 0 is not null, '공백이 달라도 같은 질문');
 select pg_temp.assert(public.rag_cache_get('펌프는 왜 멈췄나요?', null) -> 0 ->> 'text' = '펌프를 정지했습니다.', '사건 없는 질문도 캐시');
 select pg_temp.assert(not public.rag_cache_put('00000000-0000-0000-0000-0000000002a2', '펌프는 왜 멈췄나요?', null,
   '다른 답', '[{"text":"다른 답","citations":[]}]'), '같은 키는 덮어쓰지 않는다');
+select pg_temp.assert(public.rag_cache_get('펌프는 왜 멈췄나요?') -> 0 ->> 'text' = '펌프를 정지했습니다.', '덮어쓰지 않은 답이 그대로 있다');
+reset role;
+
+-- 017 전에 저장된 답(인용에 사건이 없음): 새 답으로 바뀐다
+insert into public.rag_cache (question_hash, event_id, answer, citations) values
+  (public.rag_question_hash('예전 답 질문'), null, '예전 답', '[{"text":"예전 답.","citations":[{"n":1,"documentKind":"investigation","page":7}]}]');
+set local role service_role;
+select pg_temp.assert(public.rag_cache_put('00000000-0000-0000-0000-0000000002a1', '예전 답 질문', null,
+  '새 답', '[{"text":"새 답.","citations":[{"n":1,"eventId":"40000000-0000-0000-0000-0000000000e1","eventFolder":"2025-09-19_월성2호기","eventLabel":"2025.09.19 · 월성2호기","documentKind":"investigation","page":7}]}]'),
+  '사건 없는 예전 답은 새 답으로 바꾼다');
+select pg_temp.assert(public.rag_cache_get('예전 답 질문') -> 0 ->> 'text' = '새 답.', '바뀐 답을 읽는다');
+select pg_temp.assert(not public.rag_cache_put('00000000-0000-0000-0000-0000000002a1', '예전 답 질문', null,
+  '또 다른 답', '[{"text":"또 다른 답.","citations":[]}]'), '사건이 있는 답은 다시 덮어쓰지 않는다');
 
 -- 사건별 키
 select pg_temp.assert(public.rag_cache_put('00000000-0000-0000-0000-0000000002a1', '펌프는 왜 멈췄나요?',

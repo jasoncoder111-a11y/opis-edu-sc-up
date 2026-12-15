@@ -5,16 +5,23 @@ import {
   citationLabel,
   normalizeQuestion,
   numberSources,
+  ragEventLabel,
   RAG_MAX_QUESTION,
   RAG_NOT_FOUND,
+  sourceLabel,
   splitSentences,
   type RagSource,
 } from "./rag";
 
+/** 보고 있는 사건(월성2)과, 같은 쪽 번호를 가진 다른 사건(고리2) */
+const wolsong = { eventId: "e-1", eventFolder: "2025-09-19_월성2호기", eventLabel: ragEventLabel("2025-09-19", "월성2호기") };
+const kori = { eventId: "e-2", eventFolder: "2024-01-01_고리2호기", eventLabel: ragEventLabel("2024-01-01", "고리2호기") };
+
 const sources: RagSource[] = numberSources([
-  { documentKind: "investigation", page: 7, section: "2.2 사건 전개과정", content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." },
-  { documentKind: "investigation", page: 9, section: null, content: "원안위 지역사무소에 구두보고하였다." },
-  { documentKind: "grade", page: 3, content: "INES 0등급으로 평가하였다." },
+  { ...wolsong, documentKind: "investigation", page: 7, section: "2.2 사건 전개과정", content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." },
+  { ...wolsong, documentKind: "investigation", page: 9, section: null, content: "원안위 지역사무소에 구두보고하였다." },
+  { ...wolsong, documentKind: "grade", page: 3, content: "INES 0등급으로 평가하였다." },
+  { ...kori, documentKind: "investigation", page: 7, content: "충전펌프를 수동으로 정지하였다." },
 ]);
 
 describe("질문·근거 준비", () => {
@@ -24,20 +31,26 @@ describe("질문·근거 준비", () => {
     expect(normalizeQuestion("가".repeat(900))).toHaveLength(RAG_MAX_QUESTION);
   });
   it("근거는 순서대로 번호를 붙이고 8개까지만", () => {
-    expect(sources.map((s) => s.n)).toEqual([1, 2, 3]);
+    expect(sources.map((s) => s.n)).toEqual([1, 2, 3, 4]);
     expect(numberSources(Array.from({ length: 12 }, () => sources[0]))).toHaveLength(8);
   });
-  it("프롬프트에 번호·문서·쪽과 질문이 들어간다", () => {
+  it("프롬프트에 번호·사건·문서·쪽과 질문이 들어간다", () => {
     const { system, prompt } = buildRagPrompt("펌프는 왜 정지했나요?", sources);
     expect(system).toContain(RAG_NOT_FOUND);
-    expect(prompt).toContain("[1] (조사보고서 7쪽, 2.2 사건 전개과정)");
-    expect(prompt).toContain("[3] (등급평가 3쪽)");
+    expect(system).toContain("어느 사건인지 밝히고");
+    expect(prompt).toContain("[1] (2025.09.19 · 월성2호기 · 조사보고서 7쪽, 2.2 사건 전개과정)");
+    expect(prompt).toContain("[3] (2025.09.19 · 월성2호기 · 등급평가 3쪽)");
+    expect(prompt).toContain("[4] (2024.01.01 · 고리2호기 · 조사보고서 7쪽)");
     expect(prompt).toContain("# 질문\n펌프는 왜 정지했나요?");
     expect(prompt).not.toContain("지난 답변의 문제");
     expect(buildRagPrompt("q", sources, ["인용이 없는 문장입니다"]).prompt).toContain("- 인용이 없는 문장입니다");
   });
   it("인용 표시는 문서와 쪽", () => {
     expect(citationLabel({ documentKind: "grade", page: 3 })).toBe("등급평가 3쪽");
+  });
+  it("사건 표시는 사건 목록과 같은 모양이고, 출처 표시는 사건까지 적는다", () => {
+    expect(ragEventLabel("2025-09-19", "월성2호기")).toBe("2025.09.19 · 월성2호기");
+    expect(sourceLabel({ ...kori, documentKind: "investigation", page: 7 })).toBe("2024.01.01 · 고리2호기 · 조사보고서 7쪽");
   });
 });
 
@@ -57,24 +70,31 @@ describe("문장 나누기", () => {
 });
 
 describe("인용 검증", () => {
-  it("문장마다 검색된 근거를 인용하면 통과하고 문서·쪽으로 바꾼다", () => {
+  it("문장마다 검색된 근거를 인용하면 통과하고 사건·문서·쪽으로 바꾼다", () => {
     const r = checkAnswer("펌프를 정지하자 수위 감소가 멈췄습니다 [1]. 이후 구두보고했습니다 [2][3].", sources);
     expect(r).toEqual({
       ok: true,
       answer: {
         notFound: false,
         sentences: [
-          { text: "펌프를 정지하자 수위 감소가 멈췄습니다.", citations: [{ n: 1, documentKind: "investigation", page: 7 }] },
+          { text: "펌프를 정지하자 수위 감소가 멈췄습니다.", citations: [{ n: 1, ...wolsong, documentKind: "investigation", page: 7 }] },
           {
             text: "이후 구두보고했습니다.",
             citations: [
-              { n: 2, documentKind: "investigation", page: 9 },
-              { n: 3, documentKind: "grade", page: 3 },
+              { n: 2, ...wolsong, documentKind: "investigation", page: 9 },
+              { n: 3, ...wolsong, documentKind: "grade", page: 3 },
             ],
           },
         ],
       },
     });
+  });
+  it("다른 사건의 근거를 인용하면 그 사건이 인용에 남는다 (같은 문서·쪽이어도 구분된다)", () => {
+    const r = checkAnswer("월성2호기에서는 감속재 펌프를 정지했습니다 [1]. 고리2호기에서는 충전펌프를 정지했습니다 [4].", sources);
+    expect(r.ok && r.answer.sentences.map((s) => s.citations[0])).toEqual([
+      { n: 1, ...wolsong, documentKind: "investigation", page: 7 },
+      { n: 4, ...kori, documentKind: "investigation", page: 7 },
+    ]);
   });
   it("[1, 2]처럼 묶어 쓴 인용과 같은 번호 반복도 읽는다", () => {
     const r = checkAnswer("보고했습니다 [1, 2][2].", sources);
