@@ -245,6 +245,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 ## 7. RAG 설계
 
 - 검색: **하이브리드** = pgvector 코사인 유사도 + pg_trgm/키워드 점수, 사건 범위 필터(현재 보고 있는 사건 우선)
+  - 구현: DB 함수 `search_chunks(p_query, p_embedding, p_event_id, p_limit)` (마이그레이션 014). 점수 = 0.7×벡터 + 0.3×`word_similarity`(임베딩 없는 청크·질문은 키워드만), 같은 사건 +0.1, 최대 20개. security invoker라 RLS(`chunks_read`)를 그대로 탄다. 가중치는 초기값이며 T2.7 질의로 조정한다
 - 임베딩 모델 (한국어 필수, OpenRouter 무료 범위 검토 결과)
   - **채택: `nvidia/nemotron-3.5-embed-1b:free`**
     - OpenRouter 임베딩 모델 중 무료는 Nemotron 3.5 Embed 1B/8B 두 개뿐 (2026-12 확인)
