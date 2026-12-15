@@ -52,3 +52,22 @@ test("사건 라이브러리 필터가 동작한다", async ({ page }) => {
   await page.getByRole("link", { name: /중수누설/ }).click();
   await expect(page.getByRole("heading", { name: /감속재정화계통/ })).toBeVisible();
 });
+
+test("글자 크기는 3단계이고 고르면 앱 전체에 적용돼 이 기기에 남는다", async ({ page }) => {
+  await page.goto("/me/settings");
+  const group = page.getByRole("group", { name: "글자 크기" });
+  await expect(group.getByRole("radio")).toHaveCount(3);
+  await expect(group.getByRole("radio", { name: "보통" })).toBeChecked();
+  const rootPx = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const base = await rootPx();
+
+  await group.getByText("아주 크게").click();
+  await expect(group.getByRole("radio", { name: "아주 크게" })).toBeChecked();
+  await expect(page.locator("html")).toHaveAttribute("data-font-size", "xlarge");
+  expect(await rootPx()).toBeCloseTo(base * 1.25);
+
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-font-size", "xlarge");
+  await page.goto("/me/settings");
+  await expect(page.getByRole("radio", { name: "아주 크게" })).toBeChecked();
+});

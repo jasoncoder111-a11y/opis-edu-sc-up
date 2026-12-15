@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..config import PROFILES_FILE
 from .fake import FakeGenerator
-from .openai_compat import DEFAULT_BASE_URL, OpenAICompatibleGenerator
+from .openai_compat import DEFAULT_BASE_URL, DEFAULT_MAX_SECONDS, OpenAICompatibleGenerator
 from .router import Profile, ResponseCache, Router, Throttle, UsageLedger
 
 
@@ -43,6 +43,7 @@ def openrouter_router(state_dir: Path, cache_path: Path, profiles_file: Path = P
             api_key=api_key,
             base_url=p.get("base_url", defaults.get("base_url", DEFAULT_BASE_URL)),
             timeout=float(p.get("timeout", defaults.get("timeout", 180))),
+            max_seconds=float(p.get("max_seconds", defaults.get("max_seconds", DEFAULT_MAX_SECONDS))),
         )
         profiles.append(Profile(p["name"], tuple(p["purposes"]), p["model"], int(p.get("priority", 100)), gen))
     if not profiles:

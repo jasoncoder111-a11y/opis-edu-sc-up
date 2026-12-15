@@ -102,3 +102,23 @@ export function badgeStatuses(
   const counts = correctScenesByCause(rec, scenarios);
   return BADGES.map((badge) => ({ badge, ...badgeTier(counts.get(badge.causeTag) ?? 0) }));
 }
+
+export interface EarnedTier {
+  badge: BadgeDef;
+  tier: BadgeTierDef;
+}
+
+/**
+ * 전·후 진도 스냅샷을 비교해 이번에 새로 오른 배지 등급 (05_UXUI 6절 "획득 시 토스트 1회").
+ * 한 번에 여러 등급을 넘으면 가장 높은 등급 하나만 돌려준다. 순서는 BADGES 순서.
+ */
+export function newlyEarnedTiers(
+  before: LearnerRecord,
+  after: LearnerRecord,
+  scenarios: TaggedScenario[],
+): EarnedTier[] {
+  const prev = new Map(badgeStatuses(before, scenarios).map((b) => [b.badge.code, b.tier?.min ?? 0]));
+  return badgeStatuses(after, scenarios)
+    .filter((b) => b.tier && b.tier.min > (prev.get(b.badge.code) ?? 0))
+    .map((b) => ({ badge: b.badge, tier: b.tier! }));
+}

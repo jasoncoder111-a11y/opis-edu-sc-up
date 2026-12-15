@@ -1,7 +1,7 @@
 import { BADGE_MAX, type BadgeStatus } from "@/domain/gamification/badges";
 import { ProgressBar } from "@/features/ui";
 
-const ICON: Record<string, string> = {
+export const BADGE_ICON: Record<string, string> = {
   procedure: "📋",
   oe: "📚",
   emergency: "🚨",
@@ -28,7 +28,7 @@ function BadgeIcon({ b, small = false }: { b: BadgeStatus; small?: boolean }) {
         b.tier ? "border-primary bg-primary-soft" : "border-dashed border-line bg-bg opacity-60 grayscale"
       }`}
     >
-      {ICON[b.badge.code] ?? "🏅"}
+      {BADGE_ICON[b.badge.code] ?? "🏅"}
     </span>
   );
 }

@@ -18,6 +18,6 @@ for f in supabase/migrations/*.sql; do echo "적용: $f"; "${PSQL[@]}" -f "$f"; 
 for f in supabase/tests/*.test.sql; do echo "테스트: $f"; "${PSQL[@]}" -f "$f"; done
 # 선택: 파이프라인 DB 적재 통합 테스트 (python3 + psycopg 필요). DB_TEST_PYTEST=1 npm run db:test
 if [ "${DB_TEST_PYTEST:-0}" = "1" ]; then
-  echo "테스트: pipeline/tests/test_load_db.py, test_chunk.py"
-  PIPELINE_TEST_DB_URL="postgresql://postgres:test@localhost:$PORT/postgres" python3 -m pytest pipeline/tests/test_load_db.py pipeline/tests/test_chunk.py -q
+  echo "테스트: pipeline/tests/test_load_db.py, test_chunk.py, test_feedback.py"
+  PIPELINE_TEST_DB_URL="postgresql://postgres:test@localhost:$PORT/postgres" python3 -m pytest pipeline/tests/test_load_db.py pipeline/tests/test_chunk.py pipeline/tests/test_feedback.py -q
 fi

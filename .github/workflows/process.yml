@@ -49,6 +49,16 @@ jobs:
           key: pipeline-ckpt-${{ inputs.event }}-${{ github.run_id }}
           restore-keys: pipeline-ckpt-${{ inputs.event }}-
 
+      # 사람 검수자가 /admin/scenarios에서 반려하며 적은 사유를 다음 작성·개선 입력으로 넣는다 (읽기만, F-ADM-03)
+      - name: 사람 검수 반려 사유 가져오기
+        if: env.HAS_DB_URL == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          bash scripts/check-db-url.sh
+          python -m pipeline.feedback --event "$EVENT_ID" || echo "::warning::반려 사유를 가져오지 못했습니다. 사유 없이 진행합니다."
+
       - name: 파이프라인 실행
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -110,5 +120,6 @@ jobs:
             pipeline/out
             !pipeline/out/**/_cache
             !pipeline/out/_state
+            !pipeline/out/**/reviewer_notes.json
           retention-days: 14
           if-no-files-found: warn

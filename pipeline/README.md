@@ -119,7 +119,7 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
   **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
 - **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
   DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
-- **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. 이 사유를 다음 refine 입력으로 넣는 경로는 아직 없습니다(아래 "아직 안 한 것").
+- **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. `python -m pipeline.feedback --event <사건>`이 그 사건의 **게시되지 않은** 시나리오에 달린 사유를 직무별로 최근 3건(각 500자)까지 읽어 `pipeline/out/<사건>/reviewer_notes.json`에 씁니다(DB는 읽기만). 다음 실행은 이 파일을 `reviewer_notes`로 작성·개선 프롬프트에 넣습니다. 파일이 없으면 입력이 그대로라 응답 캐시도 유지됩니다. `process.yml`은 `SUPABASE_DB_URL`이 있을 때 실행 전에 자동으로 가져오고, 이 파일은 아티팩트에 넣지 않습니다. 사유 글은 AI 제공자에게 전달되므로 개인정보를 적지 않습니다.
 - 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
 
 ## 담당자(KO)가 할 일
@@ -190,7 +190,7 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 ## 아직 안 한 것 (다음 단계)
 
 - 수집(T2.1): 실제 OPIS 사이트 실행 확인, 주 1회 `collect.yml`(T2.13)
-- 사람 검수 반려 사유(`reviews.comment`, `/admin/scenarios`에서 입력)를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
+- 사람 검수 반려 사유는 시나리오만 이어집니다(위 "반려 사유"). 장면 단위로 사유를 나누지 않고 직무 전체에 같은 글을 넣으며, `reviews.reason_code`는 쓰지 않습니다
 - 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·캡션(T2.10)
 - 청크·임베딩(T2.6): 코드와 단위 테스트까지. 실제 임베딩 호출·운영 적재·`process.yml` 연결, 품질 비교(T2.7)는 아직

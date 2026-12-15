@@ -5,7 +5,7 @@ import type { CompletionOutcome } from "@/domain/progress";
 import type { CardArtInput } from "@/domain/cardArt";
 import { CardArt } from "@/features/collection/CardArt";
 import { useCountUp } from "@/features/reward/hooks";
-import { Card, ContentLabel } from "@/features/ui";
+import { Card, SampleLabel } from "@/features/ui";
 
 /** 순서대로 나타나도록 지연(ms)을 준다. 모션 줄이기 설정이면 globals.css 규칙이 지연을 없앤다 */
 const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
@@ -29,7 +29,7 @@ export function CompletionScreen({
   card,
   causeChain,
   lessons,
-  reviewed = false,
+  label,
   levelUp,
 }: {
   total: number;
@@ -40,8 +40,8 @@ export function CompletionScreen({
   card: CardArtInput & { title: string };
   causeChain: string[];
   lessons: string[];
-  /** 사람이 검수해 게시한 콘텐츠면 true. 아니면 "예시 · 미검수" 표시 */
-  reviewed?: boolean;
+  /** AI 라벨("사람 검수"/"예시 · 미검수") + ⓘ 출처 패널. 없으면 "예시 · 미검수" */
+  label?: ReactNode;
   /**
    * [레벨업 슬롯] 레벨·배지(domain/gamification)가 붙으면 여기에 레벨업 알림을 넘긴다.
    * XP 바로 아래에 그대로 렌더링만 한다. 지금은 비어 있음.
@@ -83,7 +83,7 @@ export function CompletionScreen({
           ))}
         </ul>
       </Card>
-      <ContentLabel reviewed={reviewed} />
+      <div className="flex justify-center">{label ?? <SampleLabel />}</div>
       <div className="flex gap-3">
         <Link
           href="/me"

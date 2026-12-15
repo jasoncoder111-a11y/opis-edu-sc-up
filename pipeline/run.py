@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .ai.router import AllProfilesFailed, Router
+from .feedback import read_notes
 from .author import (
     post_investigation_findings,
     AUTHOR_SOURCE_BUDGET,
@@ -143,10 +144,12 @@ def run_event(
 
         # T2.9 author + T2.11 검수루프 (직무 모드별)
         timeline = structured["timeline"]
+        notes = read_notes(out)  # 사람 검수 반려 사유 (pipeline.feedback이 미리 써 둔 파일, 없으면 빈 값)
         for mode in job_modes:
             sid = scenario_id(ref.id, mode)
             try:
-                draft, routed, versions = generate_scenario(router, mode, structured, event_brief(ref), index)
+                draft, routed, versions = generate_scenario(router, mode, structured, event_brief(ref), index,
+                                                            reviewer_notes=notes.get(mode))
             except AllProfilesFailed as e:  # 한 직무가 실패해도 남은 직무는 처리한다
                 summary.errors.append(f"{mode} 시나리오 작성 실패: {e}")
                 continue
@@ -157,7 +160,8 @@ def run_event(
                          "timeline_brief": timeline_brief(timeline),
                          "decision_points": decision_points(timeline),
                          "structured": structured_for_author(structured),
-                         "post_investigation_findings": post_investigation_findings(structured)},
+                         "post_investigation_findings": post_investigation_findings(structured),
+                         **({"reviewer_notes": notes[mode]} if notes.get(mode) else {})},
                 now=now,
                 normalize=lambda d: normalize_scenario(d, index, timeline),
                 warnings=lambda d: scenario_warnings(d, index),

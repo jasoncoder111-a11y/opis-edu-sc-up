@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEmptyStructure, seoulDateTime, timelineByDate, toEventStructure } from "./eventStructure";
+import { isEmptyStructure, seoulDateTime, structureSummary, timelineByDate, toEventStructure } from "./eventStructure";
 
 describe("사건 구조화 행 → 화면용", () => {
   it("timestamptz를 서울 날짜·시각으로", () => {
@@ -61,5 +61,26 @@ describe("사건 구조화 행 → 화면용", () => {
       ["2025-09-19", [4]],
     ]);
     expect(timelineByDate([t(1, null)])[0].date).toBeNull();
+  });
+
+  it("3분 요약은 단계마다 첫 원인, 교훈 3개, 판단 지점 수만 뽑는다", () => {
+    const s = toEventStructure({
+      timeline: [
+        { seq: 1, description: "a", is_decision_point: true },
+        { seq: 2, description: "b" },
+        { seq: 3, description: "c", is_decision_point: true },
+      ],
+      causes: [
+        { level: "root", analyst: "kins", description: "근본1" },
+        { level: "direct", analyst: "operator", description: "직접1" },
+        { level: "direct", analyst: "kins", description: "직접2" },
+      ],
+      lessons: [{ text: "l1" }, { text: "l2" }, { text: "l3" }, { text: "l4" }],
+    });
+    const sum = structureSummary(s);
+    expect(sum.causeChain.map((c) => c.description)).toEqual(["직접1", "근본1"]);
+    expect(sum.keyLessons.map((l) => l.text)).toEqual(["l1", "l2", "l3"]);
+    expect(sum.decisionPoints).toBe(2);
+    expect(structureSummary(toEventStructure({}))).toEqual({ causeChain: [], keyLessons: [], decisionPoints: 0 });
   });
 });
