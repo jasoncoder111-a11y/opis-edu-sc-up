@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  QA_BADGE_LABEL,
+  qaBadge,
   belowCount,
   checkReviewNote,
   latestRuns,
@@ -52,6 +54,21 @@ describe("목록 필터", () => {
     expect(scenarioReviewHref("review")).toBe("/admin/scenarios");
     expect(scenarioReviewHref("draft")).toBe("/admin/scenarios?status=draft");
     expect(scenarioDetailHref("abc")).toBe("/admin/scenarios?id=abc");
+  });
+});
+
+describe("AI 검수 배지", () => {
+  const authored = { generatorProfile: "authored", evaluatorModel: null };
+  it("Claude 직접 작성 + 평가 모델 없음은 'AI 검수 통과'가 아니다", () => {
+    expect(qaBadge("passed", authored)).toBe("authored");
+    expect(QA_BADGE_LABEL[qaBadge("passed", authored)]).toBe("Claude 작성 · 규칙 통과");
+  });
+  it("평가 모델 채점이 있거나 생성 경로가 다르면 qa_status 그대로", () => {
+    expect(qaBadge("passed", { generatorProfile: "authored", evaluatorModel: "eval-model" })).toBe("passed");
+    expect(qaBadge("needs_attention", authored)).toBe("needs_attention");
+    expect(qaBadge("passed", { generatorProfile: "free", evaluatorModel: "eval-model" })).toBe("passed");
+    expect(qaBadge("passed", null)).toBe("passed");
+    expect(QA_BADGE_LABEL.passed).toBe("AI 검수 통과");
   });
 });
 

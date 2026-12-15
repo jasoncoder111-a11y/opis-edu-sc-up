@@ -44,14 +44,15 @@ interface QaRunRow {
   rule_problems: unknown;
   warnings: unknown;
   passed: boolean;
+  details: unknown;
+  evaluator_model: string | null;
   feedback?: string | null;
   generator_model?: string | null;
-  evaluator_model?: string | null;
   created_at?: string;
 }
 
 const SCENARIO_COLUMNS = "id, title, job_mode, version, status, qa_status, qa_iterations, events(source_folder, event_date, unit, title, status)";
-const RUN_COLUMNS = "target_id, iteration, scores, rule_problems, warnings, passed";
+const RUN_COLUMNS = "target_id, iteration, scores, rule_problems, warnings, passed, details, evaluator_model";
 
 function eventInfo(e: EventRow | null): ReviewEventInfo {
   return {
@@ -63,6 +64,12 @@ function eventInfo(e: EventRow | null): ReviewEventInfo {
   };
 }
 
+/** qa_runs.details {generator_profile, ...} → 생성 프로필 이름 */
+function generatorProfile(details: unknown): string | null {
+  const v = details && typeof details === "object" ? (details as Record<string, unknown>).generator_profile : null;
+  return typeof v === "string" ? v : null;
+}
+
 function runSummary(r: QaRunRow): QaRunSummary {
   return {
     iteration: r.iteration,
@@ -70,6 +77,8 @@ function runSummary(r: QaRunRow): QaRunSummary {
     ruleProblems: toStringList(r.rule_problems),
     warnings: toStringList(r.warnings),
     passed: r.passed,
+    generatorProfile: generatorProfile(r.details),
+    evaluatorModel: r.evaluator_model ?? null,
   };
 }
 
@@ -159,7 +168,7 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
     const [runsRes, reviewsRes, provRes] = await Promise.all([
       supabase
         .from("qa_runs")
-        .select(`${RUN_COLUMNS}, feedback, generator_model, evaluator_model, created_at`)
+        .select(`${RUN_COLUMNS}, feedback, generator_model, created_at`)
         .eq("target_type", "scenario")
         .eq("target_id", id)
         .order("iteration", { ascending: true }),
@@ -210,7 +219,6 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
       ...runSummary(q),
       feedback: q.feedback ?? null,
       generatorModel: q.generator_model ?? null,
-      evaluatorModel: q.evaluator_model ?? null,
       createdAt: q.created_at ?? "",
     }));
     const prov = (provRes.data ?? [])[0] as
