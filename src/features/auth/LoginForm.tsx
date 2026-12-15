@@ -15,7 +15,7 @@ export function LoginForm({ next }: { next?: string }) {
     <form action={action} className="space-y-3">
       <input type="hidden" name="next" value={next ?? "/"} />
       <label className="block space-y-1">
-        <span className="text-caption text-ink-sub">회사 메일</span>
+        <span className="text-caption text-ink-sub">개인 메일</span>
         <input
           name="email"
           type="email"

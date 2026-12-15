@@ -3,8 +3,9 @@ import { learnerEvents } from "@/composition.server";
 import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { CollectionView } from "@/features/collection/CollectionView";
 import { ButtonLink, Card, PageTitle } from "@/features/ui";
+import { socialMetadata } from "@/features/brand/site";
 
-export const metadata = { title: "도감 · OPIS-EDU" };
+export const metadata = socialMetadata("도감", "학습한 사건 카드와 배지를 모아 보세요");
 
 export default async function CollectionPage() {
   const [events, scenarios] = await Promise.all([learnerEvents.listEvents(), contentReader.listScenarios()]);

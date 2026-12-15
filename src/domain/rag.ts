@@ -57,6 +57,10 @@ export const RAG_MAX_SOURCES = 8;
 /** 사용자당 하루 질문 수 (04_TRD 7절). 실제 제한은 DB 함수 rag_use()가 같은 값으로 지킨다 */
 export const RAG_DAILY_LIMIT = 20;
 
+/** 답변을 못 만들 때(장애·시간 초과·응답 없음)의 안내. 서버 응답과 화면 대체 문구가 같은 문장을 쓴다 */
+export const RAG_UNAVAILABLE_MESSAGE =
+  "AI 조사관이 지금은 답하기 어려워요. 잠시 후 다시 물어봐 주세요. 학습은 그대로 이어서 할 수 있어요.";
+
 export const RAG_DOC_LABEL: Record<RagDocumentKind, string> = { investigation: "조사보고서", grade: "등급평가" };
 
 export function citationLabel(c: Pick<RagCitation, "documentKind" | "page">): string {

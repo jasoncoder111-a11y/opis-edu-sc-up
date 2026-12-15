@@ -436,10 +436,12 @@ function DoneScreen({
   return (
     <div className="space-y-5 text-center">
       <TopBar index={total} total={total} />
-      <p className="animate-reward-pop text-5xl" aria-hidden>
-        🌱
-      </p>
-      <MascotSlot placement={mascotFor({ screen: "daily", phase: "done" })} className="mx-auto block w-fit" />
+      <div className="flex items-end justify-center gap-2">
+        <p className="animate-reward-pop text-5xl" aria-hidden>
+          🌱
+        </p>
+        <MascotSlot placement={mascotFor({ screen: "daily", phase: "done" })} />
+      </div>
       <h1 className="animate-reward-rise text-display" style={{ animationDelay: "80ms" }}>
         오늘의 3분 도전 완료
       </h1>

@@ -217,7 +217,7 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await expect(page.getByRole("heading", { level: 1, name: "로그인" })).toBeVisible();
     // 로컬 모드(Supabase 미연결)에서는 메일 입력란 대신 안내만 보여준다
     await expect(page.getByText("매직링크 로그인은 서버 연결 후 열려요")).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "회사 메일" })).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "개인 메일" })).toHaveCount(0);
     const guest = page.getByRole("link", { name: "로그인 없이 체험" });
     await expectTapTarget(guest);
     await checkScreen(page);

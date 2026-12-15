@@ -278,3 +278,14 @@ def test_어댑터_앞쪽_공백이_붙은_응답도_읽는다() -> None:
     body = b"\n\n   " + json.dumps({"choices": [{"message": {"content": '{"ok": true}'}, "finish_reason": "stop"}]}).encode()
     res = _adapter(lambda r: httpx.Response(200, content=body)).generate(REQ)
     assert res.ok and res.value.text == '{"ok": true}'
+
+
+def test_실패_호출의_사유를_로그에_남긴다() -> None:
+    """run 49441113126: 평가 bad_output이 코드만 남아 빈 응답인지 JSON이 아닌지 가릴 수 없었다.
+    bad_output은 같은 프로필로 다시 시도해 회복한다 (그 실행에서도 재시도 1회로 점수를 받았다)."""
+    a = ScriptedGenerator("m/a", [Err("bad_output", "빈 응답", retryable=True), {"ok": 1}])
+    r, _ = _router(a, purpose="evaluate")
+    out = r.generate("evaluate", REQ)
+    assert out.profile == "p0"
+    failed = [c for c in r.log if not c.ok]
+    assert [(c.code, c.message, c.task) for c in failed] == [("bad_output", "빈 응답", REQ.task)]

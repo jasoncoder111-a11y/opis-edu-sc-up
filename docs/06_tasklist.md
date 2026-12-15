@@ -120,7 +120,7 @@
 | T8.2 | [~] 접근성 점검(대비, 글자 크기, 대체 텍스트, reduced-motion) _(진행: `e2e/a11y.spec.ts` — axe(`@axe-core/playwright`, WCAG 2.0~2.2 A/AA)로 로컬 모드 학습자 화면(홈·온보딩·사건 목록·사건 상세 5탭·시뮬레이션 시작/장면/결과 시트/완료·나·설정·오늘의 도전·팀·도감·로그인·404)과 바텀시트(ⓘ 출처·AI 조사관)를 라이트·다크 모두 검사. 고친 것: 다크 모드 코발트 글자 대비(다크 `primary` #8B9EFF, 버튼 글자 토큰 `on-primary` 추가), XP·연속일 칩 글자 대비, 진행 점 `aria-label`에 `role="img"`, 도감 카드 링크 이름=보이는 글자(WCAG 2.5.3), 배지 토스트·XP·장면 결과 시트의 라이브 영역을 내용보다 먼저 DOM에 둠. 모션 줄이기(XP 카운트업·카드 뒤집기·토스트 애니메이션 0), 글자 "아주 크게"+360px 가로 넘침·잘림 없음, 키보드 포커스 표시도 E2E로 확인. 남은 것: 실제 기기 TalkBack·VoiceOver 낭독 수동 점검, 관리자 화면 axe 미포함)_ | P1 | S | T3.* | |
 | T8.3 | [~] 성능(모바일 LCP 3초, 장면 전환 300ms) _(진행: 로컬 프로덕션 빌드를 Pixel 7·CPU 4배 감속·Slow 4G로 측정(`scripts/perf-lcp.mjs`, 5회 중앙값). 홈 LCP 2.9초→1.8초 — Pretendard 글꼴 조각(약 250KB)이 첫 화면 JS와 대역폭을 다퉈 하이드레이션 뒤 그려지는 "오늘의 사건"이 늦어져, 글꼴 CSS를 하이드레이션 뒤에 불러오도록 옮김(`features/shell/WebFont.tsx`, 그전까지 시스템 글꼴). 사건 라이브러리 1.0→1.0초, 사건 상세 0.9→0.8초, 시뮬레이션 0.8→0.8초. 장면 전환은 장면 데이터를 처음에 모두 받아 두므로 20~35ms(CPU 4배 감속), `e2e/perf.spec.ts`로 300ms 예산을 CI에서 확인. LCP는 편차가 커 CI에 걸지 않음. 실제 기기·Vercel 운영 측정은 남음)_ | P1 | S | T3.6 | |
 | T8.4 | [~] 보안 점검(RLS, 키 노출, 서명 URL) _(진행: RLS 두 곳 조임(마이그레이션 020) — `ai_provenance` 학습자는 게시 대상 출처만·스태프 전체, `figures` 쓰기는 관리자만. 테스트 `supabase/tests/50_tighten_rls.test.sql`. 12-15 게시 상태 가드(마이그레이션 021) — 검수자·관리자가 콘텐츠 여덟 표의 `status`를 직접 바꾸면 거절, 검수 함수(`review_scenario`를 security definer로)·적재·서버만 통과, 사건 상태는 관리자만 직접+`reviews` 기록, 여덟 표 insert·delete 표 권한 회수. 적재 `load.py`는 구조화 네 표를 잠근 뒤 게시 행을 셈(동시 게시 유실 방지). 테스트 `supabase/tests/50_status_guard.test.sql`·`pipeline/tests/test_load.py`. 운영 적용은 KO 확인 후. 키 노출·서명 URL 점검은 남음)_ | P1 | S | T1.5, T6.4 | |
-| T8.5 | [ ] 안티패턴·SOLID 리뷰(03_PRD 14절, 04_TRD 14절, 과설계 포함) | P1 | S | 전체 | 위반 0 |
+| T8.5 | [~] 안티패턴·SOLID 리뷰(03_PRD 14절, 04_TRD 14절, 과설계 포함) _(12-15 1차: 문구(비난·사후편향·손실 위협·개인 순위 압박)·키 노출·domain 순수성·`"use client"`→서버 모듈 위반 없음. 고침: 안 쓰던 `ports/eventSource.ts` 삭제(수집 포트는 `pipeline/collect.py`), `invites.ts`의 중복 `adminSession` → `adminSession.ts` 재사용, RAG 장애 문구 중복 → `domain/rag` 하나로. 검사 추가: `eslint.config.mjs` 계층 `no-restricted-imports`, `src/architecture.test.ts`(클라이언트→서버 전용 모듈, 서버 전용 키 위치). 남음(리팩터 규모라 별도): features가 `app/**/actions` 서버 액션을 import(방향 역전), 구현 1개뿐인 Supabase 전용 포트 10개(14.5), `useProgress`의 어댑터 env 직접 import(lint 예외 표시), auth 라우트 3곳의 `createSupabaseServer` 직접 사용, 연속일 날짜(기기 시간대 `localToday`)와 3분 도전(서울 날짜) 기준 불일치, 어댑터 `session()`/`writeResult`·화면 `browserStorage`·`TopBar`·`eventLabel` 중복.)_ | P1 | S | 전체 | 위반 0 |
 | T8.6 | [ ] 사전 퀴즈 → 파일럿 20명 초대 → 사후 퀴즈·설문 | P1 | M | T7.3 | |
 | T8.7 | [ ] 파일럿 결과 리포트(지표, 개선점, Vercel Pro 전환 여부) | P1 | M | T8.6 | |
 
@@ -151,6 +151,16 @@
 | T10.5 | [x] 축하·안내·오류 적용: 시나리오 완료(점프하기·감동)·3분 도전 완료·404·팀 불러오기 실패·AI 조사관 하루 한도. 레벨 업·오프라인 배너·배지 토스트는 화면이 없거나 한 화면 하나 규칙으로 제외 | P2 | S | T10.3 | |
 | T10.6 | [ ] 시즌 테마·다크 모드 변형 | P3 | S | T10.3, T5.4 | |
 | T10.7 | [x] 접근성·성능·안티패턴 점검(장면 중 미노출, 오답 무반응, 끄기, reduced-motion, 이미지 없을 때 사라짐) + E2E `e2e/mascot.spec.ts` | P2 | S | T10.4, T10.5 | E2E |
+
+## B. 브랜딩: 로고·아이콘·공유 미리보기 (진행 중 · 12_브랜딩_로고_OG계획)
+로고·파비콘·앱 아이콘·매니페스트·공유 그림. 로고는 KO 선택 전까지 시안 A "갈림길"을 잠정 적용. PWA 설치·오프라인(T3.12)과는 별개로 매니페스트·아이콘만. 진척률 계산에서 빠짐.
+
+| ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
+|---|---|---|---|---|---|
+| T11.1 | [x] 12_브랜딩_로고_OG계획 작성, 로고 시안 3종(`docs/branding/concept-a~c.svg`) | P2 | S | - | 문서 반영 |
+| T11.2 | [x] 아이콘 세트(`app/icon.svg`·`favicon.ico`·`apple-icon.png`·`public/icons/*`, `npm run gen:icons`)·`app/manifest.ts` | P2 | S | T11.1 | 단위 테스트 |
+| T11.3 | [x] 공유 미리보기: 기본·사건별 `opengraph-image`·`twitter-image`, `metadataBase`, 화면별 공유 문구(`features/brand/site.ts`) + E2E `e2e/branding.spec.ts` | P2 | S | T11.1 | E2E |
+| T11.4 | [ ] 로고 시안·한글 부제 선택, 사내 이름·로고 사용 확인, 운영 주소(`NEXT_PUBLIC_SITE_URL`) 결정 (KO) | P2 | - | T11.1 | KO 확인 |
 
 ## P2 이후 (마이크로러닝·튜터)
 - [ ] 3분 카드·오늘의 사건 랜덤 카드 (마이크로러닝, `content-types/microcard` 추가만으로 확장)
