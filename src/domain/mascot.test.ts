@@ -65,6 +65,9 @@ describe("넣지 않는 곳 (4.5)", () => {
   it("AI 답변·로그인 안내·오류에는 없다", () => {
     for (const view of ["idle", "answer", "login", "error"] as const) expect(mascotFor({ screen: "rag", view })).toBeNull();
   });
+  it("서버 오류 화면(잠시 후 다시)에는 앉아있기 M", () => {
+    expect(mascotFor({ screen: "serverError" })).toEqual({ pose: "po_03", size: "M" });
+  });
   it("관리자 화면에는 없다", () => {
     expect(mascotFor({ screen: "admin" })).toBeNull();
   });
@@ -86,6 +89,7 @@ describe("넣지 않는 곳 (4.5)", () => {
       { screen: "team", state: "error" },
       { screen: "rag", view: "limit" },
       { screen: "notFound" },
+      { screen: "serverError" },
     ];
     const poses = all.map((s) => mascotFor(s)?.pose);
     for (const banned of ["fe_02", "fe_04", "po_19"]) expect(poses).not.toContain(banned);
