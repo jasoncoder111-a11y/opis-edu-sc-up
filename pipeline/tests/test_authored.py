@@ -121,6 +121,6 @@ def test_author_json_overrides_model(tmp_path: Path) -> None:
     assert {p["model"] for p in prov} == {"someone/else"}
 
 
-@pytest.mark.parametrize("argv", [["없는사건"], ["2025-03-14_신한울2호기"]])
+@pytest.mark.parametrize("argv", [["없는사건"], ["2025-04-09_한빛5호기"]])
 def test_missing_event_or_source(argv: list[str], tmp_path: Path) -> None:
     assert authored.main([*argv, "--out", str(tmp_path)]) == 2

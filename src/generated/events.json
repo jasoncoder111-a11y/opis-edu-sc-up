@@ -71,7 +71,7 @@
     "unit": "신한울2호기",
     "title": "신한울2호기 보조건물 관리구역 정상배기 공기정화기 입구 방사선감시기 경보 발생",
     "inesGrade": 1,
-    "safetyCultureUpgrade": true,
+    "safetyCultureUpgrade": false,
     "agendaNo": "124-2 (제2025-3차)",
     "files": [
       "2025-03-14_신한울2호기_조사보고서.pdf",
