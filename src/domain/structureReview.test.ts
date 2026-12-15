@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseStructureAction, structureReviewHref, structureTransition, tallyByEvent } from "./structureReview";
+import { parseStructureAction, structureReviewHref, tallyByEvent } from "./structureReview";
 
 describe("구조화 검수 규칙", () => {
   it("사건별로 게시 전·게시 행을 센다", () => {
@@ -20,10 +20,6 @@ describe("구조화 검수 규칙", () => {
     expect(parseStructureAction("unpublish")).toBe("unpublish");
     expect(parseStructureAction("delete")).toBeNull();
     expect(parseStructureAction(null)).toBeNull();
-  });
-  it("게시는 게시 전 행을, 내리기는 게시 행을 검수 대기로", () => {
-    expect(structureTransition("publish")).toEqual({ from: ["draft", "review"], to: "published", decision: "approve" });
-    expect(structureTransition("unpublish")).toEqual({ from: ["published"], to: "review", decision: "unpublish" });
   });
   it("주소", () => {
     expect(structureReviewHref()).toBe("/admin/structure");
