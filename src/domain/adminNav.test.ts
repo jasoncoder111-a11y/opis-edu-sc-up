@@ -32,10 +32,10 @@ describe("canAccess", () => {
 describe("adminNavItems", () => {
   const hrefs = (role: Parameters<typeof adminNavItems>[0]) => adminNavItems(role).map((i) => i.href);
 
-  it("관리자는 지금 있는 관리자 화면 6개를 모두 본다", () => {
-    expect(hrefs("admin")).toEqual(["/admin/invites", "/admin/users", "/admin/events", "/admin/figures", "/admin/scenarios", "/admin/structure"]);
+  it("관리자는 지금 있는 관리자 화면 7개를 모두 본다", () => {
+    expect(hrefs("admin")).toEqual(["/admin/invites", "/admin/users", "/admin/events", "/admin/figures", "/admin/ai-profiles", "/admin/scenarios", "/admin/structure"]);
   });
-  it("검수자는 시나리오·사건 분석 검수만 (초대 관리·사용자 역할·사건 관리·그림 검수는 관리자만)", () => {
+  it("검수자는 시나리오·사건 분석 검수만 (초대 관리·사용자 역할·사건 관리·그림 검수·AI 프로필은 관리자만)", () => {
     expect(hrefs("reviewer")).toEqual(["/admin/scenarios", "/admin/structure"]);
   });
   it("권한 없으면 메뉴가 없다", () => {
