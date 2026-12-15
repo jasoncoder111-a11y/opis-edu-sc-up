@@ -16,7 +16,7 @@
   ],
   "scenes": [
     {
-      "id": "s1", "seq": 1, "asOfSeq": 3, "clockLabel": "10:18",
+      "id": "s1", "seq": 1, "asOfSeq": 3, "clockLabel": "10:18:18",
       "narrative": "5월 26일 오전, 계획예방정비 중이에요. UAT 정비를 위해 A계열 비안전모선 LGB 전원을 UAT에서 SAT로 절체하려고 SAT측 인입차단기를 투입 조작했는데, UAT측 차단기만 열리고 SAT측 차단기는 들어가지 않았어요. 곧바로 주제어실에서 UAT측 차단기를 다시 투입 조작했지만 이것도 들어가지 않았어요.",
       "visibleInfo": [
         "비안전모선 LGB: 정전 상태",
@@ -42,7 +42,7 @@
           "id": "s1b",
           "label": "현장에서 UAT측 인입차단기(LGB 001JA)를 수동으로 투입해 LGB를 복구해요",
           "isBest": true,
-          "outcomeText": "10:54경 UAT측 인입차단기(LGB 001JA)를 현장 수동(Test Plug)으로 투입하여 LGB 모선 전력을 복구했어요.",
+          "outcomeText": "10:54:44경 UAT측 인입차단기(LGB 001JA)를 현장 수동(Test Plug)으로 투입하여 LGB 모선 전력을 복구했어요.",
           "whyPlausible": "주제어실 조작이 듣지 않아도 차단기를 현장에서 직접 투입하는 방법이 남아 있었어요. 안전모선 LHA는 EDG A가 전력을 공급하고 있었어요.",
           "missedCues": "주제어실 스위치 조작으로는 UAT측 차단기가 투입되지 않았어요.",
           "correctAction": "정전된 비안전모선 LGB의 전력은 UAT측 인입차단기를 현장 수동으로 투입하여 복구해요.",
@@ -63,8 +63,8 @@
       ]
     },
     {
-      "id": "s2", "seq": 2, "asOfSeq": 5, "clockLabel": "10:58",
-      "narrative": "10:54에 LGB 전력이 돌아왔어요. 이제 EDG A가 받치고 있는 안전모선 LHA를 소외전원(LGB 모선)으로 되돌릴 차례예요. 차단기반에는 교육조 운전원 1명이 나가 있어요.",
+      "id": "s2", "seq": 2, "asOfSeq": 5, "clockLabel": "10:57:50",
+      "narrative": "10:54:44경 LGB 전력이 돌아왔어요. 이제 EDG A가 받치고 있는 안전모선 LHA를 소외전원(LGB 모선)으로 되돌릴 차례예요. 차단기반에는 교육조 운전원 1명이 나가 있어요.",
       "visibleInfo": [
         "LGB 모선: UAT측 인입차단기 현장 수동 투입으로 전력 복구",
         "안전모선 LHA: EDG A 출력차단기(LHA 002JA) 투입 상태로 전력 공급 중",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "id": "s3", "seq": 3, "asOfSeq": 7, "clockLabel": "10:58",
+      "id": "s3", "seq": 3, "asOfSeq": 6, "clockLabel": "10:58",
       "narrative": "인입차단기가 들어가지 않았어요. 안전모선 LHA에 저전압이 다시 생겼고, EDG A는 돌고 있지만 출력차단기는 열린 채예요. A계열 잔열제거 펌프가 멈춰 1계열 운전불가능 LCO를 적용했어요.",
       "visibleInfo": [
         "BUS UNDERVOLT 메시지: 안전모선 LHA 저전압 추가 발생",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "id": "s4", "seq": 4, "asOfSeq": 9, "clockLabel": "11:20",
+      "id": "s4", "seq": 4, "asOfSeq": 8, "clockLabel": "11:20",
       "narrative": "현장에서 인입차단기(LHA 001JA)를 수동으로 투입해 안전모선 LHA에 소외전력이 돌아왔어요. 운영기술지침서 적용도 해제했어요. 그런데 저전압 때 멈춘 LHA 부하는 아직 서 있어요.",
       "visibleInfo": [
         "안전모선 LHA: 인입차단기 현장 수동 투입으로 전력 복구",
