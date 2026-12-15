@@ -360,6 +360,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/onboarding` | 직무 모드 선택 |
 | `/` | 홈: 오늘의 사건, 이어하기, 연속일·시즌(P2) |
 | `/events`, `/events/[id]` | 사건 라이브러리·상세(요약, 타임라인, 원인, 그림, 원문) |
+| `/events/[id]/report/[doc]?page=N` | 앱 안 원문 보고서 보기. `doc`은 `investigation`(사건조사보고서)·`grade`(등급평가), 그 사건에 없는 종류·없는 사건은 404. 사건 상세 원문 탭·AI 조사관 출처 칩·ⓘ 근거 쪽이 모두 여기로 연다(`reportViewerHref`). pdf.js(`pdfjs-dist` legacy 빌드, 이 화면에서만 동적 import)로 모든 쪽을 화면 너비 캔버스로 위→아래 이어 그리고, 화면 가까운 쪽만 그린다(멀어지면 비움, 화면 배율 최대 2배). `page`로 바로 이동, "N / 총 M쪽", 2배 보기 토글, 브라우저 확대 허용. 작업자·wasm 디코더는 `scripts/copy-pdfjs.mjs`가 빌드 전에 `public/pdfjs/`로 복사(커밋 안 함). **원본 주소는 `reportSourceUrl()` 한 곳**: 지금은 공개 저장소 `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(CORS `*`), 5절 권한표의 계획(documents Storage, 게시된 사건만 서명 URL)으로 옮기면 이 함수만 바꾼다. 텍스트 선택 층은 없다 |
 | `/sim/[scenarioId]` | 시뮬레이션 진행 |
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |

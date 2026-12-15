@@ -20,16 +20,14 @@ describe("sourceChip", () => {
   it("보고 있는 사건이면 문서·쪽만, 그 사건 원문의 해당 쪽을 연다", () => {
     const chip = sourceChip(cite(VIEWING, "2025.09.19 · 월성2호기", "investigation", 7), VIEWING, events);
     expect(chip.text).toBe("조사보고서 7쪽");
-    expect(chip.href).toContain(encodeURIComponent(VIEWING));
-    expect(chip.href).toContain(encodeURIComponent(`${VIEWING}_조사보고서.pdf`));
-    expect(chip.href).toMatch(/#page=7$/);
+    // 앱 안 보고서 보기의 해당 쪽 (GitHub 페이지가 아니다)
+    expect(chip.href).toBe(`/events/${encodeURIComponent(VIEWING)}/report/investigation?page=7`);
   });
 
   it("다른 사건이면 사건 이름을 붙이고 그 사건(칩의 eventFolder)의 원문을 연다", () => {
     const chip = sourceChip(cite(OTHER, "2025.01.12 · 월성2호기", "investigation", 3), VIEWING, events);
     expect(chip.text).toBe("2025.01.12 · 월성2호기 · 조사보고서 3쪽");
-    expect(chip.href).toContain(`/2025/${encodeURIComponent(OTHER)}/`);
-    expect(chip.href).not.toContain(encodeURIComponent(VIEWING));
+    expect(chip.href).toBe(`/events/${encodeURIComponent(OTHER)}/report/investigation?page=3`);
   });
 
   it("사건 없이 물었으면 모든 칩에 사건 이름을 붙인다", () => {

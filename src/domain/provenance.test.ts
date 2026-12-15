@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { reportFileUrl } from "./event";
 import { seoulDate, sourceFile, toProvenance, toSourceRefs } from "./provenance";
 
 describe("AI 출처 기록 → ⓘ 패널", () => {
@@ -55,13 +54,10 @@ describe("AI 출처 기록 → ⓘ 패널", () => {
     expect(seoulDate("모름")).toBeNull();
   });
 
-  it("문서 종류 → 원문 파일·주소", () => {
+  it("문서 종류 → 원문 파일", () => {
     const files = ["월성2_사건조사보고서.pdf", "월성2_등급평가.pdf"];
     expect(sourceFile(files, "investigation")).toBe("월성2_사건조사보고서.pdf");
     expect(sourceFile(files, "grade")).toBe("월성2_등급평가.pdf");
     expect(sourceFile([], "grade")).toBeUndefined();
-    expect(reportFileUrl({ id: "2025-09-19_월성2호기", eventDate: "2025-09-19" }, "a b.pdf")).toBe(
-      "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports/2025/2025-09-19_%EC%9B%94%EC%84%B12%ED%98%B8%EA%B8%B0/a%20b.pdf",
-    );
   });
 });

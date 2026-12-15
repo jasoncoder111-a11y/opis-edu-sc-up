@@ -1,6 +1,17 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyEventCorrections, cardRarity, eventOfTheDay, filterEvents, sortByDateDesc } from "./event";
+import {
+  applyEventCorrections,
+  cardRarity,
+  eventOfTheDay,
+  filterEvents,
+  isReportDocument,
+  parseReportPage,
+  reportDocumentOf,
+  reportSourceUrl,
+  reportViewerHref,
+  sortByDateDesc,
+} from "./event";
 import { parseIndexCsv } from "./indexCsv";
 import generated from "@/generated/events.json";
 
@@ -57,5 +68,35 @@ describe("사건 규칙", () => {
   it("오늘의 사건은 같은 날짜에 같은 결과", () => {
     expect(eventOfTheDay(events, "2026-12-12")?.id).toBe(eventOfTheDay(events, "2026-12-12")?.id);
     expect(eventOfTheDay([], "2026-12-12")).toBeUndefined();
+  });
+
+  describe("원문 보고서 주소", () => {
+    const e = { id: "2025-09-19_월성2호기", eventDate: "2025-09-19" };
+    it("원본 PDF는 저장소 raw 주소(연도/폴더/파일, 한글·공백 인코딩)", () => {
+      expect(reportSourceUrl(e, "a b.pdf")).toBe(
+        "https://raw.githubusercontent.com/jasoncoder111-a11y/opis-edu-sc-up/main/data/reports/2025/2025-09-19_%EC%9B%94%EC%84%B12%ED%98%B8%EA%B8%B0/a%20b.pdf",
+      );
+    });
+    it("앱 안 보고서 보기 주소: 종류와 쪽(2쪽부터만 붙인다)", () => {
+      const base = "/events/2025-09-19_%EC%9B%94%EC%84%B12%ED%98%B8%EA%B8%B0/report";
+      expect(reportViewerHref(e, "investigation")).toBe(`${base}/investigation`);
+      expect(reportViewerHref(e, "grade", 7)).toBe(`${base}/grade?page=7`);
+      expect(reportViewerHref(e, "grade", 1)).toBe(`${base}/grade`);
+      expect(reportViewerHref(e, "grade", 0)).toBe(`${base}/grade`);
+      expect(reportViewerHref(e, "grade", 2.5)).toBe(`${base}/grade`);
+    });
+    it("파일 이름 → 문서 종류, 쪽 값 읽기", () => {
+      expect(reportDocumentOf("2025-09-19_월성2호기_조사보고서.pdf")).toBe("investigation");
+      expect(reportDocumentOf("2025-09-19_월성2호기_등급평가.pdf")).toBe("grade");
+      expect(isReportDocument("investigation")).toBe(true);
+      expect(isReportDocument("grade")).toBe(true);
+      expect(isReportDocument("report.pdf")).toBe(false);
+      expect(parseReportPage("12")).toBe(12);
+      expect(parseReportPage(null)).toBe(1);
+      expect(parseReportPage("0")).toBe(1);
+      expect(parseReportPage("-3")).toBe(1);
+      expect(parseReportPage("abc")).toBe(1);
+      expect(parseReportPage("1.5")).toBe(1);
+    });
   });
 });

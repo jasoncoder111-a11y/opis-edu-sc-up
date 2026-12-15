@@ -71,9 +71,9 @@ test("답변: 문장마다 출처 칩, 다른 사건 칩은 사건 이름과 그
   await expect(sheet).toContainText("AI 답변 · 미검수");
 
   const own = sheet.getByRole("link", { name: "출처 원문 보기: 조사보고서 7쪽" });
-  await expect(own).toHaveAttribute("href", new RegExp(`${encodeURIComponent(EVENT)}_.*#page=7$`));
+  await expect(own).toHaveAttribute("href", `/events/${encodeURIComponent(EVENT)}/report/investigation?page=7`);
   const other = sheet.getByRole("link", { name: "출처 원문 보기: 2025.01.12 · 월성2호기 · 조사보고서 3쪽" });
-  await expect(other).toHaveAttribute("href", new RegExp(`/2025/${encodeURIComponent(OTHER)}/.*#page=3$`));
+  await expect(other).toHaveAttribute("href", `/events/${encodeURIComponent(OTHER)}/report/investigation?page=3`);
 });
 
 test("한도를 다 쓰면 안내하고 더 묻지 않는다", async ({ page }) => {

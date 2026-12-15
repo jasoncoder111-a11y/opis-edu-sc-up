@@ -1,7 +1,7 @@
 "use client";
 import { useId, useRef } from "react";
 import rubrics from "../../../pipeline/rubrics.json";
-import { reportFileUrl, type OpisEvent } from "@/domain/event";
+import { reportViewerHref, type OpisEvent } from "@/domain/event";
 import { SOURCE_DOC_LABEL, seoulDate, sourceFile, type Provenance } from "@/domain/provenance";
 import type { QaStatus } from "@/domain/scenario";
 import { scoreCells } from "@/domain/scenarioReview";
@@ -138,9 +138,8 @@ export function ProvenanceSheet({
                         <li key={`${r.document}-${r.page}`}>
                           {file ? (
                             <a
-                              href={reportFileUrl(event, file)}
+                              href={reportViewerHref(event, r.document, r.page)}
                               target="_blank"
-                              rel="noreferrer"
                               className="inline-flex min-h-11 items-center rounded-chip border border-line px-3 text-caption text-primary"
                             >
                               📄 {label}

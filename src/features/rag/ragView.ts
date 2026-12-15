@@ -3,7 +3,7 @@
  * 출처 칩은 칩의 `eventFolder`로 사건을 찾아 그 사건의 원문 쪽을 연다(보고 있는 사건으로 열지 않는다).
  * 보고 있는 사건과 다른 사건이면 칩에 사건 이름(`eventLabel`)을 함께 보인다 (04_TRD 7절).
  */
-import { reportFileUrl, type OpisEvent } from "@/domain/event";
+import { reportViewerHref, type OpisEvent } from "@/domain/event";
 import { sourceFile } from "@/domain/provenance";
 import { citationLabel, RAG_UNAVAILABLE_MESSAGE, type RagCitation } from "@/domain/rag";
 import type { RagResponseBody } from "./ragRequest";
@@ -20,7 +20,7 @@ export interface RagSourceChip {
   key: string;
   /** "조사보고서 7쪽" 또는 다른 사건이면 "2025.01.12 · 월성2호기 · 조사보고서 7쪽" */
   text: string;
-  /** 그 사건 원문 PDF의 해당 쪽. 사건·파일을 찾지 못하면 null (링크 없이 글만) */
+  /** 그 사건 원문의 해당 쪽을 여는 앱 안 보고서 보기 주소. 사건·파일을 찾지 못하면 null (링크 없이 글만) */
   href: string | null;
 }
 
@@ -57,7 +57,7 @@ export function sourceChip(
   return {
     key: `${c.eventFolder}:${c.documentKind}:${c.page}`,
     text: other ? `${c.eventLabel} · ${doc}` : doc,
-    href: event && file ? `${reportFileUrl(event, file)}#page=${c.page}` : null,
+    href: event && file ? reportViewerHref(event, c.documentKind, c.page) : null,
   };
 }
 

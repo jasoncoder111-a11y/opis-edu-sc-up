@@ -51,3 +51,6 @@ next-env.d.ts
 .venv/
 __pycache__/
 .pytest_cache/
+
+# pdf.js worker·wasm (scripts/copy-pdfjs.mjs가 빌드 전에 복사)
+/public/pdfjs/
