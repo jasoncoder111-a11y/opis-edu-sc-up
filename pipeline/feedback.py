@@ -35,6 +35,12 @@ def fetch_notes(conn: Any, event_id: str) -> dict[str, list[str]]:
                where r.target_type = 'scenario' and r.decision = 'request_changes'
                  and e.source_folder = %s and s.status <> 'published'
                  and nullif(btrim(r.comment), '') is not null
+                 -- 반려 뒤에 승인(게시)된 적이 있으면 그 사유는 이미 해결된 것이다. 게시본이 새 판에 밀려
+                 -- 초안으로 내려오거나 게시를 내려도 옛 사유가 다음 작성에 되살아나지 않게 한다.
+                 and r.created_at > coalesce(
+                   (select max(a.created_at) from public.reviews a
+                    where a.target_type = 'scenario' and a.target_id = s.id and a.decision = 'approve'),
+                   '-infinity'::timestamptz)
                order by r.created_at desc""",
             (event_id,),
         )

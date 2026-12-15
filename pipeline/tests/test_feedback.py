@@ -82,7 +82,9 @@ def test_게시되지_않은_시나리오의_반려_사유만_최근_것부터_�
                                values (%s, %s, '반려 사유 테스트', %s, %s) returning id""", (event, mode, version, status))
                 (ids[key],) = cur.fetchone()
             rows = [(ids["op"], "request_changes", "첫 사유", "2026-12-01"), (ids["op"], "request_changes", "  둘째\n사유  " + "가" * 600, "2026-12-02"),
-                    (ids["op"], "request_changes", "   ", "2026-12-03"), (ids["op"], "approve", "승인 메모", "2026-12-04"),
+                    (ids["op"], "request_changes", "   ", "2026-12-03"),
+                    # 승인 전 사유는 이미 해결된 것: 게시본이 초안으로 내려와도 다시 가져오지 않는다
+                    (ids["op"], "request_changes", "승인 전 옛 사유", "2026-11-29"), (ids["op"], "approve", "승인 메모", "2026-11-30"),
                     (ids["ma"], "request_changes", "게시본의 옛 사유", "2026-12-05")]
             for target, decision, comment, at in rows:
                 cur.execute("""insert into public.reviews (target_type, target_id, reviewer_id, decision, comment, created_at)
