@@ -359,6 +359,11 @@ def _structure(cur: Any, event_uuid: str, data: RunOutput, log: list[str]) -> No
         return
     rows = structure_rows(data.structured)
     loaded, protected = [], []
+    # 게시 행을 세기 전에 그 사건의 네 표 행을 잠근다 (review_structure와 같은 표 순서 → 교착 없음).
+    # 잠그지 않으면 세고 지우는 사이에 /admin/structure 게시가 끼어들어 게시한 행을 지울 수 있다.
+    # 게시가 먼저 잡았으면 끝날 때까지 기다렸다가 게시 행으로 세어 보호한다.
+    for table in STRUCTURE_TABLES:
+        cur.execute(f"select 1 from public.{table} where event_id = %s for update", (event_uuid,))
     for table in STRUCTURE_TABLES:
         cur.execute(f"select count(*) from public.{table} where event_id = %s and status = 'published'", (event_uuid,))
         if cur.fetchone()[0]:

@@ -122,8 +122,13 @@ select pg_temp.assert((select count(*) from public.ai_profiles) = 0, 'reviewer�
 select pg_temp.assert((select count(*) from public.attempts) = 0, 'reviewer는 남의 학습 기록을 못 본다');
 insert into public.reviews (target_type, target_id, reviewer_id, decision, reason_code)
   values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'request_changes', 'citation');
-update public.scenarios set status = 'review' where id = '20000000-0000-0000-0000-000000000002';
-select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000002') = 'review', 'reviewer는 검수 상태를 바꿀 수 있다');
+-- 상태는 검수 함수로만 (021): 직접 바꾸면 거절, 상태가 아닌 열은 고칠 수 있다
+do $$ begin
+  update public.scenarios set status = 'review' where id = '20000000-0000-0000-0000-000000000002';
+  raise exception 'RLS 테스트 실패: reviewer가 상태를 직접 바꾸면 안 된다';
+exception when insufficient_privilege then null; end $$;
+update public.scenarios set title = '초안 시나리오(고침)' where id = '20000000-0000-0000-0000-000000000002';
+select pg_temp.assert((select status || '/' || title from public.scenarios where id = '20000000-0000-0000-0000-000000000002') = 'draft/초안 시나리오(고침)', 'reviewer는 상태 말고 내용만 고친다');
 reset role;
 
 -- admin ------------------------------------------------------------

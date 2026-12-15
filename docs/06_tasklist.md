@@ -119,7 +119,7 @@
 | T8.1 | [~] E2E(Playwright 모바일): 로그인→시뮬레이션 완료→노트 _(진행: 로컬 모드 기본 흐름을 Pixel 7·iPhone 14(WebKit)에서 확인(`e2e/mobile-learner.spec.ts`, S1.6). 매직링크 로그인 완료는 미포함)_ | P1 | M | T3.8 | CI 통과 |
 | T8.2 | [ ] 접근성 점검(대비, 글자 크기, 대체 텍스트, reduced-motion) | P1 | S | T3.* | |
 | T8.3 | [ ] 성능(모바일 LCP 3초, 장면 전환 300ms) | P1 | S | T3.6 | |
-| T8.4 | [~] 보안 점검(RLS, 키 노출, 서명 URL) _(진행: RLS 두 곳 조임(마이그레이션 020) — `ai_provenance` 학습자는 게시 대상 출처만·스태프 전체, `figures` 쓰기는 관리자만. 테스트 `supabase/tests/50_tighten_rls.test.sql`. 키 노출·서명 URL 점검은 남음)_ | P1 | S | T1.5, T6.4 | |
+| T8.4 | [~] 보안 점검(RLS, 키 노출, 서명 URL) _(진행: RLS 두 곳 조임(마이그레이션 020) — `ai_provenance` 학습자는 게시 대상 출처만·스태프 전체, `figures` 쓰기는 관리자만. 테스트 `supabase/tests/50_tighten_rls.test.sql`. 12-15 게시 상태 가드(마이그레이션 021) — 검수자·관리자가 콘텐츠 여덟 표의 `status`를 직접 바꾸면 거절, 검수 함수(`review_scenario`를 security definer로)·적재·서버만 통과, 사건 상태는 관리자만 직접+`reviews` 기록, 여덟 표 insert·delete 표 권한 회수. 적재 `load.py`는 구조화 네 표를 잠근 뒤 게시 행을 셈(동시 게시 유실 방지). 테스트 `supabase/tests/50_status_guard.test.sql`·`pipeline/tests/test_load.py`. 운영 적용은 KO 확인 후. 키 노출·서명 URL 점검은 남음)_ | P1 | S | T1.5, T6.4 | |
 | T8.5 | [ ] 안티패턴·SOLID 리뷰(03_PRD 14절, 04_TRD 14절, 과설계 포함) | P1 | S | 전체 | 위반 0 |
 | T8.6 | [ ] 사전 퀴즈 → 파일럿 20명 초대 → 사후 퀴즈·설문 | P1 | M | T7.3 | |
 | T8.7 | [ ] 파일럿 결과 리포트(지표, 개선점, Vercel Pro 전환 여부) | P1 | M | T8.6 | |
