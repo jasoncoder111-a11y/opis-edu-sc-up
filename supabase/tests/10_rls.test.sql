@@ -54,7 +54,7 @@ reset role;
 -- learner ----------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
-select pg_temp.assert((select count(*) from public.events) = 35, 'learner는 게시 사건 35건만');
+select pg_temp.assert((select count(*) from public.events) = 37, 'learner는 게시 사건 37건만');
 select pg_temp.assert((select count(*) from public.documents) = 70, 'learner는 게시 사건 문서 70건');
 select pg_temp.assert((select count(*) from public.scenarios) = 1, 'learner는 게시 시나리오만');
 select pg_temp.assert((select count(*) from public.choices) = 1, 'learner는 게시 선택지 읽기');

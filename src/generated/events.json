@@ -7,7 +7,7 @@
     "unit": "새울3호기",
     "title": "새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지",
     "inesGrade": 1,
-    "safetyCultureUpgrade": false,
+    "safetyCultureUpgrade": true,
     "agendaNo": "126-1 (제2026-2차)",
     "files": [
       "2026-08-11_새울3호기_조사보고서.pdf",
@@ -23,7 +23,7 @@
     "unit": "월성4호기",
     "title": "월성4호기 냉각재정화계통 중수화계통 파열판을 통한 중수 누설",
     "inesGrade": 1,
-    "safetyCultureUpgrade": false,
+    "safetyCultureUpgrade": true,
     "agendaNo": "126-4 (제2026-2차)",
     "files": [
       "2026-07-01_월성4호기_조사보고서.pdf",
