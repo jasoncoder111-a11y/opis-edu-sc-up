@@ -10,7 +10,9 @@ export function UserRoleForm({ userId, role, name }: { userId: string; role: Inv
     <form action={action} className="space-y-1">
       <input type="hidden" name="userId" value={userId} />
       <div className="flex items-center gap-2">
+        {/* key: 저장 뒤 폼이 처음 값으로 되돌아가므로(React 폼 액션), 역할이 바뀌면 새 값으로 다시 그린다 */}
         <select
+          key={role}
           name="role"
           defaultValue={role}
           aria-label={`${name} 역할`}
