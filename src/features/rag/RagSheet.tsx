@@ -1,7 +1,7 @@
 "use client";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { RAG_DAILY_LIMIT, RAG_MAX_QUESTION } from "@/domain/rag";
-import { ButtonLink, SampleLabel } from "@/features/ui";
+import { ButtonLink } from "@/features/ui";
 import { RAG_FALLBACK_MESSAGE, toRagView, type RagEventFiles, type RagView } from "./ragView";
 
 /**
@@ -94,7 +94,9 @@ export function RagSheet({
               <h2 id={titleId} className="text-title">
                 AI 조사관
               </h2>
-              <p className="text-caption text-ink-sub">보고서 근거로만 답해요 · 개인정보는 입력하지 마세요</p>
+              {/* 05_UXUI 7-1: AI 답변 상단 고정 안내 */}
+              <p className="text-caption text-ink-sub">보고서 기반 답변이며 한계가 있어요. 공식 절차서를 우선하세요</p>
+              <p className="text-caption text-ink-sub">개인정보는 입력하지 마세요</p>
             </div>
             <button
               type="button"
@@ -208,10 +210,8 @@ function RagResult({ view, loginNext }: { view: RagView; loginNext: string }) {
       {view.keywordOnly && (
         <p className="text-caption text-ink-sub">이번 답은 키워드 검색만으로 근거를 찾았어요. 출처 쪽을 꼭 확인해 주세요.</p>
       )}
-      <p className="text-caption text-ink-sub">
-        AI가 KINS OPIS 공개 보고서를 근거로 만든 답이에요. 보고서 기반이라 한계가 있어요.
-      </p>
-      <SampleLabel />
+      {/* 05_UXUI 7-1: AI 답변 라벨 (예시 콘텐츠 라벨과 다르다) */}
+      <p className="text-caption text-ink-sub">🤖 AI 답변 · 미검수 · 보고서 근거만 사용 (KINS OPIS 공개 보고서)</p>
     </div>
   );
 }

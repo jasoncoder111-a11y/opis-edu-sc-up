@@ -10,7 +10,8 @@ test("로컬 모드: 묻기를 하면 로그인 안내가 나오고 Esc로 닫�
   await trigger.click();
   const sheet = page.getByRole("dialog", { name: "AI 조사관" });
   await expect(sheet).toBeVisible();
-  await expect(sheet).toContainText("보고서 근거로만 답해요 · 개인정보는 입력하지 마세요");
+  await expect(sheet).toContainText("보고서 기반 답변이며 한계가 있어요. 공식 절차서를 우선하세요");
+  await expect(sheet).toContainText("개인정보는 입력하지 마세요");
   await expect(sheet).toContainText("외부 AI 서비스");
   await expect(sheet.getByRole("list", { name: "추천 질문" }).getByRole("button")).toHaveCount(3);
 
@@ -67,7 +68,7 @@ test("답변: 문장마다 출처 칩, 다른 사건 칩은 사건 이름과 그
   await expect(sheet).toContainText("예시 문장 하나입니다.");
   expect(sent).toEqual({ question: "무슨 일이 있었나요?", eventId: EVENT });
   await expect(sheet).toContainText("오늘 17회 남음");
-  await expect(sheet).toContainText("예시 · 미검수");
+  await expect(sheet).toContainText("AI 답변 · 미검수");
 
   const own = sheet.getByRole("link", { name: "출처 원문 보기: 조사보고서 7쪽" });
   await expect(own).toHaveAttribute("href", new RegExp(`${encodeURIComponent(EVENT)}_.*#page=7$`));
