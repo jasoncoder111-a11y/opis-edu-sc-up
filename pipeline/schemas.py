@@ -19,7 +19,8 @@ QaStatus = Literal["pending", "passed", "needs_attention"]
 # 원인유형 태그 = 배지 원인유형(03_PRD F-GAM-02) + 기타
 CauseTag = Literal["절차 준수", "운전경험(OE) 활용", "비상조치", "확인 수단", "CAP", "기타"]
 
-TIME_LABEL = r"^\d{1,2}:\d{2}(~\d{1,2}:\d{2})?$"
+# 시각: HH:MM 또는 HH:MM:SS (OPIS 원문이 초까지 적는 경우), 범위는 양쪽 각각 초 선택
+TIME_LABEL = r"^\d{1,2}:\d{2}(:\d{2})?(~\d{1,2}:\d{2}(:\d{2})?)?$"
 
 
 class Strict(BaseModel):

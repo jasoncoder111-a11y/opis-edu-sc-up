@@ -43,6 +43,9 @@ describe("structureEditRows", () => {
     });
     expect(rows.map((r) => r.id)).toEqual(["t1", "t2", "c1", "c2", "a1", "l1"]);
     expect(rows[1]).toMatchObject({ heading: "타임라인 2 · 2025-09-19 12:05", page: 4, published: false });
+    expect(structureEditRows({ timeline_items: [{ id: "t", seq: 1, description: "정지", occurred_at: "2026-08-11T11:55:50Z" }] })[0].heading).toBe(
+      "타임라인 1 · 2026-08-11 20:55:50",
+    );
     expect(rows[0]).toMatchObject({ heading: "타임라인 1", page: null, published: true });
     expect(rows[2].heading).toBe("직접 원인 · 원전운영자 분석");
     expect(rows[4]).toMatchObject({ heading: "중장기 조치", dueText: "2026년", page: null });
