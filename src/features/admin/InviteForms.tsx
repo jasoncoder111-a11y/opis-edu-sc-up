@@ -5,7 +5,7 @@ import { INVITE_ROLES, ROLE_LABEL } from "@/domain/invite";
 
 const inputCls = "min-h-12 w-full rounded-button border border-line bg-surface px-4";
 const submitCls =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-white disabled:opacity-60";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-on-primary disabled:opacity-60";
 
 function FormMessage({ state }: { state: InviteFormState }) {
   if (state.status === "idle" || !state.message) return null;

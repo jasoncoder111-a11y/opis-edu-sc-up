@@ -9,6 +9,7 @@
   --ink-sub: #6b7280;
   --line: #e5e7eb;
   --primary: #3b5bfd;
+  --on-primary: #ffffff;
   --primary-soft: #eef2ff;
   --xp: #22c55e;
   --streak: #ff8a00;
@@ -25,6 +26,9 @@
     --ink: #e5e7eb;
     --ink-sub: #9ca3af;
     --line: #273142;
+    /* 어두운 배경에서 글자·링크로 쓰는 코발트가 4.5:1을 넘도록 밝게, 그 위 버튼 글자는 어둡게 (05_UXUI 7절) */
+    --primary: #8b9eff;
+    --on-primary: #0b0f17;
     --primary-soft: #1e2650;
   }
 }
@@ -36,6 +40,7 @@
   --color-ink-sub: var(--ink-sub);
   --color-line: var(--line);
   --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
   --color-primary-soft: var(--primary-soft);
   --color-xp: var(--xp);
   --color-streak: var(--streak);

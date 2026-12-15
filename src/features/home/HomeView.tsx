@@ -52,7 +52,7 @@ export function HomeView({
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
           <LevelChip xp={progress.xp} />
-          <span className="whitespace-nowrap rounded-chip bg-streak/15 px-3 py-1 font-semibold text-orange-700 dark:text-orange-300">
+          <span className="whitespace-nowrap rounded-chip bg-streak/15 px-3 py-1 font-semibold text-orange-800 dark:text-orange-300">
             🔥 {progress.streak.current}일
           </span>
         </div>

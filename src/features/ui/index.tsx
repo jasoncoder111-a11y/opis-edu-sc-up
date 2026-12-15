@@ -14,7 +14,7 @@ const toneClass: Record<Tone, string> = {
   grade: "bg-primary-soft text-primary border-transparent",
   culture: "bg-culture/15 text-sky-700 dark:text-sky-300 border-transparent",
   rare: "bg-rare/15 text-purple-700 dark:text-purple-300 border-transparent",
-  xp: "bg-xp/15 text-green-700 dark:text-green-300 border-transparent",
+  xp: "bg-xp/15 text-green-800 dark:text-green-300 border-transparent",
   caution: "bg-caution/15 text-amber-700 dark:text-amber-300 border-transparent",
 };
 
@@ -47,7 +47,7 @@ export function ButtonLink({
 }) {
   const cls =
     variant === "primary"
-      ? "bg-primary text-white"
+      ? "bg-primary text-on-primary"
       : "bg-surface text-ink border border-line";
   return (
     <Link href={href} className={`inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-button px-5 font-semibold ${cls}`}>

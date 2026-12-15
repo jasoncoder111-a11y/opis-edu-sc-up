@@ -92,7 +92,7 @@ export async function FigureReviewView({
           </label>
           <button
             type="submit"
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-white"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-button bg-primary px-5 font-semibold text-on-primary"
           >
             보기
           </button>

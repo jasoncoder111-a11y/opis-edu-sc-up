@@ -56,10 +56,7 @@ export function SimPlayer({
       showSources={showSources}
     />
   );
-  const [state, dispatch] = useReducer(
-    (s: SimState, a: SimAction) => simReducer(scenario, s, a),
-    initialSimState,
-  );
+  const [state, dispatch] = useReducer((s: SimState, a: SimAction) => simReducer(scenario, s, a), initialSimState);
   const [started, setStarted] = useState(false);
   const [progress, save] = useProgress();
   const [outcome, setOutcome] = useState<CompletionOutcome | null>(null);
@@ -102,34 +99,41 @@ export function SimPlayer({
     window.scrollTo({ top: 0 });
   };
 
-  if (!started) {
-    return (
-      <div className="space-y-5">
-        <TopBar index={-1} total={total} />
-        <p className="text-caption text-ink-sub">{event.unit} · {event.title}</p>
-        <h1 className="text-display">{scenario.title}</h1>
-        <p>{scenario.summary}</p>
-        <Card>
-          <p className="text-ink-sub">
-            실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.
-          </p>
-        </Card>
-        {label(false)}
-        <button
-          type="button"
-          onClick={() => setStarted(true)}
-          className="min-h-12 w-full rounded-button bg-primary font-semibold text-white"
-        >
-          시작하기
-        </button>
-      </div>
-    );
-  }
+  // 배지 토스트의 라이브 영역은 처음부터 DOM에 두고 내용만 나중에 채워야 스크린리더가 읽는다 (T8.2)
+  return (
+    <>
+      <BadgeToast earned={earnedBadges} />
+      {renderPhase()}
+    </>
+  );
 
-  if (state.phase === "done") {
-    return (
-      <>
-        <BadgeToast earned={earnedBadges} />
+  function renderPhase() {
+    if (!started) {
+      return (
+        <div className="space-y-5">
+          <TopBar index={-1} total={total} />
+          <p className="text-caption text-ink-sub">
+            {event.unit} · {event.title}
+          </p>
+          <h1 className="text-display">{scenario.title}</h1>
+          <p>{scenario.summary}</p>
+          <Card>
+            <p className="text-ink-sub">실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.</p>
+          </Card>
+          {label(false)}
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            className="min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary"
+          >
+            시작하기
+          </button>
+        </div>
+      );
+    }
+
+    if (state.phase === "done") {
+      return (
         <CompletionScreen
           total={total}
           found={bestCount(state)}
@@ -142,52 +146,54 @@ export function SimPlayer({
           label={label(true)}
           ask={<RagSheet eventId={event.id} events={ragEvents} loginNext={`/sim/${encodeURIComponent(scenario.id)}`} />}
         />
-      </>
+      );
+    }
+
+    if (!scene) return null;
+    return (
+      <div className="space-y-4">
+        <TopBar index={state.sceneIndex} total={total} />
+        <p className="text-caption text-ink-sub">{scene.clockLabel}</p>
+        <p className="text-title">{scene.narrative}</p>
+        <div>
+          <p className="mb-2 text-caption text-ink-sub">지금 알 수 있는 정보</p>
+          <ul className="space-y-2">
+            {scene.visibleInfo.map((info) => (
+              <li key={info} className="rounded-button border border-line bg-surface px-3 py-2">
+                {info}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <h2 className="pt-2 font-semibold">{scene.question}</h2>
+        <ChoiceList
+          choices={scene.choices}
+          chosen={state.phase === "feedback" ? (choice ?? null) : null}
+          onChoose={(c) => dispatch({ type: "choose", choiceId: c.id })}
+        />
+
+        {/* 라이브 영역은 장면 화면 내내 두고, 고른 뒤에 결과 시트를 채운다 (처음부터 있어야 읽힌다) */}
+        <div aria-live="polite">
+          {state.phase === "feedback" && choice && (
+            <section
+              className="animate-reward-rise rounded-card border border-line bg-surface p-4 shadow-card"
+              style={{ animationDelay: "150ms" }}
+            >
+              <ChoiceExplanation choice={choice} />
+              <div className="mt-2">{label(false)}</div>
+              <button
+                type="button"
+                onClick={finish}
+                className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary"
+              >
+                {state.sceneIndex >= total - 1 ? "결과 보기" : "다음 →"}
+              </button>
+            </section>
+          )}
+        </div>
+      </div>
     );
   }
-
-  if (!scene) return null;
-  return (
-    <div className="space-y-4">
-      <TopBar index={state.sceneIndex} total={total} />
-      <p className="text-caption text-ink-sub">{scene.clockLabel}</p>
-      <p className="text-title">{scene.narrative}</p>
-      <div>
-        <p className="mb-2 text-caption text-ink-sub">지금 알 수 있는 정보</p>
-        <ul className="space-y-2">
-          {scene.visibleInfo.map((info) => (
-            <li key={info} className="rounded-button border border-line bg-surface px-3 py-2">
-              {info}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <h2 className="pt-2 font-semibold">{scene.question}</h2>
-      <ChoiceList
-        choices={scene.choices}
-        chosen={state.phase === "feedback" ? (choice ?? null) : null}
-        onChoose={(c) => dispatch({ type: "choose", choiceId: c.id })}
-      />
-
-      {state.phase === "feedback" && choice && (
-        <section
-          aria-live="polite"
-          className="animate-reward-rise rounded-card border border-line bg-surface p-4 shadow-card"
-          style={{ animationDelay: "150ms" }}
-        >
-          <ChoiceExplanation choice={choice} />
-          <div className="mt-2">{label(false)}</div>
-          <button
-            type="button"
-            onClick={finish}
-            className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-white"
-          >
-            {state.sceneIndex >= total - 1 ? "결과 보기" : "다음 →"}
-          </button>
-        </section>
-      )}
-    </div>
-  );
 }
 
 function TopBar({ index, total }: { index: number; total: number }) {
@@ -196,7 +202,7 @@ function TopBar({ index, total }: { index: number; total: number }) {
       <Link href="/" aria-label="닫기" className="flex min-h-12 min-w-12 items-center text-xl">
         ✕
       </Link>
-      <div className="flex gap-1.5" aria-label={`진행 ${Math.max(index + 1, 0)} / ${total}`}>
+      <div role="img" className="flex gap-1.5" aria-label={`진행 ${Math.max(index + 1, 0)} / ${total}`}>
         {Array.from({ length: total }, (_, i) => (
           <span
             key={i}
