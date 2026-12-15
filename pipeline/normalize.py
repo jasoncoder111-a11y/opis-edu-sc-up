@@ -16,7 +16,7 @@ from pydantic import BaseModel
 
 from .grounding import PageIndex, evidence_found, prune_citations, repair_citations, snap_quote
 from .qa.rules import future_tokens, source_index
-from .schemas import AuthorDraft, StructuredEvent
+from .schemas import TIME_LABEL, AuthorDraft, StructuredEvent
 from .textutil import quantities_in, sentences, times_in
 
 MAX_LESSONS = 3
@@ -220,7 +220,7 @@ def normalize_scenario(draft: dict[str, Any], index: PageIndex,
 
 # ---------- 프롬프트용 스키마 요약 ----------
 
-_TIME_PATTERN_HINT = {r"^\d{4}-\d{2}-\d{2}$": "YYYY-MM-DD", r"^\d{1,2}:\d{2}(~\d{1,2}:\d{2})?$": "HH:MM 또는 HH:MM~HH:MM"}
+_TIME_PATTERN_HINT = {r"^\d{4}-\d{2}-\d{2}$": "YYYY-MM-DD", TIME_LABEL: "HH:MM[:SS] 또는 HH:MM[:SS]~HH:MM[:SS]"}
 
 
 def _type(v: dict[str, Any], queue: list[str]) -> str:

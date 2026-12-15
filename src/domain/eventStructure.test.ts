@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { isEmptyStructure, seoulDateTime, structureSummary, timelineByDate, toEventStructure } from "./eventStructure";
+import { clockText, isEmptyStructure, seoulDateTime, structureSummary, timelineByDate, toEventStructure } from "./eventStructure";
 
 describe("사건 구조화 행 → 화면용", () => {
+  it("시각 표시: 초가 있으면 초까지", () => {
+    expect(clockText("20:55:50")).toBe("20:55:50");
+    expect(clockText("20:55:00")).toBe("20:55");
+  });
+
   it("timestamptz를 서울 날짜·시각으로", () => {
     expect(seoulDateTime("2025-09-18T09:20:00+00:00")).toEqual({ date: "2025-09-18", time: "18:20" });
     expect(seoulDateTime("2025-09-18T18:20:00+09:00")).toEqual({ date: "2025-09-18", time: "18:20" });
     expect(seoulDateTime("2025-09-18T16:30:00+00:00")).toEqual({ date: "2025-09-19", time: "01:30" });
     expect(seoulDateTime(null)).toEqual({ date: null, time: null });
+    // 원문이 초까지 적은 시각은 초까지 (초가 00이면 HH:MM)
+    expect(seoulDateTime("2026-08-11T20:55:50+09:00")).toEqual({ date: "2026-08-11", time: "20:55:50" });
+    expect(seoulDateTime("2026-08-11T11:55:50Z")).toEqual({ date: "2026-08-11", time: "20:55:50" });
     expect(seoulDateTime("어제")).toEqual({ date: null, time: null });
   });
 
