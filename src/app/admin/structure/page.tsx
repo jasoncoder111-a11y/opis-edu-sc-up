@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { StructureReviewView } from "@/features/admin/StructureReviewView";
 import { Card, PageTitle } from "@/features/ui";
@@ -9,9 +8,6 @@ export const metadata = { title: "사건 분석 검수 · OPIS-EDU" };
 export default function StructureReviewPage({ searchParams }: PageProps<"/admin/structure">) {
   return (
     <div className="space-y-4">
-      <Link href="/me" className="text-caption text-ink-sub">
-        ← 나
-      </Link>
       <PageTitle sub="AI가 보고서에서 뽑은 타임라인·원인·조치·교훈을 확인하고 게시해요">사건 분석 검수</PageTitle>
       <Suspense
         fallback={

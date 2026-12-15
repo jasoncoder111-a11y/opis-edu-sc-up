@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
-import { learnerContent } from "@/composition.server";
+import { learnerContent, provenanceReader } from "@/composition.server";
 import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { SimPlayer } from "@/features/sim/SimPlayer";
 import { Card } from "@/features/ui";
@@ -18,7 +18,9 @@ async function PublishedSim({ id }: { id: string }) {
   const event = await learnerContent.getEvent(scenario.eventId);
   if (!event) notFound();
   const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
-  return <SimPlayer scenario={scenario} event={event} badgeScenarios={badgeScenarios} />;
+  // ⓘ 출처: 서버에 게시된 시나리오만 (예시는 null → 패널에 "예시 · 미검수"만)
+  const provenance = !scenario.isSample && provenanceReader ? await provenanceReader.forScenario(scenario.id) : null;
+  return <SimPlayer scenario={scenario} event={event} badgeScenarios={badgeScenarios} provenance={provenance} />;
 }
 
 export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">) {
@@ -30,7 +32,7 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
     const event = await contentReader.getEvent(local.eventId);
     if (!event) notFound();
     const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
-    return <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} />;
+    return <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} provenance={null} />;
   }
   return (
     <Suspense

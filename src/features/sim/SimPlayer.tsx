@@ -18,7 +18,9 @@ import { localToday, useProgress } from "@/features/progress/useProgress";
 import { BadgeToast } from "@/features/gamification/BadgeToast";
 import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
-import { Card, ContentLabel } from "@/features/ui";
+import type { Provenance } from "@/domain/provenance";
+import { Card } from "@/features/ui";
+import { LabelWithSource } from "@/features/ui/ProvenanceSheet";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
 
@@ -26,13 +28,28 @@ export function SimPlayer({
   scenario,
   event,
   badgeScenarios,
+  provenance,
 }: {
   scenario: Scenario;
   event: OpisEvent;
   /** 배지 진척 계산용 시나리오 목록 (/me·도감과 같은 목록) */
   badgeScenarios: TaggedScenario[];
+  /** ⓘ 출처 패널 (사람 게시 시나리오만, 예시는 null) */
+  provenance: Provenance | null;
 }) {
   const reviewed = isHumanReviewed(scenario);
+  // 진행 중(시작·장면)에는 근거 쪽 목록을 숨기고 완료 화면에서만 보인다 (사후편향 방지)
+  const label = (showSources: boolean) => (
+    <LabelWithSource
+      reviewed={reviewed}
+      provenance={provenance}
+      rubric="scenario"
+      event={event}
+      qaStatus={scenario.qaStatus}
+      reviewedAt={scenario.reviewedAt}
+      showSources={showSources}
+    />
+  );
   const [state, dispatch] = useReducer(
     (s: SimState, a: SimAction) => simReducer(scenario, s, a),
     initialSimState,
@@ -91,7 +108,7 @@ export function SimPlayer({
             실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.
           </p>
         </Card>
-        <ContentLabel reviewed={reviewed} />
+        {label(false)}
         <button
           type="button"
           onClick={() => setStarted(true)}
@@ -108,14 +125,14 @@ export function SimPlayer({
       <>
         <BadgeToast earned={earnedBadges} />
         <CompletionScreen
-        total={total}
-        found={bestCount(state)}
-        outcome={outcome}
-        rare={progress.collection[event.id]?.rarity === "rare"}
-        card={event}
-        causeChain={scenario.causeChain}
-        lessons={scenario.lessons}
-        reviewed={reviewed}
+          total={total}
+          found={bestCount(state)}
+          outcome={outcome}
+          rare={progress.collection[event.id]?.rarity === "rare"}
+          card={event}
+          causeChain={scenario.causeChain}
+          lessons={scenario.lessons}
+          label={label(true)}
         />
       </>
     );
@@ -151,7 +168,7 @@ export function SimPlayer({
           style={{ animationDelay: "150ms" }}
         >
           <ChoiceExplanation choice={choice} />
-          <div className="mt-2"><ContentLabel reviewed={reviewed} /></div>
+          <div className="mt-2">{label(false)}</div>
           <button
             type="button"
             onClick={finish}
