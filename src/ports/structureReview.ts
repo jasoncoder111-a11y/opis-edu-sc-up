@@ -32,6 +32,6 @@ export interface StructureReviewAdmin {
   list(): Promise<StructureReviewEvent[] | null>;
   /** 없는 사건이면 undefined, 스태프가 아니면 null */
   detail(eventId: string): Promise<StructureReviewDetail | null | undefined>;
-  /** 한 사건의 네 표를 한꺼번에 게시하거나 내린다. 표마다 따로 쓰므로 중간에 실패하면 다시 실행한다 (같은 결과) */
+  /** 한 사건의 네 표를 한꺼번에 게시하거나 내린다. 모두 바뀌거나 아무것도 바뀌지 않는다 (실패하면 그대로라 다시 실행하면 된다) */
   apply(eventId: string, action: StructureAction): Promise<StructureWriteResult>;
 }
