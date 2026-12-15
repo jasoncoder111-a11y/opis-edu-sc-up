@@ -68,7 +68,7 @@ test.describe("모바일 학습자 기본 흐름", () => {
     const start = page.getByRole("link", { name: "시작 →" });
     await expectTapTarget(start);
     await expect(page.getByRole("link", { name: SCENARIO_TITLE })).toBeVisible(); // 이어하기 목록
-    await expect(page.getByText("0 / 35")).toBeVisible();
+    await expect(page.getByText("0 / 37")).toBeVisible();
     await checkScreen(page);
 
     await start.tap();
@@ -142,17 +142,17 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await page.goto("/collection");
     await expect(page.getByRole("progressbar", { name: "확인 수단 배지 진척" })).toHaveAttribute("aria-valuenow", "1");
     // 도감 카드 그림: 얻은 카드 1장(희귀 은박), 나머지는 회색 실루엣
-    await expect(page.locator("svg[data-card-art]")).toHaveCount(35);
+    await expect(page.locator("svg[data-card-art]")).toHaveCount(37);
     await expect(page.locator('svg[data-card-art][data-state="earned"][data-rare]')).toHaveCount(1);
-    await expect(page.locator('svg[data-card-art][data-state="locked"]')).toHaveCount(34);
+    await expect(page.locator('svg[data-card-art][data-state="locked"]')).toHaveCount(36);
     await checkScreen(page);
 
     await page.goto("/");
-    await expect(page.getByText("1 / 35")).toBeVisible();
+    await expect(page.getByText("1 / 37")).toBeVisible();
     await expect(page.getByLabel("레벨 견습 2")).toBeVisible(); // 🔥 옆 레벨 칩
     await expect(page.getByRole("link", { name: SCENARIO_TITLE })).toHaveCount(0); // 완료한 시나리오는 이어하기에서 빠짐
     await page.reload();
-    await expect(page.getByText("1 / 35")).toBeVisible();
+    await expect(page.getByText("1 / 37")).toBeVisible();
   });
 
   test("하단 탭으로 화면을 오가고, 화면이 가로로 넘치지 않는다", async ({ page }) => {

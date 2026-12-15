@@ -7,9 +7,9 @@ import generated from "@/generated/events.json";
 const events = parseIndexCsv(readFileSync("data/index.csv", "utf8"));
 
 describe("index.csv", () => {
-  it("35건을 모두 읽는다", () => {
-    expect(events).toHaveLength(35);
-    expect(new Set(events.map((e) => e.id)).size).toBe(35);
+  it("37건을 모두 읽는다", () => {
+    expect(events).toHaveLength(37);
+    expect(new Set(events.map((e) => e.id)).size).toBe(37);
   });
   it("생성된 events.json이 index.csv와 같다 (npm run gen:events)", () => {
     expect(generated).toEqual(events);
