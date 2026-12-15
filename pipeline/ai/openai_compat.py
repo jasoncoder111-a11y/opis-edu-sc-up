@@ -4,11 +4,18 @@
 """
 from __future__ import annotations
 
+import json
+import time
+from collections.abc import Callable
+
 import httpx
 
 from .port import Completion, Err, GenerateRequest, Ok, Result
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+# 호출 하나의 전체 상한(초). httpx의 timeout은 바이트 사이 간격만 재서, 처리 중 연결 유지용 공백을 보내는
+# 제공자는 끝없이 붙잡는다(run 49235606269: 1707초 뒤 빈 응답). 정상 호출 최장 287초(run 49222790295)의 약 1.5배.
+DEFAULT_MAX_SECONDS = 420.0
 
 
 def _retry_after(headers: httpx.Headers) -> float | None:
@@ -27,9 +34,13 @@ class OpenAICompatibleGenerator:
         api_key: str,
         base_url: str = DEFAULT_BASE_URL,
         timeout: float = 180.0,
+        max_seconds: float = DEFAULT_MAX_SECONDS,
         transport: httpx.BaseTransport | None = None,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.model = model
+        self._max_seconds = max_seconds
+        self._clock = clock
         self._client = httpx.Client(
             base_url=base_url.rstrip("/"),
             timeout=timeout,
@@ -48,22 +59,29 @@ class OpenAICompatibleGenerator:
         }
         if req.json_mode:
             body["response_format"] = {"type": "json_object"}
+        deadline = self._clock() + self._max_seconds
         try:
-            r = self._client.post("/chat/completions", json=body)
+            with self._client.stream("POST", "/chat/completions", json=body) as r:
+                if r.status_code == 429:
+                    return Err("rate_limit", "요청 한도 초과(429)", retryable=True, retry_after=_retry_after(r.headers))
+                if r.status_code >= 500:
+                    return Err("unavailable", f"서버 오류({r.status_code})", retryable=True,
+                               retry_after=_retry_after(r.headers))
+                if r.status_code >= 400:
+                    # 401/403(키), 400(모델·파라미터) 등은 같은 프로필로 다시 시도해도 소용없다 → 다음 프로필로
+                    return Err("unavailable", f"요청 거부({r.status_code})", retryable=False)
+                parts: list[bytes] = []
+                for chunk in r.iter_bytes():
+                    parts.append(chunk)
+                    if self._clock() > deadline:
+                        # 같은 모델로 다시 기다리면 재시도마다 상한만큼 또 잃는다 → 재시도하지 않고 다음 프로필로
+                        return Err("timeout", f"응답 시간 초과(전체 {self._max_seconds:.0f}초)", retryable=False)
         except httpx.TimeoutException:
             return Err("timeout", "응답 시간 초과", retryable=True)
         except httpx.HTTPError as e:
             return Err("unavailable", f"연결 실패: {type(e).__name__}", retryable=True)
-
-        if r.status_code == 429:
-            return Err("rate_limit", "요청 한도 초과(429)", retryable=True, retry_after=_retry_after(r.headers))
-        if r.status_code >= 500:
-            return Err("unavailable", f"서버 오류({r.status_code})", retryable=True, retry_after=_retry_after(r.headers))
-        if r.status_code >= 400:
-            # 401/403(키), 400(모델·파라미터) 등은 같은 프로필로 다시 시도해도 소용없다 → 다음 프로필로
-            return Err("unavailable", f"요청 거부({r.status_code})", retryable=False)
         try:
-            data = r.json()
+            data = json.loads(b"".join(parts))  # 앞뒤 공백(연결 유지용)은 JSON 파서가 무시한다
         except ValueError:
             return Err("bad_output", "JSON이 아닌 응답", retryable=True)
         # OpenRouter는 200 안에 error를 담아 보내기도 한다

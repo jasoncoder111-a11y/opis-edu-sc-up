@@ -43,6 +43,8 @@ export const RAG_NOT_FOUND_ANSWER: RagAnswer = {
 };
 export const RAG_MAX_QUESTION = 500;
 export const RAG_MAX_SOURCES = 8;
+/** 사용자당 하루 질문 수 (04_TRD 7절). 실제 제한은 DB 함수 rag_use()가 같은 값으로 지킨다 */
+export const RAG_DAILY_LIMIT = 20;
 
 export const RAG_DOC_LABEL: Record<RagDocumentKind, string> = { investigation: "조사보고서", grade: "등급평가" };
 
