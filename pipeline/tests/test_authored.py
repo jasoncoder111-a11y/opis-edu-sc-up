@@ -123,4 +123,7 @@ def test_author_json_overrides_model(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("argv", [["없는사건"], ["2021-03-22_한울1호기"]])
 def test_missing_event_or_source(argv: list[str], tmp_path: Path) -> None:
-    assert authored.main([*argv, "--out", str(tmp_path)]) == 2
+    # 작성 콘텐츠가 없는 상위 폴더(--src)를 줘서, 실제 content/authored에 사건이 추가돼도 깨지지 않게 한다
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert authored.main([*argv, "--src", str(empty), "--out", str(tmp_path / "out")]) == 2
