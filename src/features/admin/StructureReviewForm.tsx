@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { applyStructureReview, type StructureReviewState } from "@/app/admin/structure/actions";
+import { applyStructureReview, type StructureReviewState } from "./structureActions";
 import type { StructureAction } from "@/domain/structureReview";
 
 const buttonCls = "inline-flex min-h-12 items-center justify-center rounded-button px-5 font-semibold disabled:opacity-60";

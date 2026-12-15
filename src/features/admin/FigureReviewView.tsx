@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { setFigureStatus } from "@/app/admin/figures/actions";
+import { setFigureStatus } from "./figureActions";
 import { figureReview } from "@/composition.server";
 import {
   bulkPublishCount,

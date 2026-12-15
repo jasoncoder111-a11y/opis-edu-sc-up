@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { serverMode } from "@/composition.server";
 import { safeNextPath } from "@/domain/safeRedirect";
 import { LoginForm } from "@/features/auth/LoginForm";
+import { sendLoginLink } from "./actions";
 import { ButtonLink, Card, PageTitle } from "@/features/ui";
 import { socialMetadata } from "@/features/brand/site";
 
@@ -18,7 +19,7 @@ async function LoginFormWithNext({ searchParams }: { searchParams: PageProps<"/l
           링크가 만료됐거나 이미 쓰였어요. 새 링크를 받아 주세요.
         </p>
       )}
-      <LoginForm next={next} />
+      <LoginForm sendLoginLink={sendLoginLink} next={next} />
     </>
   );
 }
@@ -29,7 +30,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <PageTitle sub="관리자 초대를 받은 메일로 로그인 링크를 보내드려요">로그인</PageTitle>
       <Card>
         {serverMode === "supabase" ? (
-          <Suspense fallback={<LoginForm />}>
+          <Suspense fallback={<LoginForm sendLoginLink={sendLoginLink} />}>
             <LoginFormWithNext searchParams={searchParams} />
           </Suspense>
         ) : (

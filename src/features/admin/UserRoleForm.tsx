@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { changeUserRole, type RoleFormState } from "@/app/admin/users/actions";
+import { changeUserRole, type RoleFormState } from "./userRoleActions";
 import { INVITE_ROLES, ROLE_LABEL, type InviteRole } from "@/domain/invite";
 
 /** 한 사용자의 역할 고르기 + 변경 */

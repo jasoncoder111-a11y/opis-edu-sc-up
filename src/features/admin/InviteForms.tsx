@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { addDomain, addInvitation, type InviteFormState } from "@/app/admin/invites/actions";
+import { addDomain, addInvitation, type InviteFormState } from "./inviteActions";
 import { INVITE_ROLES, ROLE_LABEL } from "@/domain/invite";
 
 const inputCls = "min-h-12 w-full rounded-button border border-line bg-surface px-4";

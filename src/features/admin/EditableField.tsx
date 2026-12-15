@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useId, useRef, useState, type ReactNode } from "react";
-import { editContent, type ContentEditState } from "@/app/admin/contentEditActions";
+import { editContent, type ContentEditState } from "./contentEditActions";
 import { draftWarnings, EDIT_FIELDS, editInitialText, type EditTable, type EditValue } from "@/domain/contentEdit";
 import { EditWarnings } from "./EditWarnings";
 

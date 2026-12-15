@@ -1,4 +1,4 @@
-import { deleteInvitation, removeDomain } from "@/app/admin/invites/actions";
+import { deleteInvitation, removeDomain } from "./inviteActions";
 import { inviteAdmin } from "@/composition.server";
 import { inviteStatus, ROLE_LABEL } from "@/domain/invite";
 import { ButtonLink, Card, Chip, formatDate } from "@/features/ui";

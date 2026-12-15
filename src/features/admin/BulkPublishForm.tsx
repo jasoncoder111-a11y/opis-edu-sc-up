@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { publishEventFigures, type FigureBulkState } from "@/app/admin/figures/actions";
+import { publishEventFigures, type FigureBulkState } from "./figureActions";
 
 const buttonCls = "inline-flex min-h-12 items-center justify-center rounded-button px-5 font-semibold disabled:opacity-60";
 
