@@ -56,6 +56,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // pdf.js 작업자·wasm 복사본 (scripts/copy-pdfjs.mjs)
     "public/pdfjs/**",
+    // 에이전트 작업 폴더(git worktree) — 저장소 사본이라 검사하면 몇 배로 느려지고 멈춘다
+    ".claude/**",
   ]),
 ]);
 
