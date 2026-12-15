@@ -6,6 +6,7 @@ import { supabasePublicEnv } from "@/adapters/supabase/env";
 import { supabaseAuthReader } from "@/adapters/supabase/auth";
 import { supabaseEventStructureReader } from "@/adapters/supabase/eventStructure";
 import { supabaseFigureReader } from "@/adapters/supabase/figures";
+import { supabaseEventAdmin } from "@/adapters/supabase/eventAdmin";
 import { supabaseFigureReview } from "@/adapters/supabase/figureReview";
 import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
 import { supabaseProvenanceReader } from "@/adapters/supabase/provenance";
@@ -30,6 +31,7 @@ import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import type { EventStructureReader } from "@/ports/eventStructure";
 import type { StructureReviewAdmin } from "@/ports/structureReview";
+import type { EventAdmin } from "@/ports/eventAdmin";
 import type { FigureReader } from "@/ports/figureRepo";
 import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
@@ -53,6 +55,8 @@ export const progressStore: ProgressStore | null = serverMode === "supabase" ? s
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 /** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
 export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? supabaseUserRoleAdmin : null;
+/** 사건 관리: 목록·안전문화·원인유형 태그 보정·상태 (T6.2, 관리자) */
+export const eventAdmin: EventAdmin | null = serverMode === "supabase" ? supabaseEventAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
 export const scenarioReview: ScenarioReviewAdmin | null = serverMode === "supabase" ? supabaseScenarioReview : null;
 /** 팀 목표·팀 리그 (T5.6). 로컬 모드는 null → "로그인하면 팀 목표가 보여요" (지어낸 동료 없음) */
