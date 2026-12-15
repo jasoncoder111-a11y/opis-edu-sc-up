@@ -16,13 +16,14 @@ AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 
 | 검수루프 | T2.11 | `qa/rules.py`, `qa/loop.py` | 규칙 검사 → 평가(생성과 다른 모델, `rubrics.json`) → 개선, 최대 3회 → 미달이면 `needs_attention` |
 | 출처 | T2.12 | `provenance.py` | 생성물 1건당 1행: 모델·프로필·근거 쪽·프롬프트 버전·회차·점수 |
 | 적재 | T2.14 | `load.py` | 실행 결과 → DB 초안(시나리오·장면·선택지·구조화·`qa_runs`·`ai_provenance`). `SUPABASE_DB_URL` 필요 |
+| 직접 작성 | T2.9 | `authored.py` | Claude가 직접 쓴 콘텐츠(`content/authored/<사건>/`)를 같은 규칙으로 검사 → load용 출력 (아래 "직접 작성 콘텐츠") |
 
 ```
 pipeline/
   __main__.py      CLI
   config.py        경로, index.csv 조회
   schemas.py       pydantic 스키마 (구조화·앱 시나리오·qa_runs·provenance)
-  parse.py  structure.py  author.py  provenance.py  run.py
+  parse.py  structure.py  author.py  provenance.py  run.py  authored.py
   textutil.py      시각·수치·기기번호 정규식 (원문 대조, 미래 정보 검사)
   grounding.py     쪽별 원문 색인: 인용 쪽 토큰 대조·인용 보정, 내용 일치율, 원문 예산
   normalize.py     결정적 정규화(스키마 밖 키 삭제·원천 메타 복원·교훈 3개), 프롬프트용 스키마 요약
@@ -91,6 +92,26 @@ python3 -m pipeline.chunk --all --dry-run                            # index.csv
 | `provenance.json` | 생성물별 출처 (04_TRD `ai_provenance`) |
 | `run.json` | 실행 요약, 호출 로그 |
 | `_cache/calls.jsonl`, `../_state/usage-*.json` | 체크포인트 (응답 캐시, 날짜별 호출 수) |
+
+## 직접 작성 콘텐츠 (authored, 12-15 KO 결정)
+
+무료 모델 대신 **Claude(Claude Code)가 보고서 PDF를 읽고 직접 쓴** 구조화·시나리오를 적재하는 경로입니다. AI 작성물이라 **검수 대기 초안**으로만 적재되고 게시는 사람이 합니다.
+
+```bash
+python3 -m pipeline.authored 2025-09-19_월성2호기            # 검사 → pipeline/out/<사건>/ (load용)
+python3 -m pipeline.authored 2025-09-19_월성2호기 --strict   # 경고도 실패로
+python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run
+```
+
+- **원본** (`content/authored/<사건>/`, 커밋함): `structured.json`(StructuredEvent, snake_case, `status`·`qa_*`는 CLI가 채움), `scenarios/<operator|maintenance|other>.json`(AuthorDraft, camelCase: 장면 `asOfSeq`·선택지 `evidence` 포함, 앱 내보내기 때 빠짐), 선택 `author.json` `{"model": "..."}`(없으면 `anthropic/claude-opus-5-5 (Claude Code)`).
+  보고서 원문을 길게 옮기지 않습니다(근거 발췌 `evidence`는 인용 쪽의 짧은 구절). 쪽 번호는 `parse.py`의 PDF 물리 쪽입니다.
+- **검사**: run.py와 같은 `check_structure`·`check_scenario`(스키마, 인용 쪽 존재, 원문에 없는 수치, 비난 표현, 장면 3~5·선택지 2~4·최선 1, 미래 정보 누출, 인용 쪽 시각)와 경고(`structure_warnings`·`scenario_warnings`: evidence 원문 대조, 문장 일치율, 가정형 결과문, 중복 선택지·장면 간 같은 정답), 그리고 메타 고정값이 index.csv와 같은지. **입력은 고치지 않습니다**(정규화·인용 보정 없음).
+  규칙 문제가 있으면 출력 없이 종료 코드 1, `--strict`면 경고도 1. 없는 사건·원본은 2.
+- **출력**: run.py와 같은 파일(`parsed.json`·`structured.json`·`scenarios/*`·`qa_runs.json`·`provenance.json`·`run.json`). `qa_status=passed` = 규칙 통과·평가 모델 없음(`qa_runs.feedback`에 "직접 작성 · 규칙 검사 통과 · 평가 모델 없음 · 사람 검수 전 게시 금지"),
+  출처 `model`·`generator_model` = 작성 모델, `profile` = `authored`, `prompt_version` = `{"authored": 원본 파일 해시}`. `load`는 그대로 `status='review'`로 적재합니다.
+- **2차 의견(선택)**: `--second-opinion openrouter`(`OPENROUTER_API_KEY` 필요) 또는 `fake`. 기존 `evaluate` 프롬프트·`rubrics.json`으로 1회 채점해 점수·지적을 `qa_runs`에 남기고, 통과선 미달이면 `needs_attention`. 개선(refine)은 하지 않습니다. CI·워크플로에서는 쓰지 않습니다.
+- **Actions (`load-authored.yml`, 수동)**: 입력 `event`·`dry_run`(기본 켬). 켜면 검사(`--strict`)·적재 미리보기만, 끄면 `SUPABASE_DB_URL`로 적재합니다(운영 DB 변경이라 담당자 확인 후). AI 호출 없음.
+- **테스트**: `tests/test_authored.py`가 커밋된 원본의 규칙 문제·경고 0을 확인합니다. 원본을 고치면 `python -m pipeline.authored <사건> --strict`로 먼저 확인하세요.
 
 ## 수집 (collect, T2.1)
 

@@ -1,0 +1,80 @@
+name: load-authored (직접 작성 콘텐츠 적재)
+
+# 수동 실행. content/authored/<사건>/의 직접 작성 콘텐츠(Claude 작성, AI 콘텐츠)를 규칙 검사하고
+# pipeline/out/<사건>/로 만든 뒤 Supabase에 초안·검수 대기로 적재한다 (pipeline/authored.py → pipeline/load.py).
+# 게시는 사람만 /admin/scenarios에서 한다. AI 호출 없음(평가 모델 2차 의견은 이 워크플로에서 쓰지 않는다).
+# dry_run(기본 켬): 검사·출력·적재 미리보기만 하고 DB에 쓰지 않는다. 끄면 운영 DB를 바꾸므로 담당자(KO) 확인 후 실행한다.
+on:
+  workflow_dispatch:
+    inputs:
+      event:
+        description: "사건 ID (content/authored/ 아래 폴더명, 예: 2025-09-19_월성2호기)"
+        required: true
+        default: "2025-09-19_월성2호기"
+      dry_run:
+        description: "DB에 쓰지 않고 검사·미리보기만"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: load-authored-${{ inputs.event }}
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - run: python -m pip install -r pipeline/requirements.txt
+
+      - name: 규칙 검사 → 적재용 출력 (경고도 실패로 봄)
+        env:
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          set -o pipefail
+          python -m pipeline.authored "$EVENT_ID" --strict | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 적재 미리보기
+        env:
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          set -o pipefail
+          python -m pipeline.load "pipeline/out/$EVENT_ID" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: DB 적재 (초안·검수 대기, 게시 안 함)
+        if: ${{ !inputs.dry_run && env.HAS_DB_URL == 'true' }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          set -o pipefail
+          bash scripts/check-db-url.sh
+          python -m pipeline.load "pipeline/out/$EVENT_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 시크릿 없음 안내
+        if: ${{ !inputs.dry_run && env.HAS_DB_URL != 'true' }}
+        run: echo "::notice::SUPABASE_DB_URL이 없어 DB 적재를 건너뜁니다."
+
+      - name: 결과 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authored-out-${{ github.run_id }}
+          path: |
+            pipeline/out
+            !pipeline/out/**/parsed.json
+          retention-days: 14
+          if-no-files-found: warn

@@ -214,6 +214,14 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   게시 중인 항목도 고칠 수 있고 학습자에게 바로 반영된다(화면에서 한 번 더 확인). 주의: 게시 승인 이력이 없는 미게시 시나리오는 재적재 때 제자리 교체되므로 고친 내용이 새 초안으로 덮인다(고친 기록은 남음).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
+> **직접 작성 경로 (2026-12-15, KO 결정)**: 무료 모델 생성(④⑤⑤') 대신 Claude(Claude Code)가 보고서 PDF를 읽고 구조화·시나리오를 **직접 작성**할 수 있다.
+> 원본은 `content/authored/<사건>/`(`structured.json` = StructuredEvent, `scenarios/<직무>.json` = AuthorDraft: 장면 `asOfSeq`·선택지 `evidence` 포함, 선택 `author.json`의 `model`)에 커밋한다.
+> `python -m pipeline.authored <사건>`이 ②parse 후 run.py와 **같은 규칙·경고**(`qa/rules.py`, 원천 메타 일치 포함)로 검사하고, 규칙 문제가 있으면 아무것도 쓰지 않는다(`--strict`면 경고도 실패).
+> 통과하면 run.py와 같은 모양의 `pipeline/out/<사건>/`을 써서 ⑥ `pipeline.load`가 그대로 적재한다. 입력은 고치지 않는다(정규화·인용 보정 없음).
+> `qa_status=passed`는 "규칙 검사 통과, 평가 모델 없음"을 뜻하고 `qa_runs.feedback`에 그렇게 적는다. 출처(`ai_provenance.model`·`qa_runs.generator_model`)는 작성 모델(기본 `anthropic/claude-opus-5-5 (Claude Code)`), `profile_name`은 `authored`, `prompt_version`은 원본 파일 해시.
+> AI 작성물이므로 적재는 `status='review'`까지이고 게시는 사람만 한다. `--second-opinion fake|openrouter`(기본 끔, CI 미사용)는 기존 평가 프롬프트·루브릭으로 1회 채점해 미달이면 `needs_attention`.
+> 워크플로 `load-authored.yml`(수동, `event`·`dry_run` 기본 켬).
+
 ### 6-1. AI 검수루프
 
 ```
@@ -257,6 +265,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 |---|---|---|
 | `collect.yml` | 주 1회 (월 09:00 KST) + 수동 | ① collect(T2.13). 신규가 없으면 "신규 없음"으로 끝. 신규가 있으면 `collect/<날짜>` 브랜치에 PDF·`index.csv`·`events.json`·`seed.sql`을 커밋하고 main으로 PR(GITHUB_TOKEN, 병합은 사람이 안전문화 결여 열을 채운 뒤). 수동 실행은 `dry_run`(기본 켬: 목록만). 사건 수를 세는 테스트는 index.csv·seed에서 직접 세므로 고치지 않는다 |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
+| `load-authored.yml` | 수동 | 직접 작성 콘텐츠(`content/authored/<사건>/`) 규칙 검사 → ⑥ 적재. 입력 `event`·`dry_run`(기본 켬: 검사·적재 미리보기만). AI 호출 없음 |
 | `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
