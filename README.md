@@ -79,6 +79,20 @@ psql "<복원할 DB의 연결 문자열>" -v ON_ERROR_STOP=1 --single-transactio
 - `schema "public" already exists` 오류가 나면 `dump.sql`의 `CREATE SCHEMA public;` 줄을 지우고 다시 실행합니다.
 - 운영 DB 복원은 KO 확인 후 진행합니다.
 
+## 운영: DB 마이그레이션 (`migrate.yml`)
+
+`supabase/migrations` 중 운영 DB에 아직 없는 파일을 번호 순서대로 적용합니다. 수동 실행만 하고, 운영 DB 변경이라 실행마다 담당자 승인을 받습니다.
+
+1. **처음 한 번**: Settings → Environments → New environment → 이름 `production` → **Required reviewers**에 본인 추가 → 저장. (`SUPABASE_DB_URL`은 위의 저장소 Secret을 그대로 씁니다.)
+2. Actions → `migrate` → Run workflow, **`dry_run` 켠 채** 실행 → Review deployments에서 승인 → 요약(Summary)에서 파일별 상태(기록됨 / 적용됨으로 봄 / 대기)와 사전 점검(Postgres 15 이상, `extensions.show_trgm('감속재')` 등)을 확인합니다. DB는 바뀌지 않습니다.
+   - SQL 편집기로 손으로 적용해 적용 기록(`supabase_migrations.schema_migrations`)이 없으면 "public 표가 이미 있는데 적용 기록이 없습니다"로 멈춥니다. 손으로 적용한 **마지막 버전**(예 `20261212000012`)을 `assume_applied_through`에 넣고 다시 실행합니다. 실제 적용 때 그 버전까지를 기록으로 남기므로 다음부터는 필요 없습니다.
+   - 일부만 적용하려면 `target`에 마지막 버전을 넣습니다.
+3. 요약이 맞으면 **`dry_run`을 끄고 같은 값으로** 다시 실행합니다. 먼저 `backup`이 돌아 암호화 백업을 남기고(`BACKUP_PASSPHRASE` 필요), 승인 후 파일마다 한 트랜잭션(파일 적용 + 기록 1행)으로 적용합니다. 실패하면 그 파일은 통째로 되돌아가고 뒤 파일은 적용하지 않습니다. 요약에 적용·실패가 남습니다.
+4. 같은 값으로 다시 실행하면 "적용할 마이그레이션 없음"이어야 합니다.
+
+- `assume_applied_through`를 실제보다 작게 넣으면 이미 있는 파일을 다시 돌리다 대부분 "already exists"로 실패하고 되돌아갑니다(데이터는 그대로). 크게 넣으면 그 파일을 건너뛰므로, 확실하지 않으면 작게 넣습니다.
+- 스크립트는 `scripts/migrate.sh`, CI(`db` 작업)가 `scripts/migrate-test.sh`로 로컬 Postgres에서 두 번 실행해 두 번째는 적용 0개인지 확인합니다.
+
 ## 설계문서
 
 | # | 문서 | 역할 |

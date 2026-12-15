@@ -1,0 +1,76 @@
+name: migrate (운영 DB 마이그레이션)
+
+# 04_TRD 6-2, T0.11: supabase/migrations 중 운영 DB에 아직 없는 파일을 번호 순서대로 적용한다. 수동 실행만.
+# 운영 DB 변경은 담당자(KO) 확인 후(CLAUDE.md) → 작업이 GitHub Environment `production`을 쓴다.
+#   Environment에 KO를 required reviewer로 넣으면 실행마다 "Review deployments" 승인 전에는 DB에 접속하지 않는다.
+# 순서: (dry_run을 끈 경우) backup.yml로 먼저 백업 → 승인 → scripts/migrate.sh
+#   - dry_run(기본 켬): 대기 파일 이름·사전 점검만 요약에 보이고 멈춘다. DB를 바꾸지 않는다
+#   - 파일마다 한 트랜잭션(적용 + supabase_migrations.schema_migrations 기록 1행), 첫 실패에서 멈춤
+#   - 적용 여부 판단과 assume_applied_through의 뜻은 scripts/migrate.sh 머리말과 README "운영: DB 마이그레이션" 절
+# 연결 문자열(secrets.SUPABASE_DB_URL)은 출력하지 않는다. 비밀번호는 한 번 더 가린다.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "점검만 (대기 목록·사전 점검, DB 안 바꿈)"
+        type: boolean
+        default: true
+      target:
+        description: "(선택) 이 버전까지만 적용, 예 20261212000015. 비우면 전부"
+        type: string
+        default: ""
+      assume_applied_through:
+        description: "(선택) 적용 기록이 없을 때만: 손으로 적용한 마지막 버전, 예 20261212000012"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate
+  cancel-in-progress: false
+
+jobs:
+  # 실제 적용 전에 암호화 백업을 남긴다 (읽기만 하는 작업이라 승인 전에 돈다)
+  backup:
+    if: ${{ !inputs.dry_run }}
+    uses: ./.github/workflows/backup.yml
+    secrets: inherit
+
+  migrate:
+    needs: backup
+    if: ${{ !cancelled() && (inputs.dry_run || needs.backup.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      HAS_BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            supabase/migrations
+
+      - name: 시크릿 확인
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::secrets.SUPABASE_DB_URL이 없습니다. README '운영' 절의 등록 방법을 참고해 주세요."
+            exit 1
+          fi
+          bash scripts/check-db-url.sh
+          pw=$(printf '%s' "$SUPABASE_DB_URL" | sed -nE 's#^[a-z]+://[^:/@]+:([^@]*)@.*#\1#p')
+          if [ -n "$pw" ]; then echo "::add-mask::${pw}"; fi
+          if [ "$HAS_BACKUP_PASSPHRASE" != "true" ]; then
+            echo "::warning::BACKUP_PASSPHRASE가 없어 백업 파일이 남지 않습니다(덤프 확인만). 되돌릴 백업 없이 적용하게 됩니다."
+          fi
+          psql --version
+
+      - name: 마이그레이션 (dry_run=${{ inputs.dry_run }})
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          TARGET: ${{ inputs.target }}
+          ASSUME_APPLIED_THROUGH: ${{ inputs.assume_applied_through }}
+        run: bash scripts/migrate.sh
