@@ -9,7 +9,7 @@
     "reactor_type": "PWR(APR1400) 2 Loops",
     "report_no": "2025-03호(250314SH2)",
     "ines_grade": 1,
-    "safety_culture_upgrade": true,
+    "safety_culture_upgrade": false,
     "agenda_no": "124-2 (제2025-3차)",
     "report_basis": "원자력이용시설의 사고·고장 발생시 보고·공개 규정 별표 3.4의 가목(누설에 의하여 방사선감시기의 고방사선경보가 작동하였을 때)",
     "citations": [
