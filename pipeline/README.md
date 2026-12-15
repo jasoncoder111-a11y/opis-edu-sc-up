@@ -59,11 +59,22 @@ process 워크플로는 작업 제한 120분, 파이프라인은 100분에 스�
 ```bash
 python3 -m pipeline.chunk --event 2025-09-19_월성2호기 --dry-run     # 청크 수·크기만 (DB·AI 호출 없음)
 SUPABASE_DB_URL=... OPENROUTER_API_KEY=... python3 -m pipeline.chunk --event 2025-09-19_월성2호기 --model openrouter
+python3 -m pipeline.chunk --all --dry-run                            # index.csv의 모든 사건 (한 건이 실패해도 나머지는 계속)
 ```
 
 보고서 쪽을 800자 이내 청크로 나누고(쪽을 넘지 않음, 200자 미만 끝 조각은 앞에 붙임) `chunks` 표에 문서 단위로 지우고 다시 넣는다.
 임베딩은 `profiles.json`의 `embedding.model`을 배열 입력으로 묶어 호출하고, 앞 1024차원으로 잘라 정규화해 저장한다(`embedding_model` 기록).
-임베딩이 실패하면 비운 채 넣어 키워드 검색은 동작한다. 대체 모델은 벡터 공간이 달라 자동으로 넘어가지 않는다. 아직 `process.yml`에는 연결하지 않았다.
+임베딩이 실패하면 비운 채 넣어 키워드 검색은 동작한다. 대체 모델은 벡터 공간이 달라 자동으로 넘어가지 않는다.
+끝에 `합계: 사건 N건 · 청크 N개 · 임베딩 N개 · 문제 N건`과 문제 목록(index.csv에 없음·임베딩 실패·적재 실패)을 출력한다. 종료 코드: 0 완료 · 1 적재 실패 · 2 index.csv에 없는 사건.
+
+**Actions에서 실행 (`chunk.yml`, 수동)**: Actions → `chunk (청크·임베딩 적재)` → Run workflow.
+
+1. `event`에 사건 ID(또는 `all`)를 넣고 `dry_run`을 켠 채(기본값) 실행한다 → 실행 페이지 요약에 청크 수만 나온다. DB·AI 호출이 없다.
+2. 숫자가 맞으면 `dry_run`을 끄고 다시 실행한다 → 임베딩을 만들어 `chunks` 표에 적재하고 요약에 문서별 청크 수·임베딩 수·문제를 남긴다. 운영 DB를 바꾸므로 담당자(KO) 확인 후 실행한다.
+
+- Secret `SUPABASE_DB_URL`이 없으면 적재를 건너뛰고 청크 수만 확인한다. `OPENROUTER_API_KEY`가 없으면 적재하지 않고 멈춘다(임베딩 없이 다시 넣으면 이미 넣은 임베딩이 비워지기 때문).
+- DB에 사건·문서 행이 없는 문서는 건너뛴다(요약에 `건너뜀`). 임베딩 호출은 사건당 3회 안팎, `all`(35건, 청크 약 2,400개)은 약 90회다.
+- 임베딩 모델은 `profiles.json`의 `embedding`으로 고정이다(04_TRD 7절). `process.yml`에는 연결하지 않았다(별도 워크플로).
 
 `--model fake`는 프롬프트 입력을 정규식으로 읽어 그럴듯한 JSON을 만드는 **결정적 가짜**입니다. 흐름·스키마·규칙 검증용이며 AI 생성물이 아닙니다(출처에 `fake/*`로 남음).
 
@@ -119,6 +130,7 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
   **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
 - **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
   DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
+  구조화의 `qa_runs`·`ai_provenance`는 사건당 한 벌이라, **네 표 중 하나라도 게시 행이 있으면 바꾸지 않습니다**(게시 내용의 출처 보호, 안내 출력). 게시 행이 없는 표의 새 초안은 적재되지만 그 실행의 검수 기록·출처는 남지 않습니다 — 필요하면 `/admin/structure`에서 게시본을 내린 뒤 다시 적재합니다.
 - **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. `python -m pipeline.feedback --event <사건>`이 그 사건의 **게시되지 않은** 시나리오에 달린 사유를 직무별로 최근 3건(각 500자)까지 읽어 `pipeline/out/<사건>/reviewer_notes.json`에 씁니다(DB는 읽기만). 다음 실행은 이 파일을 `reviewer_notes`로 작성·개선 프롬프트에 넣습니다. 파일이 없으면 입력이 그대로라 응답 캐시도 유지됩니다. `process.yml`은 `SUPABASE_DB_URL`이 있을 때 실행 전에 자동으로 가져오고, 이 파일은 아티팩트에 넣지 않습니다. 사유 글은 AI 제공자에게 전달되므로 개인정보를 적지 않습니다.
 - 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
 
@@ -193,7 +205,7 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 - 사람 검수 반려 사유는 시나리오만 이어집니다(위 "반려 사유"). 장면 단위로 사유를 나누지 않고 직무 전체에 같은 글을 넣으며, `reviews.reason_code`는 쓰지 않습니다
 - 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·캡션(T2.10)
-- 청크·임베딩(T2.6): 코드와 단위 테스트까지. 실제 임베딩 호출·운영 적재·`process.yml` 연결, 품질 비교(T2.7)는 아직
+- 청크·임베딩(T2.6): 코드·단위 테스트·수동 워크플로 `chunk.yml`까지. 운영 적재는 담당자(KO)가 워크플로를 실행해야 한다(dry_run → 실제)
 - 텍스트가 없는 스캔 쪽은 OCR하지 않음 (예: 2022-12-22 고리3호기 앞부분은 섹션이 잡히지 않음)
 - TODO: author 단계가 장면마다 `causeTags`(원인유형 태그, `CauseTag` 값)를 채우기 — 앱 배지 진척 근거. `AppScene` 스키마에도 추가 필요. 지금은 예시 시나리오만 `data/samples/*.cause-tags.json` 사이드카로 보충
 - 실제 모델 출력 품질 확인: 월성2로 3회 실행해 다듬는 중. 구조화는 source_match 5·completeness·style 통과선까지 왔지만 citation(5 필수)이 3~4에 머물고,

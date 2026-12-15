@@ -10,6 +10,7 @@ import httpx
 import pytest
 
 from pipeline.ai.embed import EMBED_DIM, EmbedError, FakeEmbedder, OpenAICompatibleEmbedder, fit
+from pipeline import chunk as chunk_mod
 from pipeline.chunk import MAX_CHARS, MIN_CHARS, Chunk, chunk_event, embed_text, load_chunks, split_page, vector_literal
 from pipeline.schemas import ParsedEvent
 
@@ -73,6 +74,26 @@ def test_가짜_임베딩은_비슷한_글이_더_가깝다() -> None:
     assert dot(a, b) > dot(a, c)
     assert embed_text(Chunk("investigation", 3, "2.1 사건 경위", "본문")) == "2.1 사건 경위\n본문"
     assert vector_literal([0.5, -0.25]) == "[0.500000,-0.250000]"
+
+
+def test_all은_사건마다_돌고_한_건이_실패해도_계속한다(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(chunk_mod, "list_event_ids", lambda: ["없는_사건", EVENT_ID])
+    monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://unused")  # dry-run은 DB·임베딩을 쓰지 않는다
+    assert chunk_mod.main(["--all", "--dry-run", "--model", "openrouter"]) == 2
+    out = capsys.readouterr().out
+    assert f"[{EVENT_ID}] 청크" in out and "합계: 사건 2건" in out and "임베딩 0개 · 문제 1건" in out
+    assert "문제 — 없는_사건: index.csv에 없음" in out
+    assert chunk_mod.main(["--event", EVENT_ID, "--dry-run"]) == 0
+    with pytest.raises(SystemExit):  # 대상은 하나만
+        chunk_mod.main(["--all", "--event", EVENT_ID])
+
+
+def test_index_csv의_사건을_모두_나열한다() -> None:
+    from pipeline.config import list_event_ids, load_event
+
+    ids = list_event_ids()
+    assert EVENT_ID in ids
+    assert len(ids) == len(set(ids)) and load_event(ids[-1]).id == ids[-1]
 
 
 DB_URL = os.environ.get("PIPELINE_TEST_DB_URL")

@@ -3,7 +3,7 @@ import { ROLE_LABEL } from "@/domain/invite";
 import { ButtonLink, Card, Chip, formatDate } from "@/features/ui";
 import { UserRoleForm } from "./UserRoleForm";
 
-/** 가입한 사용자 목록과 역할 변경 (T6.6). 세션을 읽으므로 Suspense 안에서 쓴다. 관리자만 데이터를 본다. */
+/** 가입한 사용자 목록(이메일 포함)과 역할 변경 (T6.6). 세션을 읽으므로 Suspense 안에서 쓴다. 관리자만 데이터를 본다. */
 export async function UserRoleView() {
   if (!userRoleAdmin) {
     return (
@@ -41,6 +41,7 @@ export async function UserRoleView() {
                     {name}
                     {u.isMe && <span className="ml-1 text-caption text-ink-sub">(나)</span>}
                   </p>
+                  {u.email && <p className="break-all text-caption text-ink-sub">{u.email}</p>}
                   <p className="flex flex-wrap items-center gap-1.5 text-caption text-ink-sub">
                     <Chip>{ROLE_LABEL[u.role]}</Chip>
                     <span>{formatDate(u.createdAt.slice(0, 10))} 가입</span>
