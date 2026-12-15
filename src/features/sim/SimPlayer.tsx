@@ -21,6 +21,8 @@ import { rewardFeedback } from "@/features/reward/feedback";
 import type { Provenance } from "@/domain/provenance";
 import { Card } from "@/features/ui";
 import { LabelWithSource } from "@/features/ui/ProvenanceSheet";
+import { RagSheet } from "@/features/rag/RagSheet";
+import type { RagEventFiles } from "@/features/rag/ragView";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
 
@@ -29,6 +31,7 @@ export function SimPlayer({
   event,
   badgeScenarios,
   provenance,
+  ragEvents,
 }: {
   scenario: Scenario;
   event: OpisEvent;
@@ -36,6 +39,8 @@ export function SimPlayer({
   badgeScenarios: TaggedScenario[];
   /** ⓘ 출처 패널 (사람 게시 시나리오만, 예시는 null) */
   provenance: Provenance | null;
+  /** AI 조사관 출처 칩이 원문을 찾는 사건 목록 (완료 화면에서만 쓴다) */
+  ragEvents: RagEventFiles[];
 }) {
   const reviewed = isHumanReviewed(scenario);
   // 진행 중(시작·장면)에는 근거 쪽 목록을 숨기고 완료 화면에서만 보인다 (사후편향 방지)
@@ -133,6 +138,7 @@ export function SimPlayer({
           causeChain={scenario.causeChain}
           lessons={scenario.lessons}
           label={label(true)}
+          ask={<RagSheet eventId={event.id} events={ragEvents} loginNext={`/sim/${encodeURIComponent(scenario.id)}`} />}
         />
       </>
     );

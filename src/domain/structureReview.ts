@@ -29,13 +29,6 @@ export function parseStructureAction(raw: unknown): StructureAction | null {
   return raw === "publish" || raw === "unpublish" ? raw : null;
 }
 
-/** 액션이 바꾸는 상태: 게시는 게시 전 행 전부를, 내리기는 게시된 행 전부를 검수 대기로 */
-export function structureTransition(action: StructureAction): { from: string[]; to: string; decision: "approve" | "unpublish" } {
-  return action === "publish"
-    ? { from: ["draft", "review"], to: "published", decision: "approve" }
-    : { from: ["published"], to: "review", decision: "unpublish" };
-}
-
 export function structureReviewHref(eventId?: string): string {
   return eventId ? `/admin/structure?event=${encodeURIComponent(eventId)}` : "/admin/structure";
 }

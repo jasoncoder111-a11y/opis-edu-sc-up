@@ -1,5 +1,5 @@
 import { toEventStructure } from "@/domain/eventStructure";
-import { STRUCTURE_TABLES, structureTransition, tallyByEvent, type StructureCounts, type StructureTable } from "@/domain/structureReview";
+import { STRUCTURE_TABLES, tallyByEvent, type StructureCounts, type StructureTable } from "@/domain/structureReview";
 import type { StructureReviewAdmin, StructureReviewEvent } from "@/ports/structureReview";
 import { staffSession } from "./adminSession";
 
@@ -27,8 +27,8 @@ function toEvent(e: Row, counts: StructureCounts): StructureReviewEvent {
 }
 
 /**
- * 구조화 표 4개 검수·게시. 스태프 세션으로 읽고 쓴다 (RLS: *_staff_write, reviews_staff_insert).
- * 표·권한·DB 함수를 늘리지 않는다. 표마다 따로 쓰므로 한 번에 묶이지는 않는다 → 실패하면 다시 실행한다.
+ * 구조화 표 4개 검수·게시. 스태프 세션으로 읽는다 (RLS: 스태프는 미게시 행도 읽음).
+ * 게시·내리기는 DB 함수 review_structure(019) 한 번으로: 네 표 상태 + reviews 1행이 한 트랜잭션이다.
  */
 export const supabaseStructureReview: StructureReviewAdmin = {
   async list() {
@@ -73,20 +73,9 @@ export const supabaseStructureReview: StructureReviewAdmin = {
   async apply(eventId, action) {
     const s = await staffSession();
     if (!s) return { ok: false, reason: "denied" };
-    const { from, to, decision } = structureTransition(action);
-    let changed = 0;
-    for (const table of STRUCTURE_TABLES) {
-      const { data, error } = await s.supabase.from(table).update({ status: to }).eq("event_id", eventId).in("status", from).select("status");
-      if (error) return { ok: false, reason: error.code === "42501" ? "denied" : "failed" };
-      changed += data?.length ?? 0;
-    }
-    if (changed > 0) {
-      // 누가 언제 게시·내렸는지 남긴다 (시나리오 검수와 같은 reviews 표)
-      const { error } = await s.supabase
-        .from("reviews")
-        .insert({ target_type: "event_structure", target_id: eventId, reviewer_id: s.userId, decision });
-      if (error) return { ok: false, reason: "failed" };
-    }
-    return { ok: true, changed };
+    const { data, error } = await s.supabase.rpc("review_structure", { p_event_id: eventId, p_action: action });
+    if (!error && typeof data === "number") return { ok: true, changed: data };
+    // 019가 아직 적용되지 않은 DB(PGRST202: 함수 없음)도 failed → 아무것도 바뀌지 않는다 (표를 따로 쓰는 옛 방식으로 돌아가지 않음)
+    return { ok: false, reason: error?.code === "42501" ? "denied" : "failed" };
   },
 };

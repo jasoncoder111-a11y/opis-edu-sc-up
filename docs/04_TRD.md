@@ -69,6 +69,7 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 - API: `GET /api/provenance/:type/:id` → UI의 ⓘ 패널
   > **구현 메모 (2026-12-15, T3.9)**: API 라우트 대신 서버 컴포넌트가 `ProvenanceReader`(`adapters/supabase/provenance.ts`)로 직접 읽어 ⓘ 패널(`ProvenanceSheet`)에 넘긴다.
   > 로그인 세션 + 기존 RLS(`ai_provenance_read`) 그대로, 표·정책 변경 없음. 게시된 시나리오(`status='published'`)·게시 구조화 행이 있는 게시 사건(`event_structure`)일 때만 읽는다.
+  > **RLS 조이기 (020, T8.4)**: `ai_provenance_read`가 로그인 사용자 전체 읽기(`using (true)`)라 초안 출처까지 보였다. 020부터 학습자는 위와 같은 규칙의 행만 읽는다 — `scenario`는 게시 사건의 게시 시나리오, `event_structure`는 게시 사건이면서 구조화 네 표(timeline_items·causes·actions·lessons) 중 하나라도 게시 행이 있을 때. 스태프(`is_staff()`)는 전체를 읽는다(검수 화면). 정책의 사건별 확인용으로 네 표에 `event_id` 인덱스를 더했다. 적재(`pipeline/load.py`)는 DB 소유자 연결이라 영향 없음
   > 점수는 `ai_provenance.qa_scores`(최종 회차)만 쓰고 `qa_runs`(스태프 전용)는 학습자에게 열지 않는다. `review_status`는 비어 있어 검수 상태는 `scenarios.reviewed_at`·`qa_status`로 표시한다.
 
 ## 3. 무료 플랜 제약과 대응
@@ -164,6 +165,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
 | 팀 합계·이름 공개 팀원 | `my_team_week()`·`my_team_ranking()`으로 내 팀만 | 같음 | 같음 (`set_member_team`으로 소속 지정) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
+| ai_provenance (AI 출처, 020) | 게시 대상(게시 시나리오·게시 구조화가 있는 게시 사건)의 출처만 읽기 | 전체 읽기 | 전체 읽기 (쓰기는 적재·service_role만) |
+| figures (그림 검수, 020) | 게시 사건의 게시 그림만 읽기 | 전체 읽기, 쓰기 불가 | 전체 읽기, 상태 변경(`/admin/figures`). 넣기·지우기는 가져오기(service_role)만 |
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
@@ -194,6 +197,10 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 > - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
 >   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
+> - 구조화(타임라인·원인·조치·교훈)는 `/admin/structure`(검수자·관리자, 1인 게시). DB 함수 `review_structure(event_id, 'publish'|'unpublish')`(019, security definer·`search_path=''`,
+>   스태프가 아니면 42501·비로그인 실행 불가, 잘못된 입력 22023)가 그 사건의 네 표 행을 잠근 뒤(`for update`, 동시 게시는 차례로) 상태와 `reviews` 1행(`target_type='event_structure'`, approve·unpublish)을
+>   한 트랜잭션으로 바꾸고 바뀐 행 수를 돌려준다. 게시 = draft/review → published, 내리기 = published → review. 바뀐 행이 없으면 기록하지 않는다.
+>   중간에 실패하면 아무것도 바뀌지 않는다(일부 표만 게시돼 옛 출처 아래 새 내용이 섞이는 일 방지). 019 적용 전 DB에서는 게시·내리기가 실패로 끝나고 아무것도 바꾸지 않는다(배포 전 019 적용 필요).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
 ### 6-1. AI 검수루프
@@ -237,7 +244,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 
 | 워크플로 | 주기 | 내용 |
 |---|---|---|
-| `collect.yml` | 주 1회 | ① collect |
+| `collect.yml` | 주 1회 (월 09:00 KST) + 수동 | ① collect(T2.13). 신규가 없으면 "신규 없음"으로 끝. 신규가 있으면 `collect/<날짜>` 브랜치에 PDF·`index.csv`·`events.json`·`seed.sql`을 커밋하고 main으로 PR(GITHUB_TOKEN, 병합은 사람이 안전문화 결여 열을 채운 뒤). 수동 실행은 `dry_run`(기본 켬: 목록만). 사건 수를 세는 테스트는 index.csv·seed에서 직접 세므로 고치지 않는다 |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
 | `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
