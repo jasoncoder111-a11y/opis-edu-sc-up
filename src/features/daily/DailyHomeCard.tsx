@@ -94,7 +94,7 @@ export function DailyHomeCardSkeleton() {
   return (
     <Card>
       <p className="font-semibold">오늘의 3분 도전</p>
-      <div className="mt-2 h-16 animate-pulse rounded-button bg-bg" aria-label="불러오는 중" />
+      <div className="mt-2 h-16 animate-pulse rounded-button bg-bg" role="status" aria-label="불러오는 중" />
     </Card>
   );
 }

@@ -199,8 +199,11 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await page.goto("/onboarding");
     const job = page.getByRole("button", { name: /운전원/ });
     await expectTapTarget(job);
-    await job.tap();
-    await expect(job).toHaveAttribute("aria-pressed", "true");
+    // 하이드레이션 전 탭은 무시되므로 반영될 때까지 다시 누른다 (글꼴을 하이드레이션 뒤에 불러와 load가 빨라짐, T8.3)
+    await expect(async () => {
+      await job.tap();
+      await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+    }).toPass();
     await checkScreen(page);
   });
 

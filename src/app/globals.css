@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+/* Pretendard @font-face는 features/shell/WebFont.tsx에서 하이드레이션 뒤에 불러온다 (T8.3 LCP) */
 
 /* 디자인 토큰 (05_UXUI 2절). 다크 모드는 시스템 설정을 따른다. */
 :root {

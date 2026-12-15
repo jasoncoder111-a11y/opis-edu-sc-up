@@ -22,7 +22,7 @@ data/
 src/            Next.js 앱 (domain · ports · adapters · content-types · features · app)
 supabase/       마이그레이션 · 시드 · RLS 테스트
 e2e/            Playwright 모바일 E2E
-scripts/        index.csv → 사건 JSON·시드 생성, DB 테스트
+scripts/        index.csv → 사건 JSON·시드 생성, DB 테스트, 성능 측정(perf-lcp.mjs)
 ```
 
 ## 개발

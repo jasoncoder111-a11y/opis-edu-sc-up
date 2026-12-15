@@ -116,7 +116,7 @@ export function TeamHomeCardSkeleton() {
   return (
     <Card>
       <p className="font-semibold">이번 주 팀 목표</p>
-      <div className="mt-2 h-12 animate-pulse rounded-button bg-bg" aria-label="불러오는 중" />
+      <div className="mt-2 h-12 animate-pulse rounded-button bg-bg" role="status" aria-label="불러오는 중" />
     </Card>
   );
 }
