@@ -1,7 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+
+const WebFont = dynamic(() => import("./WebFont"), { ssr: false });
 
 const TABS = [
   { href: "/", label: "홈", icon: "🏠" },
@@ -19,6 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
+      <WebFont />
       <main className={`flex-1 px-4 pt-6 ${focus ? "pb-6" : "pb-24"}`}>{children}</main>
       {!focus && (
         <nav
