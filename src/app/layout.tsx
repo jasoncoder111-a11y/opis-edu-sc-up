@@ -2,10 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/features/shell/AppShell";
 import { FONT_SIZE_INIT_SCRIPT } from "@/features/settings/fontSizePref";
+import { rootSocialMetadata, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/features/brand/site";
 
+// 아이콘·공유 그림은 app/icon.svg·favicon.ico·apple-icon.png·opengraph-image·twitter-image·manifest 파일이 정한다
 export const metadata: Metadata = {
-  title: "OPIS-EDU",
-  description: "원전 사건 보고서로 배우는 안전문화 시뮬레이션",
+  metadataBase: siteUrl(),
+  applicationName: SITE_NAME,
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  ...rootSocialMetadata,
 };
 
 export const viewport: Viewport = {
