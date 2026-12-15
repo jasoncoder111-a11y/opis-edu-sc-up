@@ -220,13 +220,13 @@ def _first_page(item: dict[str, Any]) -> int | None:
 
 
 def occurred_at(date: str | None, time_label: str | None) -> str | None:
-    """'2025-09-18' + '18:20~18:41' → '2025-09-18T18:20:00+09:00' (범위면 시작 시각)."""
+    """'2025-09-18' + '18:20~18:41' → '2025-09-18T18:20:00+09:00' (범위면 시작 시각). 초가 있으면 초까지."""
     if not date:
         return None
-    m = re.match(r"(\d{1,2}):(\d{2})", time_label or "")
+    m = re.match(r"(\d{1,2}):(\d{2})(?::(\d{2}))?", time_label or "")
     if not m:
         return None
-    return f"{date}T{int(m.group(1)):02d}:{m.group(2)}:00{KST}"
+    return f"{date}T{int(m.group(1)):02d}:{m.group(2)}:{m.group(3) or '00'}{KST}"
 
 
 def structure_rows(structured: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:

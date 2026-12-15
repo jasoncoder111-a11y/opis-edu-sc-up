@@ -229,7 +229,7 @@ function SceneCard({
   const chosen = card.choices.find((c) => c.id === response) ?? null;
   return (
     <>
-      <p className="text-caption text-ink-sub">{scene.clockLabel}</p>
+      <p className="text-caption tabular-nums text-ink-sub">{scene.clockLabel}</p>
       <p className="text-title">{scene.narrative}</p>
       {scene.visibleInfo.length > 0 && (
         <div>

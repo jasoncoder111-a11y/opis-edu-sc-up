@@ -107,6 +107,8 @@ figures(id, event_id FK, document_id FK, page int, figure_no text, caption text,
 
 -- 구조화 콘텐츠
 timeline_items(id, event_id, seq, occurred_at timestamptz, actor, description, is_decision_point bool, source_page)
+  -- 시각 형식(파이프라인 time_label): HH:MM | HH:MM:SS, 범위 A~B(양쪽 각각 초 선택). occurred_at = 시작 시각(초 포함, 없으면 :00).
+  -- 화면은 초가 00이 아니면 HH:MM:SS로 보인다(tabular-nums). 정렬은 초까지(20:55:50 > 20:55). DB 제약 없음 → 마이그레이션 없음
 causes(id, event_id, level text check in ('direct','contributing','root'), description,
        analyst text check in ('operator','kins'), cause_tags text[], source_page)
 actions(id, event_id, term text check in ('short','long'), description, due_text)
@@ -244,7 +246,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
   | 직무 적합성 | 선택한 직무 모드 관점의 결정인지 | ≥4 |
   | 선택지 품질 | 오답도 그럴듯함, 정답이 하나로 명확 | ≥4 |
   | 문체 | 짧은 문장, 비난 표현 없음 | ≥4 |
-- **규칙 기반 사전 검사** (LLM 호출 전, 무료): JSON 스키마, 인용 쪽 존재 여부, 원문 숫자 대조(정규식), 금칙어(비난 표현) → 실패 시 LLM 평가 없이 바로 refine
+- **규칙 기반 사전 검사** (LLM 호출 전, 무료): JSON 스키마, 인용 쪽 존재 여부, 원문 숫자 대조(정규식), 금칙어(비난 표현). 타임라인 시각(범위면 시작)은 인용 쪽 원문에 **적힌 그대로**(초까지 적었으면 초까지, `20:55:50`) 있어야 한다 → 실패 시 LLM 평가 없이 바로 refine
 - **평가자 분리**: 생성 모델과 다른 무료 모델을 평가 프로필로 지정 권장 (자기 평가 편향 감소). AI 프로필 용도에 `evaluate` 추가
 - **refine 입력**: 원본 초안 + 평가 JSON(낮은 항목·이유) + 관련 원문 청크 + (있으면) 사람 반려 사유
 - **한도 관리** (OpenRouter 무료 일 1,000회, 분당 20회)

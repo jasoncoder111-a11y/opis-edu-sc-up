@@ -50,6 +50,38 @@ def test_시간순이_아니면_실패(structured: dict[str, Any], parsed: Parse
     assert any("시간순" in p for p in check_structure(structured, parsed))
 
 
+def test_초까지_적힌_시각_허용_순서(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    from pipeline.schemas import StructuredEvent
+
+    tl = structured["timeline"]
+    for ok in ("20:55:50", "20:44~20:55:50", "20:44:05~20:56", "9:05:07"):
+        tl[0]["time_label"] = ok
+        StructuredEvent.model_validate(structured)
+    for bad in ("20:55:5", "55:50:", "20:55:50:10", "2055", "20:55~"):
+        tl[0]["time_label"] = bad
+        assert any("time_label" in p for p in check_structure(structured, parsed)), bad
+    # 20:55:50은 20:55보다 늦다
+    tl[0]["time_label"] = None
+    assert (tl[1]["time_label"], tl[2]["time_label"]) == ("10:00", "10:30")
+    tl[1]["time_label"], tl[2]["time_label"] = "10:00:30", "10:00"
+    assert any("시간순" in p for p in check_structure(structured, parsed))
+    tl[1]["time_label"], tl[2]["time_label"] = "10:00", "10:00:30"
+    assert not any("시간순" in p for p in check_structure(structured, parsed))
+
+
+def test_초까지_적힌_시각은_인용_쪽에_초까지_있어야(structured: dict[str, Any], parsed: ParsedEvent) -> None:
+    p = parsed.model_copy(deep=True)
+    c = structured["timeline"][0]["citations"][0]
+    page = next(pg for pg in p.doc(c["document"]).pages if pg.page == c["page"])
+    page.text += "\n- 23:59:58 원자로 정지"
+    structured["timeline"][0]["time_label"] = "23:59:58"
+    assert not any("시각" in x and "원문에 없습니다" in x for x in check_structure(structured, p))
+    structured["timeline"][0]["time_label"] = "23:59:57"
+    assert any("시각 23:59:57" in x for x in check_structure(structured, p))
+    structured["timeline"][0]["time_label"] = "23:59"  # 원문은 23:59:58만 적었다 → 분만 쓰면 원문과 다르다
+    assert any("시각 23:59이" in x for x in check_structure(structured, p))
+
+
 def test_시나리오_규칙_통과(scenario_draft: dict[str, Any], structured: dict[str, Any], parsed: ParsedEvent) -> None:
     assert check_scenario(scenario_draft, parsed, structured["timeline"]) == []
 

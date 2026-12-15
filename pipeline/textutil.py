@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-_TIME = re.compile(r"(?<![\d:.])(\d{1,2}):(\d{2})(?![\d:])")
+_TIME = re.compile(r"(?<![\d:.])(\d{1,2}):(\d{2})(?::(\d{2}))?(?![\d:])")
 # 단위 붙은 수치 (긴 단위를 먼저: mm가 m보다 앞).
 # 기기번호 끝 숫자는 수치가 아니다: 'V22 개방'을 '22개'로 읽어 maintenance 초안이 3회차 내내
 # "원문에 없는 수치 '22개'"로 막혔다 (run 49212593834). 숫자 앞이 영문·하이픈이면 건너뛴다.
@@ -27,13 +27,26 @@ def acronyms_in(text: str) -> set[str]:
     return set(_ACRONYM.findall(text or ""))
 
 
-def times_in(text: str) -> set[str]:
-    """'4:00', '04:00' → {'04:00'}. 범위 '18:20~18:41'은 두 시각 모두."""
-    out = set()
-    for h, m in _TIME.findall(text or ""):
-        if int(h) < 24 and int(m) < 60:
-            out.add(f"{int(h):02d}:{m}")
+def times_list(text: str) -> list[str]:
+    """적힌 순서대로 시각 목록. '4:00' → '04:00', 초가 있으면 '20:55:50'처럼 그대로 둔다."""
+    out = []
+    for h, m, s in _TIME.findall(text or ""):
+        if int(h) < 24 and int(m) < 60 and (not s or int(s) < 60):
+            out.append(f"{int(h):02d}:{m}" + (f":{s}" if s else ""))
     return out
+
+
+def times_in(text: str) -> set[str]:
+    """'4:00', '04:00' → {'04:00'}. 범위 '18:20~18:41'은 두 시각 모두. 초까지 적힌 '20:55:50'은 초까지 한 토큰."""
+    return set(times_list(text))
+
+
+def time_sort_key(label: str | None) -> str:
+    """정렬용 'HH:MM:SS' (첫 시각, 초가 없으면 :00). 시각이 없으면 '00:00:00'. 20:55:50 > 20:55."""
+    ts = times_list(label or "")
+    if not ts:
+        return "00:00:00"
+    return ts[0] if len(ts[0]) == 8 else ts[0] + ":00"
 
 
 def quantities_in(text: str) -> set[str]:

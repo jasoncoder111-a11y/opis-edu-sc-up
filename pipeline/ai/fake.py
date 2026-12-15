@@ -53,7 +53,7 @@ class ScriptedGenerator:
 # ---------------- 기본 응답기 (보고서 정규식 휴리스틱) ----------------
 
 _DATE = re.compile(r"^(\d{4})\.(\d{2})\.(\d{2})\.\(.\)$")
-_TIMELINE_TIME = re.compile(r"^-\s*(\d{1,2}:\d{2}(?:\s*~\s*\d{1,2}:\d{2})?)\s*(.*)$")
+_TIMELINE_TIME = re.compile(r"^-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*~\s*\d{1,2}:\d{2}(?::\d{2})?)?)\s*(.*)$")
 _DECISION = re.compile(r"판단|결정|지시|철수|점검|인지|승인|재체결|재조임")
 _TAG_RULES: list[tuple[str, str]] = [
     ("CAP", r"내부누설|시정조치|CAP"),
