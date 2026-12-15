@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SoundToggle } from "@/features/reward/SoundToggle";
+import { FontSizePicker } from "@/features/settings/FontSizePicker";
 import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
 
@@ -21,7 +22,8 @@ export default function SettingsPage() {
       </Card>
       <Card>
         <h2 className="mb-2 font-semibold">화면</h2>
-        <p className="text-ink-sub">다크 모드는 기기 설정을 따라요.</p>
+        <FontSizePicker />
+        <p className="mt-4 text-ink-sub">다크 모드는 기기 설정을 따라요.</p>
         <p className="mt-1 text-ink-sub">기기에서 &lsquo;동작 줄이기&rsquo;를 켜면 보상 애니메이션도 멈춰요.</p>
       </Card>
       <Card>
