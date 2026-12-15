@@ -1,8 +1,9 @@
 "use server";
-import { refresh } from "next/cache";
-import { eventAdmin } from "@/composition.server";
+import { refresh, updateTag } from "next/cache";
+import { eventAdmin, learnerEventsTag } from "@/composition.server";
 import { EVENT_STATUS_LABEL, parseCauseTags, parseEventStatus, parseFlag } from "@/domain/eventAdmin";
 import { parseUuid } from "@/domain/figureReview";
+import type { CauseTag } from "@/domain/scenario";
 import type { EventAdminWriteResult } from "@/ports/eventAdmin";
 
 export interface EventAdminState {
@@ -31,6 +32,7 @@ export async function setEventSafetyCulture(_prev: EventAdminState, form: FormDa
   if (!id || value === null) return BAD_REQUEST;
   const result = await eventAdmin.setSafetyCulture(id, value);
   if (!result.ok) return failed(result);
+  updateTag(learnerEventsTag); // 학습자 사건 목록·상세의 안전문화 칩에 바로 반영
   refresh();
   return { status: "done", message: value ? "안전문화 결여 상향으로 표시했어요." : "안전문화 결여 상향 표시를 뺐어요." };
 }
@@ -44,19 +46,30 @@ export async function setEventStatus(_prev: EventAdminState, form: FormData): Pr
   if (!id || !from || !to || from === to) return BAD_REQUEST;
   const result = await eventAdmin.setStatus(id, from, to);
   if (!result.ok) return failed(result);
+  updateTag(learnerEventsTag); // 게시 여부가 바뀌면 학습자에게 적용되는 보정 값도 바뀐다
   refresh();
   return { status: "done", message: `상태를 '${EVENT_STATUS_LABEL[to]}'(으)로 바꿨어요.` };
+}
+
+async function saveTags(form: FormData, save: (id: string, tags: CauseTag[]) => Promise<EventAdminWriteResult>): Promise<EventAdminState> {
+  const id = parseUuid(form.get("id"));
+  if (!id) return BAD_REQUEST;
+  const tags = parseCauseTags(form.getAll("tags"));
+  if (!tags) return { status: "error", message: "원인유형 태그를 한 개 이상 골라 주세요." };
+  const result = await save(id, tags);
+  if (!result.ok) return failed(result);
+  refresh();
+  return { status: "done", message: "원인유형 태그를 저장했어요." };
 }
 
 /** 원인 1개의 원인유형 태그 보정 */
 export async function setCauseTags(_prev: EventAdminState, form: FormData): Promise<EventAdminState> {
   if (!eventAdmin) return NOT_CONNECTED;
-  const id = parseUuid(form.get("causeId"));
-  if (!id) return BAD_REQUEST;
-  const tags = parseCauseTags(form.getAll("tags"));
-  if (!tags) return { status: "error", message: "원인유형 태그를 한 개 이상 골라 주세요." };
-  const result = await eventAdmin.setCauseTags(id, tags);
-  if (!result.ok) return failed(result);
-  refresh();
-  return { status: "done", message: "원인유형 태그를 저장했어요." };
+  return saveTags(form, eventAdmin.setCauseTags);
+}
+
+/** 교훈 1개의 원인유형 태그 보정 (원인과 같은 규칙: CAUSE_TAGS만, 1개 이상) */
+export async function setLessonTags(_prev: EventAdminState, form: FormData): Promise<EventAdminState> {
+  if (!eventAdmin) return NOT_CONNECTED;
+  return saveTags(form, eventAdmin.setLessonTags);
 }
