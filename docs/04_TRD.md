@@ -135,6 +135,8 @@ recommendations(id, from_user, to_user, event_id, message, created_at)
 ai_profiles(id, name, provider_type text check in ('external','internal'), base_url, model,
             purpose text[] check (purpose <@ array['generate','evaluate','rag','embedding','vision']),
             priority int, vault_secret_id uuid, daily_limit int, enabled bool)
+  -- 024(T6.4): 키 값은 Vault(vault.secrets)에만, 표에는 vault_secret_id만. 로그인 사용자는 vault_secret_id 열을 직접 쓰지 못한다(열 권한).
+  --   set_ai_profile_key(profile, key) 관리자만·반환 없음 / ai_profile_key(profile) service_role만(키 반환) / 프로필 삭제 시 트리거가 Vault 비밀도 삭제
 ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
   -- 키 unique nulls not distinct (question_hash, event_id) — 사건 없이 물은 질문도 캐시 (015). service_role만:
@@ -163,7 +165,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 |---|---|---|---|
 | events/scenarios 등 콘텐츠 | `status='published'`만 읽기 | 전체 읽기, 내용 편집. 게시 상태는 검수 함수로만(021) | 전체 읽기, 내용 편집. 게시 상태는 검수 함수로만, 사건(events) 상태만 직접 변경+기록(021) |
 | attempts/answers/notes/streaks 등 | 본인 행만 | 본인 | 전체 읽기 |
-| ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지) |
+| ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지). `vault_secret_id` 직접 쓰기 불가, 키는 `set_ai_profile_key`로만(024) |
 | weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
 | 팀 합계·이름 공개 팀원 | `my_team_week()`·`my_team_ranking()`으로 내 팀만 | 같음 | 같음 (`set_member_team`으로 소속 지정) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
@@ -179,6 +181,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
 - 학습자 사건 메타데이터(T3.4·T6.2): 사건 목록·상세·홈·도감·시뮬레이션의 사건 값은 저장소 `data/index.csv`(빌드 때 `src/generated/events.json`) 위에, Supabase 모드에서 `events` 표의 관리자 보정 값(`safety_culture_upgrade`)을 덮어쓴다(`withEventCorrections`, 조립 `learnerEvents`). 보정 대상은 안전문화 결여 상향 여부 하나이고 제목·등급 등 원천 값은 index.csv 그대로다. 사건 목록 자체는 저장소 그대로라 학습자에게 보이는 사건은 바뀌지 않는다(DB에 없거나 게시 전인 사건도 저장소 값으로 계속 보임). 읽는 것은 `status='published'` 행의 `source_folder`·`safety_culture_upgrade` 두 열뿐(학습자 RLS `events_read` 범위와 같음)이고, 쿠키 없이 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 읽어 `use cache`(태그 `learner-events`, 기본 수명: 15분 재검증)로 캐시한다 — 사건 화면이 정적 셸 그대로라 홈 LCP(T8.3)에 영향이 없다. `/admin/events`에서 안전문화 보정·사건 상태를 바꾸면 서버 액션이 `updateTag('learner-events')`로 바로 비운다. 키가 없거나 읽기에 실패하면 저장소 값만 쓴다(로컬 모드도 같음)
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
+  - 구현(T6.4, 024): 키 넣기·바꾸기는 `set_ai_profile_key(p_profile_id, p_key)`(security definer·`search_path=''`, 관리자 아니면 42501, 빈 값·공백·500자 초과 22023, 없는 프로필 P0002, 반환 void). 같은 프로필의 키를 바꾸면 같은 Vault 비밀을 갱신한다. 키 읽기는 `ai_profile_key(p_profile_id)`(definer, **service_role만** 실행 — 관리자 포함 로그인 사용자·비로그인 불가). 로그인 사용자는 `vault_secret_id` 열에 insert·update 권한이 없다(다른 Vault 비밀 id를 끼워 넣어 연결 테스트로 내보내는 것을 막음). 화면은 "API 키 설정됨/없음"만 보이고 입력란은 password·미리 채우지 않음(쓰기 전용, 비우면 그대로). 시험: `supabase/tests/80_ai_profiles.test.sql`(Vault는 `00_supabase_stub.sql`의 평문 대역)
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
 ## 6. 콘텐츠 파이프라인 (GitHub Actions)
@@ -302,18 +305,21 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
   - `eventId`: 화면이 아는 **앱 사건 id(폴더명, `/events/[id]`의 id, 예 `2025-09-19_월성2호기`)** 를 그대로 보낸다. 서버가 사용자 권한(RLS `events_read`)으로 사건 DB id로 바꿔 검색·캐시 키에 쓴다. 사건 DB id(uuid)도 받는다. 없거나 볼 수 없는 사건이면 사건 우선 없이 답한다(오류 아님). 글이 아니거나 100자를 넘으면 400
   - 출처 모양: `sources[]` = `{eventId(사건 DB id), eventFolder(앱 사건 id), eventLabel("2025.09.19 · 월성2호기"), documentKind("investigation"|"grade"), page, label("2025.09.19 · 월성2호기 · 조사보고서 7쪽")}` — 같은 사건·문서·쪽은 한 번만. `sentences[].citations[]` = `{n, eventId, eventFolder, eventLabel, documentKind, page}`
   - 화면(T4.5): 출처 칩은 **칩의 `eventFolder`** 로 사건을 찾아 그 사건의 원문 쪽을 연다(보고 있는 사건으로 열지 않는다). `eventFolder`가 보고 있는 사건과 다르면 칩에 `eventLabel`을 함께 보인다
-  - 환경변수(서버 전용, T6.4 AI 프로필 전까지): `OPENROUTER_API_KEY`(파이프라인과 같은 키), `RAG_MODEL`(답변 모델 ID). 임베딩 모델은 위 채택 모델로 고정(저장된 벡터와 같은 공간)
+  - 환경변수(서버 전용, DB AI 프로필 라우팅 전까지 — T6.4는 관리 목록·키·연결 테스트까지, 라우팅은 후속): `OPENROUTER_API_KEY`(파이프라인과 같은 키), `RAG_MODEL`(답변 모델 ID). 임베딩 모델은 위 채택 모델로 고정(저장된 벡터와 같은 공간)
 - 한도: 사용자당 하루 20회, 동일 질문은 `rag_cache` 재사용, 실패 시 대체 프로필 → 그래도 실패하면 "잠시 후 다시" 안내(학습 흐름 유지)
   - 구현(T4.4, 마이그레이션 015, `src/features/rag/ragRequest.ts`): 순서 = 캐시 → 한도 → 검색·답변 → 캐시 저장
     - 캐시: 같은 질문(공백·대소문자 무시)·같은 사건(`eventId`, 없으면 없음끼리)의 저장된 답을 한도를 쓰지 않고 돌려준다(`cached: true`, `model: null`). 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다(청크 적재·임베딩 후 더 나은 답이 나올 수 있음). 저장된 인용도 사건(`eventId`·`eventFolder`·`eventLabel`)을 갖는다. 사건 없는 예전 답은 읽을 때 캐시 없음으로 보고, 017이 캐시를 한 번 비우며 `rag_cache_put`이 그런 행을 새 답으로 바꾼다. 캐시 함수는 service_role 전용이라 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`가 있을 때만 쓰고, 없으면 캐시 없이 답한다(학습자 세션으로 열면 남이 볼 답을 지어 넣을 수 있음)
     - 한도: 모델을 부르기 전에 `rag_use()`가 늘리고 확인을 한 문장으로 해 동시에 불러도 20회를 넘지 않는다. 날짜는 서울 기준. 다 쓰면 429 `daily_limit` + "오늘 … 모두 쓰셨어요. 내일 다시 물어봐 주세요" (모델 호출 없음). 답변이 실패해도 되돌리지 않는다(되돌리는 함수를 열면 한도를 비울 수 있음). 응답의 `remaining`으로 "오늘 17회 남음"을 보인다
-    - 대체 프로필: 선택 환경변수 `RAG_FALLBACK_MODEL`(서버 전용, 같은 OpenRouter 키). 답변 모델이 장애·인용 검증 실패로 끝나면 같은 근거로 대체 모델에게 한 번 더 묻는다(검색은 다시 하지 않음). DB AI 프로필 라우팅은 T6.4
+    - 대체 프로필: 선택 환경변수 `RAG_FALLBACK_MODEL`(서버 전용, 같은 OpenRouter 키). 답변 모델이 장애·인용 검증 실패로 끝나면 같은 근거로 대체 모델에게 한 번 더 묻는다(검색은 다시 하지 않음). DB AI 프로필 라우팅은 T6.4 후속(아래 8절)
 
 ## 8. AI 프로필 기능
 
 - 등록 필드: 이름, 유형(external/internal), Base URL, 모델, API 키, 용도, 우선순위, 일일 한도
 - 연결 테스트: 서버 라우트에서 짧은 요청 전송 → 지연·성공 여부 표시
+  - 구현(T6.4): `POST /api/ai/test` `{profileId}` → 관리자 세션 확인(아니면 403) → 관리자 세션으로 프로필 행 읽기 → 키가 있으면 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 `ai_profile_key` 호출(없으면 `no_server_key` 안내) → OpenAI 호환 요청 1회(대화 모델 `/chat/completions` max_tokens 1, 임베딩만인 프로필은 `/embeddings`, 제한 15초, 키 없는 사내망은 Authorization 없이) → `{ok:true, latencyMs, model}` 또는 `{ok:false, code(rate_limit·timeout·unavailable·bad_output·no_server_key·not_found·denied), message}`. 키·응답 본문은 응답·오류·기록에 넣지 않는다(`src/adapters/llm/connectionTest.ts`). `Cache-Control: no-store`, 로컬 모드 404. 사내망 주소는 Vercel에서 닿지 않아 `unavailable`로 나온다(9절)
+  - 화면 `/admin/ai-profiles`(관리자만): 카드 목록(켜진 것→우선순위→이름), 추가·고치기(이름·유형·Base URL(http(s), 아이디·비밀번호·쿼리 없이)·모델·API 키·용도·우선순위(기본 100, 작을수록 먼저)·일일 한도(선택)·사용), 켜기·끄기. 삭제 화면은 없다(끄기로 대신)
 - 라우팅: 용도별로 활성 프로필을 우선순위 순서로 시도, 실패·한도 초과 시 다음 프로필
+  - (후속) 이 규칙은 아직 DB 프로필로 동작하지 않는다. RAG는 환경변수(`RAG_MODEL`·`RAG_FALLBACK_MODEL`·`OPENROUTER_API_KEY`), 파이프라인은 `pipeline/profiles.json`+GitHub Secrets가 그대로 원천이고, DB 프로필은 관리용 등록부다. 연결 시 RAG 임베딩 모델은 저장 벡터와 같은 모델이어야 한다(7절)
 - 호출 로그: 성공률, 지연, 토큰, 오류 (관리자 대시보드)
 - 프롬프트는 저장소 `prompts/*.md`로 버전 관리
 
@@ -377,11 +383,11 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
 | `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
-| `/admin/ai-profiles` | AI 프로필 |
+| `/admin/ai-profiles` | AI 프로필: 카드 목록·추가·고치기·켜기/끄기·연결 테스트, 관리자만 (T6.4, 8절) |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
-| `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
+| `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트. `/api/ai/test`는 AI 프로필 연결 테스트(T6.4, 관리자만, 8절) |
 | `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). 얇은 스트리밍 프록시: `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 원본 주소는 사건 목록의 파일 이름으로만 만들어(요청 글자로 경로를 만들지 않음) `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(기준 주소는 `domain/reportViewer.ts` `REPORTS_RAW_BASE` 한 곳)을 서버에서 받아 본문을 그대로 흘려보낸다: `application/pdf`·`inline`·`Cache-Control: private, max-age=3600`. GitHub 주소를 직접 iframe에 넣을 수 없어서(`X-Frame-Options: deny`) 같은 출처로 내준다. 배포 함수에 PDF를 싣지 않는다. Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 목록 밖·권한 없음·원본 404는 본문 없는 404, 원본 오류는 502. 나중에 PDF를 Supabase Storage(비공개 버킷)+서명 URL로 옮기면 `REPORTS_RAW_BASE`·`reportRawUrl`만 바꾼다 |
 | `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
 | `/icon.svg`, `/favicon.ico`, `/apple-icon.png`, `/icons/*.png` | 앱 아이콘(12_브랜딩 4절). `app/icon.svg`(라이트·다크) 원본에서 `npm run gen:icons`로 PNG·ICO 생성. 로고는 시안 A 잠정 |

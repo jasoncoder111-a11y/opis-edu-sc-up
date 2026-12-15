@@ -26,10 +26,13 @@ export async function postJson(
 ): Promise<Result<unknown>> {
   const doFetch = opts.fetch ?? fetch;
   let res: Response;
+  // 키 없는 사내망 엔드포인트(Ollama 등)는 Authorization 없이 보낸다
+  const headers: Record<string, string> = { "Content-Type": "application/json", "X-Title": "OPIS-EDU" };
+  if (opts.apiKey) headers.Authorization = `Bearer ${opts.apiKey}`;
   try {
     res = await doFetch(`${(opts.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "")}${path}`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${opts.apiKey}`, "Content-Type": "application/json", "X-Title": "OPIS-EDU" },
+      headers,
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
     });
