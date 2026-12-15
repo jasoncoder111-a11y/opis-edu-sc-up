@@ -1,11 +1,15 @@
 /**
  * `/api/rag` 요청 처리 (T4.1, 03_PRD F-RAG-01~04). 라우트는 얇게 두고 판단은 여기서 한다.
- * 로그인 확인 → 입력 검사 → 설정 확인 → runRag → 화면용 응답. 실패해도 예외·스택 대신 안내 문구를 돌려준다 (F-RAG-04).
- * 일일 한도·rag_cache·대체 프로필은 T4.4에서 붙인다.
+ * 로그인 확인 → 입력 검사 → 설정 확인 → 캐시 → 일일 한도 → runRag(대체 모델 포함) → 캐시 저장 → 화면용 응답.
+ * 실패해도 예외·스택 대신 안내 문구를 돌려준다 (F-RAG-04). 한도·캐시는 T4.4 (04_TRD 7절):
+ * - 같은 질문(같은 사건)의 저장된 답은 한도를 쓰지 않고 돌려준다. 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다
+ *   (청크가 적재·임베딩되면 더 나은 답이 나올 수 있어서).
+ * - 모델을 부르기 전에 한 번 쓴다(하루 20회, 서울 날짜). 답변이 실패해도 되돌리지 않는다.
  */
-import { citationLabel, normalizeQuestion, type RagCitation, type RagSentence } from "@/domain/rag";
+import { citationLabel, normalizeQuestion, RAG_DAILY_LIMIT, type RagCitation, type RagSentence } from "@/domain/rag";
 import type { ErrorCode } from "@/domain/result";
 import type { AuthReader } from "@/ports/auth";
+import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { runRag, type RagDeps } from "./runRag";
 
 export interface RagSourceRef {
@@ -24,13 +28,26 @@ export type RagResponseBody =
       sources: RagSourceRef[];
       keywordOnly: boolean;
       model: string | null;
+      /** 저장된 답을 다시 보여 줬다 (한도를 쓰지 않음) */
+      cached: boolean;
+      /** 오늘 남은 질문 수 ("오늘 17회 남음"). 확인하지 못했으면 null */
+      remaining: number | null;
     }
-  | { ok: false; error: "unauthorized" | "bad_request" | "not_configured" | ErrorCode; message: string };
+  | {
+      ok: false;
+      error: "unauthorized" | "bad_request" | "not_configured" | "daily_limit" | ErrorCode;
+      message: string;
+      remaining?: number;
+    };
 
 export interface RagRequestDeps {
   auth: AuthReader | null;
   /** 키·모델이 설정되지 않았으면 null */
   rag: RagDeps | null;
+  /** 일일 한도. 없으면(로컬 모드) 답하지 않는다: 한도 없이 모델을 부르지 않는다 */
+  quota: RagQuota | null;
+  /** 답변 캐시. 없으면(서버 키 미설정) 캐시 없이 답한다 */
+  cache: RagCache | null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -45,11 +62,19 @@ const FAILURE_MESSAGE: Record<ErrorCode, string> = {
   bad_output: "보고서 근거로 확인할 수 있는 답을 만들지 못했어요. 질문을 조금 바꿔 다시 물어봐 주세요.",
 };
 
+export const RAG_DAILY_LIMIT_MESSAGE =
+  `오늘 AI 조사관 질문 ${RAG_DAILY_LIMIT}회를 모두 쓰셨어요. 내일 다시 물어봐 주세요. 학습은 그대로 이어서 할 수 있어요.`;
+
 type Reply = { status: number; body: RagResponseBody };
 
-const fail = (status: number, error: Extract<RagResponseBody, { ok: false }>["error"], message: string): Reply => ({
+const fail = (
+  status: number,
+  error: Extract<RagResponseBody, { ok: false }>["error"],
+  message: string,
+  remaining?: number,
+): Reply => ({
   status,
-  body: { ok: false, error, message },
+  body: remaining === undefined ? { ok: false, error, message } : { ok: false, error, message, remaining },
 });
 
 /** 요청 본문을 검사한다. 질문은 필수, eventId는 사건 DB id(uuid)이거나 없음 */
@@ -85,15 +110,52 @@ export async function handleRagRequest(deps: RagRequestDeps, body: unknown): Pro
   const input = parseRagBody(body);
   if (!input) return fail(400, "bad_request", "질문을 입력해 주세요.");
 
-  if (!deps.rag) return fail(503, "not_configured", "AI 조사관이 아직 준비되지 않았어요. 학습은 그대로 이어서 할 수 있어요.");
+  if (!deps.rag || !deps.quota) {
+    return fail(503, "not_configured", "AI 조사관이 아직 준비되지 않았어요. 학습은 그대로 이어서 할 수 있어요.");
+  }
 
   try {
+    const hit = deps.cache ? await deps.cache.get(input) : null;
+    if (hit) {
+      const left = await deps.quota.remaining();
+      return {
+        status: 200,
+        body: {
+          ok: true,
+          sentences: hit,
+          notFound: false,
+          sources: citedSources(hit),
+          keywordOnly: false,
+          model: null,
+          cached: true,
+          remaining: left.ok ? left.value : null,
+        },
+      };
+    }
+
+    const used = await deps.quota.use();
+    if (!used.ok) return fail(503, "unavailable", RAG_UNAVAILABLE_MESSAGE);
+    if (!used.value.allowed) return fail(429, "daily_limit", RAG_DAILY_LIMIT_MESSAGE, 0);
+    const { remaining } = used.value;
+
     const r = await runRag(deps.rag, input);
-    if (!r.ok) return fail(503, r.code, FAILURE_MESSAGE[r.code]);
+    if (!r.ok) return fail(503, r.code, FAILURE_MESSAGE[r.code], remaining);
     const { answer, keywordOnly, model } = r.value;
+    if (deps.cache && !answer.notFound && !keywordOnly) {
+      await deps.cache.put(input, { userId: user.id, sentences: answer.sentences });
+    }
     return {
       status: 200,
-      body: { ok: true, sentences: answer.sentences, notFound: answer.notFound, sources: citedSources(answer.sentences), keywordOnly, model },
+      body: {
+        ok: true,
+        sentences: answer.sentences,
+        notFound: answer.notFound,
+        sources: citedSources(answer.sentences),
+        keywordOnly,
+        model,
+        cached: false,
+        remaining,
+      },
     };
   } catch {
     // 어댑터가 예상 밖으로 throw해도 스택·키를 내보내지 않는다

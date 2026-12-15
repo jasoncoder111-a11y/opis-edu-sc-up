@@ -13,6 +13,8 @@ import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
 import { supabaseChunkSearcher } from "@/adapters/supabase/chunkSearch";
+import { supabaseRagCache } from "@/adapters/supabase/ragCache";
+import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
 import { ragAiEnv } from "@/adapters/llm/env";
 import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
 import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
@@ -21,6 +23,7 @@ import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
+import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import type { EventStructureReader } from "@/ports/eventStructure";
 import type { StructureReviewAdmin } from "@/ports/structureReview";
@@ -55,7 +58,7 @@ export const learnerContent: ContentReader =
 
 /**
  * RAG Q&A (T4.1). 키·답변 모델이 없거나 로컬 모드면 null → 라우트가 "준비되지 않음" 안내(503).
- * 요청마다 환경변수를 읽는다. 대체 프로필·한도·캐시는 T4.4, DB의 AI 프로필은 T6.4.
+ * 요청마다 환경변수를 읽는다. RAG_FALLBACK_MODEL이 있으면 대체 답변 모델(T4.4). DB의 AI 프로필은 T6.4.
  */
 export function ragDeps(): RagDeps | null {
   const ai = serverMode === "supabase" ? ragAiEnv() : null;
@@ -64,5 +67,14 @@ export function ragDeps(): RagDeps | null {
     embedder: openAICompatibleEmbedder({ apiKey: ai.apiKey, model: ai.embeddingModel }),
     searcher: supabaseChunkSearcher,
     generator: openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.model }),
+    fallbackGenerator: ai.fallbackModel ? openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.fallbackModel }) : null,
   };
+}
+
+/** RAG 일일 한도 (T4.4, DB 함수 rag_use). 로컬 모드는 null */
+export const ragQuota: RagQuota | null = serverMode === "supabase" ? supabaseRagQuota : null;
+
+/** RAG 답변 캐시 (T4.4). 서버 전용 키 SUPABASE_SERVICE_ROLE_KEY가 없으면 null → 캐시 없이 답한다 */
+export function ragCache(): RagCache | null {
+  return serverMode === "supabase" ? supabaseRagCache() : null;
 }

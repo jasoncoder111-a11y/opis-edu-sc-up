@@ -51,6 +51,20 @@ describe("RAG 유스케이스", () => {
     const r = await runRag({ embedder: null, searcher: s, generator: fakeTextGenerator({ failWith: "timeout" }) }, { question: "q" });
     expect(r).toMatchObject({ ok: false, code: "timeout" });
   });
+  it("답변 모델이 실패하면 같은 근거로 대체 모델에게 묻는다 (검색은 한 번)", async () => {
+    const { s, calls } = searcher(ok([chunk]));
+    const backup = { generate: async () => ok({ text: "수위 감소가 멈췄습니다 [1].", model: "backup" }) };
+    for (const primary of [fakeTextGenerator({ failWith: "rate_limit" }), fakeTextGenerator({ reply: "근거 없는 문장입니다." })]) {
+      const r = await runRag({ embedder: null, searcher: s, generator: primary, fallbackGenerator: backup }, { question: "q" });
+      expect(r.ok && r.value.model).toBe("backup");
+    }
+    expect(calls).toHaveLength(2);
+    const both = await runRag(
+      { embedder: null, searcher: s, generator: fakeTextGenerator({ failWith: "timeout" }), fallbackGenerator: fakeTextGenerator({ failWith: "unavailable" }) },
+      { question: "q" },
+    );
+    expect(both).toMatchObject({ ok: false, code: "unavailable" });
+  });
   it("빈 질문은 아무것도 부르지 않는다", async () => {
     const { s, calls } = searcher(ok([chunk]));
     expect((await runRag({ embedder: fakeEmbedder(), searcher: s, generator: answer }, { question: "  " })).ok).toBe(false);
