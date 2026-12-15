@@ -1,4 +1,4 @@
-"""collect 유스케이스: 가짜 EventSource로 신규 감지·하나로 제외·기존 35건 보존 (네트워크 없음)."""
+"""collect 유스케이스: 가짜 EventSource로 신규 감지·하나로 제외·기존 행 보존 (네트워크 없음)."""
 from __future__ import annotations
 
 import shutil
@@ -61,11 +61,11 @@ def _existing() -> list[ListedEvent]:
     return [ListedEvent(r["OPIS_eventSeqn"], r["사건명"], date.fromisoformat(r["사건발생일"])) for r in read_index(INDEX_CSV)]
 
 
-def test_existing_35_untouched_and_only_new_added(index: Path, tmp_path: Path) -> None:
+def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path) -> None:
     before = index.read_bytes()
     listed = [
         ListedEvent("2001", "한빛1호기 가상 사건", date(2026, 10, 1)),
-        ListedEvent("2002", "하나로 가상 사건", date(2026, 9, 1)),  # 목록 단계에서 제외
+        ListedEvent("", "원자로 자동정지 가상 사건", date(2026, 9, 1), "하나로"),  # 목록에 링크 없는 연구로 행 → 제외
         ListedEvent("2003", "가상 사건", None),  # 상세에서 하나로로 드러남
         ListedEvent("800", "옛 사건", date(2019, 1, 1)),  # 범위 밖
         *_existing(),
@@ -76,7 +76,7 @@ def test_existing_35_untouched_and_only_new_added(index: Path, tmp_path: Path) -
     })
     res = collect(src, index, tmp_path / "reports")
 
-    assert len(_existing()) == 35 and res.known == 35
+    assert len(_existing()) >= 35 and res.known == len(_existing())
     assert src.fetched == ["2001", "2003"]  # 기존 사건은 상세도 안 읽음
     assert res.added == ["2026-10-01_한빛1호기"]
     assert len(res.excluded) == 2 and not res.errors
@@ -124,10 +124,35 @@ def test_rules() -> None:
     assert folder_name(d, {"2025-03-12_신한울2호기"}) == "2025-03-12_신한울2호기_2005"
 
 
-def test_cli_requires_list_url(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_linkless_row_that_is_not_research_reactor_is_reported(index: Path, tmp_path: Path) -> None:
+    src = FakeSource([ListedEvent("", "가상 사건", date(2026, 9, 1), "고리2호기")], {})
+    res = collect(src, index, tmp_path / "reports")
+    assert res.added == [] and res.excluded == [] and "상세 링크가 없음" in res.errors[0]
+
+
+def test_cli_defaults_to_real_list_and_detail_urls(monkeypatch: pytest.MonkeyPatch, index: Path) -> None:
+    """주소를 주지 않으면 opis.py의 기본 주소로 조립한다. 환경변수가 있으면 그쪽이 먼저."""
+    import pipeline.opis
+
+    made: list[tuple[str, str]] = []
+
+    class Empty:
+        def __init__(self, list_url: str, detail_url: str) -> None:
+            made.append((list_url, detail_url))
+
+        def list_events(self, since: date) -> list[ListedEvent]:
+            return []
+
+    monkeypatch.setattr(pipeline.opis, "OpisSource", Empty)
     monkeypatch.delenv("OPIS_LIST_URL", raising=False)
-    assert main([]) == 2
-    assert main(["--list-url", "https://opis.example/list"]) == 2  # {page} 없음
+    monkeypatch.delenv("OPIS_DETAIL_URL", raising=False)
+    assert main(["--index", str(index)]) == 0
+    monkeypatch.setenv("OPIS_LIST_URL", "https://opis.example/list")
+    assert main(["--index", str(index)]) == 0
+    assert made == [(pipeline.opis.LIST_URL, pipeline.opis.DETAIL_URL), ("https://opis.example/list", pipeline.opis.DETAIL_URL)]
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--index", str(index), "--detail-url", "https://opis.example/detail"])  # {seqn} 없음
+    assert exit_info.value.code == 2
 
 
 def test_unexpected_error_keeps_rows_for_saved_pdfs(index: Path, tmp_path: Path) -> None:
@@ -144,7 +169,7 @@ def test_unexpected_error_keeps_rows_for_saved_pdfs(index: Path, tmp_path: Path)
     with pytest.raises(RuntimeError):
         collect(src, index, tmp_path / "reports")
     rows = read_index(index)
-    assert len(rows) == 36 and rows[0]["OPIS_eventSeqn"] == "2001"
+    assert len(rows) == len(_existing()) + 1 and rows[0]["OPIS_eventSeqn"] == "2001"
     assert (tmp_path / "reports" / "2026" / rows[0]["폴더"]).is_dir()
 
 
@@ -171,7 +196,7 @@ def test_module_run_catches_adapter_errors(monkeypatch: pytest.MonkeyPatch, inde
             raise SourceError("목록: 4회 시도 실패")
 
     monkeypatch.setattr(pipeline.opis, "OpisSource", Down)
-    monkeypatch.setattr("sys.argv", ["collect", "--list-url", "https://opis.example/list?p={page}", "--index", str(index)])
+    monkeypatch.setattr("sys.argv", ["collect", "--list-url", "https://opis.example/list", "--index", str(index)])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)  # runpy: 이미 import된 모듈을 __main__으로 다시 실행
         with pytest.raises(SystemExit) as exit_info:
