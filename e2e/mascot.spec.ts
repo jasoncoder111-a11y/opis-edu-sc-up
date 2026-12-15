@@ -91,8 +91,8 @@ test.describe("웅찌 배치", () => {
       await expect(img).toHaveAttribute("alt", "");
       await expect(img).toHaveAttribute("aria-hidden", "true");
       const box = await img.boundingBox();
-      expect(box!.width, path).toBeLessThanOrEqual(120.5); // 등장 움직임 중 소수점 오차
-      expect(box!.height, path).toBeLessThanOrEqual(120.5);
+      expect(box!.width, path).toBeLessThanOrEqual(80.5); // 등장 움직임 중 소수점 오차
+      expect(box!.height, path).toBeLessThanOrEqual(80.5);
     }
   });
 
