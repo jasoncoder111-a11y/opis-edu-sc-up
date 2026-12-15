@@ -18,7 +18,9 @@ describe("AI 출처 기록 → ⓘ 패널", () => {
       sourceRefs: [{ document: "investigation", page: 6 }],
       qaIterations: 3,
       qaScores: { citation: 5 },
+      authored: false,
     });
+    expect(toProvenance({ profile_name: "authored" })?.authored).toBe(true);
     expect(toProvenance(null)).toBeNull();
     expect(toProvenance({ generated_at: "어제", qa_iterations: -1 })).toMatchObject({
       model: null,

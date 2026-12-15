@@ -16,6 +16,8 @@ export interface Provenance {
   sourceRefs: SourceRef[];
   qaIterations: number;
   qaScores: Record<string, number> | null;
+  /** Claude 직접 작성(profile_name 'authored'): 평가 모델 없이 규칙 검사만 통과 */
+  authored: boolean;
 }
 
 export const SOURCE_DOC_LABEL: Record<SourceRef["document"], string> = { investigation: "조사보고서", grade: "등급평가" };
@@ -55,6 +57,7 @@ export function toProvenance(row: unknown): Provenance | null {
     sourceRefs: toSourceRefs(r.source_refs),
     qaIterations: typeof r.qa_iterations === "number" && r.qa_iterations > 0 ? r.qa_iterations : 0,
     qaScores: toScores(r.qa_scores),
+    authored: r.profile_name === "authored",
   };
 }
 

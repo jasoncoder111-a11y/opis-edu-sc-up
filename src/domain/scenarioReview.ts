@@ -24,6 +24,26 @@ export const QA_STATUS_LABEL: Record<QaStatus, string> = {
   pending: "AI 검수 전",
 };
 
+/** pipeline/authored.py가 qa_runs.details.generator_profile에 남기는 값 (Claude가 직접 작성한 콘텐츠) */
+export const AUTHORED_PROFILE = "authored";
+
+/** 검수 화면 배지. authored = Claude 직접 작성 · 규칙 검사만 통과 (평가 모델 없음, 12-15 결정) */
+export type QaBadge = QaStatus | "authored";
+
+export const QA_BADGE_LABEL: Record<QaBadge, string> = {
+  ...QA_STATUS_LABEL,
+  authored: "Claude 작성 · 규칙 통과",
+};
+
+/**
+ * qa_status와 마지막 회차로 배지를 정한다. 직접 작성(생성 프로필 authored)이고 평가 모델이 없으면
+ * qa_status=passed라도 "AI 검수 통과"가 아니다 (규칙 검사만 통과). 평가 모델 채점(--second-opinion)이 있으면 qa_status 그대로.
+ */
+export function qaBadge(qaStatus: QaStatus, lastRun: Pick<QaRunSummary, "generatorProfile" | "evaluatorModel"> | null): QaBadge {
+  if (qaStatus === "passed" && lastRun?.generatorProfile === AUTHORED_PROFILE && !lastRun.evaluatorModel) return "authored";
+  return qaStatus;
+}
+
 /** DB review_scenario(p_action) 값 */
 export const REVIEW_ACTIONS = ["publish", "send_back", "unpublish"] as const;
 export type ReviewAction = (typeof REVIEW_ACTIONS)[number];
@@ -88,6 +108,10 @@ export interface QaRunSummary {
   ruleProblems: string[];
   warnings: string[];
   passed: boolean;
+  /** 생성 프로필 이름 (qa_runs.details.generator_profile). 직접 작성이면 AUTHORED_PROFILE */
+  generatorProfile: string | null;
+  /** 평가 모델. 없으면 평가 모델 채점 없이 규칙 검사만 한 회차 */
+  evaluatorModel: string | null;
 }
 
 /** 대상별 마지막 회차 (iteration이 가장 큰 행) */
