@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from ..grounding import PageIndex, bigrams, evidence_found, squashed_in, support_warning
 from ..schemas import AuthorDraft, ParsedEvent, StructuredEvent
-from ..textutil import quantities_in, sentences, squash, times_in
+from ..textutil import quantities_in, sentences, squash, time_sort_key, times_in, times_list
 
 # 인용 쪽 내용 일치율(한글 2글자 묶음) 경고 기준. 경고는 평가를 막지 않고 평가자·개선 입력에만 들어간다
 SUPPORT_MIN_STRUCTURE = 0.5
@@ -71,7 +71,7 @@ def check_structure(draft: dict[str, Any], parsed: ParsedEvent) -> list[str]:
     seqs = [t.seq for t in st.timeline]
     if seqs != list(range(1, len(seqs) + 1)):
         problems.append("timeline: seq가 1부터 빠짐없이 이어져야 합니다")
-    keys = [(t.date, (t.time_label or "00:00").split("~")[0].zfill(5)) for t in st.timeline]
+    keys = [(t.date, time_sort_key(t.time_label)) for t in st.timeline]
     if keys != sorted(keys):
         problems.append("timeline: 시간순 정렬이 아닙니다")
     if not any(t.is_decision_point for t in st.timeline):
@@ -81,7 +81,7 @@ def check_structure(draft: dict[str, Any], parsed: ParsedEvent) -> list[str]:
         problems += _citation_problems(where, t.citations, parsed)
         problems += _number_problems(where, t.description, src)
         if t.time_label:
-            start = sorted(times_in(t.time_label))[0]
+            start = times_list(t.time_label)[0]  # 범위면 시작 시각, 초까지 적었으면 초까지 원문과 대조
             cited = "".join(parsed.page_text(c.document, c.page) or "" for c in t.citations)
             if start not in times_in(cited):
                 problems.append(f"{where}: 시각 {start}이(가) 인용한 쪽 원문에 없습니다")

@@ -1,4 +1,6 @@
 /** 사건 구조화 내용(타임라인·원인·조치·교훈) 검수·게시 규칙 (T6.3 일부, 순수 함수). */
+import { seoulDateTime } from "./eventStructure";
+
 export const STRUCTURE_TABLES = ["timeline_items", "causes", "actions", "lessons"] as const;
 export type StructureTable = (typeof STRUCTURE_TABLES)[number];
 
@@ -58,8 +60,8 @@ const str = (v: unknown): string => (typeof v === "string" ? v : "");
 const pageOf = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : null);
 
 function kstTime(iso: unknown): string | null {
-  if (typeof iso !== "string" || Number.isNaN(Date.parse(iso))) return null;
-  return new Date(Date.parse(iso) + 9 * 60 * 60 * 1000).toISOString().slice(0, 16).replace("T", " ");
+  const { date, time } = seoulDateTime(iso);
+  return date && time ? `${date} ${time}` : null;
 }
 
 /** 표별 DB 행 → 고칠 줄 목록 (타임라인 순번 → 원인 직접·기여·근본 → 조치 단기·중장기 → 교훈). id 없는 행은 뺀다 */
