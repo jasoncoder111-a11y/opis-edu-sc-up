@@ -238,6 +238,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 |---|---|---|
 | `collect.yml` | 주 1회 | ① collect |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
+| `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | main push | DB 마이그레이션 선적용 (9-1절) |
