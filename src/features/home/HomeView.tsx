@@ -83,7 +83,7 @@ export function HomeView({
             </div>
           </>
         ) : (
-          <div className="mt-2 h-20 animate-pulse rounded-button bg-bg" aria-label="불러오는 중" />
+          <div className="mt-2 h-20 animate-pulse rounded-button bg-bg" role="status" aria-label="불러오는 중" />
         )}
       </Card>
 

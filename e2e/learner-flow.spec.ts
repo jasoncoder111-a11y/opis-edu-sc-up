@@ -7,7 +7,12 @@ const TOTAL = (JSON.parse(readFileSync("src/generated/events.json", "utf8")) as 
 
 test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => {
   await page.goto("/onboarding");
-  await page.getByRole("button", { name: /정비원/ }).click();
+  // 하이드레이션 전 클릭은 무시되므로 선택이 반영될 때까지 다시 누른다 (T8.3: 글꼴을 뒤로 미뤄 load가 빨라짐)
+  const job = page.getByRole("button", { name: /정비원/ });
+  await expect(async () => {
+    await job.click();
+    await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
   await page.getByRole("button", { name: "시작하기" }).click();
   await expect(page.getByRole("heading", { name: /정비원님/ })).toBeVisible();
 
