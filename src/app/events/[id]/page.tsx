@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { contentReader } from "@/composition";
+import { learnerEvents } from "@/composition.server";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[id]">) {
 
 export default async function EventDetailPage({ params }: PageProps<"/events/[id]">) {
   const { id } = await params;
-  const event = await contentReader.getEvent(decodeURIComponent(id));
+  const event = await learnerEvents.getEvent(decodeURIComponent(id));
   if (!event) notFound();
   const events = ragEventFiles(await contentReader.listEvents());
 

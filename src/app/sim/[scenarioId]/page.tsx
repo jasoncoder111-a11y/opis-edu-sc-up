@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
-import { learnerContent, provenanceReader } from "@/composition.server";
+import { learnerContent, learnerEvents, provenanceReader } from "@/composition.server";
 import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { ragEventFiles } from "@/features/rag/ragView";
 import { SimPlayer } from "@/features/sim/SimPlayer";
@@ -39,7 +39,7 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
   // 저장소 예시 시나리오는 정적으로 (로컬·E2E 모드 그대로)
   const local = await contentReader.getScenario(id);
   if (local) {
-    const event = await contentReader.getEvent(local.eventId);
+    const event = await learnerEvents.getEvent(local.eventId);
     if (!event) notFound();
     const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
     const ragEvents = ragEventFiles(await contentReader.listEvents());
