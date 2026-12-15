@@ -89,10 +89,11 @@ select pg_temp.assert(
   (select secret from vault.secrets s join public.ai_profiles p on p.vault_secret_id = s.id where p.name = '시험 외부') = 'sk-test-second-5678',
   '키를 바꾸면 Vault 비밀이 새 값');
 
--- service_role: 키를 읽는다 ---------------------------------------------
+-- service_role: 키를 읽는다 (표 권한 없이 함수만으로) ---------------------
+select set_config('aitest.pid', (select id::text from public.ai_profiles where name = '시험 외부'), true);
 set local role service_role;
 select pg_temp.assert(
-  public.ai_profile_key((select id from public.ai_profiles where name = '시험 외부')) = 'sk-test-second-5678',
+  public.ai_profile_key(current_setting('aitest.pid')::uuid) = 'sk-test-second-5678',
   'service_role은 키를 읽는다');
 select pg_temp.assert(public.ai_profile_key('00000000-0000-0000-0000-0000000008ff') is null, '없는 프로필의 키는 null');
 reset role;
