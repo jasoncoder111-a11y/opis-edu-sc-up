@@ -219,6 +219,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 > `python -m pipeline.authored <사건>`이 ②parse 후 run.py와 **같은 규칙·경고**(`qa/rules.py`, 원천 메타 일치 포함)로 검사하고, 규칙 문제가 있으면 아무것도 쓰지 않는다(`--strict`면 경고도 실패).
 > 통과하면 run.py와 같은 모양의 `pipeline/out/<사건>/`을 써서 ⑥ `pipeline.load`가 그대로 적재한다. 입력은 고치지 않는다(정규화·인용 보정 없음).
 > `qa_status=passed`는 "규칙 검사 통과, 평가 모델 없음"을 뜻하고 `qa_runs.feedback`에 그렇게 적는다. 출처(`ai_provenance.model`·`qa_runs.generator_model`)는 작성 모델(기본 `anthropic/claude-opus-5-5 (Claude Code)`), `profile_name`은 `authored`, `prompt_version`은 원본 파일 해시.
+> 화면 구분(12-15): `qa_status` 값은 늘리지 않는다(마이그레이션 없음). 검수 화면은 마지막 `qa_runs` 회차의 `details.generator_profile = 'authored'`이고 `evaluator_model`이 비어 있으면 `qa_status=passed`를 "AI 검수 통과" 대신 **"Claude 작성 · 규칙 통과"**로 표시한다(`domain/scenarioReview.ts` `qaBadge`). `--second-opinion`으로 평가 모델이 채점했으면 `qa_status` 그대로. 학습자 ⓘ 패널은 `ai_provenance.profile_name = 'authored'`로 같은 구분을 한다. 학습자 "사람 검수" 표시(`reviewed_at`)·적재 상태(`review`)는 무료 모델 경로와 같다.
 > AI 작성물이므로 적재는 `status='review'`까지이고 게시는 사람만 한다. `--second-opinion fake|openrouter`(기본 끔, CI 미사용)는 기존 평가 프롬프트·루브릭으로 1회 채점해 미달이면 `needs_attention`.
 > 워크플로 `load-authored.yml`(수동, `event`·`dry_run` 기본 켬).
 
