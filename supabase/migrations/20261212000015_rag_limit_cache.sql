@@ -64,6 +64,7 @@ grant execute on function public.rag_remaining() to authenticated, service_role;
 
 -- 2) 답변 캐시 ----------------------------------------------------------
 alter table public.rag_cache drop constraint rag_cache_pkey;
+alter table public.rag_cache alter column event_id drop not null;  -- 기본 키가 붙였던 not null도 푼다
 alter table public.rag_cache add constraint rag_cache_key unique nulls not distinct (question_hash, event_id);
 revoke all on public.rag_cache from public, anon, authenticated;
 
