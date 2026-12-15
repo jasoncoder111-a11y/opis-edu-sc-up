@@ -50,6 +50,12 @@ def _grade(text: str) -> int | None:
     return int(m.group()) if m else None
 
 
+def list_event_ids(index_csv: Path = INDEX_CSV) -> list[str]:
+    """index.csv의 폴더명(사건 ID)을 파일 순서대로."""
+    with index_csv.open(encoding="utf-8-sig", newline="") as f:
+        return [row["폴더"] for row in csv.DictReader(f)]
+
+
 def load_event(event_id: str, index_csv: Path = INDEX_CSV, reports_dir: Path = REPORTS_DIR) -> EventRef:
     """index.csv에서 사건을 찾는다. 없으면 KeyError."""
     with index_csv.open(encoding="utf-8-sig", newline="") as f:
