@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { learnerContent } from "@/composition.server";
 import { DailyChallenge } from "@/features/daily/DailyChallenge";
 import { Card } from "@/features/ui";
+import { socialMetadata } from "@/features/brand/site";
 
-export const metadata = { title: "오늘의 3분 도전 · OPIS-EDU" };
+export const metadata = socialMetadata("오늘의 3분 도전", "하루 3분, 실제 사건의 한 장면에서 판단해 보세요");
 
 /** 게시된 시나리오까지 재료로 쓴다 (로그인 세션을 읽으므로 Suspense 안에서) */
 async function Daily() {

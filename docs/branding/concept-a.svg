@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- OPIS-EDU 로고 시안 A "갈림길" (잠정, KO 선택 전). 한 길에서 두 갈래로 나뉘고, 고른 쪽 끝에 점이 찍힌다. -->
+  <style>
+    .t{fill:#3B5BFD}.m{stroke:#FFFFFF}.d{fill:#FFFFFF}
+    @media (prefers-color-scheme:dark){.t{fill:#8B9EFF}.m{stroke:#0B0F17}.d{fill:#0B0F17}}
+  </style>
+  <rect class="t" width="64" height="64" rx="14"/>
+  <g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="m" d="M30 34 18 22" opacity=".5"/>
+    <path class="m" d="M30 50V34l9-9"/>
+  </g>
+  <circle class="d" cx="42" cy="20" r="7"/>
+</svg>

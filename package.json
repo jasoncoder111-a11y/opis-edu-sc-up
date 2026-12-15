@@ -12,7 +12,8 @@
     "gen:events": "node scripts/gen-events.mjs",
     "gen:seed": "node scripts/gen-seed.mjs",
     "db:test": "bash scripts/db-test.sh",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "gen:icons": "node scripts/gen-icons.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

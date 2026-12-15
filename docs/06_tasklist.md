@@ -152,6 +152,16 @@
 | T10.6 | [ ] 시즌 테마·다크 모드 변형 | P3 | S | T10.3, T5.4 | |
 | T10.7 | [x] 접근성·성능·안티패턴 점검(장면 중 미노출, 오답 무반응, 끄기, reduced-motion, 이미지 없을 때 사라짐) + E2E `e2e/mascot.spec.ts` | P2 | S | T10.4, T10.5 | E2E |
 
+## B. 브랜딩: 로고·아이콘·공유 미리보기 (진행 중 · 12_브랜딩_로고_OG계획)
+로고·파비콘·앱 아이콘·매니페스트·공유 그림. 로고는 KO 선택 전까지 시안 A "갈림길"을 잠정 적용. PWA 설치·오프라인(T3.12)과는 별개로 매니페스트·아이콘만. 진척률 계산에서 빠짐.
+
+| ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
+|---|---|---|---|---|---|
+| T11.1 | [x] 12_브랜딩_로고_OG계획 작성, 로고 시안 3종(`docs/branding/concept-a~c.svg`) | P2 | S | - | 문서 반영 |
+| T11.2 | [x] 아이콘 세트(`app/icon.svg`·`favicon.ico`·`apple-icon.png`·`public/icons/*`, `npm run gen:icons`)·`app/manifest.ts` | P2 | S | T11.1 | 단위 테스트 |
+| T11.3 | [x] 공유 미리보기: 기본·사건별 `opengraph-image`·`twitter-image`, `metadataBase`, 화면별 공유 문구(`features/brand/site.ts`) + E2E `e2e/branding.spec.ts` | P2 | S | T11.1 | E2E |
+| T11.4 | [ ] 로고 시안·한글 부제 선택, 사내 이름·로고 사용 확인, 운영 주소(`NEXT_PUBLIC_SITE_URL`) 결정 (KO) | P2 | - | T11.1 | KO 확인 |
+
 ## P2 이후 (마이크로러닝·튜터)
 - [ ] 3분 카드·오늘의 사건 랜덤 카드 (마이크로러닝, `content-types/microcard` 추가만으로 확장)
 - [ ] 원인 사슬 퍼즐, INES 등급 맞히기, 틀린 그림 찾기(HPJB)
