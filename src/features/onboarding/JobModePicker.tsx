@@ -44,7 +44,7 @@ export function JobModePicker() {
           save({ ...progress, jobMode: current });
           router.push("/");
         }}
-        className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-white disabled:opacity-40"
+        className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary disabled:opacity-40"
       >
         시작하기
       </button>

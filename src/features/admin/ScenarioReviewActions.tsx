@@ -36,7 +36,7 @@ export function ScenarioReviewActions({ scenarioId, actions }: { scenarioId: str
               key={a}
               type="button"
               onClick={() => setChosen(a)}
-              className={`${buttonCls} ${a === "publish" ? "bg-primary text-white" : "border border-line"}`}
+              className={`${buttonCls} ${a === "publish" ? "bg-primary text-on-primary" : "border border-line"}`}
             >
               {REVIEW_ACTION_LABEL[a]}
             </button>
@@ -72,7 +72,7 @@ export function ScenarioReviewActions({ scenarioId, actions }: { scenarioId: str
         <button
           type="submit"
           disabled={pending}
-          className={`${buttonCls} flex-1 ${chosen === "publish" ? "bg-primary text-white" : "border border-primary text-primary"}`}
+          className={`${buttonCls} flex-1 ${chosen === "publish" ? "bg-primary text-on-primary" : "border border-primary text-primary"}`}
         >
           {pending ? "처리 중…" : `${REVIEW_ACTION_LABEL[chosen]} 확인`}
         </button>

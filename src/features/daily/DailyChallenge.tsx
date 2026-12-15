@@ -142,7 +142,7 @@ export function DailyChallenge({
           <button
             type="button"
             onClick={() => (answered ? next() : answer(null, null))}
-            className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-white"
+            className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary"
           >
             {answered ? nextLabel : "넘어가기"}
           </button>
@@ -202,7 +202,7 @@ function CardView({
           <button
             type="button"
             onClick={onNext}
-            className="min-h-12 w-full rounded-button bg-primary font-semibold text-white"
+            className="min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary"
           >
             {nextLabel}
           </button>
@@ -331,7 +331,7 @@ function ChainCard({
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-caption font-semibold tabular-nums ${
-                    pos >= 0 ? "bg-primary text-white" : "border border-line text-ink-sub"
+                    pos >= 0 ? "bg-primary text-on-primary" : "border border-line text-ink-sub"
                   }`}
                   aria-hidden
                 >
@@ -359,7 +359,7 @@ function ChainCard({
           type="button"
           onClick={() => onAnswer(order)}
           disabled={order.length !== card.answer.length}
-          className="min-h-12 flex-[2] rounded-button bg-primary font-semibold text-white disabled:opacity-50"
+          className="min-h-12 flex-[2] rounded-button bg-primary font-semibold text-on-primary disabled:opacity-50"
         >
           순서 확인
         </button>
@@ -462,7 +462,7 @@ function HomeButton() {
   return (
     <Link
       href="/"
-      className="flex min-h-12 w-full items-center justify-center rounded-button bg-primary font-semibold text-white"
+      className="flex min-h-12 w-full items-center justify-center rounded-button bg-primary font-semibold text-on-primary"
     >
       홈으로
     </Link>

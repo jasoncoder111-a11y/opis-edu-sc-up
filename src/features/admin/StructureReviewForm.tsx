@@ -61,7 +61,7 @@ export function StructureReviewForm({
           : `게시된 ${count}개 항목을 내리면 학습자 화면에서 바로 사라지고 검수 대기로 돌아가요.`}
       </p>
       <div className="flex gap-2">
-        <button type="submit" disabled={pending} className={`${buttonCls} flex-1 bg-primary text-white`}>
+        <button type="submit" disabled={pending} className={`${buttonCls} flex-1 bg-primary text-on-primary`}>
           {pending ? "처리 중…" : publish ? "확인했어요, 게시" : "내리기"}
         </button>
         <button type="button" onClick={() => setConfirming(false)} className={`${buttonCls} border border-line`}>

@@ -57,7 +57,6 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
             <li key={e.id}>
               <Link
                 href={`/events/${e.id}`}
-                aria-label={`${e.title} ${got ? "획득" : "미획득"}${rare ? " 희귀" : ""}${isNew ? " 새 카드" : ""}`}
                 className={`flex h-full flex-col overflow-hidden rounded-card border text-caption ${
                   isNew ? "reward-new " : ""
                 }${
@@ -83,7 +82,11 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
                 </span>
                 <span className="flex flex-1 flex-col justify-between gap-1 p-2">
                   <span className="line-clamp-2">{got ? e.title : e.unit}</span>
-                  <span className="text-ink-sub">{e.eventDate.slice(0, 4)}</span>
+                  <span className="text-ink-sub">
+                    {e.eventDate.slice(0, 4)}
+                    {/* 보이는 글자가 곧 링크 이름이 되도록 (WCAG 2.5.3), 상태만 화면 밖 글자로 덧붙인다 */}
+                    <span className="sr-only">{` ${got ? "획득" : "미획득"}${rare ? " 희귀" : ""}${isNew ? " 새 카드" : ""}`}</span>
+                  </span>
                 </span>
               </Link>
             </li>
