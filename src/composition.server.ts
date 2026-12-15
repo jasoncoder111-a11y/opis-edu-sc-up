@@ -4,6 +4,7 @@
  */
 import { supabasePublicEnv } from "@/adapters/supabase/env";
 import { supabaseAuthReader } from "@/adapters/supabase/auth";
+import { supabaseEventStructureReader } from "@/adapters/supabase/eventStructure";
 import { supabaseFigureReader } from "@/adapters/supabase/figures";
 import { supabaseFigureReview } from "@/adapters/supabase/figureReview";
 import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
@@ -15,6 +16,9 @@ import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
+import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
+import type { EventStructureReader } from "@/ports/eventStructure";
+import type { StructureReviewAdmin } from "@/ports/structureReview";
 import type { FigureReader } from "@/ports/figureRepo";
 import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
@@ -26,6 +30,10 @@ export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase"
 
 export const authReader: AuthReader | null = serverMode === "supabase" ? supabaseAuthReader : null;
 export const figureReader: FigureReader | null = serverMode === "supabase" ? supabaseFigureReader : null;
+/** 사건 상세의 타임라인·원인·조치·교훈 (T3.5). 사람이 게시한 행만 */
+export const eventStructureReader: EventStructureReader | null = serverMode === "supabase" ? supabaseEventStructureReader : null;
+/** 구조화 내용 검수·게시 (T6.3 일부, 스태프) */
+export const structureReview: StructureReviewAdmin | null = serverMode === "supabase" ? supabaseStructureReview : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
