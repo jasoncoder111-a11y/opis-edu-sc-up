@@ -1,0 +1,202 @@
+{
+  "title": "모선이 살아 있는 줄 몰랐던 시험: 정비 작업의 판단",
+  "summary": "13.8 kV BUB 모선 보호계전기 시험은 모선 휴전작업 기간에 해야 하는 LOV 유발가능 시험이었어요. 작업오더 설계, 작업전회의, 감독자 호출, 시험 착수 전 작업조건 확인까지 정비 작업에 참여한 사람들의 관점에서 판단해 봐요. 장면마다 그 시점에 알 수 있던 정보만 보여 드려요.",
+  "difficulty": 2,
+  "causeChain": [
+    "LOV 작업오더가 '별도(하부)'관리로 지정되고, 작업오더에 LOV 유발기기 미지정·SST 휴전기간·일반작업전회의로 설정",
+    "작업전회의에서 계통영향·LOV 유발가능성 검토 미흡, 발전부 착수 통보 없음",
+    "시험 전 작업조건 확인에서 BUB 모선 무가압상태 확인 미흡",
+    "모선 가압 상태에서 과전류 모의신호 인가, 인입차단기(BUB-05) 개방, 예비디젤발전기 #2 자동기동"
+  ],
+  "lessons": [
+    "작업오더를 설계할 때 LOV 유발기기 지정, 모선 휴전기간 일정, 중요작업전회의 여부를 정해요.",
+    "작업전회의에서는 계통영향과 LOV 유발가능성을 검토하고, 착수 전에 발전부에 통보해요.",
+    "반복 시험이라도 시험 전 작업조건 확인 단계에서 인입차단기 Rack-Out 상태와 모선 무압상태를 직접 확인해요."
+  ],
+  "scenes": [
+    {
+      "id": "s1", "seq": 1, "asOfSeq": 1, "clockLabel": "사건 이전(작업오더 설계)",
+      "narrative": "제21차 계획예방정비를 앞두고, 전기부 담당자로 13.8 kV BUB 모선 보호계전기 시험 작업오더를 정비작업 처리관리 시스템에 설계하고 있어요. 이 작업은 LOV 작업오더 목록에서 '별도(하부)'관리 대상으로 분류됐어요. 사용할 정비절차서는 을종보호계전기 시험(LOV 유발가능) 절차서예요.",
+      "visibleInfo": [
+        "정비절차서: 을종보호계전기 시험(LOV 유발가능)",
+        "절차서 주의사항: 본 절차서의 보호계전기 시험은 모선 휴전작업 기간에만 수행한다",
+        "LOV 작업오더 목록: '별도(하부)'관리 대상, 시험조건 정보(예: BUB 모선 휴전작업 시) 미기재",
+        "입력 항목: LOV 유발기기 지정, 작업일정(휴전기간), 작업전회의 종류(HPJB/GPJB)"
+      ],
+      "question": "작업오더에 무엇을 입력할까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "'별도(하부)'관리 대상이니 LOV 유발기기는 지정하지 않고, SST 휴전기간에 일반작업전회의로 잡아요",
+          "isBest": false,
+          "outcomeText": "실제로 작업오더 설계 시 정비작업 처리관리 시스템에 LOV 유발기기 미지정, 작업일정을 BUB 모선 휴전기간이 아닌 SST 휴전기간으로 설정, 일반작업전회의(GPJB)로 설정되었어요. 작업오더 발행 및 승인 단계에서도 이에 대한 검토가 미흡하여 문제점이 확인되지 못했어요.",
+          "whyPlausible": "목록 분류에서 '별도(하부)'로 정해졌고, 같은 정비기간에 SST가 휴전되니 그때 하면 될 것처럼 보였어요.",
+          "missedCues": "정비절차서 이름에 'LOV 유발가능'이 적혀 있었고, 주의사항은 모선 휴전작업 기간에만 수행하도록 정하고 있었어요.",
+          "correctAction": "작업오더 설계 시 LOV 유발기기를 지정하고, 작업일정을 BUB 모선 휴전기간으로, 작업전회의를 중요작업전회의(HPJB)로 설정해요.",
+          "citations": [{"document": "investigation", "page": 10}, {"document": "investigation", "page": 7}, {"document": "investigation", "page": 18}],
+          "evidence": ["LOV 유발기기 미지정", "작업일정을 BUB 모선 휴전기간으로 설정하지 않고, SST 휴전기간으로", "본 절차서의 보호계전기 시험은 모선 휴전작업 기간에만 수행한다"]
+        },
+        {
+          "id": "s1b",
+          "label": "LOV 유발기기로 지정하고, 작업일정은 BUB 모선 휴전기간으로, 작업전회의는 중요작업전회의(HPJB)로 설정해요",
+          "isBest": true,
+          "outcomeText": "보고서 경과에서는 LOV 유발기기 미지정, SST 휴전기간 일정, 일반작업전회의(GPJB)로 설정되었어요. 사건조사팀은 LOV 유발가능 작업이 차등 구분 없이 강화된 관리체계에 따라 수행되는 것이 작업오더 설계 및 발행, 작업준비, 작업허가 등의 주요 단계에서 LOV 발생을 예방할 조치라고 판단했어요.",
+          "whyPlausible": "목록 분류와 상관없이 절차서 자체가 LOV 유발가능 시험이고, 모선 휴전작업 기간에만 하도록 정하고 있어요. 작업오더에 그 조건을 그대로 담아야 뒤 단계에서도 지켜져요.",
+          "missedCues": "'별도(하부)'관리 대상 목록에는 시험조건 정보(예: BUB 모선 휴전작업 시)가 명시되어 있지 않았어요.",
+          "correctAction": "작업오더 설계 단계에서 LOV 유발기기를 지정하고, 작업일정을 BUB 모선 휴전기간으로, 중요작업전회의(HPJB)로 설정해요.",
+          "citations": [{"document": "investigation", "page": 10}, {"document": "investigation", "page": 11}, {"document": "investigation", "page": 9}],
+          "evidence": ["중요작업전회의(HPJB)로 하지 않고 일반작업전회의(GPJB)로 설정하였음", "LOV 발생을 예방할 조치들이 적절히 수행되어"]
+        },
+        {
+          "id": "s1c",
+          "label": "LOV 유발기기로 지정만 하고, 일정과 작업전회의는 목록 분류대로 SST 휴전기간·일반작업전회의로 둬요",
+          "isBest": false,
+          "outcomeText": "보고서 경과에서는 작업일정이 SST 휴전기간으로 잘못 설정되었고, 작업허가 단계에서도 작업조건이 BUB 모선 휴전에서 SST 휴전으로 변경되어 작업이 허가되었어요.",
+          "whyPlausible": "LOV 유발기기로 지정하면 뒤 단계에서 관리될 것이라, 일정과 회의 종류는 크게 상관없어 보였어요.",
+          "missedCues": "절차서 주의사항은 보호계전기 시험을 모선 휴전작업 기간에만 수행하도록 정하고 있었어요.",
+          "correctAction": "LOV 유발기기 지정과 함께 작업일정을 BUB 모선 휴전기간으로 설정하고, 중요작업전회의(HPJB)로 설정해요.",
+          "citations": [{"document": "investigation", "page": 10}, {"document": "investigation", "page": 18}],
+          "evidence": ["SST 휴전기간으로 잘못 설정", "작업조건(BUB 모선 휴전→SST 휴전)을 변경하여 작업을 허가함"]
+        }
+      ]
+    },
+    {
+      "id": "s2", "seq": 2, "asOfSeq": 6, "clockLabel": "09:10",
+      "narrative": "4월 5일 아침, 협력사 현장대리인으로 작업자 2인과 작업오더를 확인하고 작업전회의를 해요. 4월 3일 예정이던 작업은 SST 정비 작업으로 오늘로 연기됐어요. 지난 3주 동안 고압배전반 을종보호계전기 시험을 반복해 왔고, 감독자에게는 09:06에 작업준비를 유선 보고했어요.",
+      "visibleInfo": [
+        "작업오더: 일반작업전회의(GPJB), 작업조건 SST 휴전",
+        "정비절차서: 을종보호계전기 시험(LOV 유발가능)",
+        "작업일정: 4월 3일 → 4월 5일 연기",
+        "최근 작업: OH 3주 동안 고압배전반 을종보호계전기 시험 반복 수행"
+      ],
+      "question": "작업전회의에서 무엇을 다룰까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "지난 3주와 같은 반복 시험이니 작업 순서와 안전수칙 위주로 짧게 해요",
+          "isBest": false,
+          "outcomeText": "실제로 일반작업전회의 수행시 계통영향, LOV 유발가능성 등이 제대로 검토되지 못했어요. 작업자는 LOV 유발 가능 절차도 유사/반복되는 시험으로 인지하고 해당 보호계전기 시험수행 항목을 진행했어요.",
+          "whyPlausible": "같은 종류 시험을 3주 동안 반복해 손에 익었고, 작업오더도 일반작업전회의로 되어 있었어요.",
+          "missedCues": "이번 정비절차서는 이전 고압배전반 시험과 달리 'LOV 유발가능'으로 표시된 절차였어요.",
+          "correctAction": "일반작업전회의라도 계통영향, LOV 유발가능성 등을 검토하고, 작업착수 전 발전부에 작업착수를 통보해요.",
+          "citations": [{"document": "investigation", "page": 11}, {"document": "investigation", "page": 19}, {"document": "investigation", "page": 10}],
+          "evidence": ["일반작업전회의 수행시 계통영향, LOV 유발가능성 등이 제대로 검토되지 못함", "유사/반복되는 시험으로 인지하고"]
+        },
+        {
+          "id": "s2b",
+          "label": "작업조건은 감독자가 정했으니 작업오더대로 진행하고, 계통 확인은 감독자에게 맡겨요",
+          "isBest": false,
+          "outcomeText": "실제로 감독자는 발전과장의 호출로 현장대리인에게 시험 계속 지시 후 오더종결을 위해 TSC로 이동했어요. 감독자는 해당 차단기(BUB 11) Rack-out 상태면 계통 영향 없다고 판단했어요.",
+          "whyPlausible": "작업조건과 허가는 한수원 감독자와 발전부가 정한 것이라, 협력사는 작업오더대로 하면 될 것처럼 보였어요.",
+          "missedCues": "정비절차서에는 시험 전 작업조건 확인 단계(10.1)와 모선 무압상태 확인 주의사항이 있었어요.",
+          "correctAction": "작업전회의에서 계통영향과 LOV 유발가능성을 함께 검토하고, 시험 전 작업조건 확인 절차의 BUB 모선 무가압상태 확인을 작업자 역할로 정해요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 11}],
+          "evidence": ["감독자는 해당 차단기(BUB 11) Rack-out 상태면 계통 영향 없다고 판단함", "BUB 모선 무가압상태를 확인하는 절차가 있었으나"]
+        },
+        {
+          "id": "s2c",
+          "label": "절차서의 'LOV 유발가능' 표시를 짚어 계통영향을 검토하고, 착수 전에 발전부에 작업착수를 통보하기로 해요",
+          "isBest": true,
+          "outcomeText": "보고서 경과에서는 일반작업전회의에서 계통영향, LOV 유발가능성 등이 제대로 검토되지 못했고, 작업착수 전 작업자가 발전부에 작업착수를 통보하지 않아 발전부는 작업 당일 작업현황 파악이 불가했어요.",
+          "whyPlausible": "반복 시험이라도 이번 절차서는 LOV 유발가능 시험이에요. 모선이 정말 쉬고 있는지는 계통을 운전하는 발전부와 함께 확인해야 해요.",
+          "missedCues": "작업일정이 연기되어 오늘 작업이 발전부 쪽에 어떻게 반영됐는지 확인되지 않은 상태였어요.",
+          "correctAction": "작업전회의에서 계통영향, LOV 유발가능성 등을 검토하고, 작업착수 전 발전부에 작업착수를 통보해요.",
+          "citations": [{"document": "investigation", "page": 10}, {"document": "investigation", "page": 11}],
+          "evidence": ["작업착수 전 작업자가 발전부에 작업착수를 통보하지", "발전부는 작업 당일 작업현황 파악이 불가하였음"]
+        }
+      ]
+    },
+    {
+      "id": "s3", "seq": 3, "asOfSeq": 7, "clockLabel": "10:09",
+      "narrative": "한수원 전기부 감독자로 BUB 모선 보호계전기 시험 착수를 앞두고 있어요. 발전과장이 페이지 폰으로 호출해, BUF-06 ECC 3432-PM02 기동을 위해 다른 오더를 종결해 달라고 요청해요. 오더를 종결하려면 TSC로 가야 해요.",
+      "visibleInfo": [
+        "발전과장 요청: BUF-06 ECC 3432-PM02 기동을 위해 다른 오더 종결",
+        "시험 대상: BUB/11 Alternate 차단기, Rack-out 상태",
+        "작업조건: SST 휴전",
+        "절차서 주의사항: BUB/05 Incoming·BUB/11 Alternate 차단기 Rack-Out 상태 및 BUB 모선 무압상태 확인"
+      ],
+      "question": "현장을 떠나기 전에 현장대리인에게 무엇을 지시할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "떠나기 전에, 시험 전 작업조건 확인 절차(10.1)로 BUB 모선 무가압상태를 먼저 확인하고 그 뒤에 시험하라고 지시해요",
+          "isBest": true,
+          "outcomeText": "보고서 경과에서는 감독자가 현장대리인에게 시험 계속 지시 후 오더종결을 위해 TSC로 이동했고, 시험 전 작업조건 확인 절차(10.1)는 수행되지 않았어요. 재발방지대책으로 시험 초기조건(모선 무가압 상태) 확인 시 독립확인 절차가 시험절차서에 추가되었어요.",
+          "whyPlausible": "감독자가 자리를 비우는 동안에도 시험의 전제조건은 지켜져야 해요. 모선 무가압 확인을 먼저 끝내게 하면 감독 공백이 위험으로 이어지지 않아요.",
+          "missedCues": "절차서 주의사항은 BUB/11만이 아니라 BUB/05 Incoming 차단기 Rack-Out 상태와 BUB 모선 무압상태 확인도 요구했어요.",
+          "correctAction": "시험 계속을 지시하기 전에 시험 전 작업조건 확인 단계에서 BUB 모선 무가압상태를 확인하도록 해요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 19}, {"document": "investigation", "page": 14}, {"document": "investigation", "page": 11}],
+          "evidence": ["시험 초기조건(모선 무가압 상태) 확인 시 독립확인 절차 추가", "시험 전 작업조건 확인 절차(10.1) 미수행"]
+        },
+        {
+          "id": "s3b",
+          "label": "BUB/11 차단기가 Rack-out 상태면 계통 영향이 없으니 시험을 계속하라고 하고 TSC로 가요",
+          "isBest": false,
+          "outcomeText": "실제로 감독자는 해당 차단기(BUB 11) Rack-out 상태면 계통 영향 없다고 판단하고, 현장대리인에게 시험 계속 지시 후 오더종결을 위해 TSC로 이동했어요. 이후 협력사 작업자가 시험을 착수했고, 보호계전기 시험 중 BUB 모선 인입차단기(BUB-05)가 개방되었어요.",
+          "whyPlausible": "시험 대상 차단기는 이미 Rack-out 상태였고, 발전과장의 요청도 기기 기동을 위한 급한 일이었어요.",
+          "missedCues": "작업조건은 BUB 모선 휴전이 아니라 SST 휴전이었고, 주의사항은 BUB 모선 무압상태 확인을 요구했어요.",
+          "correctAction": "Rack-out 상태 하나로 계통 영향을 판단하지 말고, 시험 전 작업조건 확인 절차로 BUB 모선 무가압상태를 확인한 뒤 시험하도록 해요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 6}, {"document": "investigation", "page": 11}],
+          "evidence": ["현장대리인에게 시험 계속 지시 후 오더종결을 위해 TSC로 이동", "모의입력신호를 주입하는 과정에서 모선 인입차단기(BUB-05)가 개방되었다"]
+        },
+        {
+          "id": "s3c",
+          "label": "발전과장 요청은 나중에 처리하겠다고 하고 시험 현장에 남아요",
+          "isBest": false,
+          "outcomeText": "보고서 경과에서는 감독자가 시험 계속 지시 후 오더종결을 위해 TSC로 이동했어요. 재발방지대책으로 신임 감독자 업무수행 개선방안 등을 포함한 정비작업 처리관리 절차서 개정이 제시되었어요.",
+          "whyPlausible": "감독자가 현장에 남으면 시험을 직접 볼 수 있으니, 다른 요청을 미루는 편이 안전해 보였어요.",
+          "missedCues": "발전과장 요청은 BUF-06 ECC 3432-PM02 기동을 위한 것이었고, 현장에 남는 것만으로 시험 조건이 확인되지는 않아요.",
+          "correctAction": "자리를 지키는 것보다 시험 전 작업조건 확인 단계에서 BUB 모선 무가압상태를 확인하도록 하는 것이 먼저예요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 14}, {"document": "investigation", "page": 11}],
+          "evidence": ["신임 감독자 업무수행 개선방안", "BUF-06 ECC 3432-PM02 기동을 위해 다른 오더 종결 요청"]
+        }
+      ]
+    },
+    {
+      "id": "s4", "seq": 4, "asOfSeq": 9, "clockLabel": "10:12",
+      "narrative": "협력사 작업자로 10.12항(과전류계전기 시험) 주의사항을 읽고 있어요. 작업오더에 명시된 BUB/11 차단기는 Rack-out 상태이고, 보호계전기 지시전압은 0V예요. 감독자는 시험을 계속하라고 하고 TSC로 갔어요.",
+      "visibleInfo": [
+        "주의사항 1: BUB/05 Incoming 차단기, BUB/11 Alternate 차단기 Rack-Out 상태 및 BUB 모선 무압상태를 확인한다",
+        "주의사항 2: BUF/17 Incoming 차단기 Rack-Out 상태 및 BUF 모선 무압상태를 확인한다",
+        "주의사항 3: 본 절차서의 보호계전기 시험은 모선 휴전작업 기간에만 수행한다",
+        "현재: BUB/11 Rack-out, 보호계전기 지시전압 0V, 작업조건 SST 휴전"
+      ],
+      "question": "시험을 시작하기 전에 무엇을 확인할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "BUB/11 Rack-out과 보호계전기 지시전압 0V를 확인했으니 시험을 시작해요",
+          "isBest": false,
+          "outcomeText": "실제로 작업자는 작업오더에 명시된 BUB/11 차단기만 Rack-out 상태를 확인하고 시험을 진행했어요. 10:34 보호계전기 과전류(51) 보호요소의 한시특성시험(150%)을 동시에 진행하자 폐쇄계전기가 작동하고 BUB 모선 인입차단기가 개방되어 예비디젤발전기 #2가 자동기동했어요.",
+          "whyPlausible": "이전 전동기 등 시험에서는 개별 부하차단기만 Rack-Out 하면 되었고, 계전기 지시전압도 0V로 보였어요.",
+          "missedCues": "주의사항 1은 BUB/11뿐 아니라 BUB/05 Incoming 차단기의 Rack-Out 상태와 BUB 모선 무압상태 확인을 요구했어요.",
+          "correctAction": "시험 전 작업조건 확인 절차(10.1)에 따라 BUB/05 Incoming 차단기 Rack-Out 상태와 BUB 모선 무압상태를 확인한 뒤 시험해요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 19}, {"document": "investigation", "page": 11}],
+          "evidence": ["작업오더에 명시된 BUB/11 차단기만 Rack-out 상태를 확인함", "한시특성시험(150%)을 동시에 진행"]
+        },
+        {
+          "id": "s4b",
+          "label": "주의사항 3을 보고, SST 휴전 기간이니 모선 휴전작업 기간으로 보고 시작해요",
+          "isBest": false,
+          "outcomeText": "실제로 작업자는 SST 휴전상태를 BUB 모선 휴전상태로 인지하고 시험을 진행했어요. 시험 중 과전류보호계전기 및 폐쇄계전기 작동신호에 의해 BUB 모선 인입차단기(BUB-05)가 개방되었어요.",
+          "whyPlausible": "작업오더와 작업허가의 작업조건이 SST 휴전이었고, 감독자도 시험을 계속하라고 했어요.",
+          "missedCues": "주의사항 1은 BUB/05 Incoming 차단기 Rack-Out 상태와 BUB 모선 무압상태를 직접 확인하라고 적고 있었어요.",
+          "correctAction": "휴전 여부는 작업조건 이름으로 판단하지 말고, 시험 전 작업조건 확인 단계에서 BUB 모선 무가압상태를 확인해요.",
+          "citations": [{"document": "investigation", "page": 18}, {"document": "investigation", "page": 6}, {"document": "investigation", "page": 11}],
+          "evidence": ["SST 휴전상태를 BUB 모선 휴전상태로 인지함", "BUB 모선 인입차단기(BUB-05)가 개방"]
+        },
+        {
+          "id": "s4c",
+          "label": "시험 전 작업조건 확인 절차(10.1)대로 BUB/05 Incoming 차단기 Rack-Out 상태와 BUB 모선 무압상태를 직접 확인해요",
+          "isBest": true,
+          "outcomeText": "보고서 경과에서는 시험 전 작업조건 확인 절차(10.1)가 수행되지 않았고, BUB 모선의 인입차단기(BUB-05)가 투입된 상태(모선 가압)로 시험이 착수되었어요. 앞서 BUA 보호계전기 시험(20차 계획예방정비 시)은 BUA 모선의 인입차단기를 모두 인출하여 시험 초기조건을 만족했어요.",
+          "whyPlausible": "주의사항 1은 BUB/11만이 아니라 BUB/05 Incoming 차단기와 모선 무압상태까지 확인하라고 해요. LOV 유발가능 시험이라 전제조건을 하나씩 확인하는 것이 먼저예요.",
+          "missedCues": "작업오더에는 BUB/11 차단기만 명시되어 있었지만, 주의사항은 BUB/05 Incoming 차단기 Rack-Out 상태 확인도 요구했어요.",
+          "correctAction": "시험절차서 10.1항 및 10.12.1항의 시험 전 작업조건 확인 단계에서 BUB 모선 무가압상태를 확인한 뒤 시험해요.",
+          "citations": [{"document": "investigation", "page": 7}, {"document": "investigation", "page": 10}, {"document": "investigation", "page": 11}, {"document": "investigation", "page": 18}],
+          "evidence": ["BUB 모선의 인입차단기(BUB-05)가 투입된 상태(모선 가압)된 상태로 시험을 착수", "BUA 모선의 인입차단기를 모두 인출하였으므로"]
+        }
+      ]
+    }
+  ]
+}
