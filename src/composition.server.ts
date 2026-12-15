@@ -12,6 +12,11 @@ import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
+import { supabaseChunkSearcher } from "@/adapters/supabase/chunkSearch";
+import { ragAiEnv } from "@/adapters/llm/env";
+import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
+import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
+import type { RagDeps } from "@/features/rag/runRag";
 import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
@@ -47,3 +52,17 @@ export const teamLeague: TeamLeague | null = serverMode === "supabase" ? supabas
  */
 export const learnerContent: ContentReader =
   serverMode === "supabase" ? withPublishedScenarios(contentReader, supabaseScenarioReader) : contentReader;
+
+/**
+ * RAG Q&A (T4.1). 키·답변 모델이 없거나 로컬 모드면 null → 라우트가 "준비되지 않음" 안내(503).
+ * 요청마다 환경변수를 읽는다. 대체 프로필·한도·캐시는 T4.4, DB의 AI 프로필은 T6.4.
+ */
+export function ragDeps(): RagDeps | null {
+  const ai = serverMode === "supabase" ? ragAiEnv() : null;
+  if (!ai) return null;
+  return {
+    embedder: openAICompatibleEmbedder({ apiKey: ai.apiKey, model: ai.embeddingModel }),
+    searcher: supabaseChunkSearcher,
+    generator: openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.model }),
+  };
+}

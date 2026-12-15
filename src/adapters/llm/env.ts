@@ -1,0 +1,20 @@
+/**
+ * RAG 실시간 호출 설정 (04_TRD 7절). 서버에서만 읽는다: 키는 클라이언트 번들에 들어가면 안 된다.
+ * AI 프로필 화면·Vault(T6.4) 전까지는 환경변수로 받는다. 키·답변 모델이 없으면 null → 라우트가 503 안내.
+ *   OPENROUTER_API_KEY  OpenRouter 키 (파이프라인과 같은 이름)
+ *   RAG_MODEL           답변 모델 ID (예: OpenRouter ':free' 모델)
+ * 임베딩 모델은 저장된 청크와 같은 벡터 공간이어야 하므로 고정한다 (04_TRD 7절 채택 모델).
+ */
+export const RAG_EMBEDDING_MODEL = "nvidia/nemotron-3.5-embed-1b:free";
+
+export interface RagAiEnv {
+  apiKey: string;
+  model: string;
+  embeddingModel: string;
+}
+
+export function ragAiEnv(env: Record<string, string | undefined> = process.env): RagAiEnv | null {
+  const apiKey = env.OPENROUTER_API_KEY?.trim();
+  const model = env.RAG_MODEL?.trim();
+  return apiKey && model ? { apiKey, model, embeddingModel: RAG_EMBEDDING_MODEL } : null;
+}
