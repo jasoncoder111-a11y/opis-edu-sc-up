@@ -35,6 +35,17 @@ insert into public.xp_ledger (user_id, amount, reason)
 create function pg_temp.assert(cond boolean, msg text) returns void language plpgsql as
 $$ begin if not coalesce(cond, false) then raise exception 'RLS 테스트 실패: %', msg; end if; end $$;
 
+-- 기대 사건·문서 수는 시드(supabase/seed.sql = data/index.csv)에서 센다. 주 1회 수집(collect.yml)으로 사건이 늘어도
+-- 이 파일을 고치지 않는다. 슈퍼유저(RLS 무시)로 센 값을 psql 변수에 담아 역할별로 보이는 수와 비교한다.
+select (select count(*) from public.events where status = 'published') as published_events,
+       (select count(*) from public.events) as all_events,
+       (select count(*) from public.documents d join public.events e on e.id = d.event_id
+         where e.status = 'published') as published_documents
+\gset
+-- 비교가 의미 있으려면 게시 사건·문서가 있고, 미게시 사건(위의 초안)이 따로 있어야 한다
+select pg_temp.assert(:published_events > 0 and :published_documents > 0, '시드에 게시 사건·문서가 있다');
+select pg_temp.assert(:all_events > :published_events, '미게시 사건이 따로 있다');
+
 -- 익명: 아무것도 못 읽는다 ------------------------------------------
 set local role anon;
 do $$ begin
@@ -54,8 +65,9 @@ reset role;
 -- learner ----------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true);
-select pg_temp.assert((select count(*) from public.events) = 37, 'learner는 게시 사건 37건만');
-select pg_temp.assert((select count(*) from public.documents) = 74, 'learner는 게시 사건 문서 74건');
+select pg_temp.assert((select count(*) from public.events) = :published_events, 'learner는 게시 사건만 전부');
+select pg_temp.assert((select count(*) from public.events where status <> 'published') = 0, 'learner는 미게시 사건을 못 본다');
+select pg_temp.assert((select count(*) from public.documents) = :published_documents, 'learner는 게시 사건의 문서만 전부');
 select pg_temp.assert((select count(*) from public.scenarios) = 1, 'learner는 게시 시나리오만');
 select pg_temp.assert((select count(*) from public.choices) = 1, 'learner는 게시 선택지 읽기');
 select pg_temp.assert((select count(*) from public.ai_profiles) = 0, 'learner는 AI 프로필 접근 불가');
@@ -104,14 +116,19 @@ reset role;
 -- reviewer ---------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
-select pg_temp.assert((select count(*) from public.events) = 38, 'reviewer는 미게시 사건까지');
+select pg_temp.assert((select count(*) from public.events) = :all_events, 'reviewer는 미게시 사건까지 전부');
 select pg_temp.assert((select count(*) from public.scenarios) = 2, 'reviewer는 초안 시나리오까지');
 select pg_temp.assert((select count(*) from public.ai_profiles) = 0, 'reviewer는 AI 프로필 접근 불가');
 select pg_temp.assert((select count(*) from public.attempts) = 0, 'reviewer는 남의 학습 기록을 못 본다');
 insert into public.reviews (target_type, target_id, reviewer_id, decision, reason_code)
   values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'request_changes', 'citation');
-update public.scenarios set status = 'review' where id = '20000000-0000-0000-0000-000000000002';
-select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000002') = 'review', 'reviewer는 검수 상태를 바꿀 수 있다');
+-- 상태는 검수 함수로만 (021): 직접 바꾸면 거절, 상태가 아닌 열은 고칠 수 있다
+do $$ begin
+  update public.scenarios set status = 'review' where id = '20000000-0000-0000-0000-000000000002';
+  raise exception 'RLS 테스트 실패: reviewer가 상태를 직접 바꾸면 안 된다';
+exception when insufficient_privilege then null; end $$;
+update public.scenarios set title = '초안 시나리오(고침)' where id = '20000000-0000-0000-0000-000000000002';
+select pg_temp.assert((select status || '/' || title from public.scenarios where id = '20000000-0000-0000-0000-000000000002') = 'draft/초안 시나리오(고침)', 'reviewer는 상태 말고 내용만 고친다');
 reset role;
 
 -- admin ------------------------------------------------------------
