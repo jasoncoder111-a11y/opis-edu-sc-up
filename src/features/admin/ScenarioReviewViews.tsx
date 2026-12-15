@@ -249,7 +249,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
             <Card key={scene.id}>
               <h3 className="font-semibold">
                 장면 {scene.seq}
-                {scene.clockLabel ? <span className="ml-2 text-caption text-ink-sub">{scene.clockLabel}</span> : null}
+                {scene.clockLabel ? <span className="ml-2 text-caption tabular-nums text-ink-sub">{scene.clockLabel}</span> : null}
               </h3>
               <EditWarnings warnings={sceneWarnings(scene)} label={`장면 ${scene.seq} 경고`} />
               <div className="mt-1">

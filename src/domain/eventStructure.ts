@@ -10,7 +10,7 @@ export interface TimelineEntry {
   seq: number;
   /** 'YYYY-MM-DD' (서울 기준). 시각을 모르면 null */
   date: string | null;
-  /** 'HH:MM' (서울 기준) */
+  /** 'HH:MM', 원문이 초까지 적었으면 'HH:MM:SS' (서울 기준) */
   time: string | null;
   actor: string | null;
   description: string;
@@ -53,13 +53,18 @@ const text = (v: unknown): string | null => (typeof v === "string" && v.trim() !
 const page = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : null);
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x !== "") : []);
 
-/** timestamptz → 서울 날짜·시각. 읽을 수 없으면 둘 다 null */
+/** 'HH:MM:SS' → 초가 00이면 'HH:MM', 아니면 그대로 (원문이 초까지 적은 시각만 초를 보인다) */
+export function clockText(hms: string): string {
+  return hms.endsWith(":00") ? hms.slice(0, 5) : hms;
+}
+
+/** timestamptz → 서울 날짜·시각('HH:MM' 또는 'HH:MM:SS'). 읽을 수 없으면 둘 다 null */
 export function seoulDateTime(iso: unknown): { date: string | null; time: string | null } {
   if (typeof iso !== "string") return { date: null, time: null };
   const ms = Date.parse(iso);
   if (Number.isNaN(ms)) return { date: null, time: null };
   const kst = new Date(ms + 9 * 60 * 60 * 1000).toISOString();
-  return { date: kst.slice(0, 10), time: kst.slice(11, 16) };
+  return { date: kst.slice(0, 10), time: clockText(kst.slice(11, 19)) };
 }
 
 /** DB 행 묶음 → 화면용 구조. 타임라인은 순번, 원인은 직접→기여→근본, 조치는 단기→중장기 순 */

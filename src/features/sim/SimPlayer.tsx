@@ -153,7 +153,7 @@ export function SimPlayer({
     return (
       <div className="space-y-4">
         <TopBar index={state.sceneIndex} total={total} />
-        <p className="text-caption text-ink-sub">{scene.clockLabel}</p>
+        <p className="text-caption tabular-nums text-ink-sub">{scene.clockLabel}</p>
         <p className="text-title">{scene.narrative}</p>
         <div>
           <p className="mb-2 text-caption text-ink-sub">지금 알 수 있는 정보</p>
