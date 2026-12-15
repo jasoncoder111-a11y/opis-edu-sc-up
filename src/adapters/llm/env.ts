@@ -1,6 +1,6 @@
 /**
  * RAG 실시간 호출 설정 (04_TRD 7절). 서버에서만 읽는다: 키는 클라이언트 번들에 들어가면 안 된다.
- * AI 프로필 화면·Vault(T6.4) 전까지는 환경변수로 받는다. 키·답변 모델이 없으면 null → 라우트가 503 안내.
+ * AI 프로필 화면·Vault(T6.4)는 관리 목록까지라, RAG는 DB 프로필 라우팅(후속) 전까지 환경변수로 받는다. 키·답변 모델이 없으면 null → 라우트가 503 안내.
  *   OPENROUTER_API_KEY  OpenRouter 키 (파이프라인과 같은 이름)
  *   RAG_MODEL           답변 모델 ID (예: OpenRouter ':free' 모델)
  *   RAG_FALLBACK_MODEL  선택. 대체 답변 모델 ID — 답변 모델이 실패하면 한 번 더 시도한다 (T4.4 대체 프로필)

@@ -15,6 +15,7 @@ import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
 import { supabaseUserRoleAdmin } from "@/adapters/supabase/userRoles";
+import { supabaseAiProfileAdmin } from "@/adapters/supabase/aiProfiles";
 import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supabase/chunkSearch";
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
@@ -44,6 +45,7 @@ import type { ProgressStore } from "@/ports/progressStore";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
 import type { UserRoleAdmin } from "@/ports/userRoles";
+import type { AiProfileAdmin } from "@/ports/aiProfiles";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
@@ -61,6 +63,11 @@ export const progressStore: ProgressStore | null = serverMode === "supabase" ? s
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 /** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
 export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? supabaseUserRoleAdmin : null;
+/**
+ * AI 프로필 관리·연결 테스트 (T6.4, 관리자). 키는 Vault에만, 연결 테스트만 서버 전용 키로 읽는다.
+ * 지금은 관리 목록이다: RAG(ragDeps)·파이프라인(pipeline/profiles.json)은 아직 환경변수·파일을 읽는다 (DB 라우팅은 후속).
+ */
+export const aiProfileAdmin: AiProfileAdmin | null = serverMode === "supabase" ? supabaseAiProfileAdmin : null;
 /** 사건 관리: 목록·안전문화·원인유형 태그 보정·상태 (T6.2, 관리자) */
 export const eventAdmin: EventAdmin | null = serverMode === "supabase" ? supabaseEventAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
@@ -92,7 +99,7 @@ export const learnerEventsTag = LEARNER_EVENTS_TAG;
 
 /**
  * RAG Q&A (T4.1). 키·답변 모델이 없거나 로컬 모드면 null → 라우트가 "준비되지 않음" 안내(503).
- * 요청마다 환경변수를 읽는다. RAG_FALLBACK_MODEL이 있으면 대체 답변 모델(T4.4). DB의 AI 프로필은 T6.4.
+ * 요청마다 환경변수를 읽는다. RAG_FALLBACK_MODEL이 있으면 대체 답변 모델(T4.4). DB AI 프로필(T6.4) 라우팅은 후속.
  */
 export function ragDeps(): RagDeps | null {
   const ai = serverMode === "supabase" ? ragAiEnv() : null;
