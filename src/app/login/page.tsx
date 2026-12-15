@@ -3,8 +3,9 @@ import { serverMode } from "@/composition.server";
 import { safeNextPath } from "@/domain/safeRedirect";
 import { LoginForm } from "@/features/auth/LoginForm";
 import { ButtonLink, Card, PageTitle } from "@/features/ui";
+import { socialMetadata } from "@/features/brand/site";
 
-export const metadata = { title: "로그인 · OPIS-EDU" };
+export const metadata = socialMetadata("로그인", "초대받은 메일로 로그인 링크를 받아 학습 기록을 이어 가세요");
 
 async function LoginFormWithNext({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
   const sp = await searchParams;
