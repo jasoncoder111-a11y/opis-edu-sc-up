@@ -28,7 +28,13 @@ def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
         lines.append(f"AI 호출: {run.get('calls')}회 (캐시 {run.get('cached_calls')}회)")
     for c in calls:
         if c.get("error") or c.get("ok") is False:  # CallLog: ok=False, code=rate_limit|timeout|...
-            lines.append(f"호출 오류: {c.get('purpose')} {c.get('profile')} {c.get('model')}: {str(c.get('error') or c.get('code'))[:200]}")
+            # 작업 이름(task)을 함께 보여 준다: 이름이 없으면 어느 단계의 평가인지 알 수 없어
+            # 시나리오 평가의 일시 오류를 구조화 평가 실패로 오인했다 (run 49441113126)
+            detail = str(c.get("error") or c.get("code"))
+            if c.get("message"):
+                detail += f" ({c['message']})"
+            took = f" · {c['seconds']:.0f}초" if c.get("seconds") else ""
+            lines.append(f"호출 오류: {c.get('purpose')} {c.get('task') or '-'} {c.get('profile')} {c.get('model')}: {detail[:200]}{took}")
     # finish_reason이 stop이 아니면 응답이 중간에 끊긴 것 (장면·선택지가 모자란 원인 판별)
     cut = [c for c in calls if c.get("ok") is not False and (c.get("finish_reason") or "stop") != "stop"]
     for c in cut:
@@ -47,9 +53,16 @@ def summarize(out: Path, feedback_chars: int = 200) -> list[str]:
                      f" · 가장 느린 호출 {slow.get('task')} {slow.get('model')} {slow['seconds']:.0f}초")
     for r in _load(out / "qa_runs.json") or []:
         mark = "통과" if r.get("passed") else "미통과"
+        problems = r.get("rule_problems") or []
+        if r.get("evaluator_model") or not problems:
+            ev = f"평가 {r.get('evaluator_model')} · 점수 {r.get('scores')}"
+        elif any(str(p).startswith("평가 불가") for p in problems):
+            ev = "평가 실패(모든 평가 프로필 실패)"
+        else:  # 규칙 검사를 통과하지 못한 회차는 LLM 평가를 생략한다 (qa/loop.py 설계)
+            ev = "평가 생략(규칙 미통과)"
         lines.append(
             f"[{r.get('target_type')} {r.get('target_id')} #{r.get('iteration')}] {mark}"
-            f" · 생성 {r.get('generator_model')} · 평가 {r.get('evaluator_model')} · 점수 {r.get('scores')}"
+            f" · 생성 {r.get('generator_model')} · {ev}"
         )
         for p in r.get("normalized", [])[:5]:
             lines.append(f"    보정: {str(p)[:160]}")

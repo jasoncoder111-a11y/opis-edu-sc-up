@@ -157,6 +157,7 @@ class CallLog:
     cached: bool = False
     finish_reason: str | None = None  # "length"면 응답이 잘린 것 (장면이 모자란 원인 판별용)
     seconds: float = 0.0  # 응답까지 걸린 시간 (실행이 시간 제한에 걸리는 원인 판별용)
+    message: str | None = None  # 실패 사유 (bad_output이 빈 응답인지·JSON이 아닌지 등, run 49441113126에서 코드만 남아 원인을 못 가렸다)
 
 
 @dataclass
@@ -211,7 +212,8 @@ class Router:
                     self.cache.put(ResponseCache.key(p.model, req), p.name, res.value)
                     return Routed(text=res.value.text, model=res.value.model, profile=p.name,
                                   finish_reason=res.value.finish_reason)
-                self.log.append(CallLog(purpose, req.task, p.name, p.model, False, res.code, seconds=took))
+                self.log.append(CallLog(purpose, req.task, p.name, p.model, False, res.code, seconds=took,
+                                        message=res.message))
                 errors.append(f"{p.name}: {res.code} {res.message}")
                 if not res.retryable:
                     break
