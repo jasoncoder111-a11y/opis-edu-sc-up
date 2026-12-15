@@ -63,10 +63,10 @@ describe("카드 그림 설계값", () => {
       expect(s.wavePhase).toBeLessThanOrEqual(1);
       expect(s.sunX).toBeGreaterThanOrEqual(0);
       expect(s.sunX).toBeLessThanOrEqual(1);
-      expect(s.site).not.toBe("other"); // 지금 35건은 모두 알려진 부지
+      expect(s.site).not.toBe("other"); // 지금 사건은 모두 알려진 부지
     }
   });
-  it("35건이 서로 충분히 다르게 보인다 (무늬·각도·굴뚝 조합)", () => {
+  it("사건들이 서로 충분히 다르게 보인다 (무늬·각도·굴뚝 조합)", () => {
     const keys = new Set(
       (events as OpisEvent[]).map((e) => {
         const s = cardArtSpec(e);

@@ -1,12 +1,16 @@
 """OPIS(opis.kins.re.kr) 어댑터: 목록·상세 HTML 해석과 HTTP 요청 (04_TRD 6절 ①, 6-2).
 
 - 요청: HTTP/1.1 고정(`--http1.1`과 같음), 요청 간 최소 1.5초, 실패 시 최대 4회 시도(지수 백오프). 서버 응답이 느려 제한 시간은 60초.
-- 해석: 표준 라이브러리 html.parser만 쓴다. 사이트 구조는 저장소에 원본 HTML이 없어 **추정**이다
-  (02_브레인스토밍 0절: 국내 사건등급 목록 → 상세의 [사고고장정보] 조사보고서 + [사건등급평가] 의결안건).
-  - 목록: `eventSeqn` 값이 든 링크(href·onclick) = 사건 1건. 같은 표 행의 날짜(YYYY-MM-DD / YYYY.MM.DD)를 함께 읽는다.
-  - 상세: th→td(dt→dd) 라벨·값 쌍에서 발생일·시각·호기·사건명·등급·안전문화·안건번호를 찾는다.
-  - 첨부: 링크 글자 또는 바로 앞 제목(사고고장 / 사건등급평가)으로 조사보고서·등급평가를 가른다.
-- 목록 주소는 코드에 박지 않는다(`OPIS_LIST_URL`, `{page}` 자리표시). 사이트 주소가 바뀌어도 코드 수정 없이 맞춘다.
+- 해석: 표준 라이브러리 html.parser만 쓴다. 아래 구조는 2026-12-15 실제 사이트에서 확인했다(테스트 픽스처가 같은 모양).
+  - 목록 = "1등급이상사건 목록"(`LIST_URL`). 1978년부터의 1등급 이상 사건이 한 쪽에 모두 있다(쪽 나눔 없음, 오래된 것 먼저).
+    표 2개(2등급 / 1등급·연구로 포함), 행 = `<td>호기 <td>YYYY-MM-DD&nbsp; HH:MM</td><td><a href="javaScript:f_goDetailPop('1033')">제목</a></td>`
+    (첫 `<td>`는 닫히지 않는다). 연구로(하나로) 행에는 링크가 없다 → `external_id=""`로 돌려주고 collect가 제외한다.
+  - 상세 = `DETAIL_URL`(GET). 행마다 th→td 라벨(사건발생(발견)일자·사건제목·시설·관련문서 …), 그 아래 "사건 등급평가" 표
+    (열 머리글 안건번호·개최일시·확정등급·안건파일). 안전문화 결여 등급상향 여부는 쪽에 없다(등급평가 PDF에만 있음).
+  - 첨부 = 사이트 스크립트(f_fileDownload)와 같은 form POST.
+    조사보고서 `f_downloadEventFile(eventSeqn, seqn, reptDivCd)` → `/common/EventFileDownLoad.do`,
+    등급평가 `f_downloadGradeAgendaFile(seqn, agendaSeqn, langDivCd)` → `/common/GradeAgendaFileDownLoad.do`.
+- 주소는 `OPIS_LIST_URL`·`OPIS_DETAIL_URL`(`{seqn}` 자리표시)로 바꿀 수 있다.
 """
 from __future__ import annotations
 
@@ -21,7 +25,11 @@ from urllib.parse import urljoin
 import httpx
 
 from .collect import DocLink, EventDetail, ListedEvent, SourceError
-from .schemas import DocKind
+
+LIST_URL = "https://opis.kins.re.kr/classification/FirstGradMoreEvent.do"
+DETAIL_URL = "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn={seqn}"
+EVENT_FILE_PATH = "/common/EventFileDownLoad.do"
+GRADE_FILE_PATH = "/common/GradeAgendaFileDownLoad.do"
 
 USER_AGENT = "opis-edu-collector/1.0"
 MIN_INTERVAL = 1.5  # 초, 요청 간 간격 (TRD 6-2: 1~2초)
@@ -29,10 +37,13 @@ ATTEMPTS = 4  # 첫 시도 + 재시도 3회 (TRD 6-2: 재시도 3~4회)
 BACKOFF = 2.0  # 2·4·8초
 TIMEOUT = 60.0
 
-_SEQN = re.compile(r"eventSeqn\W{0,6}(\d+)", re.I)
-_DATE = re.compile(r"(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})")
+_DATE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
 _TIME = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
-_ATTACH = re.compile(r"\.pdf|down|file|atch|attach", re.I)
+_ARGS = r"\(\s*'(\d+)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'\s*\)"
+_GO_DETAIL = re.compile(r"f_goDetailPop\(\s*'(\d+)'\s*\)", re.I)
+_EVENT_FILE = re.compile(r"f_downloadEventFile\s*" + _ARGS, re.I)
+_GRADE_FILE = re.compile(r"f_downloadGradeAgendaFile\s*" + _ARGS, re.I)
+_ROUND = re.compile(r"제\s*(\d{4})\s*-\s*(\d+)\s*[회차]")
 
 
 # ---------------------------------------------------------------- HTML 해석
@@ -41,78 +52,67 @@ _ATTACH = re.compile(r"\.pdf|down|file|atch|attach", re.I)
 @dataclass
 class _Anchor:
     href: str
-    onclick: str
-    text: str = ""
-    context: str = ""  # 링크 앞 글자(가장 가까운 제목 판단용)
-    row: int | None = None
+    title: str
 
 
 @dataclass
-class _Page:
+class _Row:
+    cells: list[tuple[str, str]] = field(default_factory=list)  # (th|td, 글자)
     anchors: list[_Anchor] = field(default_factory=list)
-    cells: list[tuple[str, str]] = field(default_factory=list)  # (th|td|dt|dd, 글자)
-    rows: list[str] = field(default_factory=list)  # 표 행별 글자
-    text: list[str] = field(default_factory=list)
 
 
 class _Parser(HTMLParser):
+    """표 행 → 칸 글자와 링크. 닫지 않은 `<td>`는 다음 칸·행이 시작될 때 닫는다(목록의 호기 칸)."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.page = _Page()
-        self._a: _Anchor | None = None
+        self.rows: list[_Row] = []
+        self._row: _Row | None = None
         self._cell: tuple[str, list[str]] | None = None
-        self._row: list[str] | None = None
         self._skip = 0
 
+    def _close_cell(self) -> None:
+        if self._cell is not None and self._row is not None:
+            self._row.cells.append((self._cell[0], _clean(" ".join(self._cell[1]))))
+        self._cell = None
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        a = {k: v or "" for k, v in attrs}
         if tag in ("script", "style"):
             self._skip += 1
         elif tag == "tr":
-            self._row = []
-            self.page.rows.append("")
-        elif tag in ("th", "td", "dt", "dd"):
+            self._close_cell()
+            self._row = _Row()
+            self.rows.append(self._row)
+        elif tag in ("th", "td"):
+            self._close_cell()
             self._cell = (tag, [])
-        elif tag == "a":
-            ctx = " ".join(self.page.text)[-200:]
-            row = len(self.page.rows) - 1 if self._row is not None else None
-            self._a = _Anchor(a.get("href", ""), a.get("onclick", ""), context=ctx, row=row)
+        elif tag == "a" and self._row is not None:
+            a = {k: v or "" for k, v in attrs}
+            self._row.anchors.append(_Anchor(a.get("href", ""), a.get("title", "")))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
-        elif tag == "tr" and self._row is not None:
-            self.page.rows[-1] = _clean(" ".join(self._row))
+        elif tag in ("th", "td"):
+            self._close_cell()
+        elif tag in ("tr", "table"):
+            self._close_cell()
             self._row = None
-        elif tag in ("th", "td", "dt", "dd") and self._cell is not None:
-            self.page.cells.append((self._cell[0], _clean(" ".join(self._cell[1]))))
-            self._cell = None
-        elif tag == "a" and self._a is not None:
-            self._a.text = _clean(self._a.text)
-            self.page.anchors.append(self._a)
-            self._a = None
 
     def handle_data(self, data: str) -> None:
-        if self._skip or not data.strip():
-            return
-        self.page.text.append(data.strip())
-        if self._row is not None:
-            self._row.append(data)
-        if self._cell is not None:
+        if not self._skip and self._cell is not None:
             self._cell[1].append(data)
-        if self._a is not None:
-            self._a.text += " " + data
 
 
 def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _parse(html: str) -> _Page:
+def _rows(html: str) -> list[_Row]:
     p = _Parser()
     p.feed(html)
     p.close()
-    return p.page
+    return p.rows
 
 
 def _date(text: str) -> date | None:
@@ -125,94 +125,98 @@ def _date(text: str) -> date | None:
         return None
 
 
-def _yes(value: str) -> bool:
-    """'예'·'해당'·'상향' 등은 참. '해당없음'·'상향 없음'처럼 부정이 붙으면 거짓."""
-    v = re.sub(r"\s+", "", value)
-    return not re.search(r"없|아님|아니|미해당|비해당", v) and bool(re.match(r"예|Y|O|해당|있음|상향", v, re.I))
-
-
-def parse_list(html: str, page_url: str) -> list[ListedEvent]:
-    """목록 쪽 → 사건 목록(eventSeqn 순서대로, 중복 제거)."""
-    page = _parse(html)
-    out: dict[str, ListedEvent] = {}
-    for a in page.anchors:
-        m = _SEQN.search(a.href) or _SEQN.search(a.onclick)
-        if not m or m.group(1) in out:
+def parse_list(html: str) -> list[ListedEvent]:
+    """목록 쪽 → 사건 행(쪽에 나온 순서, eventSeqn 중복 제거). 링크 없는 행(연구로)은 `external_id=""`."""
+    out: list[ListedEvent] = []
+    seen: set[str] = set()
+    for row in _rows(html):
+        tds = [text for tag, text in row.cells if tag == "td"]
+        if len(tds) != 3 or len(row.cells) != 3:
             continue
-        row = page.rows[a.row] if a.row is not None and a.row < len(page.rows) else a.text
-        real_href = a.href and not a.href.lower().startswith(("javascript:", "#"))
-        out[m.group(1)] = ListedEvent(
-            external_id=m.group(1),
-            title=a.text,
-            occurred_on=_date(row),
-            detail_url=urljoin(page_url, a.href) if real_href else None,
-        )
-    return list(out.values())
-
-
-def _labels(page: _Page) -> dict[str, str]:
-    """th→td, dt→dd 쌍. 라벨은 공백을 지운다. 같은 라벨은 처음 것."""
-    out: dict[str, str] = {}
-    cells = page.cells
-    for i, (tag, text) in enumerate(cells[:-1]):
-        nxt_tag, nxt = cells[i + 1]
-        if (tag, nxt_tag) in (("th", "td"), ("dt", "dd")):
-            out.setdefault(re.sub(r"\s+", "", text), nxt)
+        day = _date(tds[1])
+        if day is None:
+            continue
+        seqn = next((m.group(1) for a in row.anchors if (m := _GO_DETAIL.search(a.href))), "")
+        if seqn:
+            if seqn in seen:
+                continue
+            seen.add(seqn)
+        out.append(ListedEvent(external_id=seqn, title=tds[2], occurred_on=day, unit=tds[0]))
     return out
 
 
-def _pick(labels: dict[str, str], *keys: str, avoid: tuple[str, ...] = ()) -> str | None:
-    for k in keys:
-        for label, value in labels.items():
-            if k in label and not any(x in label for x in avoid):
-                return value
+def _labels(rows: list[_Row]) -> dict[str, tuple[str, _Row]]:
+    """같은 행의 th→td 쌍. 라벨은 공백을 지운다. 같은 라벨은 처음 것."""
+    out: dict[str, tuple[str, _Row]] = {}
+    for row in rows:
+        for (tag, text), (nxt_tag, nxt) in zip(row.cells, row.cells[1:]):
+            if (tag, nxt_tag) == ("th", "td"):
+                out.setdefault(re.sub(r"\s+", "", text), (nxt, row))
+    return out
+
+
+def _grade_row(rows: list[_Row]) -> tuple[dict[str, str], _Row] | None:
+    """"사건 등급평가" 표: 열 머리글(안건번호·확정등급 …) 행 바로 다음 자료 행."""
+    for head, body in zip(rows, rows[1:]):
+        names = [re.sub(r"\s+", "", text) for tag, text in head.cells if tag == "th"]
+        if "안건번호" in names and "확정등급" in names and len(body.cells) == len(names):
+            return dict(zip(names, (text for _, text in body.cells))), body
     return None
 
 
-def _doc_kind(a: _Anchor) -> DocKind | None:
-    for text in (a.text, a.context):
-        # 가장 뒤에 나온 낱말이 가장 가까운 제목이다
-        hits = [(text.rfind(w), k) for w, k in (
-            ("조사보고서", "investigation"), ("사고고장", "investigation"),
-            ("등급평가", "grade"), ("의결", "grade"),
-        ) if w in text]
-        if hits:
-            return max(hits)[1]  # type: ignore[return-value]
-    return None
+def _doc(row: _Row | None, pattern: re.Pattern[str], prefer: str = "") -> tuple[re.Match[str], str] | None:
+    hits = [(m, a.title) for a in (row.anchors if row else []) if (m := pattern.search(a.href))]
+    return next((h for h in hits if prefer and prefer in h[1]), hits[0] if hits else None)
 
 
 def parse_detail(html: str, page_url: str, external_id: str) -> EventDetail:
     """상세 쪽 → 사건 메타 + 첨부 링크. 필수 값(발생일·호기·사건명)이 없으면 SourceError(구조 변경 의심)."""
-    page = _parse(html)
-    labels = _labels(page)
-    when = _pick(labels, "발생일", "발생일시", "일자") or ""
+    rows = _rows(html)
+    labels = _labels(rows)
+
+    def value(key: str) -> str:
+        return next((v for label, (v, _) in labels.items() if key in label), "")
+
+    when = value("사건발생")
     occurred = _date(when)
-    unit = _pick(labels, "호기", "발전소", "원전", "시설")
-    title = _pick(labels, "사건명", "건명", "제목")
+    unit = value("시설")
+    title = value("사건제목")
     if not (occurred and unit and title):
         missing = [n for n, v in (("발생일", occurred), ("호기", unit), ("사건명", title)) if not v]
         raise SourceError(f"eventSeqn={external_id}: 상세에서 {', '.join(missing)}을(를) 찾지 못함 (사이트 구조 변경 의심)")
-    t = _TIME.search(_pick(labels, "발생시각", "시각", "시간") or when)
-    culture = _pick(labels, "안전문화")
+    t = _TIME.search(when)
+
     docs: list[DocLink] = []
-    seen: set[DocKind] = set()
-    for a in page.anchors:
-        href = a.href
-        if not href or href.lower().startswith(("javascript:", "#")) or not (_ATTACH.search(href) or _ATTACH.search(a.text)):
-            continue
-        kind = _doc_kind(a)
-        if kind and kind not in seen:
-            seen.add(kind)
-            docs.append(DocLink(kind=kind, url=urljoin(page_url, href)))
+    doc_row = next((row for label, (_, row) in labels.items() if "관련문서" in label), None)
+    inv = _doc(doc_row, _EVENT_FILE, prefer="조사보고서")
+    if inv:
+        m, _ = inv
+        docs.append(DocLink("investigation", urljoin(page_url, EVENT_FILE_PATH),
+                            (("eventSeqn", m.group(1)), ("seqn", m.group(2)), ("reptDivCd", m.group(3)))))
+    graded = _grade_row(rows)
+    grade = agenda = None
+    if graded:
+        cols, row = graded
+        grade = cols["확정등급"] or None
+        agenda = cols["안건번호"] or None
+        file = _doc(row, _GRADE_FILE)
+        if file:
+            m, file_title = file
+            docs.append(DocLink("grade", urljoin(page_url, GRADE_FILE_PATH),
+                                (("agendaSeqn", m.group(2)), ("seqn", m.group(1)), ("langDivCd", m.group(3)))))
+            # index.csv 표기 "125-1 (제2026-1차)": 차수는 쪽에 없고 안건 파일 이름("…제2026-2회_의결안건…")에만 있다
+            r = _ROUND.search(file_title)
+            if agenda and r:
+                agenda = f"{agenda} (제{r.group(1)}-{r.group(2)}차)"
     return EventDetail(
         external_id=external_id,
         occurred_on=occurred,
         occurred_time=f"{int(t.group(1)):02d}:{t.group(2)}" if t else None,
         unit=unit,
         title=title,
-        grade=_pick(labels, "등급", avoid=("안전문화", "상향")),
-        safety_culture_upgrade=None if culture is None else _yes(culture),
-        agenda_no=_pick(labels, "안건번호", "안건"),
+        grade=grade,
+        safety_culture_upgrade=None,  # 쪽에 없음 → index.csv에 빈 칸 + 경고, 등급평가 PDF를 보고 사람이 채운다
+        agenda_no=agenda,
         documents=tuple(docs),
     )
 
@@ -221,25 +225,23 @@ def parse_detail(html: str, page_url: str, external_id: str) -> EventDetail:
 
 
 class OpisSource:
-    """EventSource 구현. `list_url`은 `{page}` 자리표시가 든 목록 주소, `detail_url`은 `{seqn}` 자리표시(목록 링크가 javascript일 때만 사용)."""
+    """EventSource 구현. `list_url`은 1등급이상사건 목록(한 쪽), `detail_url`은 `{seqn}` 자리표시가 든 상세 주소."""
 
     id = "opis"
 
     def __init__(
         self,
-        list_url: str,
-        detail_url: str | None = None,
+        list_url: str = LIST_URL,
+        detail_url: str = DETAIL_URL,
         *,
-        max_pages: int = 20,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
-        if "{page}" not in list_url:
-            raise ValueError("목록 주소에 {page} 자리표시가 필요합니다")
+        if "{seqn}" not in detail_url:
+            raise ValueError("상세 주소에 {seqn} 자리표시가 필요합니다")
         self.list_url = list_url
         self.detail_url = detail_url
-        self.max_pages = max_pages
         self._client = client or httpx.Client(
             http1=True, http2=False, timeout=TIMEOUT, follow_redirects=True, headers={"User-Agent": USER_AGENT}
         )
@@ -247,7 +249,7 @@ class OpisSource:
         self._clock = clock
         self._last: float | None = None
 
-    def _get(self, url: str) -> httpx.Response:
+    def _request(self, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         error = ""
         for attempt in range(ATTEMPTS):
             if attempt:
@@ -257,7 +259,7 @@ class OpisSource:
                 if wait > 0:
                     self._sleep(wait)
             try:
-                r = self._client.get(url)
+                r = self._client.get(url) if data is None else self._client.post(url, data=data)
             except httpx.TransportError as e:  # 연결·시간 초과
                 error = f"{type(e).__name__}: {e}"
                 continue
@@ -272,29 +274,18 @@ class OpisSource:
         raise SourceError(f"{url}: {ATTEMPTS}회 시도 실패 ({error})")
 
     def list_events(self, since: date) -> list[ListedEvent]:
-        """목록을 쪽 단위로 읽는다. 빈 쪽·앞 쪽과 같은 쪽·날짜가 모두 since 이전인 쪽에서 멈춘다."""
-        out: dict[str, ListedEvent] = {}
-        for n in range(1, self.max_pages + 1):
-            url = self.list_url.format(page=n)
-            items = parse_list(self._get(url).text, url)
-            fresh = [e for e in items if e.external_id not in out]
-            if not fresh:
-                break
-            for e in fresh:
-                out[e.external_id] = e
-            dates = [e.occurred_on for e in items]
-            if all(d is not None and d < since for d in dates):
-                break
-        return list(out.values())
+        """목록 한 쪽(1978년~)에서 발생일이 since 이후인 행만. 상세 요청 전에 걸러 옛 사건은 건드리지 않는다."""
+        items = parse_list(self._request(self.list_url).text)
+        if not items:
+            raise SourceError(f"{self.list_url}: 목록에서 사건 행을 찾지 못함 (사이트 구조 변경 의심)")
+        return [e for e in items if e.occurred_on is None or e.occurred_on >= since]
 
     def fetch_detail(self, ref: ListedEvent) -> EventDetail:
-        url = ref.detail_url or (self.detail_url.format(seqn=ref.external_id) if self.detail_url else None)
-        if not url:
-            raise SourceError(f"eventSeqn={ref.external_id}: 상세 주소를 모름 (OPIS_DETAIL_URL 필요)")
-        return parse_detail(self._get(url).text, url, ref.external_id)
+        url = self.detail_url.format(seqn=ref.external_id)
+        return parse_detail(self._request(url).text, url, ref.external_id)
 
     def download(self, link: DocLink) -> bytes:
-        data = self._get(link.url).content
+        data = self._request(link.url, dict(link.params) or None).content
         if not data.startswith(b"%PDF"):
-            raise SourceError(f"{link.url}: PDF가 아님 (앞 {data[:16]!r})")
+            raise SourceError(f"{link.url} {dict(link.params)}: PDF가 아님 (앞 {data[:16]!r})")
         return data

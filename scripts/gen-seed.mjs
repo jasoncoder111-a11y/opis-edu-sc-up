@@ -1,11 +1,11 @@
 // data/index.csv → supabase/seed.sql (사건 35건 + 문서 70건)
 // supabase db reset(로컬)에서만 실행되는 시드다. 운영 DB 적재는 파이프라인(T2.2)이 맡는다.
 import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { parseIndexCsv } = await import(join(root, "src/domain/indexCsv.ts"));
+const { parseIndexCsv } = await import(pathToFileURL(join(root, "src/domain/indexCsv.ts")).href);
 const events = parseIndexCsv(readFileSync(join(root, "data/index.csv"), "utf8"));
 const q = (v) => (v == null ? "null" : `'${String(v).replaceAll("'", "''")}'`);
 

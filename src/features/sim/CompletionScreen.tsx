@@ -31,6 +31,7 @@ export function CompletionScreen({
   lessons,
   label,
   levelUp,
+  ask,
 }: {
   total: number;
   found: number;
@@ -47,6 +48,8 @@ export function CompletionScreen({
    * XP 바로 아래에 그대로 렌더링만 한다. 지금은 비어 있음.
    */
   levelUp?: ReactNode;
+  /** AI 조사관에게 묻기 (F-RAG-01). 시뮬레이션을 마친 뒤에만 둔다 (장면 중에는 사후편향 방지) */
+  ask?: ReactNode;
 }) {
   return (
     <div className="space-y-5 text-center">
@@ -84,6 +87,7 @@ export function CompletionScreen({
         </ul>
       </Card>
       <div className="flex justify-center">{label ?? <SampleLabel />}</div>
+      {ask}
       <div className="flex gap-3">
         <Link
           href="/me"

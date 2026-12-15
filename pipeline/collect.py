@@ -1,15 +1,17 @@
 """① collect: 사건 소스 목록 → 신규 감지 → 상세 → PDF 2종 → data/reports + index.csv (04_TRD 6절, T2.1).
 
 CLI:
-  OPIS_LIST_URL='https://opis.kins.re.kr/...{page}...' python -m pipeline.collect [--dry-run]
+  python -m pipeline.collect [--dry-run]
 
+- 목록 = OPIS "1등급이상사건 목록"(기본 주소는 opis.py `LIST_URL`, `OPIS_LIST_URL`로 바꿀 수 있다). 0등급 사건은 이 목록에 없다.
 - 신규 = index.csv `OPIS_eventSeqn`에 없는 eventSeqn. 기존 사건은 상세·PDF를 다시 받지 않는다(멱등).
-- 제외: 하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO'), 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전.
+- 제외: 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전인 목록 행(상세 요청 전에 거른다),
+  하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO'. 목록에서 상세 링크가 없는 행).
 - 저장: `data/reports/YYYY/YYYY-MM-DD_호기/YYYY-MM-DD_호기_{조사보고서,등급평가}.pdf`, index.csv에는 기존 행을 그대로 두고
   새 행만 머리글 바로 아래(최신 먼저)에 넣는다. 두 PDF를 모두 받아야 그 사건을 기록한다(하나라도 실패하면 다음 실행에서 다시).
 - DB·Storage 적재는 하지 않는다(T2.2).
 
-종료 코드: 0 완료(신규 없음 포함) · 2 설정 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장됨)
+종료 코드: 0 완료(신규 없음 포함) · 2 인자 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장됨)
 """
 from __future__ import annotations
 
@@ -38,16 +40,17 @@ class SourceError(Exception):
 
 @dataclass(frozen=True)
 class ListedEvent:
-    external_id: str  # OPIS eventSeqn
+    external_id: str  # OPIS eventSeqn. 목록에 상세 링크가 없는 행(연구로)은 ""
     title: str = ""
     occurred_on: date | None = None
-    detail_url: str | None = None
+    unit: str = ""
 
 
 @dataclass(frozen=True)
 class DocLink:
     kind: DocKind
     url: str
+    params: tuple[tuple[str, str], ...] = ()  # 있으면 form POST (OPIS 첨부)
 
 
 @dataclass(frozen=True)
@@ -164,13 +167,17 @@ def collect(
 
     try:
         for ref in source.list_events(since):
+            if ref.occurred_on is not None and ref.occurred_on < since:
+                continue
             if ref.external_id in known:
                 res.known += 1
                 continue
-            if is_excluded(ref.title):
-                res.excluded.append(f"{ref.external_id} 하나로")
+            label = f"eventSeqn={ref.external_id}" if ref.external_id else f"{ref.occurred_on} {ref.unit}".strip()
+            if is_excluded(ref.unit, ref.title):
+                res.excluded.append(f"{label} (하나로)")
                 continue
-            if ref.occurred_on is not None and ref.occurred_on < since:
+            if not ref.external_id:
+                res.errors.append(f"{label}: 목록에 상세 링크가 없음 — OPIS에서 직접 확인")
                 continue
             if dry_run:
                 res.pending.append(ref.external_id)
@@ -178,7 +185,7 @@ def collect(
             try:
                 d = source.fetch_detail(ref)
                 if is_excluded(d.unit, d.title):
-                    res.excluded.append(f"{ref.external_id} 하나로")
+                    res.excluded.append(f"eventSeqn={ref.external_id} (하나로)")
                     continue
                 if d.occurred_on < since:
                     continue
@@ -213,23 +220,21 @@ def collect(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m pipeline.collect", description="OPIS 신규 사건 수집 (T2.1)")
-    ap.add_argument("--list-url", default=os.environ.get("OPIS_LIST_URL"),
-                    help="OPIS 국내 사건등급 목록 주소, {page} 자리표시 포함 (환경변수 OPIS_LIST_URL)")
-    ap.add_argument("--detail-url", default=os.environ.get("OPIS_DETAIL_URL"),
-                    help="상세 주소, {seqn} 자리표시 (목록 링크가 javascript일 때만 필요, 환경변수 OPIS_DETAIL_URL)")
+    from .opis import DETAIL_URL, LIST_URL, OpisSource  # 어댑터 조립은 여기 한 곳
+
+    ap.add_argument("--list-url", default=os.environ.get("OPIS_LIST_URL") or LIST_URL,
+                    help="OPIS 1등급이상사건 목록 주소 (환경변수 OPIS_LIST_URL, 기본 %(default)s)")
+    ap.add_argument("--detail-url", default=os.environ.get("OPIS_DETAIL_URL") or DETAIL_URL,
+                    help="상세 주소, {seqn} 자리표시 (환경변수 OPIS_DETAIL_URL, 기본 %(default)s)")
     ap.add_argument("--since", type=date.fromisoformat, default=DEFAULT_SINCE, help="이 날짜 이후 발생 사건만 (기본 2021-01-01)")
-    ap.add_argument("--max-pages", type=int, default=20)
     ap.add_argument("--index", type=Path, default=INDEX_CSV)
     ap.add_argument("--reports", type=Path, default=REPORTS_DIR)
     ap.add_argument("--dry-run", action="store_true", help="목록만 읽어 신규 eventSeqn을 보여 준다 (상세·PDF·파일 쓰기 없음)")
     args = ap.parse_args(argv)
 
-    if not args.list_url or "{page}" not in args.list_url:
-        print("설정 오류: --list-url 또는 OPIS_LIST_URL에 {page}가 든 목록 주소를 주세요", file=sys.stderr)
-        return 2
-    from .opis import OpisSource  # 어댑터 조립은 여기 한 곳
-
-    source = OpisSource(args.list_url, args.detail_url, max_pages=args.max_pages)
+    if "{seqn}" not in args.detail_url:
+        ap.error("--detail-url(OPIS_DETAIL_URL)에 {seqn} 자리표시가 필요합니다")
+    source = OpisSource(args.list_url, args.detail_url)
     try:
         res = collect(source, args.index, args.reports, since=args.since, dry_run=args.dry_run)
     except SourceError as e:
@@ -245,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     for e in res.errors:
         print(f"  실패: {e}", file=sys.stderr)
     if res.added and any(r["안전문화결여_등급상향"] == "" for r in read_index(args.index) if r["폴더"] in res.added):
-        print("  주의: 안전문화 상향 여부를 상세에서 못 읽은 행이 있습니다. index.csv에서 직접 확인하세요.", file=sys.stderr)
+        print("  주의: 안전문화 결여 등급상향 여부는 OPIS 상세 쪽에 없어 비워 두었습니다. 등급평가 PDF를 보고 index.csv에 직접 채우세요.", file=sys.stderr)
     return 4 if res.errors else 0
 
 
