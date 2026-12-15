@@ -4,12 +4,16 @@ import { cardRarity, eventOfTheDay, filterEvents, sortByDateDesc } from "./event
 import { parseIndexCsv } from "./indexCsv";
 import generated from "@/generated/events.json";
 
-const events = parseIndexCsv(readFileSync("data/index.csv", "utf8"));
+const csv = readFileSync("data/index.csv", "utf8");
+const events = parseIndexCsv(csv);
+// 사건 수는 index.csv의 자료 행 수에서 센다: 주 1회 수집(collect.yml)으로 행이 늘어도 테스트를 고치지 않는다
+const rowCount = csv.split(/\r?\n/).slice(1).filter((l) => l.trim() !== "").length;
 
 describe("index.csv", () => {
-  it("37건을 모두 읽는다", () => {
-    expect(events).toHaveLength(37);
-    expect(new Set(events.map((e) => e.id)).size).toBe(37);
+  it("자료 행을 모두 읽는다", () => {
+    expect(rowCount).toBeGreaterThanOrEqual(37);
+    expect(events).toHaveLength(rowCount);
+    expect(new Set(events.map((e) => e.id)).size).toBe(rowCount);
   });
   it("생성된 events.json이 index.csv와 같다 (npm run gen:events)", () => {
     expect(generated).toEqual(events);

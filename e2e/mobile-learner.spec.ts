@@ -1,7 +1,11 @@
 // 모바일 기본 흐름 (S1.6 / T0.6 / T8.1 일부): 비로그인(로컬 모드)으로 홈 → 시뮬레이션 완료 →
 // XP·진행 반영 → 새로고침 후 유지 → 하단 탭·/me·/login. 화면마다 가로 넘침·터치 영역·기본 접근성을 함께 본다.
 // 로그인은 매직링크라 CI에서 끝까지 할 수 없고, 로컬 모드에서는 안내 문구만 확인한다 (실제 Supabase 호출 없음).
+import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+
+// 사건 수는 생성된 사건 목록에서 센다 (주 1회 수집으로 늘어도 테스트를 고치지 않는다)
+const TOTAL = (JSON.parse(readFileSync("src/generated/events.json", "utf8")) as unknown[]).length;
 
 const SCENARIO_TITLE = /필터 덮개를 열기 전/;
 const PICKS = ["덮개 볼트를 풀기 시작한다", "작업을 멈추고 보고한 뒤", "해빙까지 감시할 담당", "수위 감소를 근거로"];
@@ -68,7 +72,7 @@ test.describe("모바일 학습자 기본 흐름", () => {
     const start = page.getByRole("link", { name: "시작 →" });
     await expectTapTarget(start);
     await expect(page.getByRole("link", { name: SCENARIO_TITLE })).toBeVisible(); // 이어하기 목록
-    await expect(page.getByText("0 / 37")).toBeVisible();
+    await expect(page.getByText(`0 / ${TOTAL}`)).toBeVisible();
     await checkScreen(page);
 
     await start.tap();
@@ -142,17 +146,17 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await page.goto("/collection");
     await expect(page.getByRole("progressbar", { name: "확인 수단 배지 진척" })).toHaveAttribute("aria-valuenow", "1");
     // 도감 카드 그림: 얻은 카드 1장(희귀 은박), 나머지는 회색 실루엣
-    await expect(page.locator("svg[data-card-art]")).toHaveCount(37);
+    await expect(page.locator("svg[data-card-art]")).toHaveCount(TOTAL);
     await expect(page.locator('svg[data-card-art][data-state="earned"][data-rare]')).toHaveCount(1);
-    await expect(page.locator('svg[data-card-art][data-state="locked"]')).toHaveCount(36);
+    await expect(page.locator('svg[data-card-art][data-state="locked"]')).toHaveCount(TOTAL - 1);
     await checkScreen(page);
 
     await page.goto("/");
-    await expect(page.getByText("1 / 37")).toBeVisible();
+    await expect(page.getByText(`1 / ${TOTAL}`)).toBeVisible();
     await expect(page.getByLabel("레벨 견습 2")).toBeVisible(); // 🔥 옆 레벨 칩
     await expect(page.getByRole("link", { name: SCENARIO_TITLE })).toHaveCount(0); // 완료한 시나리오는 이어하기에서 빠짐
     await page.reload();
-    await expect(page.getByText("1 / 37")).toBeVisible();
+    await expect(page.getByText(`1 / ${TOTAL}`)).toBeVisible();
   });
 
   test("하단 탭으로 화면을 오가고, 화면이 가로로 넘치지 않는다", async ({ page }) => {
