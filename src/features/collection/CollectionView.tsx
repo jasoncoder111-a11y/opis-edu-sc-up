@@ -51,8 +51,9 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
         {owned} / {events.length}
       </p>
       {owned === 0 && (
-        <div className="mb-4 flex items-center gap-3 rounded-card border border-dashed border-line p-3">
-          <MascotSlot placement={mascotFor({ screen: "collection", owned })} />
+        // 빼꼼: 웅찌가 붙잡은 기둥을 카드 왼쪽 테두리에 맞춰, 카드 가장자리에서 고개를 내민 것처럼 보인다
+        <div className="mb-4 flex items-center gap-2 overflow-hidden rounded-card border border-dashed border-line p-3">
+          <MascotSlot placement={mascotFor({ screen: "collection", owned })} className="-my-2 -ml-9 block" />
           <p className="text-ink-sub">첫 시나리오를 끝내면 카드가 생겨요</p>
         </div>
       )}

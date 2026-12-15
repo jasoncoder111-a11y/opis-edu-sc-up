@@ -372,6 +372,9 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
 | `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 파일 경로는 사건 목록의 파일 이름으로만 만들고 `data/reports/<연도>/<폴더>/<파일>`을 `application/pdf`·`inline`·`Cache-Control: private, max-age=86400`로 내준다(GitHub 주소는 `X-Frame-Options: deny`라 iframe 불가). Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 그 밖은 본문 없는 404. 배포 함수에는 `next.config.ts` `outputFileTracingIncludes`로 PDF(약 96MB)를 싣는다 |
 | `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
+| `/icon.svg`, `/favicon.ico`, `/apple-icon.png`, `/icons/*.png` | 앱 아이콘(12_브랜딩 4절). `app/icon.svg`(라이트·다크) 원본에서 `npm run gen:icons`로 PNG·ICO 생성. 로고는 시안 A 잠정 |
+| `/manifest.webmanifest` | `app/manifest.ts`: 이름·아이콘·색만. 서비스 워커·오프라인 캐시는 T3.12(P2) |
+| `/opengraph-image`, `/twitter-image`, `/events/[id]/opengraph-image`, `/events/[id]/twitter-image` | 공유 미리보기 그림 1200×630(next/og, Pretendard, 빌드 때 생성). 사건별은 OPIS 공개 사실(제목·날짜·호기·INES 등급·안전문화 결여 상향)만. 로그인 화면은 기본 그림. `metadataBase`는 `NEXT_PUBLIC_SITE_URL` → Vercel 운영 주소 → Vercel 배포 주소 → localhost (12_브랜딩 5절) |
 
 ## 11. 비기능 요구사항
 
