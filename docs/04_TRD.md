@@ -175,6 +175,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
 - 웅찌 버킷(022, T10.3): 캐릭터 이미지는 공개 저장소에 두지 않는다(공식 페이지 "무단 복제·배포 불가"). 비공개 Storage 버킷 `mascot`(public=false, webp만, 1MB 이하)에 `storage.objects` SELECT 정책 `mascot_objects_read`(authenticated, `bucket_id='mascot'`)만 둔다. 넣기·바꾸기·지우기 정책이 없어 앱에서는 못 쓰고, 담당자가 Supabase 대시보드로 올린다
 - 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
+- 학습자 사건 메타데이터(T3.4·T6.2): 사건 목록·상세·홈·도감·시뮬레이션의 사건 값은 저장소 `data/index.csv`(빌드 때 `src/generated/events.json`) 위에, Supabase 모드에서 `events` 표의 관리자 보정 값(`safety_culture_upgrade`)을 덮어쓴다(`withEventCorrections`, 조립 `learnerEvents`). 보정 대상은 안전문화 결여 상향 여부 하나이고 제목·등급 등 원천 값은 index.csv 그대로다. 사건 목록 자체는 저장소 그대로라 학습자에게 보이는 사건은 바뀌지 않는다(DB에 없거나 게시 전인 사건도 저장소 값으로 계속 보임). 읽는 것은 `status='published'` 행의 `source_folder`·`safety_culture_upgrade` 두 열뿐(학습자 RLS `events_read` 범위와 같음)이고, 쿠키 없이 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 읽어 `use cache`(태그 `learner-events`, 기본 수명: 15분 재검증)로 캐시한다 — 사건 화면이 정적 셸 그대로라 홈 LCP(T8.3)에 영향이 없다. `/admin/events`에서 안전문화 보정·사건 상태를 바꾸면 서버 액션이 `updateTag('learner-events')`로 바로 비운다. 키가 없거나 읽기에 실패하면 저장소 값만 쓴다(로컬 모드도 같음)
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -356,7 +357,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
-| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그 보정·상태 변경(확인 단계), 관리자만 (T6.2) |
+| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필 |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
@@ -388,6 +389,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | Vercel Hobby 정책 | 기관 업무 사용 해석 → 파일럿 후 Pro 전환 여부 결정 |
 | OPIS 이용 조건 | robots.txt 없음(404). 공개 자료지만 출처 표기, 재배포 범위는 KINS 정책 확인 권장 |
 | Supabase 일시정지 | keepalive 크론으로 대응, 실패 시 대시보드에서 수동 재개 |
+| 게시 내린 사건의 라이브러리 노출 (T6.2) | 학습자 사건 목록은 저장소(index.csv) 기준이라, 관리자가 사건 게시를 내려도 라이브러리·도감에서 사건 자체는 남는다(시나리오·분석·그림·AI 근거만 사라짐, `/admin/events` 안내 문구와 같음). DB 게시 사건만 보이게 바꾸면 아직 적재·게시되지 않은 사건이 학습자에게서 사라지므로, 전체 사건 게시 후 기준을 DB로 옮길지 결정 필요(KO) |
 
 ## 14. 설계 원칙: SOLID 적용 (Next.js/TS 함수형 스타일)
 

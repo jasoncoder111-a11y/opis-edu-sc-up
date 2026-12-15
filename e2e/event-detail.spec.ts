@@ -1,4 +1,5 @@
 // 사건 상세 탭: 요약 | 타임라인 | 원인 | 그림 | 원문 (T3.5, UX 5.6)
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test("사건 상세는 다섯 탭으로 나뉘고 키보드로도 옮겨 다닌다", async ({ page }) => {
@@ -32,4 +33,21 @@ test("ⓘ 출처 패널은 바텀시트 대화상자로 열리고 Esc로 닫힌�
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+// 안전문화 칩·필터 (T3.4·T6.2): 로컬 모드는 저장소(index.csv) 값. Supabase 모드는 관리자 보정이 이 값 위에 덮어써진다
+test("로컬 모드의 안전문화 칩·필터는 저장소 사건 값을 따른다", async ({ page }) => {
+  const events = JSON.parse(readFileSync("src/generated/events.json", "utf8")) as { id: string; safetyCultureUpgrade: boolean }[];
+  const culture = events.filter((e) => e.safetyCultureUpgrade);
+  await page.goto("/events");
+  await page.getByRole("button", { name: "안전문화" }).click();
+  await expect(page.getByText(`${culture.length}건`, { exact: true })).toBeVisible();
+
+  const plain = events.find((e) => !e.safetyCultureUpgrade);
+  await page.goto(`/events/${encodeURIComponent(culture[0].id)}`);
+  await expect(page.locator("header").getByText("안전문화", { exact: true })).toBeVisible();
+  if (plain) {
+    await page.goto(`/events/${encodeURIComponent(plain.id)}`);
+    await expect(page.locator("header").getByText("안전문화", { exact: true })).toHaveCount(0);
+  }
 });

@@ -23,7 +23,8 @@ import { ragAiEnv } from "@/adapters/llm/env";
 import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
 import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
 import type { RagDeps } from "@/features/rag/runRag";
-import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
+import { withEventCorrections, withPublishedScenarios } from "@/adapters/repo/mergedContent";
+import { LEARNER_EVENTS_TAG, supabaseEventCorrections } from "@/adapters/supabase/eventCorrections";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
@@ -71,7 +72,19 @@ export const mascotImage: typeof readMascotImage | null = serverMode === "supaba
  * Supabase 모드에서는 세션(쿠키)을 읽으므로 Suspense 안에서 쓴다.
  */
 export const learnerContent: ContentReader =
-  serverMode === "supabase" ? withPublishedScenarios(contentReader, supabaseScenarioReader) : contentReader;
+  serverMode === "supabase"
+    ? withPublishedScenarios(withEventCorrections(contentReader, supabaseEventCorrections), supabaseScenarioReader)
+    : contentReader;
+
+/**
+ * 학습자 사건 목록·상세 (T3.4·T6.2): 저장소 사건(index.csv) + 관리자 보정(안전문화 결여 상향 여부).
+ * 세션 없이 캐시해 읽으므로 정적 셸 안에서 바로 쓴다. 로컬 모드·서버 키 없음은 저장소 값 그대로.
+ */
+export const learnerEvents: Pick<ContentReader, "listEvents" | "getEvent"> =
+  serverMode === "supabase" ? withEventCorrections(contentReader, supabaseEventCorrections) : contentReader;
+
+/** 관리자 사건 보정·상태 변경 뒤 학습자 사건 캐시를 비울 태그 (서버 액션에서 updateTag) */
+export const learnerEventsTag = LEARNER_EVENTS_TAG;
 
 /**
  * RAG Q&A (T4.1). 키·답변 모델이 없거나 로컬 모드면 null → 라우트가 "준비되지 않음" 안내(503).

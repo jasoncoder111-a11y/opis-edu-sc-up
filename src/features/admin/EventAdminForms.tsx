@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { setCauseTags, setEventSafetyCulture, setEventStatus, type EventAdminState } from "@/app/admin/events/actions";
+import { setCauseTags, setEventSafetyCulture, setEventStatus, setLessonTags, type EventAdminState } from "@/app/admin/events/actions";
 import type { ContentStatus } from "@/domain/event";
 import { EVENT_ACTION_LABEL, EVENT_STATUS_LABEL, eventStatusNotice } from "@/domain/eventAdmin";
 import { CAUSE_TAGS, type CauseTag } from "@/domain/scenario";
@@ -102,13 +102,24 @@ export function EventStatusForm({
   );
 }
 
-/** 원인 1개의 원인유형 태그 고르기 + 저장 */
-export function CauseTagsForm({ causeId, tags, label }: { causeId: string; tags: CauseTag[]; label: string }) {
-  const [state, action, pending] = useActionState(setCauseTags, IDLE);
+/** 원인 또는 교훈 1개의 원인유형 태그 고르기 + 저장 */
+export function CauseTagsForm({
+  target,
+  id,
+  tags,
+  label,
+}: {
+  /** 원인(causes) 또는 교훈(lessons)의 태그 */
+  target: "cause" | "lesson";
+  id: string;
+  tags: CauseTag[];
+  label: string;
+}) {
+  const [state, action, pending] = useActionState(target === "cause" ? setCauseTags : setLessonTags, IDLE);
   return (
     // key: 저장 뒤 폼이 처음 값으로 되돌아가므로(React 폼 액션), 태그가 바뀌면 새 값으로 다시 그린다
     <form key={tags.join("|")} action={action} className="space-y-2">
-      <input type="hidden" name="causeId" value={causeId} />
+      <input type="hidden" name="id" value={id} />
       <fieldset>
         <legend className="sr-only">{label} 원인유형 태그</legend>
         <div className="flex flex-wrap gap-x-4 gap-y-1">

@@ -190,7 +190,34 @@ async function EventDetail({ eventId }: { eventId: string }) {
                     <Chip tone={c.published ? "xp" : "neutral"}>{c.published ? "게시" : "게시 전"}</Chip>
                   </p>
                   <p>{c.description}</p>
-                  <CauseTagsForm causeId={c.id} tags={c.tags} label={label} />
+                  <CauseTagsForm target="cause" id={c.id} tags={c.tags} label={label} />
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      <Card>
+        <h3 className="mb-1 font-semibold">교훈 원인유형 태그 ({event.lessons.length})</h3>
+        <p className="mb-3 text-caption text-ink-sub">
+          교훈마다 태그를 한 개 이상 골라요. 교훈 내용과 게시는 사건 분석 검수에서 해요. 게시 전 교훈은 파이프라인이 다시 적재하면 새로
+          만들어져 보정이 사라질 수 있어요.
+        </p>
+        {event.lessons.length === 0 ? (
+          <p className="text-ink-sub">아직 적재된 교훈이 없어요.</p>
+        ) : (
+          <ul aria-label="교훈 목록" className="divide-y divide-line">
+            {event.lessons.map((l, i) => {
+              const label = `교훈 ${i + 1}`;
+              return (
+                <li key={l.id} className="space-y-2 py-3">
+                  <p className="flex flex-wrap items-center gap-1.5 text-caption text-ink-sub">
+                    <span>{label}</span>
+                    <Chip tone={l.published ? "xp" : "neutral"}>{l.published ? "게시" : "게시 전"}</Chip>
+                  </p>
+                  <p>{l.text}</p>
+                  <CauseTagsForm target="lesson" id={l.id} tags={l.tags} label={label} />
                 </li>
               );
             })}
