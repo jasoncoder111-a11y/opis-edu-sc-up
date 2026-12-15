@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from pipeline.load import (
     ExistingScenario,
+    RunOutput,
     citation_json,
     event_fill,
+    load,
     main,
     occurred_at,
     plan_scenario,
@@ -188,3 +191,81 @@ def test_CLI_연결정보가_없으면_안내만(tmp_path: Path, monkeypatch: py
     assert main([str(tmp_path / "x")]) == 0
     assert "SUPABASE_DB_URL" in capsys.readouterr().out
     assert main([str(tmp_path / "없음")]) == 2
+
+
+class FakeConn:
+    """실행한 SQL을 기록하고, events 조회와 표별 게시 행 수만 답하는 가짜 연결 (psycopg 없이 load() 흐름 확인)."""
+
+    def __init__(self, published: dict[str, int]) -> None:
+        self.published = published
+        self.executed: list[tuple[str, Any]] = []
+        self._one: Any = None
+
+    def transaction(self) -> FakeConn:
+        return self
+
+    def cursor(self) -> FakeConn:
+        return self
+
+    def __enter__(self) -> FakeConn:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        return None
+
+    def execute(self, sql: str, params: Any = None) -> None:
+        self.executed.append((sql, params))
+        if "from public.events" in sql:
+            self._one = ("E-UUID", "published", "12:03", "PHWR", "2025-07호", "근거")
+        elif sql.startswith("select count(*) from public."):
+            self._one = (self.published.get(sql.split("public.")[1].split()[0], 0),)
+        else:
+            self._one = None
+
+    def fetchone(self) -> Any:
+        return self._one
+
+    def fetchall(self) -> list[Any]:
+        return []
+
+    def sqls(self, prefix: str) -> list[str]:
+        return [sql for sql, _ in self.executed if sql.startswith(prefix)]
+
+
+def _structure_run() -> RunOutput:
+    event_id = "2025-09-19_월성2호기"
+    structured = {"qa_status": "needs_attention", "qa_iterations": 1,
+                  "timeline": [{"seq": 1, "date": "2025-09-18", "time_label": "10:00", "description": "새 타임라인"}],
+                  "causes": [{"level": "direct", "analyst": "kins", "description": "새 원인"}],
+                  "actions": [{"term": "short", "description": "새 조치"}],
+                  "lessons": [{"text": "새 교훈"}]}
+    run = {"target_type": "event_structure", "target_id": event_id, "iteration": 1, "passed": False}
+    prov = {"target_type": "event_structure", "target_id": event_id, "model": "new/model"}
+    return RunOutput(event_id, structured, {}, {}, [run], [prov])
+
+
+def test_구조화_게시_행이_없으면_출처와_검수기록을_교체() -> None:
+    conn = FakeConn({})
+    log = load(conn, _structure_run())
+    assert len(conn.sqls("delete from public.qa_runs")) == 1 and len(conn.sqls("delete from public.ai_provenance")) == 1
+    assert len(conn.sqls("insert into public.ai_provenance")) == 1 and len(conn.sqls("insert into public.qa_runs")) == 1
+    assert any("검수 기록 1회차" in line for line in log)
+
+
+@pytest.mark.parametrize("published", [{"timeline_items": 3}, {"timeline_items": 3, "causes": 2, "actions": 1}])
+def test_구조화_게시_행이_하나라도_있으면_출처와_검수기록은_그대로(published: dict[str, int]) -> None:
+    # 사람이 게시한 뒤 일부 표만 비어 있을 때(행 0개·게시 중간 실패) 재적재: 빈 표의 초안은 넣되 게시 내용의 출처는 지키기
+    conn = FakeConn(published)
+    log = load(conn, _structure_run())
+    assert not [sql for sql, _ in conn.executed if "qa_runs" in sql or "ai_provenance" in sql]
+    for table in ("timeline_items", "causes", "actions", "lessons"):
+        touched = bool(conn.sqls(f"delete from public.{table}")) and bool(conn.sqls(f"insert into public.{table}"))
+        assert touched == (table not in published)
+    assert any("출처·검수 기록을 바꾸지 않음" in line and "timeline_items" in line for line in log)
+    assert not any("회차" in line for line in log)
+
+
+def test_구조화_표가_모두_게시됐으면_아무것도_바꾸지_않는다() -> None:
+    conn = FakeConn({"timeline_items": 1, "causes": 1, "actions": 1, "lessons": 1})
+    load(conn, _structure_run())
+    assert not conn.sqls("delete") and not conn.sqls("insert")

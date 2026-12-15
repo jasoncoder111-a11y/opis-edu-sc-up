@@ -189,6 +189,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   상태: AI 통과·미달(`needs_attention`) 모두 `status='review'`, 그 밖 `draft`. **통과선은 그대로** 두고, 미달 초안도 버리지 않고 사람 검수로 넘긴다(결정 12-13).
 >   재적재: 같은 사건·직무에 게시 승인 이력 없는 미게시 행이 있으면 제자리 교체(id·version·반려 기록 유지), 없으면 새 행 `version+1`. 게시본·게시 이력 행은 건드리지 않는다.
 >   구조화(타임라인·원인·조치·교훈)는 표별로 그 사건의 게시 행이 있으면 건너뛰고, `events`는 빈 열만 채운다.
+>   구조화의 `qa_runs`·`ai_provenance`(`event_structure`, 사건당 한 벌)는 네 표 중 하나라도 게시 행이 있으면 교체하지 않는다(게시 내용의 출처 보호).
 > - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
 >   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
