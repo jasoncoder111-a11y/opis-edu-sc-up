@@ -353,7 +353,8 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
-| `/admin/events`, `/admin/review` | 콘텐츠·검수 |
+| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그 보정·상태 변경(확인 단계), 관리자만 (T6.2) |
+| `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필 |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
