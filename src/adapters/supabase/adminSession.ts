@@ -20,6 +20,12 @@ export async function adminSession() {
   return s?.role === "admin" ? s.supabase : null;
 }
 
+/** adminSession과 같은 검사에 로그인한 사용자 id를 함께 (본인 표시용) */
+export async function adminSessionWithUser() {
+  const s = await sessionWithRole();
+  return s?.role === "admin" ? s : null;
+}
+
 /** 스태프(검수자 reviewer·관리자 admin) 세션. DB is_staff()와 같은 규칙. 아니면 null. */
 export async function staffSession() {
   const s = await sessionWithRole();

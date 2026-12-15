@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { ScenarioReviewView } from "@/features/admin/ScenarioReviewViews";
 import { Card, PageTitle } from "@/features/ui";
@@ -9,9 +8,6 @@ export const metadata = { title: "시나리오 검수 · OPIS-EDU" };
 export default function ScenarioReviewPage({ searchParams }: PageProps<"/admin/scenarios">) {
   return (
     <div className="space-y-4">
-      <Link href="/me" className="text-caption text-ink-sub">
-        ← 나
-      </Link>
       <PageTitle sub="AI가 만든 시나리오 초안을 확인하고 게시하거나 반려해요">시나리오 검수</PageTitle>
       <Suspense
         fallback={

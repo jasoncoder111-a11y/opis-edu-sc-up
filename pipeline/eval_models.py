@@ -75,17 +75,17 @@ def main(argv: list[str] | None = None) -> int:
         print("환경변수 OPENROUTER_API_KEY가 비어 있습니다. 호출하지 않고 종료합니다.", file=sys.stderr)
         return 2
     reqs = evaluation_requests(args.event)
-    print(f"[{args.event}] 평가 입력 {len(reqs)}건: " + ", ".join(f"{r.payload.get('kind')} {len(r.prompt):,}자" for r in reqs))
+    print(f"[{args.event}] 평가 입력 {len(reqs)}건: " + ", ".join(f"{r.payload.get('kind')} {len(r.prompt):,}자" for r in reqs), flush=True)
     code = 0
     for model in [m.strip() for m in args.models.split(",") if m.strip()]:
         gen = OpenAICompatibleGenerator(model=model, api_key=key)
         for req in reqs:
             r = try_model(gen, req)
             if r["ok"]:
-                print(f"  {model} · {r['kind']}: 성공 {r['seconds']}초 · 점수 {r['scores']} · 지적 {r['issues']}건 · 종료 {r['finish']}")
+                print(f"  {model} · {r['kind']}: 성공 {r['seconds']}초 · 점수 {r['scores']} · 지적 {r['issues']}건 · 종료 {r['finish']}", flush=True)
             else:
                 code = 4
-                print(f"  {model} · {r['kind']}: 실패 {r['seconds']}초 · {r['error']}")
+                print(f"  {model} · {r['kind']}: 실패 {r['seconds']}초 · {r['error']}", flush=True)
     return code
 
 

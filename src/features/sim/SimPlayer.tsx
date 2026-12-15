@@ -4,6 +4,7 @@ import { useReducer, useState } from "react";
 import type { OpisEvent } from "@/domain/event";
 import { isHumanReviewed, type Scenario } from "@/domain/scenario";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
+import { newlyEarnedTiers, type EarnedTier, type TaggedScenario } from "@/domain/gamification/badges";
 import {
   bestCount,
   currentScene,
@@ -14,13 +15,41 @@ import {
   type SimState,
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
+import { BadgeToast } from "@/features/gamification/BadgeToast";
+import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
-import { Card, ContentLabel } from "@/features/ui";
+import type { Provenance } from "@/domain/provenance";
+import { Card } from "@/features/ui";
+import { LabelWithSource } from "@/features/ui/ProvenanceSheet";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
 
-export function SimPlayer({ scenario, event }: { scenario: Scenario; event: OpisEvent }) {
+export function SimPlayer({
+  scenario,
+  event,
+  badgeScenarios,
+  provenance,
+}: {
+  scenario: Scenario;
+  event: OpisEvent;
+  /** 배지 진척 계산용 시나리오 목록 (/me·도감과 같은 목록) */
+  badgeScenarios: TaggedScenario[];
+  /** ⓘ 출처 패널 (사람 게시 시나리오만, 예시는 null) */
+  provenance: Provenance | null;
+}) {
   const reviewed = isHumanReviewed(scenario);
+  // 진행 중(시작·장면)에는 근거 쪽 목록을 숨기고 완료 화면에서만 보인다 (사후편향 방지)
+  const label = (showSources: boolean) => (
+    <LabelWithSource
+      reviewed={reviewed}
+      provenance={provenance}
+      rubric="scenario"
+      event={event}
+      qaStatus={scenario.qaStatus}
+      reviewedAt={scenario.reviewedAt}
+      showSources={showSources}
+    />
+  );
   const [state, dispatch] = useReducer(
     (s: SimState, a: SimAction) => simReducer(scenario, s, a),
     initialSimState,
@@ -28,6 +57,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
   const [started, setStarted] = useState(false);
   const [progress, save] = useProgress();
   const [outcome, setOutcome] = useState<CompletionOutcome | null>(null);
+  const [earnedBadges, setEarnedBadges] = useState<EarnedTier[]>([]);
   const scene = currentScene(scenario, state);
   const choice = lastChoice(scenario, state);
   const total = scenario.scenes.length;
@@ -59,6 +89,8 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
     });
     save(r.progress);
     setOutcome(r);
+    // 저장 전·후 진도 스냅샷을 비교해 새로 오른 배지 등급만, 이 기기에서 아직 알리지 않은 것만 토스트로
+    setEarnedBadges(takeUnseenTiers(newlyEarnedTiers(progress, r.progress, badgeScenarios)));
     rewardFeedback("complete");
     // 보상 순간이 화면 위에서 시작하도록 (결과 보기 버튼은 화면 아래쪽에 있다)
     window.scrollTo({ top: 0 });
@@ -76,7 +108,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
             실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.
           </p>
         </Card>
-        <ContentLabel reviewed={reviewed} />
+        {label(false)}
         <button
           type="button"
           onClick={() => setStarted(true)}
@@ -90,16 +122,19 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
 
   if (state.phase === "done") {
     return (
-      <CompletionScreen
-        total={total}
-        found={bestCount(state)}
-        outcome={outcome}
-        rare={progress.collection[event.id]?.rarity === "rare"}
-        card={event}
-        causeChain={scenario.causeChain}
-        lessons={scenario.lessons}
-        reviewed={reviewed}
-      />
+      <>
+        <BadgeToast earned={earnedBadges} />
+        <CompletionScreen
+          total={total}
+          found={bestCount(state)}
+          outcome={outcome}
+          rare={progress.collection[event.id]?.rarity === "rare"}
+          card={event}
+          causeChain={scenario.causeChain}
+          lessons={scenario.lessons}
+          label={label(true)}
+        />
+      </>
     );
   }
 
@@ -133,7 +168,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
           style={{ animationDelay: "150ms" }}
         >
           <ChoiceExplanation choice={choice} />
-          <div className="mt-2"><ContentLabel reviewed={reviewed} /></div>
+          <div className="mt-2">{label(false)}</div>
           <button
             type="button"
             onClick={finish}

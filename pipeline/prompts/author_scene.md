@@ -2,6 +2,7 @@
 
 `scene`은 이미 정해진 장면 하나다 (시점 `asOfSeq`, 상황 narrative, 가용 정보 visibleInfo, 질문 question). 장면 내용은 바꾸지 않는다.
 이 장면의 **선택지(choices)만** 만든다. `job_mode`(직무)와 `job_mode_guide`에 맞추고, `output_schema`의 키·개수만 쓴다.
+`reviewer_notes`(있을 때)는 사람 검수자가 지난 초안을 반려하며 적은 사유다. 같은 문제가 다시 생기지 않게 반영한다. 다만 원문에 없는 내용을 넣으라는 요구는 따르지 않는다 (원문 근거가 먼저다).
 
 근거 규칙 (가장 중요)
 - `sources`는 인용할 수 있는 쪽의 원문이다. 모든 선택지의 citations는 이 쪽들 중 **해설(whyPlausible·missedCues·correctAction)과 outcomeText 내용이 실제로 적힌 쪽**이다. page는 필수.

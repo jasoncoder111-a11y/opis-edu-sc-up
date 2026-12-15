@@ -67,6 +67,9 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 - 모든 생성 콘텐츠·RAG 답변 저장 시 1행 기록 (RAG 답변은 `rag_cache`와 연결)
 - `review_status`·`reviewed_by_role`은 `reviews` 테이블(4절)의 최신 결정을 반영
 - API: `GET /api/provenance/:type/:id` → UI의 ⓘ 패널
+  > **구현 메모 (2026-12-15, T3.9)**: API 라우트 대신 서버 컴포넌트가 `ProvenanceReader`(`adapters/supabase/provenance.ts`)로 직접 읽어 ⓘ 패널(`ProvenanceSheet`)에 넘긴다.
+  > 로그인 세션 + 기존 RLS(`ai_provenance_read`) 그대로, 표·정책 변경 없음. 게시된 시나리오(`status='published'`)·게시 구조화 행이 있는 게시 사건(`event_structure`)일 때만 읽는다.
+  > 점수는 `ai_provenance.qa_scores`(최종 회차)만 쓰고 `qa_runs`(스태프 전용)는 학습자에게 열지 않는다. `review_status`는 비어 있어 검수 상태는 `scenarios.reviewed_at`·`qa_status`로 표시한다.
 
 ## 3. 무료 플랜 제약과 대응
 
@@ -133,6 +136,11 @@ ai_profiles(id, name, provider_type text check in ('external','internal'), base_
             priority int, vault_secret_id uuid, daily_limit int, enabled bool)
 ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
+  -- 키 unique nulls not distinct (question_hash, event_id) — 사건 없이 물은 질문도 캐시 (015). service_role만:
+  -- rag_cache_get·rag_cache_put 함수로 읽고 쓴다. question_hash = sha256(공백 정리·소문자 질문), citations = 답변 문장 배열
+  -- [{text, citations:[{n, documentKind, page}]}]. 검수자·관리자 답변은 저장 안 함, 게시 사건이 게시 취소되면 전체 비움
+rag_usage(user_id, day date(서울), count int 0~20, updated_at)
+  -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
 reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish'),
@@ -159,6 +167,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
+- 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·역할·가입일, profiles RLS: 관리자는 전체). 별도 변경 기록 표는 없다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -240,6 +249,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 ## 7. RAG 설계
 
 - 검색: **하이브리드** = pgvector 코사인 유사도 + pg_trgm/키워드 점수, 사건 범위 필터(현재 보고 있는 사건 우선)
+  - 구현: DB 함수 `search_chunks(p_query, p_embedding, p_event_id, p_limit)` (마이그레이션 014). 점수 = 0.7×벡터 + 0.3×`word_similarity`(임베딩 없는 청크·질문은 키워드만), 같은 사건 +0.1, 최대 20개. security invoker라 RLS(`chunks_read`)를 그대로 탄다. 가중치는 초기값이며 T2.7 질의로 조정한다
 - 임베딩 모델 (한국어 필수, OpenRouter 무료 범위 검토 결과)
   - **채택: `nvidia/nemotron-3.5-embed-1b:free`**
     - OpenRouter 임베딩 모델 중 무료는 Nemotron 3.5 Embed 1B/8B 두 개뿐 (2026-12 확인)
@@ -256,7 +266,13 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 - 생성: 상위 5~8개 청크를 근거로 답변, 프롬프트에 "근거 밖 내용 금지, 각 문장에 [문서, 쪽] 인용, 근거 없으면 '보고서에서 확인되지 않음'"
 - 후처리: 인용 쪽 번호가 검색된 청크에 실제 있는지 검증, 없으면 답변 폐기 후 재시도 1회
   - 구현(`src/domain/rag.ts`, `src/features/rag/answer.ts`): 모델은 검색된 청크의 순번 `[n]`으로 인용하고, 화면에는 그 청크의 문서·쪽으로 바꿔 보여 준다. 검색되지 않은 번호나 인용 없는 문장이 하나라도 있으면 실패 → 문제를 알려 1회 재시도 → 다시 실패하면 폐기. 근거가 0건이면 모델을 부르지 않고 "보고서에서 확인되지 않음"
+- 라우트(T4.1): `POST /api/rag` `{question, eventId?}` → `{sentences, notFound, sources[문서·쪽], keywordOnly, model, cached, remaining}`(T4.4: `cached`·`remaining`). 로그인 필수(401), 입력 오류 400, 일일 한도 초과 429(T4.4), 키·모델 미설정·제공자 장애·인용 검증 실패는 503 + 안내 문구(스택·키 비노출, F-RAG-04). `eventId`는 사건 DB id(uuid)
+  - 환경변수(서버 전용, T6.4 AI 프로필 전까지): `OPENROUTER_API_KEY`(파이프라인과 같은 키), `RAG_MODEL`(답변 모델 ID). 임베딩 모델은 위 채택 모델로 고정(저장된 벡터와 같은 공간)
 - 한도: 사용자당 하루 20회, 동일 질문은 `rag_cache` 재사용, 실패 시 대체 프로필 → 그래도 실패하면 "잠시 후 다시" 안내(학습 흐름 유지)
+  - 구현(T4.4, 마이그레이션 015, `src/features/rag/ragRequest.ts`): 순서 = 캐시 → 한도 → 검색·답변 → 캐시 저장
+    - 캐시: 같은 질문(공백·대소문자 무시)·같은 사건(`eventId`, 없으면 없음끼리)의 저장된 답을 한도를 쓰지 않고 돌려준다(`cached: true`, `model: null`). 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다(청크 적재·임베딩 후 더 나은 답이 나올 수 있음). 캐시 함수는 service_role 전용이라 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`가 있을 때만 쓰고, 없으면 캐시 없이 답한다(학습자 세션으로 열면 남이 볼 답을 지어 넣을 수 있음)
+    - 한도: 모델을 부르기 전에 `rag_use()`가 늘리고 확인을 한 문장으로 해 동시에 불러도 20회를 넘지 않는다. 날짜는 서울 기준. 다 쓰면 429 `daily_limit` + "오늘 … 모두 쓰셨어요. 내일 다시 물어봐 주세요" (모델 호출 없음). 답변이 실패해도 되돌리지 않는다(되돌리는 함수를 열면 한도를 비울 수 있음). 응답의 `remaining`으로 "오늘 17회 남음"을 보인다
+    - 대체 프로필: 선택 환경변수 `RAG_FALLBACK_MODEL`(서버 전용, 같은 OpenRouter 키). 답변 모델이 장애·인용 검증 실패로 끝나면 같은 근거로 대체 모델에게 한 번 더 묻는다(검색은 다시 하지 않음). DB AI 프로필 라우팅은 T6.4
 
 ## 8. AI 프로필 기능
 
@@ -325,7 +341,8 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
 | `/admin/events`, `/admin/review` | 콘텐츠·검수 |
 | `/admin/ai-profiles` | AI 프로필 |
-| `/admin/users`, `/admin/stats` | 사용자·역할, 학습 통계 |
+| `/admin/users` | 가입한 사용자 역할 변경 (T6.6) |
+| `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
 
