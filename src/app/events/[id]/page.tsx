@@ -9,10 +9,21 @@ import { RagSheet } from "@/features/rag/RagSheet";
 import { ragEventFiles } from "@/features/rag/ragView";
 import { reportFileUrl } from "@/domain/event";
 import { Card, EventChips, formatDate } from "@/features/ui";
+import { DISCLAIMER, socialMetadata } from "@/features/brand/site";
 
 export async function generateStaticParams() {
   const events = await contentReader.listEvents();
   return events.map((e) => ({ id: e.id }));
+}
+
+/** 공유 미리보기: OPIS 공개 사실(날짜·호기·등급·제목)만. 결과·교훈 요약은 넣지 않는다 (12_브랜딩_로고_OG계획 5절) */
+export async function generateMetadata({ params }: PageProps<"/events/[id]">) {
+  const { id } = await params;
+  const event = await contentReader.getEvent(decodeURIComponent(id));
+  if (!event) return {};
+  const facts = [formatDate(event.eventDate), event.unit, `INES ${event.inesGrade}등급`];
+  if (event.safetyCultureUpgrade) facts.push("안전문화 결여 상향");
+  return socialMetadata(event.title, `${facts.join(" · ")} — ${DISCLAIMER}`, { ownImage: true });
 }
 
 export default async function EventDetailPage({ params }: PageProps<"/events/[id]">) {

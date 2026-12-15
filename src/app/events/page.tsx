@@ -1,8 +1,9 @@
 import { contentReader } from "@/composition";
 import { EventLibrary } from "@/features/library/EventLibrary";
 import { PageTitle } from "@/features/ui";
+import { socialMetadata } from "@/features/brand/site";
 
-export const metadata = { title: "사건 · OPIS-EDU" };
+export const metadata = socialMetadata("사건", "KINS OPIS에 공개된 원전 사건 보고서를 등급·안전문화 결여 상향·호기로 찾아보세요");
 
 export default async function EventsPage() {
   const events = await contentReader.listEvents();

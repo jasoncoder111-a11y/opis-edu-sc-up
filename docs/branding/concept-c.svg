@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- OPIS-EDU 로고 시안 C "표시등 창" (잠정). 제어실 경보창(annunciator) 네 칸 중 한 칸만 켜진 모습. -->
+  <style>
+    .t{fill:#3B5BFD}.w{fill:#FFFFFF}
+    @media (prefers-color-scheme:dark){.t{fill:#8B9EFF}.w{fill:#0B0F17}}
+  </style>
+  <rect class="t" width="64" height="64" rx="14"/>
+  <rect class="w" x="12" y="12" width="17" height="17" rx="4" opacity=".35"/>
+  <rect class="w" x="35" y="12" width="17" height="17" rx="4"/>
+  <rect class="w" x="12" y="35" width="17" height="17" rx="4" opacity=".35"/>
+  <rect class="w" x="35" y="35" width="17" height="17" rx="4" opacity=".35"/>
+</svg>
