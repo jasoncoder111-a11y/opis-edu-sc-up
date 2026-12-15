@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { parseReportDoc, reportDocFile, reportFileSegments, reportLinks, reportViewerHref, withPage } from "./reportViewer";
+import {
+  parseReportDoc,
+  REPORTS_RAW_BASE,
+  reportDocFile,
+  reportFileSegments,
+  reportLinks,
+  reportRawUrl,
+  reportViewerHref,
+  withPage,
+} from "./reportViewer";
 
 const event = {
   id: "2025-09-19_월성2호기",
@@ -22,6 +31,12 @@ describe("reportViewer", () => {
   });
   it("저장소 경로 조각", () => {
     expect(reportFileSegments(event, event.files[1])).toEqual(["2025", event.id, event.files[1]]);
+  });
+  it("원본(raw) 주소는 조각마다 인코딩", () => {
+    expect(reportRawUrl(event, event.files[1])).toBe(
+      `${REPORTS_RAW_BASE}/2025/${encodeURIComponent(event.id)}/${encodeURIComponent(event.files[1])}`,
+    );
+    expect(REPORTS_RAW_BASE.startsWith("https://raw.githubusercontent.com/")).toBe(true);
   });
   it("있는 문서만 링크, 사건을 모르면 빈 목록", () => {
     expect(reportLinks(event).map((l) => l.label)).toEqual(["조사보고서", "등급평가"]);
