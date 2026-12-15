@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useOptimistic, useState, useTransition } from "react";
-import { saveDisplayName, setLeagueOptIn, type LeagueFormState } from "@/app/me/settings/actions";
+import { saveDisplayName, setLeagueOptIn, type LeagueFormState } from "./leagueSettingsActions";
 import { DISPLAY_NAME_MAX } from "@/domain/gamification/team";
 
 /** 설정: "팀 순위에 내 이름 보이기" (기본 꺼짐). 바로 저장한다 */

@@ -3,11 +3,7 @@ import { cookies, headers } from "next/headers";
 import { createSupabaseServer } from "@/adapters/supabase/server";
 import { parseEmail } from "@/domain/invite";
 import { safeNextPath } from "@/domain/safeRedirect";
-
-export interface LoginState {
-  status: "idle" | "sent" | "error";
-  message?: string;
-}
+import type { LoginState } from "@/features/auth/LoginForm";
 
 const NEXT_COOKIE = "opis_login_next";
 

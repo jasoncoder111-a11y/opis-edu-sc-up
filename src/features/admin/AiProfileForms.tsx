@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { saveAiProfile, setAiProfileEnabled, type AiProfileFormState } from "@/app/admin/ai-profiles/actions";
+import { saveAiProfile, setAiProfileEnabled, type AiProfileFormState } from "./aiProfileActions";
 import { AI_PURPOSES, DEFAULT_PRIORITY, PROVIDER_LABEL, PROVIDER_TYPES, PURPOSE_LABEL, type AiProfile } from "@/domain/aiProfile";
 
 const inputCls = "min-h-12 w-full rounded-button border border-line bg-surface px-4";

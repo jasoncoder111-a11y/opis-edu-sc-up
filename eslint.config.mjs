@@ -37,8 +37,8 @@ const layering = [
   ),
   layer(
     ["src/features/**"],
-    ["@/adapters/*", "@supabase/*"],
-    "features는 어댑터를 직접 쓰지 않는다. composition.ts·composition.server.ts에서 고른 포트 구현을 쓴다.",
+    ["@/adapters/*", "@supabase/*", "@/app/*"],
+    "features는 어댑터·app을 직접 쓰지 않는다. 포트 구현은 composition.ts·composition.server.ts에서, 서버 액션은 features의 \"use server\" 모듈이나 app 페이지가 넘긴 props로 쓴다.",
     ["src/features/**/*.test.ts"],
   ),
 ];

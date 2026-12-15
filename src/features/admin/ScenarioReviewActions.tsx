@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { reviewScenario, type ScenarioReviewState } from "@/app/admin/scenarios/actions";
+import { reviewScenario, type ScenarioReviewState } from "./scenarioActions";
 import { REVIEW_ACTION_LABEL, REVIEW_NOTE_MAX, type ReviewAction } from "@/domain/scenarioReview";
 
 const buttonCls = "inline-flex min-h-12 items-center justify-center rounded-button px-5 font-semibold disabled:opacity-60";

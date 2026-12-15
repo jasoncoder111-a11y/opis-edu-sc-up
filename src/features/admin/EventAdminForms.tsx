@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
-import { setCauseTags, setEventSafetyCulture, setEventStatus, setLessonTags, type EventAdminState } from "@/app/admin/events/actions";
+import { setCauseTags, setEventSafetyCulture, setEventStatus, setLessonTags, type EventAdminState } from "./eventActions";
 import type { ContentStatus } from "@/domain/event";
 import { EVENT_ACTION_LABEL, EVENT_STATUS_LABEL, eventStatusNotice } from "@/domain/eventAdmin";
 import { CAUSE_TAGS, type CauseTag } from "@/domain/scenario";

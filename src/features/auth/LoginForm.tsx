@@ -1,8 +1,19 @@
 "use client";
 import { useActionState } from "react";
-import { sendLoginLink, type LoginState } from "@/app/login/actions";
 
-export function LoginForm({ next }: { next?: string }) {
+export interface LoginState {
+  status: "idle" | "sent" | "error";
+  message?: string;
+}
+
+/** 로그인 링크를 보내는 서버 액션은 app/login 페이지가 넘긴다 (features → app import 금지, T8.5). */
+export function LoginForm({
+  sendLoginLink,
+  next,
+}: {
+  sendLoginLink: (prev: LoginState, form: FormData) => Promise<LoginState>;
+  next?: string;
+}) {
   const [state, action, pending] = useActionState<LoginState, FormData>(sendLoginLink, { status: "idle" });
   if (state.status === "sent") {
     return (
