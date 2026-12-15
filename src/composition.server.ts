@@ -8,6 +8,7 @@ import { supabaseEventStructureReader } from "@/adapters/supabase/eventStructure
 import { supabaseFigureReader } from "@/adapters/supabase/figures";
 import { supabaseFigureReview } from "@/adapters/supabase/figureReview";
 import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
+import { supabaseProvenanceReader } from "@/adapters/supabase/provenance";
 import { supabaseProgressStore } from "@/adapters/supabase/progress";
 import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
@@ -31,6 +32,7 @@ import type { StructureReviewAdmin } from "@/ports/structureReview";
 import type { FigureReader } from "@/ports/figureRepo";
 import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
+import type { ProvenanceReader } from "@/ports/provenance";
 import type { ProgressStore } from "@/ports/progressStore";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
@@ -42,6 +44,8 @@ export const authReader: AuthReader | null = serverMode === "supabase" ? supabas
 export const figureReader: FigureReader | null = serverMode === "supabase" ? supabaseFigureReader : null;
 /** 사건 상세의 타임라인·원인·조치·교훈 (T3.5). 사람이 게시한 행만 */
 export const eventStructureReader: EventStructureReader | null = serverMode === "supabase" ? supabaseEventStructureReader : null;
+/** ⓘ 출처 패널 (T3.9). 사람이 게시한 시나리오·구조화의 ai_provenance만. 로컬 모드는 null(예시는 출처 기록 없음) */
+export const provenanceReader: ProvenanceReader | null = serverMode === "supabase" ? supabaseProvenanceReader : null;
 /** 구조화 내용 검수·게시 (T6.3 일부, 스태프) */
 export const structureReview: StructureReviewAdmin | null = serverMode === "supabase" ? supabaseStructureReview : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;

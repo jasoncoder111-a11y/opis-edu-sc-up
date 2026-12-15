@@ -55,3 +55,10 @@ export function eventOfTheDay(events: OpisEvent[], isoDate: string): OpisEvent |
   const n = [...isoDate].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
   return sortByDateDesc(events)[n % events.length];
 }
+
+const REPORTS_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
+
+/** 저장소에 있는 원문 PDF 주소 (사건 상세 원문 탭·ⓘ 출처 패널) */
+export function reportFileUrl(e: Pick<OpisEvent, "id" | "eventDate">, file: string): string {
+  return `${REPORTS_BLOB}/${e.eventDate.slice(0, 4)}/${encodeURIComponent(e.id)}/${encodeURIComponent(file)}`;
+}

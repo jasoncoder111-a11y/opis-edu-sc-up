@@ -15,12 +15,35 @@ import {
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { rewardFeedback } from "@/features/reward/feedback";
-import { Card, ContentLabel } from "@/features/ui";
+import type { Provenance } from "@/domain/provenance";
+import { Card } from "@/features/ui";
+import { LabelWithSource } from "@/features/ui/ProvenanceSheet";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
 
-export function SimPlayer({ scenario, event }: { scenario: Scenario; event: OpisEvent }) {
+export function SimPlayer({
+  scenario,
+  event,
+  provenance,
+}: {
+  scenario: Scenario;
+  event: OpisEvent;
+  /** ⓘ 출처 패널 (사람 게시 시나리오만, 예시는 null) */
+  provenance: Provenance | null;
+}) {
   const reviewed = isHumanReviewed(scenario);
+  // 진행 중(시작·장면)에는 근거 쪽 목록을 숨기고 완료 화면에서만 보인다 (사후편향 방지)
+  const label = (showSources: boolean) => (
+    <LabelWithSource
+      reviewed={reviewed}
+      provenance={provenance}
+      rubric="scenario"
+      event={event}
+      qaStatus={scenario.qaStatus}
+      reviewedAt={scenario.reviewedAt}
+      showSources={showSources}
+    />
+  );
   const [state, dispatch] = useReducer(
     (s: SimState, a: SimAction) => simReducer(scenario, s, a),
     initialSimState,
@@ -76,7 +99,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
             실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.
           </p>
         </Card>
-        <ContentLabel reviewed={reviewed} />
+        {label(false)}
         <button
           type="button"
           onClick={() => setStarted(true)}
@@ -98,7 +121,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
         card={event}
         causeChain={scenario.causeChain}
         lessons={scenario.lessons}
-        reviewed={reviewed}
+        label={label(true)}
       />
     );
   }
@@ -133,7 +156,7 @@ export function SimPlayer({ scenario, event }: { scenario: Scenario; event: Opis
           style={{ animationDelay: "150ms" }}
         >
           <ChoiceExplanation choice={choice} />
-          <div className="mt-2"><ContentLabel reviewed={reviewed} /></div>
+          <div className="mt-2">{label(false)}</div>
           <button
             type="button"
             onClick={finish}
