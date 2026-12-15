@@ -5,9 +5,8 @@ import { contentReader } from "@/composition";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
+import { reportFileUrl } from "@/domain/event";
 import { Card, EventChips, formatDate } from "@/features/ui";
-
-const REPO_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
 
 export async function generateStaticParams() {
   const events = await contentReader.listEvents();
@@ -18,7 +17,6 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
   const { id } = await params;
   const event = await contentReader.getEvent(decodeURIComponent(id));
   if (!event) notFound();
-  const year = event.eventDate.slice(0, 4);
 
   return (
     <div className="space-y-5">
@@ -38,7 +36,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
       <Card>
         <h2 className="mb-2 font-semibold">시뮬레이션</h2>
         <Suspense fallback={<p className="text-ink-sub">시뮬레이션을 불러오는 중…</p>}>
-          <EventScenarioList eventId={event.id} />
+          <EventScenarioList event={event} />
         </Suspense>
       </Card>
 
@@ -50,7 +48,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
         }
       >
         <EventDetailTabs
-          eventId={event.id}
+          event={event}
           figures={
             <Card>
               <h2 className="mb-2 font-semibold">보고서 그림</h2>
@@ -72,7 +70,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
                 {event.files.map((f) => (
                   <li key={f}>
                     <a
-                      href={`${REPO_BLOB}/${year}/${encodeURIComponent(event.id)}/${encodeURIComponent(f)}`}
+                      href={reportFileUrl(event, f)}
                       target="_blank"
                       rel="noreferrer"
                       className="text-primary underline-offset-2 hover:underline"

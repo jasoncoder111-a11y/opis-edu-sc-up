@@ -67,6 +67,9 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 - 모든 생성 콘텐츠·RAG 답변 저장 시 1행 기록 (RAG 답변은 `rag_cache`와 연결)
 - `review_status`·`reviewed_by_role`은 `reviews` 테이블(4절)의 최신 결정을 반영
 - API: `GET /api/provenance/:type/:id` → UI의 ⓘ 패널
+  > **구현 메모 (2026-12-15, T3.9)**: API 라우트 대신 서버 컴포넌트가 `ProvenanceReader`(`adapters/supabase/provenance.ts`)로 직접 읽어 ⓘ 패널(`ProvenanceSheet`)에 넘긴다.
+  > 로그인 세션 + 기존 RLS(`ai_provenance_read`) 그대로, 표·정책 변경 없음. 게시된 시나리오(`status='published'`)·게시 구조화 행이 있는 게시 사건(`event_structure`)일 때만 읽는다.
+  > 점수는 `ai_provenance.qa_scores`(최종 회차)만 쓰고 `qa_runs`(스태프 전용)는 학습자에게 열지 않는다. `review_status`는 비어 있어 검수 상태는 `scenarios.reviewed_at`·`qa_status`로 표시한다.
 
 ## 3. 무료 플랜 제약과 대응
 

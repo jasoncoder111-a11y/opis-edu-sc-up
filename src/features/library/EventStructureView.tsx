@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { eventStructureReader } from "@/composition.server";
+import { eventStructureReader, provenanceReader } from "@/composition.server";
+import type { OpisEvent } from "@/domain/event";
 import {
   ACTION_TERM_LABEL,
   CAUSE_ANALYST_LABEL,
@@ -14,6 +15,7 @@ import {
   type TimelineEntry,
 } from "@/domain/eventStructure";
 import { ButtonLink, Card, Chip, ContentLabel, formatDate } from "@/features/ui";
+import { LabelWithSource } from "@/features/ui/ProvenanceSheet";
 import { Tabs } from "@/features/ui/Tabs";
 
 const PageRef = ({ page }: { page: number | null }) =>
@@ -25,15 +27,19 @@ const PageRef = ({ page }: { page: number | null }) =>
  * 세션을 읽으므로 Suspense 안에서 쓴다.
  */
 export async function EventDetailTabs({
-  eventId,
+  event,
   figures,
   original,
 }: {
-  eventId: string;
+  event: Pick<OpisEvent, "id" | "eventDate" | "files">;
   figures: ReactNode;
   original: ReactNode;
 }) {
+  const eventId = event.id;
   const structure = eventStructureReader ? await eventStructureReader.getPublished(eventId) : undefined;
+  // ⓘ 출처: 게시된 구조화 내용이 있을 때만 읽는다 (05_UXUI 7-1)
+  const provenance =
+    structure && !isEmptyStructure(structure) && provenanceReader ? await provenanceReader.forEventStructure(eventId) : null;
 
   const panel = (title: string, body: (s: EventStructure) => ReactNode, empty: (s: EventStructure) => boolean) => {
     if (structure === undefined) {
@@ -43,7 +49,7 @@ export async function EventDetailTabs({
     if (empty(structure)) return <Notice title={title}>이 사건의 {title}은 검수 후 열려요.</Notice>;
     return (
       <>
-        <ContentLabel reviewed />
+        <LabelWithSource reviewed provenance={provenance} rubric="structure" event={event} />
         {body(structure)}
       </>
     );
