@@ -269,3 +269,14 @@ def test_구조화_표가_모두_게시됐으면_아무것도_바꾸지_않는�
     conn = FakeConn({"timeline_items": 1, "causes": 1, "actions": 1, "lessons": 1})
     load(conn, _structure_run())
     assert not conn.sqls("delete") and not conn.sqls("insert")
+
+
+def test_구조화_게시_행을_세기_전에_네_표를_게시와_같은_순서로_잠근다() -> None:
+    # 세고 지우는 사이 /admin/structure 게시(review_structure)가 끼어들면 게시한 행이 지워질 수 있다 (T8.4)
+    conn = FakeConn({})
+    load(conn, _structure_run())
+    sqls = [sql for sql, _ in conn.executed]
+    locks = [i for i, sql in enumerate(sqls) if sql.endswith("for update") and sql.startswith("select 1 from public.")]
+    assert [sqls[i].split("public.")[1].split()[0] for i in locks] == ["timeline_items", "causes", "actions", "lessons"]
+    first_count = next(i for i, sql in enumerate(sqls) if sql.startswith("select count(*) from public."))
+    assert max(locks) < first_count

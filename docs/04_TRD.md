@@ -159,7 +159,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 | 테이블 | learner | reviewer | admin |
 |---|---|---|---|
-| events/scenarios 등 콘텐츠 | `status='published'`만 읽기 | 전체 읽기, 검수 쓰기 | 전체 |
+| events/scenarios 등 콘텐츠 | `status='published'`만 읽기 | 전체 읽기, 내용 편집. 게시 상태는 검수 함수로만(021) | 전체 읽기, 내용 편집. 게시 상태는 검수 함수로만, 사건(events) 상태만 직접 변경+기록(021) |
 | attempts/answers/notes/streaks 등 | 본인 행만 | 본인 | 전체 읽기 |
 | ai_profiles | 접근 불가 | 접근 불가 | 전체 (키는 Vault에만, 클라이언트 반환 금지) |
 | weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
@@ -172,6 +172,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
 - 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·이메일·역할·가입일). 별도 변경 기록 표는 없다
 - 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
+- 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -194,7 +195,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   재적재: 같은 사건·직무에 게시 승인 이력 없는 미게시 행이 있으면 제자리 교체(id·version·반려 기록 유지), 없으면 새 행 `version+1`. 게시본·게시 이력 행은 건드리지 않는다.
 >   구조화(타임라인·원인·조치·교훈)는 표별로 그 사건의 게시 행이 있으면 건너뛰고, `events`는 빈 열만 채운다.
 >   구조화의 `qa_runs`·`ai_provenance`(`event_structure`, 사건당 한 벌)는 네 표 중 하나라도 게시 행이 있으면 교체하지 않는다(게시 내용의 출처 보호).
-> - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
+> - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(012는 security invoker였고 021부터 security definer·`search_path=''`, 스태프가 아니면 42501)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
 >   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
 > - 구조화(타임라인·원인·조치·교훈)는 `/admin/structure`(검수자·관리자, 1인 게시). DB 함수 `review_structure(event_id, 'publish'|'unpublish')`(019, security definer·`search_path=''`,
