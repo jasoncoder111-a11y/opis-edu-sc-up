@@ -47,6 +47,8 @@ jobs:
         run: bash scripts/db-test.sh
         env:
           DB_TEST_PYTEST: "1"
+      - name: 운영 마이그레이션 스크립트 시험 (migrate.yml, 로컬 Postgres 두 번 실행해 멱등 확인)
+        run: bash scripts/migrate-test.sh
 
   pipeline:
     runs-on: ubuntu-latest
