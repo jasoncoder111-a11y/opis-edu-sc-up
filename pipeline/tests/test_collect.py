@@ -128,3 +128,52 @@ def test_cli_requires_list_url(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OPIS_LIST_URL", raising=False)
     assert main([]) == 2
     assert main(["--list-url", "https://opis.example/list"]) == 2  # {page} 없음
+
+
+def test_unexpected_error_keeps_rows_for_saved_pdfs(index: Path, tmp_path: Path) -> None:
+    """예상 밖 오류로 중간에 멈춰도, 이미 PDF를 저장한 사건의 행은 index.csv에 남는다 (행 없는 폴더를 남기지 않는다)."""
+
+    class Boom(FakeSource):
+        def download(self, link: DocLink) -> bytes:
+            if link.url.startswith("u/2002/"):
+                raise RuntimeError("예상 밖")
+            return super().download(link)
+
+    src = Boom([ListedEvent("2001"), ListedEvent("2002")],
+               {"2001": _detail("2001", "2026-10-01", "고리2호기", "가"), "2002": _detail("2002", "2026-10-02", "고리3호기", "나")})
+    with pytest.raises(RuntimeError):
+        collect(src, index, tmp_path / "reports")
+    rows = read_index(index)
+    assert len(rows) == 36 and rows[0]["OPIS_eventSeqn"] == "2001"
+    assert (tmp_path / "reports" / "2026" / rows[0]["폴더"]).is_dir()
+
+
+def test_comma_in_unit_does_not_shift_columns(index: Path, tmp_path: Path) -> None:
+    src = FakeSource([ListedEvent("2001")], {"2001": _detail("2001", "2026-10-01", "고리 3,4호기", "가")})
+    collect(src, index, tmp_path / "reports")
+    line = index.read_bytes().split(b"\r\n")[1].decode()
+    assert line.count(",") == 9
+    row = read_index(index)[0]
+    assert row["OPIS_eventSeqn"] == "2001" and row["호기"] == "고리3，4호기" and row["폴더"] == "2026-10-01_고리3，4호기"
+
+
+def test_module_run_catches_adapter_errors(monkeypatch: pytest.MonkeyPatch, index: Path) -> None:
+    """`python -m pipeline.collect`로 실행해도 어댑터가 던진 SourceError를 잡아 종료 코드 4로 끝낸다 (traceback 아님)."""
+    import runpy
+    import warnings
+
+    import pipeline.opis
+
+    class Down:
+        def __init__(self, *a: object, **k: object) -> None: ...
+
+        def list_events(self, since: date) -> list[ListedEvent]:
+            raise SourceError("목록: 4회 시도 실패")
+
+    monkeypatch.setattr(pipeline.opis, "OpisSource", Down)
+    monkeypatch.setattr("sys.argv", ["collect", "--list-url", "https://opis.example/list?p={page}", "--index", str(index)])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # runpy: 이미 import된 모듈을 __main__으로 다시 실행
+        with pytest.raises(SystemExit) as exit_info:
+            runpy.run_module("pipeline.collect", run_name="__main__")
+    assert exit_info.value.code == 4

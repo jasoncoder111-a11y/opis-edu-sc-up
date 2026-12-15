@@ -132,3 +132,13 @@ def test_detail_uses_template_for_javascript_links() -> None:
     src.fetch_detail(item)
     assert urls == ["https://opis.example/view?eventSeqn=2002"]
 
+
+
+@pytest.mark.parametrize(("value", "expected"), [
+    ("예", "1"), ("해당", "1"), ("상향", "1"), ("Y", "1"),
+    ("해당없음", "0"), ("해당 없음", "0"), ("해당사항 없음", "0"), ("상향 없음", "0"), ("아니오", "0"), ("N", "0"),
+])
+def test_safety_culture_negative_wording_is_not_upgrade(value: str, expected: str) -> None:
+    html = DETAIL_1029.replace("<td>예</td>", f"<td>{value}</td>")
+    d = parse_detail(html, "https://opis.example/event/view?eventSeqn=1029", "1029")
+    assert index_row(d, "x")[5] == expected

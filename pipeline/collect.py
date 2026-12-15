@@ -90,8 +90,8 @@ def _field(s: str | None) -> str:
 
 
 def unit_name(unit: str) -> str:
-    """'고리 3호기' → '고리3호기' (기존 폴더 규칙)."""
-    return re.sub(r"[\s\\/:*?\"<>|]+", "", unit)
+    """'고리 3호기' → '고리3호기' (기존 폴더 규칙). 쉼표는 index.csv 열을 밀어내므로 전각으로 바꾼다."""
+    return re.sub(r"[\s\\/:*?\"<>|]+", "", unit).replace(",", "，")
 
 
 def grade_text(grade: str | None) -> str:
@@ -162,48 +162,49 @@ def collect(
     res = CollectResult()
     rows: list[list[str]] = []
 
-    for ref in source.list_events(since):
-        if ref.external_id in known:
-            res.known += 1
-            continue
-        if is_excluded(ref.title):
-            res.excluded.append(f"{ref.external_id} 하나로")
-            continue
-        if ref.occurred_on is not None and ref.occurred_on < since:
-            continue
-        if dry_run:
-            res.pending.append(ref.external_id)
-            continue
-        try:
-            d = source.fetch_detail(ref)
-            if is_excluded(d.unit, d.title):
+    try:
+        for ref in source.list_events(since):
+            if ref.external_id in known:
+                res.known += 1
+                continue
+            if is_excluded(ref.title):
                 res.excluded.append(f"{ref.external_id} 하나로")
                 continue
-            if d.occurred_on < since:
+            if ref.occurred_on is not None and ref.occurred_on < since:
                 continue
-            kinds = {link.kind: link for link in d.documents}
-            missing = [DOC_SUFFIX[k] for k in DOC_SUFFIX if k not in kinds]
-            if missing:
-                raise SourceError(f"eventSeqn={ref.external_id}: 첨부 없음({', '.join(missing)}) — 다음 실행에서 다시 확인")
-            blobs = {k: source.download(kinds[k]) for k in DOC_SUFFIX}
-        except SourceError as e:
-            res.errors.append(str(e))
-            continue
+            if dry_run:
+                res.pending.append(ref.external_id)
+                continue
+            try:
+                d = source.fetch_detail(ref)
+                if is_excluded(d.unit, d.title):
+                    res.excluded.append(f"{ref.external_id} 하나로")
+                    continue
+                if d.occurred_on < since:
+                    continue
+                kinds = {link.kind: link for link in d.documents}
+                missing = [DOC_SUFFIX[k] for k in DOC_SUFFIX if k not in kinds]
+                if missing:
+                    raise SourceError(f"eventSeqn={ref.external_id}: 첨부 없음({', '.join(missing)}) — 다음 실행에서 다시 확인")
+                blobs = {k: source.download(kinds[k]) for k in DOC_SUFFIX}
+            except SourceError as e:
+                res.errors.append(str(e))
+                continue
 
-        folder = folder_name(d, taken)
-        target = reports_dir / folder[:4] / folder
-        target.mkdir(parents=True, exist_ok=True)
-        for k, data in blobs.items():
-            tmp = target / f"{folder}_{DOC_SUFFIX[k]}.pdf.part"
-            tmp.write_bytes(data)
-            tmp.replace(target / f"{folder}_{DOC_SUFFIX[k]}.pdf")
-        taken.add(folder)
-        known.add(ref.external_id)
-        rows.append(index_row(d, folder))
-        res.added.append(folder)
-
-    # 최신(발생일) 먼저
-    insert_rows(index_csv, sorted(rows, key=lambda r: r[0], reverse=True))
+            folder = folder_name(d, taken)
+            target = reports_dir / folder[:4] / folder
+            target.mkdir(parents=True, exist_ok=True)
+            for k, data in blobs.items():
+                tmp = target / f"{folder}_{DOC_SUFFIX[k]}.pdf.part"
+                tmp.write_bytes(data)
+                tmp.replace(target / f"{folder}_{DOC_SUFFIX[k]}.pdf")
+            taken.add(folder)
+            known.add(ref.external_id)
+            rows.append(index_row(d, folder))
+            res.added.append(folder)
+    finally:
+        # 중간에 멈춰도(예상 밖 오류·Ctrl-C) 이미 저장한 PDF의 행은 남긴다. 최신(발생일) 먼저
+        insert_rows(index_csv, sorted(rows, key=lambda r: r[0], reverse=True))
     return res
 
 
@@ -249,4 +250,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # `python -m pipeline.collect`는 이 파일을 __main__으로 한 번 더 읽는다. 여기 main()을 바로 부르면 어댑터(opis.py)가 던지는
+    # pipeline.collect.SourceError와 이 모듈의 SourceError가 서로 다른 클래스가 되어 except에 잡히지 않는다.
+    from pipeline.collect import main as _main
+
+    sys.exit(_main())

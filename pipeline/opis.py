@@ -125,6 +125,12 @@ def _date(text: str) -> date | None:
         return None
 
 
+def _yes(value: str) -> bool:
+    """'예'·'해당'·'상향' 등은 참. '해당없음'·'상향 없음'처럼 부정이 붙으면 거짓."""
+    v = re.sub(r"\s+", "", value)
+    return not re.search(r"없|아님|아니|미해당|비해당", v) and bool(re.match(r"예|Y|O|해당|있음|상향", v, re.I))
+
+
 def parse_list(html: str, page_url: str) -> list[ListedEvent]:
     """목록 쪽 → 사건 목록(eventSeqn 순서대로, 중복 제거)."""
     page = _parse(html)
@@ -205,7 +211,7 @@ def parse_detail(html: str, page_url: str, external_id: str) -> EventDetail:
         unit=unit,
         title=title,
         grade=_pick(labels, "등급", avoid=("안전문화", "상향")),
-        safety_culture_upgrade=None if culture is None else bool(re.search(r"^\s*(예|Y|O|해당|있음|상향)", culture, re.I)),
+        safety_culture_upgrade=None if culture is None else _yes(culture),
         agenda_no=_pick(labels, "안건번호", "안건"),
         documents=tuple(docs),
     )
