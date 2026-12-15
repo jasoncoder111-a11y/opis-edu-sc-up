@@ -52,3 +52,29 @@ def test_AI_응답_시간을_요약에_보인다(tmp_path: Path) -> None:
     line = next(x for x in summarize(tmp_path) if x.startswith("AI 응답 시간"))
     assert "합계 5.0분" in line and "author_scene 4.0분, evaluate 1.0분" in line
     assert "가장 느린 호출 author_scene m/gen 150초" in line
+
+
+def test_호출_오류에_작업과_사유를_보이고_평가_생략을_구분한다(tmp_path: Path) -> None:
+    """run 49441113126: 시나리오 평가의 일시 bad_output과 규칙 미통과로 생략된 구조화 평가('평가 None')가
+    한데 보여 구조화 평가가 실패한 것으로 오인됐다."""
+    (tmp_path / "run.json").write_text(json.dumps({
+        "event_id": "e", "calls": 2, "cached_calls": 0,
+        "call_log": [
+            {"purpose": "evaluate", "task": "evaluate", "profile": "evaluate-primary", "model": "m/eval",
+             "ok": False, "code": "bad_output", "message": "빈 응답", "seconds": 301.2},
+            {"purpose": "evaluate", "task": "evaluate", "profile": "evaluate-primary", "model": "m/eval", "ok": True},
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "qa_runs.json").write_text(json.dumps([
+        {"target_type": "event_structure", "target_id": "e", "iteration": 1, "generator_model": "g",
+         "evaluator_model": None, "scores": None, "rule_problems": ["timeline[6]: 시각"], "passed": False},
+        {"target_type": "event_structure", "target_id": "e", "iteration": 2, "generator_model": "g",
+         "evaluator_model": None, "scores": None, "rule_problems": ["평가 불가: x"], "passed": False},
+        {"target_type": "scenario", "target_id": "s", "iteration": 1, "generator_model": "g",
+         "evaluator_model": "m/eval", "scores": {"a": 3}, "rule_problems": [], "passed": False},
+    ], ensure_ascii=False), encoding="utf-8")
+    lines = summarize(tmp_path)
+    assert "호출 오류: evaluate evaluate evaluate-primary m/eval: bad_output (빈 응답) · 301초" in lines
+    assert any(x.startswith("[event_structure e #1]") and "평가 생략(규칙 미통과)" in x for x in lines)
+    assert any(x.startswith("[event_structure e #2]") and "평가 실패" in x for x in lines)
+    assert any(x.startswith("[scenario s #1]") and "평가 m/eval · 점수 {'a': 3}" in x for x in lines)

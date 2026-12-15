@@ -12,8 +12,8 @@ describe("웅찌 이미지 id", () => {
       expect(isMascotId(bad)).toBe(false);
     }
   });
-  it("크기 상한: S 40 · M 80 · L 120 px (원본이 작아 더 키우지 않는다)", () => {
-    expect(MASCOT_PX).toEqual({ S: 40, M: 80, L: 120 });
+  it("크기: S 32 · M 48 · L 80 px (작은 포인트, 원본보다 작게)", () => {
+    expect(MASCOT_PX).toEqual({ S: 32, M: 48, L: 80 });
   });
 });
 
@@ -45,7 +45,7 @@ describe("배치 규칙 (10_캐릭터_웅찌_적용계획 4절)", () => {
     expect(mascotFor({ screen: "team", state: "signedOut" })).toBeNull();
   });
   it("AI 조사관 하루 한도 안내에는 에너지 충전 테마", () => {
-    expect(mascotFor({ screen: "rag", view: "limit" })).toEqual({ pose: "ds_05", size: "S" });
+    expect(mascotFor({ screen: "rag", view: "limit" })).toEqual({ pose: "ds_05", size: "M" });
   });
 });
 
