@@ -18,6 +18,7 @@ export interface AdminNavItem {
 /** 지금 있는 관리자 화면만. 순서는 나 화면 링크와 같다 */
 export const ADMIN_NAV: readonly AdminNavItem[] = [
   { href: "/admin/invites", label: "초대 관리", access: "admin" },
+  { href: "/admin/users", label: "사용자 역할", access: "admin" },
   { href: "/admin/figures", label: "그림 검수", access: "admin" },
   { href: "/admin/scenarios", label: "시나리오 검수", access: "staff" },
   { href: "/admin/structure", label: "사건 분석 검수", access: "staff" },
