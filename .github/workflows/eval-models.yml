@@ -17,7 +17,7 @@ permissions:
 jobs:
   eval-models:
     runs-on: ubuntu-latest
-    # 호출 하나가 최대 180초(응답 대기 한도)다. 모델 3개 × 2회가 20분을 넘겨 결과 없이 취소된 적이 있다 (run 49232675843)
+    # 호출 하나가 최대 420초(전체 상한 max_seconds)다. 모델 3개 × 2회 = 최대 42분. 20분 제한에서 결과 없이 취소된 적이 있다 (run 49232675843)
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
