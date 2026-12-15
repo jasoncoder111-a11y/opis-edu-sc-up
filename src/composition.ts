@@ -14,7 +14,10 @@ import "@/content-types/simulation";
 
 export const sampleScenarios: Scenario[] = [withSceneCauseTags(wolseong2 as Scenario, wolseong2CauseTags)];
 
+/** 저장소의 사건 전체(게시 여부 무관). 검수 화면 원문 PDF 뷰어·/api/reports가 파일 이름을 찾는 데 쓴다 */
+export const repoEvents: OpisEvent[] = eventsJson as OpisEvent[];
+
 export const contentReader: ContentReader = createLocalContentReader(
-  eventsJson as OpisEvent[],
+  repoEvents,
   sampleScenarios,
 );

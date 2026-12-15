@@ -63,6 +63,8 @@ export interface ReviewQaRun extends QaRunSummary {
 
 export interface ReviewHistoryItem {
   decision: string;
+  /** 고친 기록(decision 'edit')이면 '표.열' */
+  reasonCode: string | null;
   comment: string | null;
   createdAt: string;
   /** 지금 로그인한 검수자가 남긴 기록인지 (다른 사람 이름은 보이지 않는다) */

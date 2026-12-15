@@ -3,10 +3,18 @@ import { structureReview } from "@/composition.server";
 import { isEmptyStructure } from "@/domain/eventStructure";
 import { parseUuid } from "@/domain/figureReview";
 import { structureReviewHref } from "@/domain/structureReview";
-import { StructureReviewForm } from "@/features/admin/StructureReviewForm";
+import { StructureReviewForm } from "./StructureReviewForm";
 import { StructureSections } from "@/features/library/EventStructureView";
 import { ButtonLink, Card, Chip, formatDate } from "@/features/ui";
 import type { StructureReviewEvent } from "@/ports/structureReview";
+import { repoEvents } from "@/composition";
+import { structureItemWarnings } from "@/domain/contentEdit";
+import { reportLinks } from "@/domain/reportViewer";
+import type { StructureEditRow } from "@/domain/structureReview";
+import { EditableField } from "./EditableField";
+import { EditWarnings } from "./EditWarnings";
+import { CitationJump, ReportSplit } from "./ReportViewer";
+import { ReviewHistoryList } from "./ReviewHistoryList";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -117,6 +125,26 @@ async function Detail({ eventId }: { eventId: string }) {
         )}
       </Card>
 
+      <ReportSplit links={reportLinks(repoEvents.find((e) => e.id === event.folder))}>
+        <div className="space-y-4">
+          <section aria-label="내용 고치기" className="space-y-3">
+            <h2 className="font-semibold">내용 고치기 · 원문 대조</h2>
+            <p className="text-caption text-ink-sub">근거 쪽을 누르면 원문 그 쪽이 열려요. 고친 내용은 검수 이력에 남아요.</p>
+            <ul className="space-y-3">
+              {d.rows.map((row) => (
+                <li key={`${row.table}:${row.id}`}>
+                  <EditRow row={row} />
+                </li>
+              ))}
+            </ul>
+          </section>
+          <Card>
+            <h2 className="font-semibold">검수 이력</h2>
+            <ReviewHistoryList history={d.history} />
+          </Card>
+        </div>
+      </ReportSplit>
+
       {!isEmptyStructure(pending) && (
         <section className="space-y-3" aria-label="게시 전 내용">
           <h2 className="font-semibold">게시 전 내용</h2>
@@ -133,5 +161,45 @@ async function Detail({ eventId }: { eventId: string }) {
         </section>
       )}
     </div>
+  );
+}
+
+/** 구조화 한 줄: 머리글·상태·근거 쪽(원문 이동)·규칙 경고 + 고칠 칸 */
+function EditRow({ row }: { row: StructureEditRow }) {
+  const textColumn = row.table === "lessons" ? "text" : "description";
+  const hasPage = row.table === "timeline_items" || row.table === "causes";
+  return (
+    <Card>
+      <p className="flex flex-wrap items-center gap-1.5 text-caption">
+        <strong>{row.heading}</strong>
+        <Chip tone={row.published ? "xp" : "caution"}>{row.published ? "게시" : "게시 전"}</Chip>
+      </p>
+      <EditWarnings warnings={structureItemWarnings(row.table, row.text, row.page)} label={`${row.heading} 경고`} />
+      <div className="mt-2">
+        <EditableField table={row.table} id={row.id} column={textColumn} value={row.text} published={row.published}>
+          <p className="whitespace-pre-line">{row.text}</p>
+        </EditableField>
+      </div>
+      {hasPage && (
+        <div className="mt-2 text-caption">
+          <EditableField table={row.table} id={row.id} column="source_page" value={row.page} published={row.published}>
+            {row.page ? (
+              <CitationJump doc="investigation" page={row.page}>
+                조사보고서 {row.page}쪽
+              </CitationJump>
+            ) : (
+              <span className="text-amber-700 dark:text-amber-300">⚠ 근거 쪽 없음</span>
+            )}
+          </EditableField>
+        </div>
+      )}
+      {row.table === "actions" && (
+        <div className="mt-2 text-caption">
+          <EditableField table="actions" id={row.id} column="due_text" value={row.dueText} published={row.published}>
+            <span className="text-ink-sub">기한 {row.dueText ?? "-"}</span>
+          </EditableField>
+        </div>
+      )}
+    </Card>
   );
 }

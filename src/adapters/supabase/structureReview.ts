@@ -1,10 +1,10 @@
 import { toEventStructure } from "@/domain/eventStructure";
-import { STRUCTURE_TABLES, tallyByEvent, type StructureCounts, type StructureTable } from "@/domain/structureReview";
+import { STRUCTURE_TABLES, structureEditRows, tallyByEvent, type StructureCounts, type StructureTable } from "@/domain/structureReview";
 import type { StructureReviewAdmin, StructureReviewEvent } from "@/ports/structureReview";
 import { staffSession } from "./adminSession";
 
 const COLUMNS: Record<StructureTable, string> = {
-  timeline_items: "seq, occurred_at, actor, description, is_decision_point, source_page, status, qa_status",
+  timeline_items: "id, seq, occurred_at, actor, description, is_decision_point, source_page, status, qa_status",
   causes: "id, level, analyst, description, cause_tags, source_page, status, qa_status",
   actions: "id, term, description, due_text, status, qa_status",
   lessons: "id, text, cause_tags, status, qa_status",
@@ -46,11 +46,18 @@ export const supabaseStructureReview: StructureReviewAdmin = {
   async detail(eventId) {
     const s = await staffSession();
     if (!s) return null;
-    const [event, ...tables] = await Promise.all([
+    const [event, reviews, ...tables] = await Promise.all([
       s.supabase.from("events").select("id, source_folder, event_date, unit, title, status").eq("id", eventId).maybeSingle(),
+      s.supabase
+        .from("reviews")
+        .select("decision, reason_code, comment, created_at, reviewer_id")
+        .eq("target_type", "event_structure")
+        .eq("target_id", eventId)
+        .order("created_at", { ascending: false })
+        .limit(50),
       ...STRUCTURE_TABLES.map((t) => s.supabase.from(t).select(COLUMNS[t]).eq("event_id", eventId).order(ORDER[t])),
     ]);
-    if (event.error || tables.some((t) => t.error)) throw new Error("구조화 내용을 불러오지 못했어요");
+    if (event.error || reviews.error || tables.some((t) => t.error)) throw new Error("구조화 내용을 불러오지 못했어요");
     if (!event.data) return undefined;
 
     const all = STRUCTURE_TABLES.map((_, i) => (tables[i].data as unknown as Row[] | null) ?? []);
@@ -67,6 +74,16 @@ export const supabaseStructureReview: StructureReviewAdmin = {
       pending: pick(false),
       published: pick(true),
       needsAttention: flat.some((r) => r.status !== "published" && r.qa_status !== "passed"),
+      rows: structureEditRows(Object.fromEntries(STRUCTURE_TABLES.map((t, i) => [t, all[i]]))),
+      history: (
+        (reviews.data ?? []) as { decision: string; reason_code: string | null; comment: string | null; created_at: string; reviewer_id: string }[]
+      ).map((h) => ({
+        decision: h.decision,
+        reasonCode: h.reason_code,
+        comment: h.comment,
+        createdAt: h.created_at,
+        mine: h.reviewer_id === s.userId,
+      })),
     };
   },
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseStructureAction, structureReviewHref, tallyByEvent } from "./structureReview";
+import { parseStructureAction, structureEditRows, structureReviewHref, tallyByEvent } from "./structureReview";
 
 describe("구조화 검수 규칙", () => {
   it("사건별로 게시 전·게시 행을 센다", () => {
@@ -24,5 +24,28 @@ describe("구조화 검수 규칙", () => {
   it("주소", () => {
     expect(structureReviewHref()).toBe("/admin/structure");
     expect(structureReviewHref("a b")).toBe("/admin/structure?event=a%20b");
+  });
+});
+
+describe("structureEditRows", () => {
+  it("표 순서·표 안 순서대로, 머리글과 쪽을 붙인다", () => {
+    const rows = structureEditRows({
+      timeline_items: [
+        { id: "t2", seq: 2, description: "둘째", source_page: 4, status: "review", occurred_at: "2025-09-19T03:05:00Z" },
+        { id: "t1", seq: 1, description: "첫째", source_page: null, status: "published" },
+      ],
+      causes: [
+        { id: "c2", level: "root", analyst: "kins", description: "근본", source_page: 9, status: "draft" },
+        { id: "c1", level: "direct", analyst: "operator", description: "직접", status: "draft" },
+      ],
+      actions: [{ id: "a1", term: "long", description: "조치", due_text: "2026년", status: "draft" }],
+      lessons: [{ id: "l1", text: "교훈 글", status: "published" }, { text: "id 없음" }],
+    });
+    expect(rows.map((r) => r.id)).toEqual(["t1", "t2", "c1", "c2", "a1", "l1"]);
+    expect(rows[1]).toMatchObject({ heading: "타임라인 2 · 2025-09-19 12:05", page: 4, published: false });
+    expect(rows[0]).toMatchObject({ heading: "타임라인 1", page: null, published: true });
+    expect(rows[2].heading).toBe("직접 원인 · 원전운영자 분석");
+    expect(rows[4]).toMatchObject({ heading: "중장기 조치", dueText: "2026년", page: null });
+    expect(rows[5]).toMatchObject({ table: "lessons", text: "교훈 글" });
   });
 });

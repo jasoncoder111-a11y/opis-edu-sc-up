@@ -9,7 +9,6 @@ import {
   parseScenarioId,
   parseScenarioListStatus,
   QA_STATUS_LABEL,
-  REVIEW_DECISION_LABEL,
   REVIEW_STATUS_LABEL,
   REVIEW_STATUSES,
   reviewActions,
@@ -20,6 +19,14 @@ import {
 } from "@/domain/scenarioReview";
 import type { ReviewEventInfo, ScenarioReviewListItem } from "@/ports/scenarioReview";
 import { ButtonLink, Card, Chip, formatDate } from "@/features/ui";
+import { repoEvents } from "@/composition";
+import { choiceWarnings, sceneWarnings } from "@/domain/contentEdit";
+import { reportLinks } from "@/domain/reportViewer";
+import type { ReviewChoice } from "@/ports/scenarioReview";
+import { EditableField } from "./EditableField";
+import { EditWarnings } from "./EditWarnings";
+import { ReviewHistoryList } from "./ReviewHistoryList";
+import { CitationJump, ReportSplit } from "./ReportViewer";
 import { ScenarioReviewActions } from "./ScenarioReviewActions";
 
 /** 시나리오 루브릭 (pipeline/rubrics.json: 파이프라인과 같은 통과선) */
@@ -32,6 +39,14 @@ const DOC_LABEL: Record<Citation["document"], string> = { investigation: "조사
 function eventLabel(e: ReviewEventInfo): string {
   return [e.eventDate ? formatDate(e.eventDate) : null, e.unit, "·", e.title].filter(Boolean).join(" ");
 }
+
+/** 선택지의 글 칸: DB 열 · 화면 이름 · 값 키 */
+const CHOICE_TEXT_FIELDS = [
+  ["outcome_text", "실제로는", "outcomeText"],
+  ["why_plausible", "왜 그럴듯했나", "whyPlausible"],
+  ["missed_cues", "놓친 단서", "missedCues"],
+  ["correct_action", "이렇게 하면", "correctAction"],
+] as const satisfies readonly (readonly [string, string, keyof ReviewChoice])[];
 
 function citationText(c: Citation): string {
   return [DOC_LABEL[c.document], c.section, c.page ? `${c.page}쪽` : null].filter(Boolean).join(" ");
@@ -188,6 +203,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
   }
   const last = d.runs.at(-1);
   const lastCells = scoreCells(last?.scores ?? null, RUBRIC);
+  const published = d.status === "published";
 
   return (
     <div className="space-y-4">
@@ -215,7 +231,8 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
         </div>
       </Card>
 
-      <div className="space-y-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-start md:gap-4 md:space-y-0">
+      <ReportSplit links={reportLinks(repoEvents.find((e) => e.id === d.event.sourceFolder))}>
+        <div className="space-y-4">
         <section aria-label="장면" className="space-y-4">
           {d.scenes.map((scene) => (
             <Card key={scene.id}>
@@ -223,48 +240,88 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
                 장면 {scene.seq}
                 {scene.clockLabel ? <span className="ml-2 text-caption text-ink-sub">{scene.clockLabel}</span> : null}
               </h3>
-              <p className="mt-1">{scene.narrative}</p>
-              {scene.visibleInfo.length > 0 && (
-                <ul aria-label={`장면 ${scene.seq} 보이는 정보`} className="mt-2 list-disc space-y-0.5 pl-5 text-caption text-ink-sub">
-                  {scene.visibleInfo.map((v, i) => (
-                    <li key={i}>{v}</li>
-                  ))}
-                </ul>
-              )}
-              <p className="mt-2 font-semibold">Q. {scene.question}</p>
+              <EditWarnings warnings={sceneWarnings(scene)} label={`장면 ${scene.seq} 경고`} />
+              <div className="mt-1">
+                <EditableField table="scenes" id={scene.id} column="narrative" value={scene.narrative} published={published}>
+                  <p>{scene.narrative}</p>
+                </EditableField>
+              </div>
+              <div className="mt-2">
+                <EditableField table="scenes" id={scene.id} column="visible_info" value={scene.visibleInfo} published={published}>
+                  {scene.visibleInfo.length > 0 ? (
+                    <ul aria-label={`장면 ${scene.seq} 보이는 정보`} className="list-disc space-y-0.5 pl-5 text-caption text-ink-sub">
+                      {scene.visibleInfo.map((v, i) => (
+                        <li key={i}>{v}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-caption text-ink-sub">보이는 정보 없음</p>
+                  )}
+                </EditableField>
+              </div>
+              <div className="mt-2">
+                <EditableField table="scenes" id={scene.id} column="question" value={scene.question} published={published}>
+                  <p className="font-semibold">Q. {scene.question}</p>
+                </EditableField>
+              </div>
               <ol className="mt-2 space-y-2">
                 {scene.choices.map((c) => (
                   <li key={c.id} className={`rounded-card border p-3 ${c.isBest ? "border-xp" : "border-line"}`}>
-                    <p className="font-semibold">
-                      {c.isBest && <Chip tone="xp">최선</Chip>} {c.label}
-                    </p>
-                    <dl className="mt-2 grid gap-1 text-caption md:grid-cols-[6rem_1fr]">
-                      <dt className="text-ink-sub">실제로는</dt>
-                      <dd>{c.outcomeText ?? "-"}</dd>
-                      <dt className="text-ink-sub">왜 그럴듯했나</dt>
-                      <dd>{c.whyPlausible ?? "-"}</dd>
-                      <dt className="text-ink-sub">놓친 단서</dt>
-                      <dd>{c.missedCues ?? "-"}</dd>
-                      <dt className="text-ink-sub">이렇게 하면</dt>
-                      <dd>{c.correctAction ?? "-"}</dd>
-                      <dt className="text-ink-sub">근거 쪽</dt>
-                      <dd className={c.citations.length ? "" : "text-danger"}>
-                        {c.citations.length ? c.citations.map(citationText).join(" · ") : "인용 없음"}
-                      </dd>
-                      <dt className="text-ink-sub">원문 발췌</dt>
-                      <dd>
-                        {c.evidence.length ? (
-                          <ul className="space-y-1">
-                            {c.evidence.map((e, i) => (
-                              <li key={i}>
-                                <blockquote className="border-l-2 border-line pl-2">“{e}”</blockquote>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <span className="text-ink-sub">없음</span>
-                        )}
-                      </dd>
+                    <EditableField table="choices" id={c.id} column="label" value={c.label} published={published}>
+                      <p className="font-semibold">
+                        {c.isBest && <Chip tone="xp">최선</Chip>} {c.label}
+                      </p>
+                    </EditableField>
+                    <EditWarnings warnings={choiceWarnings(c)} label={`선택지 ${c.label} 경고`} />
+                    <dl className="mt-2 space-y-2 text-caption">
+                      {CHOICE_TEXT_FIELDS.map(([column, label, key]) => (
+                        <div key={column}>
+                          <dt className="text-ink-sub">{label}</dt>
+                          <dd>
+                            <EditableField table="choices" id={c.id} column={column} value={c[key]} published={published}>
+                              <span className="whitespace-pre-line">{c[key] ?? "-"}</span>
+                            </EditableField>
+                          </dd>
+                        </div>
+                      ))}
+                      <div>
+                        <dt className="text-ink-sub">근거 쪽</dt>
+                        <dd>
+                          <EditableField table="choices" id={c.id} column="citations" value={c.citations} published={published}>
+                            {c.citations.length ? (
+                              <ul aria-label="근거 쪽" className="flex flex-wrap gap-1.5">
+                                {c.citations.map((ct, i) => (
+                                  <li key={i}>
+                                    <CitationJump doc={ct.document} page={ct.page}>
+                                      {citationText(ct)}
+                                    </CitationJump>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <span className="text-amber-700 dark:text-amber-300">⚠ 인용 없음</span>
+                            )}
+                          </EditableField>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-ink-sub">원문 발췌</dt>
+                        <dd>
+                          <EditableField table="choices" id={c.id} column="evidence" value={c.evidence} published={published}>
+                            {c.evidence.length ? (
+                              <ul className="space-y-1">
+                                {c.evidence.map((e, i) => (
+                                  <li key={i}>
+                                    <blockquote className="border-l-2 border-line pl-2">“{e}”</blockquote>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <span className="text-ink-sub">없음</span>
+                            )}
+                          </EditableField>
+                        </dd>
+                      </div>
                     </dl>
                   </li>
                 ))}
@@ -288,7 +345,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
           )}
         </section>
 
-        <aside aria-label="AI 검수 기록" className="space-y-4">
+        <section aria-label="AI 검수 기록" className="space-y-4">
           <Card>
             <h3 className="font-semibold">마지막 AI 평가</h3>
             {last ? (
@@ -340,21 +397,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
           )}
           <Card>
             <h3 className="font-semibold">검수 이력</h3>
-            {d.history.length === 0 ? (
-              <p className="mt-1 text-caption text-ink-sub">아직 사람 검수 기록이 없어요.</p>
-            ) : (
-              <ul className="mt-2 space-y-2">
-                {d.history.map((h, i) => (
-                  <li key={i} className="text-caption">
-                    <p>
-                      <strong>{REVIEW_DECISION_LABEL[h.decision] ?? h.decision}</strong> · {formatDate(h.createdAt.slice(0, 10))}
-                      {h.mine ? " · 나" : ""}
-                    </p>
-                    {h.comment && <p className="whitespace-pre-line text-ink-sub">{h.comment}</p>}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ReviewHistoryList history={d.history} />
           </Card>
           {d.provenance && (
             <Card>
@@ -364,8 +407,9 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
               </p>
             </Card>
           )}
-        </aside>
-      </div>
+        </section>
+        </div>
+      </ReportSplit>
     </div>
   );
 }
