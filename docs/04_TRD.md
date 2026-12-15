@@ -443,7 +443,7 @@ interface ContentType<T> { kind: 'simulation'|'microcard'|'tutor'|string; genera
 - 포트별 **가짜 구현(fake)** 으로 유스케이스 단위 테스트 (네트워크·무료 한도 소모 없음)
 - 어댑터 계약 테스트: 같은 테스트 묶음을 OpenRouter·사내망 어댑터에 실행
 - 새 ContentType 추가 시 기존 테스트 무변경 통과가 OCP 준수 기준
-- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키를 `app/api`·`adapters` 밖에서 읽는지)
+- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)를 `app/api`·`adapters` 밖에서 읽는지)
 
 ### 14.5 과설계 방지 (실용 기준)
 - 구현이 1개뿐이고 교체 계획이 없으면 포트를 만들지 않는다 (예: Storage는 Supabase 직접 사용)

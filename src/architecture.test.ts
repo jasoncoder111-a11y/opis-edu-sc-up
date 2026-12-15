@@ -3,7 +3,8 @@
  * 여기서는 lint로 보기 어려운 두 가지를 본다.
  * 1. `"use client"` 파일이 (다른 파일을 거쳐서라도) 서버 전용 모듈을 import하지 않는다 → 키·세션 코드가 클라이언트 번들에 들어가지 않는다.
  *    `"use server"` 파일(서버 액션)은 클라이언트에 참조만 넘어가므로 그 너머는 따라가지 않는다.
- * 2. 서버 전용 키(서비스 롤·AI 키)와 공개용이 아닌 환경변수는 `app/api`·`adapters`에서만 읽는다.
+ * 2. 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)는 `app/api`·`adapters`에서만 읽는다.
+ *    공개해도 되는 설정값(NEXT_PUBLIC_*, VERCEL_URL 등)은 어디서 읽어도 된다.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -85,14 +86,14 @@ describe("구조 규칙 (T8.5)", () => {
     expect(problems).toEqual([]);
   });
 
-  it("서버 전용 키·비공개 환경변수는 app/api·adapters에서만 읽는다", () => {
+  it("서버 전용 키는 app/api·adapters에서만 읽는다", () => {
     const allowed = (f: string) => /^(adapters|app\/api)\//.test(rel(f));
     const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
     const problems = files
       .filter((f) => !allowed(f))
       .filter((f) => {
         const code = stripComments(text.get(f)!);
-        return /SERVICE_ROLE|_API_KEY|SECRET/.test(code) || /process\.env(?!\.NEXT_PUBLIC_)/.test(code);
+        return /SERVICE_ROLE|_API_KEY|SECRET|_TOKEN\b|PASSWORD|_DB_URL/.test(code);
       })
       .map(rel);
     expect(problems).toEqual([]);
