@@ -119,6 +119,7 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
   **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
 - **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
   DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
+  구조화의 `qa_runs`·`ai_provenance`는 사건당 한 벌이라, **네 표 중 하나라도 게시 행이 있으면 바꾸지 않습니다**(게시 내용의 출처 보호, 안내 출력). 게시 행이 없는 표의 새 초안은 적재되지만 그 실행의 검수 기록·출처는 남지 않습니다 — 필요하면 `/admin/structure`에서 게시본을 내린 뒤 다시 적재합니다.
 - **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. `python -m pipeline.feedback --event <사건>`이 그 사건의 **게시되지 않은** 시나리오에 달린 사유를 직무별로 최근 3건(각 500자)까지 읽어 `pipeline/out/<사건>/reviewer_notes.json`에 씁니다(DB는 읽기만). 다음 실행은 이 파일을 `reviewer_notes`로 작성·개선 프롬프트에 넣습니다. 파일이 없으면 입력이 그대로라 응답 캐시도 유지됩니다. `process.yml`은 `SUPABASE_DB_URL`이 있을 때 실행 전에 자동으로 가져오고, 이 파일은 아티팩트에 넣지 않습니다. 사유 글은 AI 제공자에게 전달되므로 개인정보를 적지 않습니다.
 - 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
 
