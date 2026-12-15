@@ -194,6 +194,10 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 > - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(security invoker, RLS 그대로)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
 >   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
+> - 구조화(타임라인·원인·조치·교훈)는 `/admin/structure`(검수자·관리자, 1인 게시). DB 함수 `review_structure(event_id, 'publish'|'unpublish')`(019, security definer·`search_path=''`,
+>   스태프가 아니면 42501·비로그인 실행 불가, 잘못된 입력 22023)가 그 사건의 네 표 행을 잠근 뒤(`for update`, 동시 게시는 차례로) 상태와 `reviews` 1행(`target_type='event_structure'`, approve·unpublish)을
+>   한 트랜잭션으로 바꾸고 바뀐 행 수를 돌려준다. 게시 = draft/review → published, 내리기 = published → review. 바뀐 행이 없으면 기록하지 않는다.
+>   중간에 실패하면 아무것도 바뀌지 않는다(일부 표만 게시돼 옛 출처 아래 새 내용이 섞이는 일 방지). 019 적용 전 DB에서는 게시·내리기가 실패로 끝나고 아무것도 바꾸지 않는다(배포 전 019 적용 필요).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
 ### 6-1. AI 검수루프
