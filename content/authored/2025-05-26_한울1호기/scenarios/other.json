@@ -16,7 +16,7 @@
   ],
   "scenes": [
     {
-      "id": "s1", "seq": 1, "asOfSeq": 3, "clockLabel": "10:18",
+      "id": "s1", "seq": 1, "asOfSeq": 3, "clockLabel": "10:18:18 이후",
       "narrative": "계획예방정비 중 비안전모선 LGB 전원절체가 실패해 하위 안전모선 LHA에 저전압이 생겼고, EDG A가 자동기동되어 LHA에 전력을 공급하고 있어요. 발전소 보고 판단을 돕는 관리자로서 이 자동기동을 어떻게 볼지 검토해요.",
       "visibleInfo": [
         "EDG A: 안전모선 LHA 저전압으로 자동기동, 출력차단기 자동 투입",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "id": "s2", "seq": 2, "asOfSeq": 6, "clockLabel": "10:58",
+      "id": "s2", "seq": 2, "asOfSeq": 5, "clockLabel": "10:58:10",
       "narrative": "LHA를 소외전원으로 되돌리던 중 인입차단기가 투입되지 않아 안전모선 LHA에 저전압이 다시 생겼어요. EDG A는 운전 중이지만 출력차단기가 다시 들어가지 않았어요. 왜 그런지는 아직 몰라요.",
       "visibleInfo": [
         "BUS UNDERVOLT 메시지: 안전모선 LHA 저전압 추가 발생",
