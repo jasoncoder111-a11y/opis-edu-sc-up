@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
-import { learnerContent } from "@/composition.server";
+import { learnerContent, provenanceReader } from "@/composition.server";
 import { SimPlayer } from "@/features/sim/SimPlayer";
 import { Card } from "@/features/ui";
 
@@ -16,7 +16,9 @@ async function PublishedSim({ id }: { id: string }) {
   if (!scenario) notFound();
   const event = await learnerContent.getEvent(scenario.eventId);
   if (!event) notFound();
-  return <SimPlayer scenario={scenario} event={event} />;
+  // ⓘ 출처: 서버에 게시된 시나리오만 (예시는 null → 패널에 "예시 · 미검수"만)
+  const provenance = !scenario.isSample && provenanceReader ? await provenanceReader.forScenario(scenario.id) : null;
+  return <SimPlayer scenario={scenario} event={event} provenance={provenance} />;
 }
 
 export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">) {
@@ -27,7 +29,7 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
   if (local) {
     const event = await contentReader.getEvent(local.eventId);
     if (!event) notFound();
-    return <SimPlayer scenario={local} event={event} />;
+    return <SimPlayer scenario={local} event={event} provenance={null} />;
   }
   return (
     <Suspense
