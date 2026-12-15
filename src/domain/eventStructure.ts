@@ -122,3 +122,21 @@ export function timelineByDate(timeline: TimelineEntry[]): { date: string | null
   }
   return groups;
 }
+
+export interface StructureSummary {
+  /** 단계마다 첫 원인 하나씩 (직접 → 기여 → 근본) */
+  causeChain: CauseEntry[];
+  /** 앞에서부터 최대 3개 */
+  keyLessons: LessonEntry[];
+  decisionPoints: number;
+}
+
+/** 사건 상세 "3분 요약" (F-LIB-03): 사람이 게시한 구조화 내용에서 뽑기만 하고 새 문장을 만들지 않는다 */
+export function structureSummary(s: EventStructure): StructureSummary {
+  const causeChain = LEVEL_ORDER.flatMap((l) => s.causes.find((c) => c.level === l) ?? []);
+  return {
+    causeChain,
+    keyLessons: s.lessons.slice(0, 3),
+    decisionPoints: s.timeline.filter((t) => t.isDecisionPoint).length,
+  };
+}
