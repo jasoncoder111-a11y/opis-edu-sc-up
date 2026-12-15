@@ -1,6 +1,7 @@
 "use server";
 import { cookies, headers } from "next/headers";
 import { createSupabaseServer } from "@/adapters/supabase/server";
+import { describeAuthError } from "@/domain/authError";
 import { parseEmail } from "@/domain/invite";
 import { safeNextPath } from "@/domain/safeRedirect";
 import type { LoginState } from "@/features/auth/LoginForm";
@@ -31,6 +32,8 @@ export async function sendLoginLink(_prev: LoginState, form: FormData): Promise<
     options: { shouldCreateUser: true, emailRedirectTo: redirectTo },
   });
   // 가입이 막혔는지·계정이 있는지 알려주지 않는다 (초대·계정 존재 여부 노출 방지). 전송 한도 초과만 따로 안내.
+  // 원인(초대 없음·가입 꺼짐·SMTP 오류 등)은 서버 로그로만 남긴다. 메일 주소는 남기지 않는다.
+  if (error) console.error(`[login] 로그인 링크 전송 실패 ${describeAuthError(error)}`);
   if (error && error.status === 429) {
     return { status: "error", message: "잠시 뒤에 다시 시도해 주세요. 메일 전송 한도에 걸렸어요." };
   }

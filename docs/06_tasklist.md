@@ -32,7 +32,7 @@
 | T1.3 | [x] 마이그레이션: attempts, answers, notes, collection, badges, user_badges, xp_ledger, streaks, seasons, season_progress, recommendations + 집계 뷰(scene_choice_stats, user_mastery) | P1 | M | T1.1 | TRD 4절 |
 | T1.4 | [x] 마이그레이션: ai_profiles, ai_call_logs, rag_cache, ai_provenance, qa_runs, content_reports, reviews(reason_code 포함) | P1 | M | T1.1 | TRD 2-2·4·6-1절 |
 | T1.5 | [x] RLS 정책(learner/reviewer/admin) + 정책 테스트 | P1 | M | T1.1~4 | 역할별 접근 테스트 통과 |
-| T1.6 | [x] 무료 SMTP 연결, 매직링크 로그인 _(완료 12-12: Gmail SMTP, 실제 메일 수신 확인)_ | P1 | S | T0.4 | 실제 메일 수신 |
+| T1.6 | [x] 무료 SMTP 연결, 매직링크 로그인 _(완료 12-12: Gmail SMTP, 실제 메일 수신 확인. 12-15: 로그인 링크 전송·콜백 실패 원인을 서버 로그(Vercel)에 `[login]`·`[auth/callback]`으로 남김 — 화면 문구는 그대로, 메일 주소·토큰은 가림(`domain/authError`))_ | P1 | S | T0.4 | 실제 메일 수신 |
 | T1.7 | [~] 관리자 초대 + 허용 도메인 가입 제한 _(진행: `invitations`·`allowed_email_domains` 표 + auth.users 가입 전 트리거(초대 메일 또는 허용 도메인만 계정 생성, 초대 역할 부여), 로그인은 `shouldCreateUser: true`로 첫 로그인 때 계정 생성·막힌 가입도 같은 안내. RLS·트리거 테스트 통과. 운영 DB 적용과 실제 메일 수신 확인(T1.6 SMTP)은 남음. 허용 도메인 목록은 비워 둠)_ | P1 | M | T1.6 | 외부 도메인 가입 차단 |
 | T1.8 | [~] Storage 버킷(documents, figures) + 서명 URL 정책 _(진행: 비공개 `figures` 버킷·서명 URL·그림 390개 적재(초안). documents 버킷 미착수)_ | P1 | S | T1.5 | 미게시 사건 파일 접근 차단 |
 
