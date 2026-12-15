@@ -170,7 +170,7 @@ function TimelineSection({ timeline }: { timeline: TimelineEntry[] }) {
               {group.items.map((t) => (
                 <li key={t.seq}>
                   <p className="text-caption text-ink-sub">
-                    {t.time ?? "시각 미상"}
+                    <span className="tabular-nums">{t.time ?? "시각 미상"}</span>
                     {t.actor ? ` · ${t.actor}` : ""}
                     {t.isDecisionPoint && (
                       <span className="ml-2">
