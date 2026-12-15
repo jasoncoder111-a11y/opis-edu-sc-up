@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sample from "../../../data/samples/wolseong2-2025-maintenance.json";
 import sampleTags from "../../../data/samples/wolseong2-2025-maintenance.cause-tags.json";
 import { CAUSE_TAGS, validateScenario, withSceneCauseTags, type Scenario } from "../scenario";
-import { BADGES, badgeStatuses, badgeTier, correctScenesByCause } from "./badges";
+import { BADGES, badgeStatuses, badgeTier, correctScenesByCause, newlyEarnedTiers, type TaggedScenario } from "./badges";
 
 describe("배지 등급", () => {
   it("브론즈 1 · 실버 3 · 골드 5", () => {
@@ -58,5 +58,43 @@ describe("배지 진척 계산", () => {
     expect(v.count).toBe(2);
     expect(v.tier?.label).toBe("브론즈");
     expect(st.find((b) => b.badge.code === "cap")!.tier).toBeNull();
+  });
+});
+
+describe("새로 오른 배지 등급 (획득 토스트)", () => {
+  const id = scenario.id;
+  const empty = { completedScenarios: [], missedScenes: [] };
+  const summary = (xs: ReturnType<typeof newlyEarnedTiers>) => xs.map((e) => `${e.badge.code}:${e.tier.tier}`);
+
+  it("처음 완료하면 짚은 유형마다 브론즈", () => {
+    const after = { completedScenarios: [id], missedScenes: [`${id}:s1`] };
+    expect(summary(newlyEarnedTiers(empty, after, [scenario]))).toEqual([
+      "procedure:bronze",
+      "emergency:bronze",
+      "verification:bronze",
+    ]);
+  });
+
+  it("이미 가진 등급은 다시 알리지 않는다", () => {
+    const rec = { completedScenarios: [id], missedScenes: [] };
+    expect(newlyEarnedTiers(rec, rec, [scenario])).toEqual([]);
+  });
+
+  it("다시 풀어 놓친 장면을 짚어도 등급이 그대로면 알리지 않는다", () => {
+    const before = { completedScenarios: [id], missedScenes: [`${id}:s1`] };
+    const after = { completedScenarios: [id], missedScenes: [] };
+    expect(newlyEarnedTiers(before, after, [scenario])).toEqual([]); // 확인 수단 1 → 2 (브론즈 유지)
+  });
+
+  it("여러 등급을 한 번에 넘으면 가장 높은 등급 하나만", () => {
+    const many: TaggedScenario[] = ["a", "b"].map((sid) => ({
+      id: sid,
+      scenes: [1, 2, 3].map((n) => ({ id: `s${n}`, causeTags: ["CAP" as const] })),
+    }));
+    const before = { completedScenarios: ["a"], missedScenes: ["a:s1", "a:s2", "a:s3"] };
+    const after = { completedScenarios: ["a", "b"], missedScenes: [] };
+    expect(summary(newlyEarnedTiers(before, after, many))).toEqual(["cap:gold"]);
+    const fromSilver = { completedScenarios: ["a"], missedScenes: [] };
+    expect(summary(newlyEarnedTiers(fromSilver, after, many))).toEqual(["cap:gold"]);
   });
 });

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
 import { learnerContent } from "@/composition.server";
+import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { SimPlayer } from "@/features/sim/SimPlayer";
 import { Card } from "@/features/ui";
 
@@ -16,7 +17,8 @@ async function PublishedSim({ id }: { id: string }) {
   if (!scenario) notFound();
   const event = await learnerContent.getEvent(scenario.eventId);
   if (!event) notFound();
-  return <SimPlayer scenario={scenario} event={event} />;
+  const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
+  return <SimPlayer scenario={scenario} event={event} badgeScenarios={badgeScenarios} />;
 }
 
 export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">) {
@@ -27,7 +29,8 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
   if (local) {
     const event = await contentReader.getEvent(local.eventId);
     if (!event) notFound();
-    return <SimPlayer scenario={local} event={event} />;
+    const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
+    return <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} />;
   }
   return (
     <Suspense
