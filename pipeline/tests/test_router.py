@@ -249,3 +249,32 @@ def test_기본_프로필은_생성과_평가_모델이_다르다(tmp_path: Path
     ev = {p.model for p in r.candidates("evaluate")}
     assert gen and ev and not gen & ev
     assert r.throttle is not None and r.throttle.max == 15
+    # 장애가 수십 초 이어져도 한 프로필에서 2분까지 기다린다 (run 49212593834: 14초로는 평가 한 회차를 잃었다)
+    waits = [r._backoff(n, None) for n in range(r.max_retries)]
+    assert 90 <= sum(waits) <= 180 and max(waits) <= 60
+
+
+def test_어댑터_전체_상한을_넘기면_끊고_다음_프로필로() -> None:
+    """처리 중 공백을 계속 보내 간격 한도(timeout)에 걸리지 않는 응답도 전체 상한에서 끊는다 (run 49235606269)."""
+    now = [0.0]
+
+    def clock() -> float:
+        return now[0]
+
+    class Trickle(httpx.SyncByteStream):
+        def __iter__(self):  # type: ignore[no-untyped-def]
+            for _ in range(10):
+                now[0] += 100.0  # 조각마다 100초 흐른 것으로
+                yield b" "
+
+    gen = OpenAICompatibleGenerator(model="m", api_key="k", base_url="https://example.invalid/api/v1", max_seconds=420,
+                                    clock=clock, transport=httpx.MockTransport(lambda r: httpx.Response(200, stream=Trickle())))
+    res = gen.generate(REQ)
+    assert not res.ok and res.code == "timeout" and res.retryable is False
+    assert now[0] == 500.0  # 상한(420초)을 넘긴 첫 조각에서 멈춘다
+
+
+def test_어댑터_앞쪽_공백이_붙은_응답도_읽는다() -> None:
+    body = b"\n\n   " + json.dumps({"choices": [{"message": {"content": '{"ok": true}'}, "finish_reason": "stop"}]}).encode()
+    res = _adapter(lambda r: httpx.Response(200, content=body)).generate(REQ)
+    assert res.ok and res.value.text == '{"ok": true}'

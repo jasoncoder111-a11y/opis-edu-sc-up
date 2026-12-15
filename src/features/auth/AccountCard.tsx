@@ -38,6 +38,9 @@ export async function AccountCard() {
               <Link href="/admin/scenarios" className="inline-flex min-h-12 items-center text-primary">
                 시나리오 검수 →
               </Link>
+              <Link href="/admin/structure" className="inline-flex min-h-12 items-center text-primary">
+                사건 분석 검수 →
+              </Link>
             </div>
           )}
         </div>

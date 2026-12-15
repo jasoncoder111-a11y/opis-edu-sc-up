@@ -4,9 +4,11 @@ from __future__ import annotations
 import re
 
 _TIME = re.compile(r"(?<![\d:.])(\d{1,2}):(\d{2})(?![\d:])")
-# 단위 붙은 수치 (긴 단위를 먼저: mm가 m보다 앞)
+# 단위 붙은 수치 (긴 단위를 먼저: mm가 m보다 앞).
+# 기기번호 끝 숫자는 수치가 아니다: 'V22 개방'을 '22개'로 읽어 maintenance 초안이 3회차 내내
+# "원문에 없는 수치 '22개'"로 막혔다 (run 49212593834). 숫자 앞이 영문·하이픈이면 건너뛴다.
 _QTY = re.compile(
-    r"(?<![\d.,])(\d+(?:[.,]\d+)*)\s*(mSv/yr|mSv|MWth|MWe|kg|mm|cm|m|℃|°C|%|Bq|개소|개|회|분|시간)(?![A-Za-z])"
+    r"(?<![\d.,A-Za-z-])(\d+(?:[.,]\d+)*)\s*(mSv/yr|mSv|MWth|MWe|kg|mm|cm|m|℃|°C|%|Bq|개소|개|회|분|시간)(?![A-Za-z])"
 )
 
 

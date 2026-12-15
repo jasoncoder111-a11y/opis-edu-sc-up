@@ -3,16 +3,21 @@
   "defaults": {
     "base_url": "https://openrouter.ai/api/v1",
     "api_key_env": "OPENROUTER_API_KEY",
-    "timeout": 180
+    "timeout": 180,
+    "max_seconds": 420
   },
+  "_timeout_comment": "timeout은 바이트 사이 간격 한도(초), max_seconds는 호출 하나의 전체 상한(초). 처리 중 공백을 보내는 제공자는 timeout만으로는 끝나지 않는다 (run 49235606269: 1707초). 정상 호출 최장 287초(run 49222790295).",
   "throttle_per_minute": 15,
   "daily_budget": 800,
-  "max_retries": 3,
+  "_retry_comment": "재시도 대기: backoff_base×2^n초(상한 backoff_cap). 4·8·16·32·60 = 프로필당 최대 2분. 평가 모델의 503이 수십 초씩 이어져 14초(2·4·8)로는 한 회차 평가를 통째로 잃었다 (run 49212593834).",
+  "max_retries": 5,
+  "backoff_base": 4,
+  "backoff_cap": 60,
   "embedding": { "_comment": "04_TRD 7절. 모델을 바꾸면 벡터 공간이 달라 전체 재임베딩이 필요하다 (chunks.embedding_model에 기록).", "model": "nvidia/nemotron-3.5-embed-1b:free", "batch_size": 32 },
   "profiles": [
     { "name": "generate-primary", "purposes": ["generate"], "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "priority": 1 },
     { "name": "generate-fallback", "purposes": ["generate"], "model": "google/gemma-4-31b-it:free", "priority": 2 },
     { "name": "evaluate-primary", "purposes": ["evaluate"], "model": "meta/muse-ember-1.1:free", "priority": 1 },
-    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "google/gemma-4-26b-a4b-it:free", "priority": 2 }
+    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "nvidia/nemotron-3.5-super-vl:free", "priority": 2, "_comment": "후보 시험(T2.5): gemma-4-26b는 429만 반복(run 49212593834·49428085382), flint는 420초 상한 초과. 이 모델은 두 평가 모두 약 75초·형식 정상(run 49235606269). 생성 모델(nemotron-3-ultra)과 같은 제공사지만 다른 모델" }
   ]
 }
