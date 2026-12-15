@@ -57,7 +57,6 @@ export interface ReviewScene {
 export interface ReviewQaRun extends QaRunSummary {
   feedback: string | null;
   generatorModel: string | null;
-  evaluatorModel: string | null;
   createdAt: string;
 }
 
