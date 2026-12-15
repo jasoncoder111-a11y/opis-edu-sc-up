@@ -167,7 +167,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
-- 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·역할·가입일, profiles RLS: 관리자는 전체). 별도 변경 기록 표는 없다
+- 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·이메일·역할·가입일). 별도 변경 기록 표는 없다
+- 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
 
@@ -341,7 +342,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
 | `/admin/events`, `/admin/review` | 콘텐츠·검수 |
 | `/admin/ai-profiles` | AI 프로필 |
-| `/admin/users` | 가입한 사용자 역할 변경 (T6.6) |
+| `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
