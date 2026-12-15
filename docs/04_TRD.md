@@ -69,6 +69,7 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 - API: `GET /api/provenance/:type/:id` → UI의 ⓘ 패널
   > **구현 메모 (2026-12-15, T3.9)**: API 라우트 대신 서버 컴포넌트가 `ProvenanceReader`(`adapters/supabase/provenance.ts`)로 직접 읽어 ⓘ 패널(`ProvenanceSheet`)에 넘긴다.
   > 로그인 세션 + 기존 RLS(`ai_provenance_read`) 그대로, 표·정책 변경 없음. 게시된 시나리오(`status='published'`)·게시 구조화 행이 있는 게시 사건(`event_structure`)일 때만 읽는다.
+  > **RLS 조이기 (020, T8.4)**: `ai_provenance_read`가 로그인 사용자 전체 읽기(`using (true)`)라 초안 출처까지 보였다. 020부터 학습자는 위와 같은 규칙의 행만 읽는다 — `scenario`는 게시 사건의 게시 시나리오, `event_structure`는 게시 사건이면서 구조화 네 표(timeline_items·causes·actions·lessons) 중 하나라도 게시 행이 있을 때. 스태프(`is_staff()`)는 전체를 읽는다(검수 화면). 정책의 사건별 확인용으로 네 표에 `event_id` 인덱스를 더했다. 적재(`pipeline/load.py`)는 DB 소유자 연결이라 영향 없음
   > 점수는 `ai_provenance.qa_scores`(최종 회차)만 쓰고 `qa_runs`(스태프 전용)는 학습자에게 열지 않는다. `review_status`는 비어 있어 검수 상태는 `scenarios.reviewed_at`·`qa_status`로 표시한다.
 
 ## 3. 무료 플랜 제약과 대응
@@ -164,6 +165,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | weekly_activity (팀 리그) | 본인 행 읽기만(쓰기는 트리거) | 본인 | 본인 (관리자도 학습자와 같음) |
 | 팀 합계·이름 공개 팀원 | `my_team_week()`·`my_team_ranking()`으로 내 팀만 | 같음 | 같음 (`set_member_team`으로 소속 지정) |
 | documents/figures Storage | 게시된 사건만 서명 URL | 전체 | 전체 |
+| ai_provenance (AI 출처, 020) | 게시 대상(게시 시나리오·게시 구조화가 있는 게시 사건)의 출처만 읽기 | 전체 읽기 | 전체 읽기 (쓰기는 적재·service_role만) |
+| figures (그림 검수, 020) | 게시 사건의 게시 그림만 읽기 | 전체 읽기, 쓰기 불가 | 전체 읽기, 상태 변경(`/admin/figures`). 넣기·지우기는 가져오기(service_role)만 |
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
