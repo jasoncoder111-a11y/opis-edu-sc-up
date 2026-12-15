@@ -402,7 +402,7 @@ src/
   domain/            # 순수 타입·규칙 (외부 의존 없음)
     event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
   ports/             # 인터페이스 (DIP의 "추상")
-    llm.ts  embedder.ts  eventSource.ts  contentRepo.ts  progressRepo.ts  evaluator.ts
+    llm.ts(TextGenerator·Embedder)  contentRepo.ts  progressRepo.ts  …   # EventSource·Evaluator는 파이프라인(Python)에 둔다
   adapters/          # 구현 (교체 가능)
     llm/openaiCompatible.ts        # OpenRouter·사내망 공통
     embedder/openaiCompatible.ts
@@ -431,7 +431,7 @@ interface TextGenerator { generate(req: { system: string; prompt: string; jsonSc
 interface Evaluator     { evaluate(req: { draft: unknown; rubric: Rubric; sources: Chunk[] }): Promise<Result<QaScores>> }
 interface Embedder      { embed(texts: string[]): Promise<Result<{ vectors: number[][]; model: string; dim: number }>> }
 
-// ports/eventSource.ts  (OPIS 외 소스 확장: 해외 OE, 사내 보고서 등)
+// pipeline/collect.py EventSource(Protocol)  (OPIS 외 소스 확장: 해외 OE, 사내 보고서 등. 수집은 파이프라인만 하므로 앱 쪽 포트는 두지 않는다)
 interface EventSource { id: string; listNew(since: Date): Promise<EventRef[]>; fetchDocuments(ref: EventRef): Promise<RawDoc[]> }
 
 // content-types/registry.ts
@@ -443,6 +443,7 @@ interface ContentType<T> { kind: 'simulation'|'microcard'|'tutor'|string; genera
 - 포트별 **가짜 구현(fake)** 으로 유스케이스 단위 테스트 (네트워크·무료 한도 소모 없음)
 - 어댑터 계약 테스트: 같은 테스트 묶음을 OpenRouter·사내망 어댑터에 실행
 - 새 ContentType 추가 시 기존 테스트 무변경 통과가 OCP 준수 기준
+- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키를 `app/api`·`adapters` 밖에서 읽는지)
 
 ### 14.5 과설계 방지 (실용 기준)
 - 구현이 1개뿐이고 교체 계획이 없으면 포트를 만들지 않는다 (예: Storage는 Supabase 직접 사용)

@@ -1,17 +1,6 @@
 import type { InviteRole } from "@/domain/invite";
 import type { InviteAdmin, InviteWriteResult } from "@/ports/invites";
-import { createSupabaseServer } from "./server";
-
-/** 로그인 세션 클라이언트와 관리자 여부. 관리자가 아니면 null */
-async function adminSession() {
-  const supabase = await createSupabaseServer();
-  if (!supabase) return null;
-  const { data } = await supabase.auth.getClaims();
-  const sub = data?.claims?.sub;
-  if (!sub) return null;
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", sub).maybeSingle();
-  return profile?.role === "admin" ? supabase : null;
-}
+import { adminSession } from "./adminSession";
 
 function writeResult(error: { code?: string } | null): InviteWriteResult {
   if (!error) return { ok: true };

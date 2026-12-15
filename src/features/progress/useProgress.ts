@@ -1,6 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { emptyProgress, type Progress } from "@/domain/progress";
+// 예외(T8.5): 클라이언트에서 모드(공개 설정값 유무)만 읽는다. composition.ts는 사건 JSON을 함께 실어 클라이언트 번들이 커져서 쓰지 않는다
+// eslint-disable-next-line no-restricted-imports
 import { supabasePublicEnv } from "@/adapters/supabase/env";
 import type { ProgressRepo } from "@/ports/progressRepo";
 import { clearLocalProgress, localProgressRepo } from "./localProgressRepo";
