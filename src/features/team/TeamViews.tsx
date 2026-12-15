@@ -13,7 +13,9 @@ import {
   weekFromStart,
   type GoalProgress,
 } from "@/domain/gamification/team";
+import { mascotFor } from "@/domain/mascot";
 import type { TeamLeagueState, TeamWeekSummary } from "@/ports/teamLeague";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { ButtonLink, Card, Chip, ProgressBar } from "@/features/ui";
 import { DisplayNameForm, LeagueOptInToggle } from "./LeagueSettingsForms";
 
@@ -125,7 +127,8 @@ export async function TeamPanel() {
   const state = await loadState();
   if (state === "error") {
     return (
-      <Card>
+      <Card className="flex items-center gap-3">
+        <MascotSlot placement={mascotFor({ screen: "team", state: "error" })} />
         <p className="text-ink-sub">팀 목표를 지금 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</p>
       </Card>
     );
@@ -161,9 +164,12 @@ export async function TeamPanel() {
       <Card>
         <section aria-labelledby="team-goal-title">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 id="team-goal-title" className="min-w-0 truncate font-semibold">
-              {week.teamName}
-            </h2>
+            <div className="flex min-w-0 items-center gap-2">
+              <MascotSlot placement={mascotFor({ screen: "team", state: "ready", reached: p.reached })} />
+              <h2 id="team-goal-title" className="min-w-0 truncate font-semibold">
+                {week.teamName}
+              </h2>
+            </div>
             <span className="shrink-0 text-caption text-ink-sub">이번 주 {range}</span>
           </div>
           <p className="mt-2 text-display tabular-nums">

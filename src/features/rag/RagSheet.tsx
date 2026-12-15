@@ -1,6 +1,8 @@
 "use client";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { mascotFor } from "@/domain/mascot";
 import { RAG_DAILY_LIMIT, RAG_MAX_QUESTION } from "@/domain/rag";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { ButtonLink } from "@/features/ui";
 import { RAG_FALLBACK_MESSAGE, toRagView, type RagEventFiles, type RagView } from "./ragView";
 
@@ -168,6 +170,15 @@ function RagResult({ view, loginNext }: { view: RagView; loginNext: string }) {
       <div>
         <p className="mb-3 text-ink-sub">{view.message}</p>
         <ButtonLink href={`/login?next=${encodeURIComponent(loginNext)}`}>로그인</ButtonLink>
+      </div>
+    );
+  }
+  // 하루 한도 안내에만 웅찌(에너지 충전). AI 답변 옆에는 두지 않는다 (웅찌가 답하는 것처럼 보이지 않게, 10_ 4.5절)
+  if (view.kind === "limit") {
+    return (
+      <div className="flex items-center gap-3">
+        <MascotSlot placement={mascotFor({ screen: "rag", view: "limit" })} />
+        <p className="text-ink-sub">{view.message}</p>
       </div>
     );
   }

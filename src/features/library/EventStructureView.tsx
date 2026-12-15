@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { eventStructureReader, provenanceReader } from "@/composition.server";
 import type { OpisEvent } from "@/domain/event";
+import { mascotFor } from "@/domain/mascot";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import {
   ACTION_TERM_LABEL,
   CAUSE_ANALYST_LABEL,
@@ -120,7 +122,10 @@ function SummarySection({ structure }: { structure: EventStructure }) {
   const { causeChain, keyLessons, decisionPoints } = structureSummary(structure);
   return (
     <Card>
-      <h2 className="mb-3 font-semibold">3분 요약</h2>
+      <div className="mb-3 flex items-center gap-2">
+        <MascotSlot placement={mascotFor({ screen: "eventSummary" })} />
+        <h2 className="font-semibold">3분 요약</h2>
+      </div>
       <div className="space-y-4">
         {causeChain.length > 0 && (
           <section>

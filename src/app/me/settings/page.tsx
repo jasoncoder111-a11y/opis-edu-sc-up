@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SoundToggle } from "@/features/reward/SoundToggle";
+import { mascotFor } from "@/domain/mascot";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { FontSizePicker } from "@/features/settings/FontSizePicker";
+import { MascotToggle } from "@/features/settings/MascotToggle";
 import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
 
@@ -23,6 +26,9 @@ export default function SettingsPage() {
       <Card>
         <h2 className="mb-2 font-semibold">화면</h2>
         <FontSizePicker />
+        <div className="mt-4">
+          <MascotToggle />
+        </div>
         <p className="mt-4 text-ink-sub">다크 모드는 기기 설정을 따라요.</p>
         <p className="mt-1 text-ink-sub">기기에서 &lsquo;동작 줄이기&rsquo;를 켜면 보상 애니메이션도 멈춰요.</p>
       </Card>
@@ -42,7 +48,10 @@ export default function SettingsPage() {
         <LeagueSettingsCard />
       </Suspense>
       <Card>
-        <h2 className="mb-2 font-semibold">정보</h2>
+        <div className="mb-2 flex items-center gap-3">
+          <MascotSlot placement={mascotFor({ screen: "settings" })} />
+          <h2 className="font-semibold">정보</h2>
+        </div>
         <ul className="list-disc space-y-1 pl-5 text-ink-sub">
           <li>데이터 출처: KINS 원전안전운영정보시스템(OPIS) 공개 보고서</li>
           <li>시뮬레이션은 보고서를 바탕으로 재구성했으며, 당시 현장 정보와 다를 수 있어요</li>

@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
 import { decisionProfile } from "@/domain/gamification/profile";
+import { mascotFor } from "@/domain/mascot";
 import { removeNote } from "@/domain/progress";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { BadgeList } from "@/features/gamification/BadgeProgress";
 import { DecisionRadar } from "@/features/gamification/DecisionRadar";
 import { LevelCard } from "@/features/gamification/Level";
@@ -36,7 +38,13 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
         <BadgeList badges={badges} />
       </section>
       <section>
-        <h2 className="mb-2 font-semibold">오답·함정 노트</h2>
+        <div className="mb-2 flex items-center gap-3">
+          <MascotSlot placement={mascotFor({ screen: "me", notes: progress.notes.length })} />
+          <div className="min-w-0">
+            <h2 className="font-semibold">오답·함정 노트</h2>
+            {progress.notes.length > 0 && <p className="text-caption text-ink-sub">다시 풀어 볼까요?</p>}
+          </div>
+        </div>
         {progress.notes.length === 0 ? (
           <p className="text-ink-sub">아직 없어요. 시뮬레이션에서 놓친 장면이 여기에 모여요.</p>
         ) : (

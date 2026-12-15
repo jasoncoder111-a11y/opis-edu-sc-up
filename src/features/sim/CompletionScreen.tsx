@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { CompletionOutcome } from "@/domain/progress";
 import type { CardArtInput } from "@/domain/cardArt";
+import type { MascotPlacement } from "@/domain/mascot";
+import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { CardArt } from "@/features/collection/CardArt";
 import { useCountUp } from "@/features/reward/hooks";
 import { Card, SampleLabel } from "@/features/ui";
@@ -32,6 +34,7 @@ export function CompletionScreen({
   label,
   levelUp,
   ask,
+  mascot = null,
 }: {
   total: number;
   found: number;
@@ -50,12 +53,16 @@ export function CompletionScreen({
   levelUp?: ReactNode;
   /** AI 조사관에게 묻기 (F-RAG-01). 시뮬레이션을 마친 뒤에만 둔다 (장면 중에는 사후편향 방지) */
   ask?: ReactNode;
+  /** 웅찌 (점프하기, 희귀 카드는 감동). XP·카드 연출과 겹치지 않게 맨 위 축하 자리에 */
+  mascot?: MascotPlacement | null;
 }) {
   return (
     <div className="space-y-5 text-center">
       <p className="animate-reward-pop text-5xl" aria-hidden>
         🎉
       </p>
+      {/* 웅찌가 없어도(설정 끔·비로그인) 🎉와 문구만으로 화면이 성립한다 */}
+      <MascotSlot placement={mascot} className="mx-auto block w-fit" />
       <h1 className="animate-reward-rise text-display" style={delay(80)}>
         {total}개 장면 중 {found}개를 짚었어요
       </h1>
