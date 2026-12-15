@@ -7,7 +7,7 @@ import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
 import { RagSheet } from "@/features/rag/RagSheet";
 import { ragEventFiles } from "@/features/rag/ragView";
-import { reportFileUrl } from "@/domain/event";
+import { REPORT_DOC_TITLE, reportDocumentOf, reportViewerHref } from "@/domain/event";
 import { Card, EventChips, formatDate } from "@/features/ui";
 import { DISCLAIMER, socialMetadata } from "@/features/brand/site";
 
@@ -84,18 +84,21 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
                 <dd>{event.opisEventSeqn}</dd>
               </dl>
               <ul className="space-y-2">
-                {event.files.map((f) => (
-                  <li key={f}>
-                    <a
-                      href={reportFileUrl(event, f)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-primary underline-offset-2 hover:underline"
-                    >
-                      📄 {f.includes("조사보고서") ? "사건조사보고서" : "등급평가"} (PDF)
-                    </a>
-                  </li>
-                ))}
+                {/* 앱 안 보고서 보기로 연다 (안드로이드 크롬은 PDF를 페이지 안에서 못 보여 줘서 pdf.js로 그린다) */}
+                {event.files.map((f) => {
+                  const doc = reportDocumentOf(f);
+                  return (
+                    <li key={f}>
+                      <Link
+                        href={reportViewerHref(event, doc)}
+                        prefetch={false}
+                        className="text-primary underline-offset-2 hover:underline"
+                      >
+                        📄 {REPORT_DOC_TITLE[doc]} (PDF)
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               <p className="mt-3 text-caption text-ink-sub">출처: KINS 원전안전운영정보시스템(OPIS) 공개 자료</p>
             </Card>

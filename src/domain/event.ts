@@ -56,9 +56,45 @@ export function eventOfTheDay(events: OpisEvent[], isoDate: string): OpisEvent |
   return sortByDateDesc(events)[n % events.length];
 }
 
-const REPORTS_BLOB = "https://github.com/jasoncoder111-a11y/opis-edu-sc-up/blob/main/data/reports";
+/** 원문 PDF 종류. 사건마다 조사보고서·등급평가가 하나씩 있다 (data/index.csv 파일 칸) */
+export type ReportDocument = "investigation" | "grade";
 
-/** 저장소에 있는 원문 PDF 주소 (사건 상세 원문 탭·ⓘ 출처 패널) */
-export function reportFileUrl(e: Pick<OpisEvent, "id" | "eventDate">, file: string): string {
-  return `${REPORTS_BLOB}/${e.eventDate.slice(0, 4)}/${encodeURIComponent(e.id)}/${encodeURIComponent(file)}`;
+export const REPORT_DOCUMENTS: readonly ReportDocument[] = ["investigation", "grade"];
+
+export function isReportDocument(v: string): v is ReportDocument {
+  return (REPORT_DOCUMENTS as readonly string[]).includes(v);
+}
+
+/** 원문 파일 이름 → 종류 ("조사보고서"가 들어가면 조사보고서, 그 밖의 PDF는 등급평가) */
+export function reportDocumentOf(file: string): ReportDocument {
+  return file.includes("조사보고서") ? "investigation" : "grade";
+}
+
+/** 사건 상세 원문 탭·보고서 보기 머리말에 쓰는 이름 */
+export const REPORT_DOC_TITLE: Record<ReportDocument, string> = { investigation: "사건조사보고서", grade: "등급평가" };
+
+/**
+ * 원문 PDF를 실제로 내려받는 주소 (보고서 보기가 pdf.js로 읽고, "원본 PDF 내려받기"가 가리킨다).
+ * 지금은 공개 저장소 main의 data/reports를 raw.githubusercontent.com(CORS `*`)에서 읽는다.
+ * 04_TRD 5절 권한표의 계획(documents Storage, 게시된 사건만 서명 URL)으로 옮기면 이 함수 하나만 바꾼다.
+ */
+const REPORTS_RAW = "https://raw.githubusercontent.com/jasoncoder111-a11y/opis-edu-sc-up/main/data/reports";
+
+export function reportSourceUrl(e: Pick<OpisEvent, "id" | "eventDate">, file: string): string {
+  return `${REPORTS_RAW}/${e.eventDate.slice(0, 4)}/${encodeURIComponent(e.id)}/${encodeURIComponent(file)}`;
+}
+
+/**
+ * 앱 안 보고서 보기 주소 `/events/[id]/report/[doc]?page=N` (사건 상세 원문 탭·AI 조사관 출처 칩·ⓘ 근거 쪽).
+ * 쪽이 없거나 1보다 작으면 첫 쪽부터.
+ */
+export function reportViewerHref(e: Pick<OpisEvent, "id">, document: ReportDocument, page?: number): string {
+  const base = `/events/${encodeURIComponent(e.id)}/report/${document}`;
+  return page && Number.isInteger(page) && page > 1 ? `${base}?page=${page}` : base;
+}
+
+/** `?page=` 값 → 1 이상의 정수 쪽. 이상하면 1 (문서 쪽 수를 넘으면 보기가 마지막 쪽으로 맞춘다) */
+export function parseReportPage(v: string | null | undefined): number {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 1 ? n : 1;
 }

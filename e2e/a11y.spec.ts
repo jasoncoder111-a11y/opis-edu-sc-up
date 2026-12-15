@@ -1,6 +1,8 @@
 // 접근성 점검 (T8.2, 05_UXUI 2절·7절): axe(WCAG 2 A/AA)로 로컬 모드 학습자 화면과 바텀시트를 검사하고,
 // 모션 줄이기·글자 크기 최대(360px 화면)·배지 토스트 라이브 영역을 확인한다.
 // 실제 기기 스크린리더(TalkBack·VoiceOver) 낭독은 자동화로 대신할 수 없어 수동 점검으로 남긴다.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -71,6 +73,19 @@ for (const scheme of SCHEMES) {
       await page.getByRole("button", { name: "AI 조사관에게 묻기" }).click();
       await expect(page.getByRole("dialog", { name: "AI 조사관" })).toBeVisible();
       await expectNoAxeViolations(page, "AI 조사관 시트");
+    });
+
+    test("보고서 보기 (원본 PDF는 저장소 파일로 대신)", async ({ page }) => {
+      await page.route("https://raw.githubusercontent.com/**", (route) =>
+        route.fulfill({
+          contentType: "application/pdf",
+          headers: { "access-control-allow-origin": "*" },
+          body: readFileSync(join(process.cwd(), "data/reports/2025", EVENT, `${EVENT}_조사보고서.pdf`)),
+        }),
+      );
+      await page.goto(`/events/${EVENT}/report/investigation`);
+      await expect(page.getByText(/^1 \/ 총 \d+쪽$/)).toBeVisible();
+      await expectNoAxeViolations(page, "보고서 보기");
     });
 
     test("시뮬레이션: 시작·장면·결과 시트·출처 시트·완료 화면", async ({ page }) => {
