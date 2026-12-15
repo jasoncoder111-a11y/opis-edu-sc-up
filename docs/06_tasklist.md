@@ -39,7 +39,7 @@
 ## M2. 콘텐츠 파이프라인 (2~4주차, GitHub Actions)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
 |---|---|---|---|---|---|
-| T2.1 | [ ] `collect`: EventSource 포트 + OPIS 어댑터로 목록·상세·PDF 수집기(--http1.1, 재시도, 하나로 제외, 신규 감지) | P1 | M | T1.1 | 기존 35건 재현 + 신규만 추가 |
+| T2.1 | [~] `collect`: EventSource 포트 + OPIS 어댑터로 목록·상세·PDF 수집기(--http1.1, 재시도, 하나로 제외, 신규 감지) _(진행: `python -m pipeline.collect`(`collect.py` 포트·유스케이스, `opis.py` 어댑터). index.csv `OPIS_eventSeqn`에 없는 사건만 상세·PDF 2종을 받아 `data/reports`와 index.csv 머리글 아래에 추가, 기존 행은 바이트 그대로. 하나로(호기·사건명에 '하나로') 제외, 2021-01-01 이전 제외, HTTP/1.1·요청 간 1.5초·4회 시도. 목록 주소는 `OPIS_LIST_URL`(`{page}`). 손으로 쓴 HTML로 오프라인 테스트(기존 1029 행 재현·35건 보존·신규만 추가·멱등). OPIS HTML 모양은 추정이라 실제 사이트 `--dry-run` 확인이 남음. DB 적재는 T2.2, `collect.yml`은 T2.13)_ | P1 | M | T1.1 | 기존 35건 재현 + 신규만 추가 |
 | T2.2 | [ ] 기존 수집본(`/opis_reports`, index.csv) DB·Storage 적재, 안전문화 플래그 포함 | P1 | S | T1.8 | 35건·70파일 적재 |
 | T2.3 | [x] `parse`: PyMuPDF 쪽별 텍스트·섹션 분할 | P1 | M | T2.2 | 섹션 번호 기준 분할 |
 | T2.4 | [ ] 이미지 추출·필터링(아이콘·조각 제거)·figures 저장 | P1 | M | T2.3 | 사건당 주요 그림 추출 |

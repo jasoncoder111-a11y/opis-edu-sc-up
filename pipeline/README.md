@@ -8,6 +8,7 @@ AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 
 
 | 단계 | 작업 ID | 모듈 | 내용 |
 |---|---|---|---|
+| collect | T2.1 | `collect.py`, `opis.py` | 사건 소스 포트(`EventSource`, Protocol) + OPIS 어댑터. 목록 → 신규 eventSeqn → 상세 → PDF 2종, 하나로 제외, HTTP/1.1·요청 간 1.5초·4회 시도 |
 | parse | T2.3 | `parse.py` | PyMuPDF 쪽별 텍스트, 섹션 번호(1. / 2.2 / 3.2.1 / I. / 붙임 N) 기준 분할. 번호가 이어지는 제목만 섹션으로 인정 |
 | AI 라우터 | T2.5 | `ai/` | Protocol 포트(`TextGenerator`), OpenAI 호환 어댑터, 우선순위·대체, 스로틀(분당 15), 429·5xx 백오프, 일일 체크포인트, 가짜 어댑터 |
 | structure | T2.8 | `structure.py` | 메타·타임라인(호출 1) / 원인·조치·교훈(호출 2). 모든 항목에 근거 쪽 인용 |
@@ -79,6 +80,27 @@ SUPABASE_DB_URL=... OPENROUTER_API_KEY=... python3 -m pipeline.chunk --event 202
 | `provenance.json` | 생성물별 출처 (04_TRD `ai_provenance`) |
 | `run.json` | 실행 요약, 호출 로그 |
 | `_cache/calls.jsonl`, `../_state/usage-*.json` | 체크포인트 (응답 캐시, 날짜별 호출 수) |
+
+## 수집 (collect, T2.1)
+
+```bash
+# 목록 주소는 브라우저에서 OPIS 국내 사건등급 목록 2쪽을 열어 쪽 번호 자리를 {page}로 바꿔 넣는다
+OPIS_LIST_URL='https://opis.kins.re.kr/…{page}…' python3 -m pipeline.collect --dry-run   # 신규 eventSeqn만 확인 (상세·PDF·파일 쓰기 없음)
+OPIS_LIST_URL='https://opis.kins.re.kr/…{page}…' python3 -m pipeline.collect             # 신규 사건 PDF + index.csv 행 추가
+```
+
+- **신규 감지**: `data/index.csv`의 `OPIS_eventSeqn`에 없는 사건만 상세를 읽고 PDF를 받습니다. 기존 35건은 요청하지 않고, index.csv의 기존 행은 바이트 그대로 둡니다.
+  새 행은 머리글 바로 아래(최신 먼저)에 들어가며 쉼표는 전각(，)으로 바꿉니다(앱의 단순 CSV 읽기 `src/domain/indexCsv.ts`).
+- **제외**: 하나로(연구로) 사건 = 목록 제목 또는 상세의 호기·사건명에 `하나로`/`HANARO`가 있으면 받지 않습니다. 발생일이 `--since`(기본 2021-01-01, 기존 수집 범위) 이전도 제외.
+- **저장**: `data/reports/YYYY/YYYY-MM-DD_호기/YYYY-MM-DD_호기_{조사보고서,등급평가}.pdf`. 같은 날·같은 호기 폴더가 이미 있으면 `_eventSeqn`을 붙입니다.
+  두 PDF(`%PDF`로 시작하는지 확인)를 모두 받아야 그 사건을 기록하고, 하나라도 실패하거나 첨부가 아직 없으면 건너뛰어 다음 실행에서 다시 시도합니다.
+- **요청**: HTTP/1.1 고정(`--http1.1`), 요청 간 1.5초, 연결 오류·429·5xx는 2·4·8초 백오프로 최대 4회, 제한 시간 60초 (04_TRD 6-2).
+- 목록 링크가 `javascript:`이면 상세 주소 템플릿 `OPIS_DETAIL_URL`(`{seqn}` 자리표시)이 필요합니다.
+- 안전문화 상향 여부를 상세에서 못 읽으면 그 열을 비우고 경고합니다 → index.csv에서 직접 채웁니다.
+- 종료 코드: 0 완료(신규 없음 포함) · 2 설정 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장).
+- **한계**: 저장소에 OPIS 원본 HTML이 없어 목록·상세의 HTML 모양(th→td 라벨, 첨부 링크 위치)은 추정입니다. 테스트는 손으로 쓴 작은 HTML로만 했고(`tests/test_opis.py`),
+  실제 사이트에서는 아직 돌려 보지 않았습니다. 첫 실행은 `--dry-run`으로 확인하고, 해석이 어긋나면 `opis.py`의 라벨·링크 규칙만 고칩니다.
+  DB·Storage 적재는 T2.2, 주 1회 `collect.yml`은 T2.13(미착수).
 
 ## DB 적재 (load, T2.14)
 
@@ -167,6 +189,7 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 
 ## 아직 안 한 것 (다음 단계)
 
+- 수집(T2.1): 실제 OPIS 사이트 실행 확인, 주 1회 `collect.yml`(T2.13)
 - 사람 검수 반려 사유(`reviews.comment`, `/admin/scenarios`에서 입력)를 refine 입력으로 넣는 경로(F-ADM-03): refine 프롬프트에 자리만 있고 CLI 입력은 없음
 - 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·캡션(T2.10)

@@ -1,0 +1,252 @@
+"""① collect: 사건 소스 목록 → 신규 감지 → 상세 → PDF 2종 → data/reports + index.csv (04_TRD 6절, T2.1).
+
+CLI:
+  OPIS_LIST_URL='https://opis.kins.re.kr/...{page}...' python -m pipeline.collect [--dry-run]
+
+- 신규 = index.csv `OPIS_eventSeqn`에 없는 eventSeqn. 기존 사건은 상세·PDF를 다시 받지 않는다(멱등).
+- 제외: 하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO'), 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전.
+- 저장: `data/reports/YYYY/YYYY-MM-DD_호기/YYYY-MM-DD_호기_{조사보고서,등급평가}.pdf`, index.csv에는 기존 행을 그대로 두고
+  새 행만 머리글 바로 아래(최신 먼저)에 넣는다. 두 PDF를 모두 받아야 그 사건을 기록한다(하나라도 실패하면 다음 실행에서 다시).
+- DB·Storage 적재는 하지 않는다(T2.2).
+
+종료 코드: 0 완료(신규 없음 포함) · 2 설정 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장됨)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Protocol
+
+from .config import INDEX_CSV, REPORTS_DIR
+from .schemas import DocKind
+
+DEFAULT_SINCE = date(2021, 1, 1)
+HEADER = ["사건발생일", "시각", "호기", "사건명", "등급", "안전문화결여_등급상향", "안건번호", "OPIS_eventSeqn", "폴더", "파일"]
+DOC_SUFFIX: dict[DocKind, str] = {"investigation": "조사보고서", "grade": "등급평가"}
+EXCLUDE_WORDS = ("하나로", "hanaro")
+
+
+class SourceError(Exception):
+    """소스 접근·해석 실패 (재시도 후)."""
+
+
+@dataclass(frozen=True)
+class ListedEvent:
+    external_id: str  # OPIS eventSeqn
+    title: str = ""
+    occurred_on: date | None = None
+    detail_url: str | None = None
+
+
+@dataclass(frozen=True)
+class DocLink:
+    kind: DocKind
+    url: str
+
+
+@dataclass(frozen=True)
+class EventDetail:
+    external_id: str
+    occurred_on: date
+    occurred_time: str | None
+    unit: str
+    title: str
+    grade: str | None
+    safety_culture_upgrade: bool | None
+    agenda_no: str | None
+    documents: tuple[DocLink, ...]
+
+
+class EventSource(Protocol):
+    """사건 소스 포트 (04_TRD 14.3·14.5: OPIS 외 소스 확장 예정 + 테스트 대역)."""
+
+    id: str
+
+    def list_events(self, since: date) -> list[ListedEvent]: ...
+
+    def fetch_detail(self, ref: ListedEvent) -> EventDetail: ...
+
+    def download(self, link: DocLink) -> bytes: ...
+
+
+# ---------------------------------------------------------------- 규칙 (순수 함수)
+
+
+def is_excluded(*texts: str) -> bool:
+    """하나로(연구로) 사건 (02_브레인스토밍 0절 '확정', 03_PRD F-ADM-01)."""
+    joined = re.sub(r"\s+", "", " ".join(texts)).lower()
+    return any(w in joined for w in EXCLUDE_WORDS)
+
+
+def _field(s: str | None) -> str:
+    """index.csv는 따옴표 없는 단순 CSV로 읽힌다(src/domain/indexCsv.ts) → 쉼표·줄바꿈·따옴표를 없앤다."""
+    return re.sub(r"\s+", " ", (s or "").replace(",", "，").replace('"', "'")).strip()
+
+
+def unit_name(unit: str) -> str:
+    """'고리 3호기' → '고리3호기' (기존 폴더 규칙)."""
+    return re.sub(r"[\s\\/:*?\"<>|]+", "", unit)
+
+
+def grade_text(grade: str | None) -> str:
+    m = re.search(r"\d+", grade or "")
+    return f"{m.group()} 등급" if m else _field(grade)
+
+
+def folder_name(d: EventDetail, taken: set[str]) -> str:
+    """`YYYY-MM-DD_호기` (03_PRD F-ADM-01). 같은 날 같은 호기가 이미 있으면 `_eventSeqn`을 붙인다."""
+    base = f"{d.occurred_on.isoformat()}_{unit_name(d.unit)}"
+    return base if base not in taken else f"{base}_{d.external_id}"
+
+
+def index_row(d: EventDetail, folder: str) -> list[str]:
+    files = ";".join(f"{folder}_{DOC_SUFFIX[k]}.pdf" for k in ("investigation", "grade"))
+    culture = "" if d.safety_culture_upgrade is None else str(int(d.safety_culture_upgrade))
+    return [
+        d.occurred_on.isoformat(), d.occurred_time or "", unit_name(d.unit), _field(d.title),
+        grade_text(d.grade), culture, _field(d.agenda_no), d.external_id, folder, files,
+    ]
+
+
+# ---------------------------------------------------------------- index.csv
+
+
+def read_index(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def insert_rows(path: Path, rows: list[list[str]]) -> None:
+    """기존 행은 바이트 그대로 두고 새 행만 머리글 아래에 넣는다 (BOM·CRLF 유지)."""
+    if not rows:
+        return
+    raw = path.read_bytes()
+    nl = b"\r\n" if b"\r\n" in raw else b"\n"
+    head, _, rest = raw.partition(nl)
+    new = b"".join(",".join(r).encode("utf-8") + nl for r in rows)
+    tmp = path.with_suffix(".csv.tmp")
+    tmp.write_bytes(head + nl + new + rest)
+    tmp.replace(path)
+
+
+# ---------------------------------------------------------------- 유스케이스
+
+
+@dataclass
+class CollectResult:
+    added: list[str] = field(default_factory=list)  # 폴더명
+    pending: list[str] = field(default_factory=list)  # dry-run: 받을 eventSeqn
+    known: int = 0
+    excluded: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+
+
+def collect(
+    source: EventSource,
+    index_csv: Path = INDEX_CSV,
+    reports_dir: Path = REPORTS_DIR,
+    *,
+    since: date = DEFAULT_SINCE,
+    dry_run: bool = False,
+) -> CollectResult:
+    """신규 사건만 받아 저장한다. 목록 자체가 실패하면 SourceError."""
+    existing = read_index(index_csv)
+    known = {r["OPIS_eventSeqn"].strip() for r in existing}
+    taken = {r["폴더"] for r in existing}
+    res = CollectResult()
+    rows: list[list[str]] = []
+
+    for ref in source.list_events(since):
+        if ref.external_id in known:
+            res.known += 1
+            continue
+        if is_excluded(ref.title):
+            res.excluded.append(f"{ref.external_id} 하나로")
+            continue
+        if ref.occurred_on is not None and ref.occurred_on < since:
+            continue
+        if dry_run:
+            res.pending.append(ref.external_id)
+            continue
+        try:
+            d = source.fetch_detail(ref)
+            if is_excluded(d.unit, d.title):
+                res.excluded.append(f"{ref.external_id} 하나로")
+                continue
+            if d.occurred_on < since:
+                continue
+            kinds = {link.kind: link for link in d.documents}
+            missing = [DOC_SUFFIX[k] for k in DOC_SUFFIX if k not in kinds]
+            if missing:
+                raise SourceError(f"eventSeqn={ref.external_id}: 첨부 없음({', '.join(missing)}) — 다음 실행에서 다시 확인")
+            blobs = {k: source.download(kinds[k]) for k in DOC_SUFFIX}
+        except SourceError as e:
+            res.errors.append(str(e))
+            continue
+
+        folder = folder_name(d, taken)
+        target = reports_dir / folder[:4] / folder
+        target.mkdir(parents=True, exist_ok=True)
+        for k, data in blobs.items():
+            tmp = target / f"{folder}_{DOC_SUFFIX[k]}.pdf.part"
+            tmp.write_bytes(data)
+            tmp.replace(target / f"{folder}_{DOC_SUFFIX[k]}.pdf")
+        taken.add(folder)
+        known.add(ref.external_id)
+        rows.append(index_row(d, folder))
+        res.added.append(folder)
+
+    # 최신(발생일) 먼저
+    insert_rows(index_csv, sorted(rows, key=lambda r: r[0], reverse=True))
+    return res
+
+
+# ---------------------------------------------------------------- CLI
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m pipeline.collect", description="OPIS 신규 사건 수집 (T2.1)")
+    ap.add_argument("--list-url", default=os.environ.get("OPIS_LIST_URL"),
+                    help="OPIS 국내 사건등급 목록 주소, {page} 자리표시 포함 (환경변수 OPIS_LIST_URL)")
+    ap.add_argument("--detail-url", default=os.environ.get("OPIS_DETAIL_URL"),
+                    help="상세 주소, {seqn} 자리표시 (목록 링크가 javascript일 때만 필요, 환경변수 OPIS_DETAIL_URL)")
+    ap.add_argument("--since", type=date.fromisoformat, default=DEFAULT_SINCE, help="이 날짜 이후 발생 사건만 (기본 2021-01-01)")
+    ap.add_argument("--max-pages", type=int, default=20)
+    ap.add_argument("--index", type=Path, default=INDEX_CSV)
+    ap.add_argument("--reports", type=Path, default=REPORTS_DIR)
+    ap.add_argument("--dry-run", action="store_true", help="목록만 읽어 신규 eventSeqn을 보여 준다 (상세·PDF·파일 쓰기 없음)")
+    args = ap.parse_args(argv)
+
+    if not args.list_url or "{page}" not in args.list_url:
+        print("설정 오류: --list-url 또는 OPIS_LIST_URL에 {page}가 든 목록 주소를 주세요", file=sys.stderr)
+        return 2
+    from .opis import OpisSource  # 어댑터 조립은 여기 한 곳
+
+    source = OpisSource(args.list_url, args.detail_url, max_pages=args.max_pages)
+    try:
+        res = collect(source, args.index, args.reports, since=args.since, dry_run=args.dry_run)
+    except SourceError as e:
+        print(f"목록 수집 실패: {e}", file=sys.stderr)
+        return 4
+    print(f"기존 {res.known}건 · 제외 {len(res.excluded)}건 · 신규 {len(res.added) if not args.dry_run else len(res.pending)}건")
+    for name in res.added:
+        print(f"  추가: {name}")
+    for seqn in res.pending:
+        print(f"  신규(dry-run): eventSeqn={seqn}")
+    for x in res.excluded:
+        print(f"  제외: {x}")
+    for e in res.errors:
+        print(f"  실패: {e}", file=sys.stderr)
+    if res.added and any(r["안전문화결여_등급상향"] == "" for r in read_index(args.index) if r["폴더"] in res.added):
+        print("  주의: 안전문화 상향 여부를 상세에서 못 읽은 행이 있습니다. index.csv에서 직접 확인하세요.", file=sys.stderr)
+    return 4 if res.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
