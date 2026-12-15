@@ -9,9 +9,14 @@ import type { RagDeps } from "./runRag";
 import { citedSources, handleRagRequest, parseRagBody, RAG_DAILY_LIMIT_MESSAGE } from "./ragRequest";
 
 const EVENT = "3f1c2b9e-8a4d-4c1e-9b2a-1d2e3f4a5b6c";
+const FOLDER = "2025-09-19_월성2호기";
+const OTHER = "7a2d4c1e-0b3f-4e5a-8c6d-9e8f7a6b5c4d";
+/** 보고 있는 사건(월성2)과 다른 사건(고리2). 두 번째 근거는 다른 사건의 보고서다 */
+const viewed = { eventId: EVENT, eventFolder: FOLDER, eventLabel: "2025.09.19 · 월성2호기" };
+const other = { eventId: OTHER, eventFolder: "2024-01-01_고리2호기", eventLabel: "2024.01.01 · 고리2호기" };
 const chunks: FoundChunk[] = [
-  { documentKind: "investigation", page: 7, content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." },
-  { documentKind: "grade", page: 2, content: "INES 0등급으로 평가했다." },
+  { ...viewed, documentKind: "investigation", page: 7, content: "감속재 펌프를 정지한 후 수위 감소가 멈췄다." },
+  { ...other, documentKind: "grade", page: 2, content: "INES 0등급으로 평가했다." },
 ];
 const loggedIn: AuthReader = { currentUser: async () => ({ id: "u1", email: null }) };
 /** 가짜 한도: left회 남음 */
@@ -62,16 +67,46 @@ function rag(over: Partial<RagDeps> = {}): { deps: RagDeps; calls: Parameters<Ch
 }
 
 describe("/api/rag 요청 처리", () => {
-  it("로그인한 사용자의 질문에 인용된 답과 출처(문서·쪽)를 돌려준다", async () => {
+  it("로그인한 사용자의 질문에 인용된 답과 출처(사건·문서·쪽)를 돌려준다", async () => {
     const { deps, calls } = rag();
     const r = await handleRagRequest({ auth: loggedIn, rag: deps, quota: quota(), cache: null }, { question: "펌프 정지 후?", eventId: EVENT });
     expect(r.status).toBe(200);
     expect(r.body).toMatchObject({ ok: true, notFound: false, keywordOnly: false, model: "fake-gen" });
     expect(r.body.ok && r.body.sources).toEqual([
-      { documentKind: "investigation", page: 7, label: "조사보고서 7쪽" },
-      { documentKind: "grade", page: 2, label: "등급평가 2쪽" },
+      { ...viewed, documentKind: "investigation", page: 7, label: "2025.09.19 · 월성2호기 · 조사보고서 7쪽" },
+      { ...other, documentKind: "grade", page: 2, label: "2024.01.01 · 고리2호기 · 등급평가 2쪽" },
     ]);
+    // 문장의 인용에도 사건이 있다: 다른 사건의 쪽을 보고 있는 사건의 쪽으로 열지 않는다
+    expect(r.body.ok && r.body.sentences[1].citations.map((c) => c.eventFolder)).toEqual([other.eventFolder, FOLDER]);
     expect(calls[0]).toMatchObject({ query: "펌프 정지 후?", eventId: EVENT });
+  });
+
+  it("eventId로 앱 사건 id(폴더명)를 받으면 사용자 권한으로 DB id로 바꿔 검색·캐시에 쓴다", async () => {
+    const { deps, calls } = rag();
+    const cache = memoryCache();
+    const asked: string[] = [];
+    const resolveEvent = async (folder: string) => {
+      asked.push(folder);
+      return folder === FOLDER ? EVENT : null;
+    };
+    const r = await handleRagRequest({ auth: loggedIn, rag: deps, quota: quota(), cache, resolveEvent }, { question: "q", eventId: FOLDER });
+    expect(r.status).toBe(200);
+    expect(asked).toEqual([FOLDER]);
+    expect(calls[0]).toMatchObject({ eventId: EVENT });
+    expect(cache.saved).toEqual([{ key: `q|${EVENT}`, userId: "u1" }]);
+    // 폴더명으로 물은 답을 DB id로 다시 물어도 같은 캐시 (uuid는 바꾸지 않는다)
+    const again = await handleRagRequest({ auth: loggedIn, rag: deps, quota: quota(), cache, resolveEvent }, { question: "q", eventId: EVENT });
+    expect(again.body).toMatchObject({ ok: true, cached: true });
+    expect(asked).toEqual([FOLDER]);
+  });
+
+  it("없거나 볼 수 없는 사건의 폴더명이면 사건 우선 없이 답한다", async () => {
+    const { deps, calls } = rag();
+    for (const resolveEvent of [async () => null, null, undefined]) {
+      const r = await handleRagRequest({ auth: loggedIn, rag: deps, quota: quota(), cache: null, resolveEvent }, { question: "q", eventId: "2099-01-01_없는호기" });
+      expect(r.status).toBe(200);
+    }
+    expect(calls.map((c) => c.eventId)).toEqual([null, null, null]);
   });
 
   it("로그인하지 않았거나 로컬 모드면 401", async () => {
@@ -89,7 +124,8 @@ describe("/api/rag 요청 처리", () => {
     ["질문 없음", { eventId: EVENT }],
     ["빈 질문", { question: "   " }],
     ["질문이 글이 아님", { question: 3 }],
-    ["eventId가 uuid가 아님", { question: "q", eventId: "2025-09-19_월성2호기" }],
+    ["eventId가 글이 아님", { question: "q", eventId: 7 }],
+    ["eventId가 너무 김", { question: "q", eventId: "가".repeat(101) }],
   ])("입력이 잘못되면 400 (%s)", async (_name, body) => {
     const { deps, calls } = rag();
     const r = await handleRagRequest({ auth: loggedIn, rag: deps, quota: quota(), cache: null }, body);
@@ -205,9 +241,16 @@ describe("/api/rag 일일 한도·캐시 (T4.4)", () => {
 describe("parseRagBody·citedSources", () => {
   it("질문을 다듬고, 빈 eventId는 없음으로 본다", () => {
     expect(parseRagBody({ question: "  펌프\n 정지? ", eventId: "" })).toEqual({ question: "펌프 정지?", eventId: null });
+    expect(parseRagBody({ question: "q", eventId: "  " })).toBeNull();
   });
-  it("같은 문서·쪽은 한 번만", () => {
-    const c = { n: 1, documentKind: "investigation" as const, page: 7 };
+  it("eventId는 폴더명과 uuid를 모두 받는다", () => {
+    expect(parseRagBody({ question: "q", eventId: FOLDER })).toEqual({ question: "q", eventId: FOLDER });
+    expect(parseRagBody({ question: "q", eventId: EVENT })).toEqual({ question: "q", eventId: EVENT });
+  });
+  it("같은 사건·문서·쪽은 한 번만, 사건이 다르면 같은 문서·쪽이어도 따로", () => {
+    const c = { n: 1, ...viewed, documentKind: "investigation" as const, page: 7 };
     expect(citedSources([{ text: "a", citations: [c] }, { text: "b", citations: [{ ...c, n: 2 }] }])).toHaveLength(1);
+    const both = citedSources([{ text: "a", citations: [c, { ...c, ...other, n: 3 }] }]);
+    expect(both.map((s) => s.eventFolder)).toEqual([FOLDER, other.eventFolder]);
   });
 });

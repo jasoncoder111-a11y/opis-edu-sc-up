@@ -1,5 +1,6 @@
--- RAG 하이브리드 검색 테스트 (T4.1, 마이그레이션 20261212000014). 실패하면 예외로 중단된다. 실행: npm run db:test
--- 확인: 벡터·키워드 점수와 사건 우선, 임베딩 없는 청크·임베딩 없는 질문도 동작, 학습자는 게시된 사건의 청크만 본다.
+-- RAG 하이브리드 검색 테스트 (T4.1, 마이그레이션 20261212000014 → 017에서 사건 열 추가). 실패하면 예외로 중단된다. 실행: npm run db:test
+-- 확인: 벡터·키워드 점수와 사건 우선, 임베딩 없는 청크·임베딩 없는 질문도 동작, 학습자는 게시된 사건의 청크만 본다,
+--       행마다 어느 사건의 청크인지(폴더명·날짜·호기·제목) 함께 돌려준다.
 \set ON_ERROR_STOP on
 \o /dev/null
 begin;
@@ -67,6 +68,21 @@ select pg_temp.assert((select event_id from pg_temp.hits('감속재 펌프 정�
                       = '40000000-0000-0000-0000-0000000000e1', '보고 있는 사건(e1) 우선');
 select pg_temp.assert(exists (select 1 from pg_temp.hits('감속재 펌프 정지', pg_temp.unit(1), '40000000-0000-0000-0000-0000000000e1')
                               where event_id = '40000000-0000-0000-0000-0000000000e2'), '다른 사건을 막지는 않는다');
+
+-- 출처의 사건: 보고 있는 사건(e1)에서 물어도 다른 사건(e2)의 청크는 e2의 폴더명·날짜·호기·제목을 갖는다
+select pg_temp.assert((select count(*) from public.search_chunks('감속재 펌프 정지', pg_temp.unit(1), '40000000-0000-0000-0000-0000000000e1') s
+                       where s.chunk_id = '40000000-0000-0000-0000-0000000000c4' and s.event_id = '40000000-0000-0000-0000-0000000000e2'
+                         and s.event_folder = 'search-test-e2' and s.event_date = date '2024-01-01'
+                         and s.event_unit = '시험2호기' and s.event_title = '게시 사건 2' and s.page = 3) = 1,
+                      '다른 사건의 청크는 그 사건의 폴더명·날짜·호기·제목과 함께 나온다');
+select pg_temp.assert((select count(*) from public.search_chunks('감속재 펌프 정지', pg_temp.unit(1), '40000000-0000-0000-0000-0000000000e1') s
+                       where s.chunk_id = '40000000-0000-0000-0000-0000000000c1' and s.event_folder = 'search-test-e1'
+                         and s.event_date = date '2025-09-19' and s.event_unit = '시험1호기' and s.page = 7) = 1,
+                      '보고 있는 사건의 청크도 사건 정보와 함께 나온다');
+select pg_temp.assert(not exists (select 1 from public.search_chunks('감속재 펌프 정지', pg_temp.unit(1)) s
+                                  where s.chunk_id::text like '40000000-%'
+                                    and (s.event_folder is null or s.event_date is null or s.event_unit is null)),
+                      '모든 행에 사건 정보가 있다');
 
 -- 임베딩 없는 질문(임베딩 장애): 키워드만으로 찾는다
 select pg_temp.assert((select chunk_id from pg_temp.hits('구두보고') where n = 1) = '40000000-0000-0000-0000-0000000000c3', '키워드만으로 검색');

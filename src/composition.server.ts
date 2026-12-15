@@ -14,7 +14,7 @@ import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
 import { supabaseUserRoleAdmin } from "@/adapters/supabase/userRoles";
-import { supabaseChunkSearcher } from "@/adapters/supabase/chunkSearch";
+import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supabase/chunkSearch";
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
 import { ragAiEnv } from "@/adapters/llm/env";
@@ -25,6 +25,7 @@ import { withPublishedScenarios } from "@/adapters/repo/mergedContent";
 import { contentReader } from "@/composition";
 import type { ContentReader } from "@/ports/contentRepo";
 import type { AuthReader } from "@/ports/auth";
+import type { EventIdResolver } from "@/ports/chunkSearch";
 import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import type { EventStructureReader } from "@/ports/eventStructure";
@@ -78,6 +79,9 @@ export function ragDeps(): RagDeps | null {
     fallbackGenerator: ai.fallbackModel ? openAICompatibleGenerator({ apiKey: ai.apiKey, model: ai.fallbackModel }) : null,
   };
 }
+
+/** RAG: 앱 사건 id(폴더명) → 사건 DB id (사용자 권한으로). 로컬 모드는 null */
+export const ragEventId: EventIdResolver | null = serverMode === "supabase" ? supabaseEventIdByFolder : null;
 
 /** RAG 일일 한도 (T4.4, DB 함수 rag_use). 로컬 모드는 null */
 export const ragQuota: RagQuota | null = serverMode === "supabase" ? supabaseRagQuota : null;
