@@ -165,7 +165,7 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
         .order("iteration", { ascending: true }),
       supabase
         .from("reviews")
-        .select("decision, comment, created_at, reviewer_id")
+        .select("decision, reason_code, comment, created_at, reviewer_id")
         .eq("target_type", "scenario")
         .eq("target_id", id)
         .order("created_at", { ascending: false }),
@@ -248,8 +248,11 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
             })),
         })),
       runs,
-      history: (reviewsRes.data as { decision: string; comment: string | null; created_at: string; reviewer_id: string }[]).map((h) => ({
+      history: (
+        reviewsRes.data as { decision: string; reason_code: string | null; comment: string | null; created_at: string; reviewer_id: string }[]
+      ).map((h) => ({
         decision: h.decision,
+        reasonCode: h.reason_code,
         comment: h.comment,
         createdAt: h.created_at,
         mine: h.reviewer_id === userId,

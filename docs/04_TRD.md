@@ -144,8 +144,10 @@ rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
-reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish'),
-        reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012에서 추가
+reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit'),
+        reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012, 'edit'(검수 화면에서 내용 고침)은 023에서 추가.
+  -- edit 행: target은 시나리오('scenario') 또는 사건 구조화('event_structure'), reason_code='표.열', comment={"id","before","after"} JSON 글자.
+  -- 반려 재생성(pipeline/feedback.py, request_changes만)·재적재 승인 판정(pipeline/load.py, approve만)은 edit을 읽지 않는다
 
 -- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
 ```
@@ -204,6 +206,11 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   스태프가 아니면 42501·비로그인 실행 불가, 잘못된 입력 22023)가 그 사건의 네 표 행을 잠근 뒤(`for update`, 동시 게시는 차례로) 상태와 `reviews` 1행(`target_type='event_structure'`, approve·unpublish)을
 >   한 트랜잭션으로 바꾸고 바뀐 행 수를 돌려준다. 게시 = draft/review → published, 내리기 = published → review. 바뀐 행이 없으면 기록하지 않는다.
 >   중간에 실패하면 아무것도 바뀌지 않는다(일부 표만 게시돼 옛 출처 아래 새 내용이 섞이는 일 방지). 019 적용 전 DB에서는 게시·내리기가 실패로 끝나고 아무것도 바꾸지 않는다(배포 전 019 적용 필요).
+> - 내용 고치기(T6.3, 023): 검수 화면 우측에서 생성 내용 한 칸을 고치면 DB 함수 `edit_content(table, id, column, value jsonb)`(security **invoker**·`search_path=''`, 스태프가 아니면 42501·비로그인 실행 불가,
+>   목록 밖 표·열 22023, 없는 행 P0002)가 그 행을 잠그고 값을 바꾼 뒤 `reviews`에 `edit` 1행(이전·새 값)을 한 트랜잭션으로 남긴다. 같은 값이면 아무것도 안 한다(false).
+>   invoker라 기존 `*_staff_write` RLS·게시 상태 가드(021)가 그대로 걸린다. 고칠 수 있는 열: `scenes.narrative·question·visible_info`, `choices.label·outcome_text·why_plausible·missed_cues·correct_action·evidence·citations`,
+>   `timeline_items.description·source_page`, `causes.description·source_page`, `actions.description·due_text`, `lessons.text` (앱 `domain/contentEdit.ts` `EDIT_FIELDS`와 같게). `status`·`reviewed_at`은 없다.
+>   게시 중인 항목도 고칠 수 있고 학습자에게 바로 반영된다(화면에서 한 번 더 확인). 주의: 게시 승인 이력이 없는 미게시 시나리오는 재적재 때 제자리 교체되므로 고친 내용이 새 초안으로 덮인다(고친 기록은 남음).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
 ### 6-1. AI 검수루프
@@ -363,6 +370,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트 |
+| `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 파일 경로는 사건 목록의 파일 이름으로만 만들고 `data/reports/<연도>/<폴더>/<파일>`을 `application/pdf`·`inline`·`Cache-Control: private, max-age=86400`로 내준다(GitHub 주소는 `X-Frame-Options: deny`라 iframe 불가). Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 그 밖은 본문 없는 404. 배포 함수에는 `next.config.ts` `outputFileTracingIncludes`로 PDF(약 96MB)를 싣는다 |
 | `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
 
 ## 11. 비기능 요구사항
