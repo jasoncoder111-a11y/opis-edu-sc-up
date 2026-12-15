@@ -1,0 +1,180 @@
+name: collect (OPIS 신규 사건 수집)
+
+# 04_TRD 6-2 (T2.13): 주 1회 OPIS "1등급이상사건 목록"에서 신규 사건을 찾아 PDF·index.csv를 받는다 (pipeline/collect.py, T2.1).
+# - 신규가 없으면 "신규 없음" 요약을 남기고 정상 종료한다.
+# - 신규가 있으면 collect/<YYYY-MM-DD>(KST) 브랜치에 PDF·data/index.csv·src/generated/events.json·supabase/seed.sql을
+#   커밋하고 main으로 PR을 연다. 병합은 사람이 한다(안전문화 결여 등급상향 열을 채운 뒤).
+#   테스트 파일은 고치지 않는다: 사건 수는 테스트가 index.csv·seed에서 직접 센다.
+# - DB·Storage 적재는 하지 않는다(T2.2). AI 호출 없음, 시크릿은 GITHUB_TOKEN만 쓴다.
+#
+# 담당자 1회 설정 (README "수집" 절):
+#   1) Settings → Actions → General → Workflow permissions →
+#      "Allow GitHub Actions to create and approve pull requests"를 켠다. 꺼져 있으면 PR 만들기에서 실패한다.
+#   2) GITHUB_TOKEN으로 만든 PR·푸시는 pull_request CI를 자동으로 돌리지 않는다 (GitHub 규칙, PAT는 쓰지 않는다).
+#      그래서 이 워크플로가 PR을 만든 뒤 `ci.yml`을 workflow_dispatch로 그 브랜치에 실행한다(이 예외는 허용됨).
+#      그래도 검사가 안 붙으면 PR을 닫았다가 다시 열거나, Actions → CI → Run workflow에서 브랜치를 골라 실행한다.
+#
+# 주의: 예약 실행(schedule)은 기본 브랜치(main)에 있는 파일로만 돈다.
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 매주 월요일 00:00 UTC (09:00 KST)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        # 손으로 누른 실행은 기본으로 목록만 본다(PR을 실수로 만들지 않게). 예약 실행은 입력이 없어 실제 수집이다.
+        description: "목록만 확인 (상세·PDF·브랜치·PR 없음). 끄면 실제로 수집하고 PR을 연다"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # collect/<날짜> 브랜치 푸시
+  pull-requests: write # main으로 PR 만들기
+  actions: write # 만든 브랜치에 ci.yml 실행 (workflow_dispatch)
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    # 목록 1번 + 신규 1건당 요청 3번(상세·PDF 2개), 요청 간 1.5초·최대 4회 재시도·제한 60초
+    timeout-minutes: 20
+    env:
+      # 예약 실행에는 inputs가 없다 → false(실제 수집)
+      DRY_RUN: ${{ inputs.dry_run == true }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - run: python -m pip install -r pipeline/requirements.txt
+
+      - name: 테스트 (오프라인 픽스처, 사이트 요청 없음)
+        run: python -m pytest pipeline -q
+
+      - name: 브랜치 이름 정하기
+        id: branch
+        run: |
+          day=$(TZ=Asia/Seoul date +%F)
+          branch="collect/$day"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+          # 같은 날짜 브랜치가 이미 있으면(같은 날 두 번 실행) 사이트에 요청하지 않고 끝낸다
+          if [ "$DRY_RUN" != "true" ] && git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "::notice::$branch 브랜치가 이미 있어 건너뜁니다. 그 브랜치의 PR을 먼저 처리해 주세요."
+            echo "### 수집 건너뜀 — $branch 브랜치가 이미 있음" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: OPIS 수집
+        id: collect
+        if: steps.branch.outputs.skip != 'true'
+        run: |
+          args=()
+          title="OPIS 수집"
+          if [ "$DRY_RUN" = "true" ]; then args=(--dry-run); title="OPIS 수집 (dry-run: 목록만)"; fi
+          set +e
+          python -m pipeline.collect "${args[@]}" > collect.out 2> collect.err
+          code=$?
+          set -e
+          cat collect.out; cat collect.err >&2
+          {
+            echo "### $title"
+            echo '```'
+            cat collect.out collect.err
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 실제로 저장한 사건 폴더 (collect.py 출력 "  추가: <폴더>")
+          sed -n 's/^  추가: //p' collect.out > added.txt
+          count=$(grep -c . added.txt || true)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" = "0" ] && [ "$code" = "0" ]; then
+            echo "**신규 없음**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # 일부 실패(4)라도 받은 사건은 PR로 올리고, 실패 표시는 마지막 단계에서 한다
+          if [ "$code" != "0" ] && [ "$code" != "4" ]; then exit "$code"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.collect.outputs.count != '' && steps.collect.outputs.count != '0'
+        with:
+          # gen:events·gen:seed는 .ts를 바로 import한다 → 타입 제거가 기본인 Node 22.18+ (22 최신)
+          node-version: 22
+
+      - name: 생성물 갱신 (events.json · seed.sql)
+        if: steps.collect.outputs.count != '' && steps.collect.outputs.count != '0'
+        run: |
+          npm run gen:events
+          npm run gen:seed
+
+      - name: 브랜치 커밋·PR 만들기
+        if: steps.collect.outputs.count != '' && steps.collect.outputs.count != '0'
+        env:
+          BRANCH: ${{ steps.branch.outputs.name }}
+          DAY: ${{ steps.branch.outputs.day }}
+          COUNT: ${{ steps.collect.outputs.count }}
+          COLLECT_CODE: ${{ steps.collect.outputs.code }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          # 수집 결과만 올린다 (테스트 파일은 사건 수를 직접 세므로 고치지 않는다)
+          git add data/index.csv data/reports src/generated/events.json supabase/seed.sql
+          git commit -q -m "data: OPIS 신규 사건 ${COUNT}건 수집 (${DAY})" -m "collect.yml 실행 ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          git push -q origin "$BRANCH"
+
+          # PR 본문: 새 사건마다 발생일·호기·사건명·등급·eventSeqn·파일 크기
+          python - <<'PY' > pr-body.md
+          import csv, os
+          from pathlib import Path
+          added = [l.strip() for l in Path("added.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+          with open("data/index.csv", encoding="utf-8-sig", newline="") as f:
+              rows = {r["폴더"]: r for r in csv.DictReader(f)}
+          run = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          print(f"주 1회 수집(`collect.yml`, [실행 기록]({run}))이 OPIS 1등급이상사건 목록에서 신규 사건 {len(added)}건을 받았습니다.\n")
+          print("| 발생일 | 호기 | 사건명 | 등급 | eventSeqn | 파일 (크기) |")
+          print("|---|---|---|---|---|---|")
+          for folder in added:
+              r = rows[folder]
+              d = Path("data/reports") / folder[:4] / folder
+              files = "<br>".join(f"`{n}` ({(d / n).stat().st_size / 1024 / 1024:.1f} MB)" for n in r["파일"].split(";"))
+              print(f"| {r['사건발생일']} {r['시각']} | {r['호기']} | {r['사건명']} | {r['등급']} | {r['OPIS_eventSeqn']} | {files} |")
+          print("\n함께 바뀐 파일: `data/index.csv`(새 행만 머리글 아래에 추가), `src/generated/events.json`(`npm run gen:events`), `supabase/seed.sql`(`npm run gen:seed`).")
+          print("테스트 파일은 고치지 않았습니다(사건 수는 테스트가 index.csv·seed에서 직접 셉니다).\n")
+          print("## 병합 전 확인 (담당자)\n")
+          print("- [ ] 안전문화결여_등급상향: 사이트에 값이 없음 — 등급평가 PDF의 '추가 상향 요인 안전문화 결여' 확인 후 채우기")
+          print("  (`data/index.csv`의 새 행에 `1`/`0` → `npm run gen:events && npm run gen:seed` → 이 브랜치에 커밋. 빈 칸은 `0`으로 읽힘)")
+          print("- [ ] PDF 2종이 이 사건의 조사보고서·등급평가가 맞는지 열어 보기")
+          print("- [ ] CI 검사(app·db·pipeline) 통과 확인\n")
+          print("## CI 안내\n")
+          print("`GITHUB_TOKEN`으로 만든 PR은 `pull_request` CI를 자동으로 돌리지 않습니다. 수집 워크플로가 이 브랜치에 `ci.yml`을 workflow_dispatch로 실행합니다.")
+          print("검사가 안 붙어 있으면 PR을 닫았다가 다시 열거나, Actions → CI → Run workflow에서 이 브랜치를 골라 실행해 주세요.\n")
+          print("DB·Storage 적재(T2.2)와 시나리오 생성(`process.yml`)은 병합 뒤 따로 합니다.")
+          PY
+          if [ "$COLLECT_CODE" = "4" ]; then
+            printf '\n> 일부 사건은 받지 못했습니다(다음 실행에서 다시 시도). 실행 요약을 확인해 주세요.\n' >> pr-body.md
+          fi
+
+          url=$(gh pr create --base main --head "$BRANCH" \
+            --title "data: OPIS 신규 사건 ${COUNT}건 수집 (${DAY})" --body-file pr-body.md)
+          echo "::notice::PR을 만들었습니다: $url"
+          { echo; echo "### PR"; echo "$url"; echo; cat pr-body.md; } >> "$GITHUB_STEP_SUMMARY"
+
+          # GITHUB_TOKEN PR은 pull_request CI가 안 돈다 → workflow_dispatch는 예외라 직접 실행한다
+          gh workflow run ci.yml --ref "$BRANCH" \
+            || echo "::warning::CI를 실행하지 못했습니다. Actions → CI → Run workflow에서 $BRANCH를 골라 실행해 주세요."
+
+      - name: 일부 실패 표시
+        if: steps.collect.outputs.code == '4'
+        run: |
+          echo "::error::목록 수집 실패 또는 일부 사건 실패(종료 코드 4). 받은 사건은 PR로 올렸고, 나머지는 다음 실행에서 다시 시도합니다."
+          exit 4

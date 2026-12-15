@@ -1,5 +1,9 @@
 // 사용자 시나리오: 직무 선택 → 오늘의 사건 → 시뮬레이션 완료 → 도감·노트 확인 (TRD 12절 E2E)
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+// 사건 수는 생성된 사건 목록에서 센다 (주 1회 수집으로 늘어도 테스트를 고치지 않는다)
+const TOTAL = (JSON.parse(readFileSync("src/generated/events.json", "utf8")) as unknown[]).length;
 
 test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => {
   await page.goto("/onboarding");
@@ -30,7 +34,7 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
   await expect(page.getByText(/18:10/)).toBeVisible();
 
   await page.goto("/collection");
-  await expect(page.getByText("1 / 37")).toBeVisible();
+  await expect(page.getByText(`1 / ${TOTAL}`)).toBeVisible();
 });
 
 test("효과음은 기본 꺼짐이고 설정에서 켜면 이 기기에 남는다", async ({ page }) => {
@@ -45,9 +49,9 @@ test("효과음은 기본 꺼짐이고 설정에서 켜면 이 기기에 남는�
 
 test("사건 라이브러리 필터가 동작한다", async ({ page }) => {
   await page.goto("/events");
-  await expect(page.getByText("37건")).toBeVisible();
+  await expect(page.getByText(`${TOTAL}건`)).toBeVisible();
   await page.getByRole("button", { name: "안전문화" }).click();
-  await expect(page.getByText("37건")).toBeHidden();
+  await expect(page.getByText(`${TOTAL}건`)).toBeHidden();
   await page.getByRole("searchbox", { name: "사건 검색" }).fill("월성2");
   await page.getByRole("link", { name: /중수누설/ }).click();
   await expect(page.getByRole("heading", { name: /감속재정화계통/ })).toBeVisible();

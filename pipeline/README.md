@@ -115,13 +115,26 @@ python3 -m pipeline.collect             # 신규 사건 PDF + index.csv 행 추�
 - **요청**: HTTP/1.1 고정(`--http1.1`), 요청 간 1.5초, 연결 오류·429·5xx는 2·4·8초 백오프로 최대 4회, 제한 시간 60초 (04_TRD 6-2).
 - **안전문화 결여 등급상향**: OPIS 상세 쪽에 없습니다(등급평가 PDF 본문에만 있음). 새 행은 그 열을 **비워 두고** 경고합니다 → 등급평가 PDF의 "추가 요인 고려"를 보고 index.csv에 `1`/`0`을 직접 채웁니다.
   빈 칸은 앱·파이프라인에서 `0`(상향 아님)으로 읽히므로 병합 전에 채워야 합니다.
-- **수집 뒤**: `npm run gen:events`로 `src/generated/events.json`을 다시 만들고(단위 테스트가 index.csv와 같은지 확인), 사건 수를 적은 테스트(`src/domain/event.test.ts`, `e2e/`)를 맞춥니다.
-  `supabase/seed.sql`(`npm run gen:seed`)과 DB 적재(T2.2)는 따로 합니다.
+- **수집 뒤**: `npm run gen:events`로 `src/generated/events.json`을, `npm run gen:seed`로 `supabase/seed.sql`을 다시 만듭니다(단위 테스트가 events.json과 index.csv가 같은지 확인).
+  사건 수를 확인하는 테스트(`src/domain/event.test.ts`, `e2e/`, `supabase/tests/10_rls.test.sql`)는 index.csv·events.json·seed에서 수를 세므로 고치지 않습니다. DB 적재(T2.2)는 따로 합니다.
 - 종료 코드: 0 완료(신규 없음 포함) · 2 인자 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장).
 - **실제 사이트 확인 (2026-12-15)**: `--dry-run` → `기존 10건 · 제외 1건(하나로 2026-03-12) · 신규 2건(1032, 1033)`. 이어서 실제 수집으로 `2026-07-01_월성4호기`·`2026-08-11_새울3호기` PDF 4개와 index.csv 2행을 추가했습니다(요청 8번).
   테스트(`tests/test_opis.py`)는 실제 쪽에서 행 몇 개와 표 2개만 남긴 작은 HTML을 씁니다(오프라인).
 - **한계**: 등급평가가 여러 번 있거나(표에 자료 행이 2개 이상) 조사보고서가 여러 개인 상세 쪽은 아직 못 봤습니다 — 지금은 첫 자료 행, 이름에 `조사보고서`가 든 첫 파일을 씁니다.
-  DB·Storage 적재는 T2.2, 주 1회 `collect.yml`은 T2.13(미착수).
+  DB·Storage 적재는 T2.2.
+
+### 주 1회 자동 수집 (`.github/workflows/collect.yml`, T2.13)
+
+- **언제**: 매주 월요일 09:00 KST(`cron: 0 0 * * 1`, UTC) + Actions에서 수동 실행. 예약 실행은 main에 있는 파일로만 돕니다.
+- **수동 실행 `dry_run`**: 기본 **켬** — 목록만 읽어 신규 eventSeqn을 요약에 보여 줍니다(상세·PDF·브랜치·PR 없음). 손으로 누른 실행이 실수로 PR을 만들지 않게 하려는 것입니다. 끄면 예약 실행과 같이 실제로 수집합니다.
+- **신규 없음**: 요약에 `신규 없음`을 남기고 정상 종료합니다.
+- **신규 있음**: `collect/<YYYY-MM-DD>`(KST 날짜) 브랜치에 새 PDF·`data/index.csv`·`src/generated/events.json`·`supabase/seed.sql`을 `github-actions[bot]`으로 커밋하고 main으로 PR(`data: OPIS 신규 사건 N건 수집 (<날짜>)`)을 엽니다.
+  PR 본문에 사건별 발생일·호기·사건명·등급·eventSeqn·파일 크기와 체크리스트 "안전문화결여_등급상향: 사이트에 값이 없음 — 등급평가 PDF의 '추가 상향 요인 안전문화 결여' 확인 후 채우기"가 들어갑니다. 병합은 사람이 그 열을 채운 뒤 합니다.
+- 같은 날짜 브랜치가 이미 있으면 사이트에 요청하지 않고 건너뜁니다. 일부 사건 실패(종료 코드 4)면 받은 사건만 PR로 올리고 실행은 실패로 표시합니다.
+- 시크릿은 `GITHUB_TOKEN`만 씁니다(권한 `contents`·`pull-requests`·`actions: write`). PAT는 쓰지 않습니다.
+- **담당자 1회 설정**: Settings → Actions → General → Workflow permissions → **"Allow GitHub Actions to create and approve pull requests"** 켜기(꺼져 있으면 PR 만들기에서 실패).
+- **CI**: GITHUB_TOKEN으로 만든 PR에는 `pull_request` CI가 자동으로 돌지 않습니다. 그래서 수집 워크플로가 PR을 만든 뒤 그 브랜치에 `ci.yml`을 workflow_dispatch로 실행합니다(이 경우는 허용됨).
+  검사가 PR에 안 붙어 있으면 PR을 닫았다가 다시 열거나, Actions → CI → Run workflow에서 `collect/<날짜>` 브랜치를 골라 실행합니다.
 
 ## DB 적재 (load, T2.14)
 
@@ -211,7 +224,7 @@ JSON 형식 오류 재요청(호출당 최대 2회)과 429 재시도는 별도�
 
 ## 아직 안 한 것 (다음 단계)
 
-- 수집(T2.1): 주 1회 `collect.yml`(T2.13), 새 행의 안전문화 결여 등급상향 열은 사람이 채움, 0등급 사건 목록은 수집 대상 아님
+- 수집(T2.1): 주 1회 `collect.yml`(T2.13)이 PR까지만 만든다(병합·DB 적재는 사람), 새 행의 안전문화 결여 등급상향 열은 사람이 채움, 0등급 사건 목록은 수집 대상 아님
 - 사람 검수 반려 사유는 시나리오만 이어집니다(위 "반려 사유"). 장면 단위로 사유를 나누지 않고 직무 전체에 같은 글을 넣으며, `reviews.reason_code`는 쓰지 않습니다
 - 구조화(타임라인·원인·조치·교훈) 검수 화면 — 지금은 시나리오만 사람 검수, 구조화 행은 `review` 상태로 적재만
 - 그림 추출(T2.4)·캡션(T2.10)

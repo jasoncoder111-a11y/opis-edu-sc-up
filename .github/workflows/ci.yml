@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # collect.yml이 GITHUB_TOKEN으로 만든 수집 PR에는 pull_request CI가 자동으로 안 돈다 → 그 브랜치에 직접 실행 (T2.13)
+  workflow_dispatch:
 
 permissions:
   contents: read

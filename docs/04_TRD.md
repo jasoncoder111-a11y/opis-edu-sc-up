@@ -245,7 +245,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 
 | 워크플로 | 주기 | 내용 |
 |---|---|---|
-| `collect.yml` | 주 1회 | ① collect |
+| `collect.yml` | 주 1회 (월 09:00 KST) + 수동 | ① collect(T2.13). 신규가 없으면 "신규 없음"으로 끝. 신규가 있으면 `collect/<날짜>` 브랜치에 PDF·`index.csv`·`events.json`·`seed.sql`을 커밋하고 main으로 PR(GITHUB_TOKEN, 병합은 사람이 안전문화 결여 열을 채운 뒤). 수동 실행은 `dry_run`(기본 켬: 목록만). 사건 수를 세는 테스트는 index.csv·seed에서 직접 세므로 고치지 않는다 |
 | `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
 | `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
@@ -354,7 +354,8 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
-| `/admin/events`, `/admin/review` | 콘텐츠·검수 |
+| `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그 보정·상태 변경(확인 단계), 관리자만 (T6.2) |
+| `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필 |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
