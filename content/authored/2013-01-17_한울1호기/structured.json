@@ -1,0 +1,792 @@
+{
+  "event_id": "2013-01-17_한울1호기",
+  "metadata": {
+    "event_id": "2013-01-17_한울1호기",
+    "title": "출력 고증가율 신호 발생에 의한 원자로 자동정지",
+    "unit": "한울1호기",
+    "event_date": "2013-01-17",
+    "event_time": "11:19",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "2013-01호(130117U1)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": false,
+    "agenda_no": "80-1 (제2013-02차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-03-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제18차 계획예방정비기간(2012.3.3∼5.12) 중 3개 종류 중성자 검출기로 구성된 기존 노외핵계측계통 설비를 핵분열함 검출기만으로 구성된 새로운 설비로 교체하고 제19주기 운전을 재개. 출력영역은 4개 채널로 구성되며 정지신호가 2개 채널 이상에서 동시 발생(2/4 논리)하면 원자로가 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-08-05",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "출력영역 계측회로 채널 2에서 고출력 원자로 정지신호(설정치: 정격출력의 109%) 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-08-05",
+      "time_label": null,
+      "actor": "원전운영자·TFS사",
+      "is_decision_point": true,
+      "description": "8월 5일 신호 발생에 따라 공급사인 미국 TFS사와의 협의를 통해 신호처리함의 상·하부 출력 합산카드에 커패시터를 추가하여 불규칙한 스파이크 신호에 대한 필터 기능을 추가하는 것으로 설계를 변경하고, 이 설계로 제작된 합산카드 3장을 공급받음(협의·공급 날짜는 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-12-01",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "2012년 12월~2013년 1월 전출력 운전기간 중 노외핵계측계통의 채널 2 및 채널 3에서 고출력 정지신호가 각 2회씩 추가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-01-16",
+      "time_label": "14:04",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "노외핵계측계통 출력영역 계측회로 채널 1, 2, 3의 상·하부 출력 합산카드를 커패시터 필터가 장착된 카드로 교체하는 작업 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-01-16",
+      "time_label": "15:27",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "채널 1, 2, 3 커패시터 필터 장착 상·하부 출력 합산카드 교체작업 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-01-16",
+      "time_label": "19:02",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "출력영역 계측회로 채널 2 고출력 원자로 정지신호 최초 발생, 이후 반복 발생. 교체 이후 채널 2에서는 이전보다 더 잦은 빈도로 발생하였고, 채널 1에서는 원자로 출력(100%)을 낮게 지시(∼98%)하는 드리프트 현상이 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": "원전운영자·TFS사",
+      "is_decision_point": true,
+      "description": "원전운영자가 TFS사에 이상현상 발생 원인을 문의. TFS사는 합산카드 설계도면을 검토하여 탄탈 커패시터 극성 표기가 잘못되어 있음을 확인하고, 도면을 수정하여 송부하면서 커패시터 극성을 변경 설치할 것을 제시(문의한 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "기존에 사용했던 합산카드에 수정 도면에 따라 커패시터 극성을 바르게 설치. 품질보증계획서에 따라 재검사 및 재시험을 실시한 후 채널 2에 교체 설치하였어야 하나 이를 누락",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 합산카드 교체작업 평가, 3.3 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-01-17",
+      "time_label": "11:05",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "출력영역 계측회로 채널 2 내 커패시터 필터 수정장착 상·하부 출력 합산카드 재교체 작업 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-01-17",
+      "time_label": "11:11:12",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "출력영역 계측회로 채널 2 전원차단, 채널 2 출력 고증가율 신호 발생. 이 상태에서 교체작업을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-01-17",
+      "time_label": "11:19:04",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "출력영역 채널 3의 측정 출력이 짧은 시간(∼80ms) 동안 비정상적으로 감소 후 급속히 증가(100%→10% 이하→100%)함에 따라 채널 3에서도 출력 고증가율 신호가 발생, 2/4 논리 만족으로 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-01-17",
+      "time_label": "11:19:04",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "원자로 자동정지 발생 후 운전원은 DEC(진단 및 진입) 절차서 진단결과에 따라 비상운전절차서 정지-01(원자로비상정지)을 적용하여 필요한 조치를 수행. 1차 및 2차 계통의 주요 운전변수는 고온정지 조건에서 안정적으로 유지(조치별 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 합산카드 교체작업 평가, 3.3 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "채널 1, 2, 3에 설치된 TFS사 공급 합산카드에서 커패시터 극성이 반대로 설치되어 있는 것을 육안으로 확인. 재현시험 결과 채널 1에서는 동일 현상이 재현되었으나 채널 2 및 채널 3에서는 재현되지 않음(시험 날짜는 원문에 없어 보고서 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "사건조사팀·원전운영자",
+      "is_decision_point": true,
+      "description": "사건조사팀이 합산카드의 회로 동작특성 분석과 검출기, 신호전송 구간, 제어함 캐비넷 점검을 요구. 검토 결과 극성을 반대로 설치한 커패시터의 고장 영향 때문에 채널 3에서 출력 고증가율 신호가 발생된 것으로 분석한 평가 결과는 적절하다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "1월 17일 커패시터를 수리 설치한 합산카드에 대한 재검사 및 재시험 누락이 품질보증계획서 제10.7항 및 제11.5항의 규정을 만족하지 못한 것으로 확인하고 검사지적사항을 발급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 합산카드 교체작업 평가, 3.3 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기조치 완료: 기존 합산카드 4개에 커패시터 설치 및 카드 기능시험, 4개 채널 합산카드 교체 설치 후 채널 기능시험, 신호처리함 캐비넷 점검 및 채널 3 전원공급기 예방차원 교체, 신호전송 구간 점검, 채널 2 감시장비 설치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "장기조치 계획 수립: 극성이 오설치된 합산카드 3개 정밀점검, 검출기 및 케이블 성능 정밀점검, 신규 예비품 추가 확보, 제작사 품질보증 점검, 검출기 적정 인가전압 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-01-25",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "주요 부품인 합산카드 3개와 카드가 설치된 3개 채널의 기능저하가 동시 발생하였으므로 공통원인고장 사건 범주에 해당한다고 평가. 보완요구사항은 없으며 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 안전성평가, 5. 보완요구사항, 6. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "6. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-04-23",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 기초등급 0에 추가 상향 요인 공통원인 고장 +1을 적용하여 최종등급 1. 안전문화 결여는 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "채널 2의 전원을 차단하여 출력 고증가율 신호가 발생한 상태에서 교체작업을 수행하던 중 채널 3에서도 출력 고증가율 신호가 발생하여 원자로보호계통 논리(2/4 채널) 만족으로 원자로 정지",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "합산카드에 극성을 반대로 잘못 설치한 커패시터의 고장 영향으로 채널 3에서 출력 고증가율 신호 발생. 재현시험에서 직접 확인되지는 않았고 회로 특성 분석과 다른 부위 점검 결과로 판단한 원인이며 KINS는 이 평가가 적절하다고 봄",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "TFS사가 필터 기능을 추가하기 위해 설계도면을 수정할 때 탄탈 커패시터의 극성을 반대로 표기하였으며, 이 오기가 설계 확인·검토 과정에서 발견되지 않음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 합산카드 제작오류 원인 및 교체작업 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "TFS사의 성능시험이 기존 합산카드 시험절차에 따른 일반적인 부분별 입·출력 확인시험만으로 수행되어, 새로 설치된 커패시터 성능을 확인하기 위한 항목이 반영되지 않음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 합산카드 제작오류 원인 및 교체작업 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "설계·제작 결함이 있는 같은 합산카드 3개가 3개 채널에 설치되어 기능저하가 동시 발생(공통원인고장)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 안전성평가, 5. 보완요구사항, 6. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "원전운영자의 합산카드 교체 전 사전작업 미흡: 커패시터를 수리 설치한 합산카드에 대한 재검사 및 재시험을 누락하여 품질보증계획서 규정을 만족하지 못함",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 합산카드 교체작업 평가, 3.3 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 합산카드 제작오류 원인 및 교체작업 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "상·하부 출력 합산카드에 커패시터 현장설치 및 카드 기능시험 수행: 설치 전 커패시터 성능 확인과 설계도면 대비 회로 일치성 비교검토, 설치 후 극성 설치상태 육안점검과 소자별 기능상태 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "4개 채널 합산카드 교체 설치 및 채널 기능시험: 스파이크성 잡음신호 감쇄성능, 채널별 보호신호 건전성 및 원자로 보호 응답시간 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "노외핵계측계통 신호처리함 캐비넷 점검 및 채널 3 처리함 내 전원공급기의 예방차원 교체",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "노외핵계측계통 신호전송 구간 점검: 검출기 신호선 및 고전압 케이블 절연저항과 접속상태, 원자로건물 관통부 내·외측 케이블 접속상태 및 절연상태",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "교체 카드·채널의 건전성 확인을 위해 채널 2에 감시장비를 설치하여 원자로 출력 안정 시까지 운영",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "커패시터 극성이 오설치된 상·하부 합산카드 3개 정밀점검: 제작사 TFS사에서 장시간 가압시험 등 원인 규명 수행",
+      "due_text": "2013년12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "노외핵계측계통 검출기 및 케이블 성능 정밀점검 수행. 필요시 교체하며 검출기는 제20차 계획예방정비 시 교체",
+      "due_text": "2013년9월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "커패시터 위치가 반영된 회로기판으로 제작된 상·하부 출력 합산카드 신규 예비품 추가 확보",
+      "due_text": "2013년4월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "제작사 품질보증 점검: TFS사의 설계, 제작, 구매관리 체계에 대한 본사 차원 품질보증검사 수행",
+      "due_text": "2014년8월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "운전 중 검출기 스파이크 발생률 최소화를 위해 TFS사에 적용 가능한 적정 인가전압 검토 요구",
+      "due_text": "2014년8월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "한 채널이 정지신호 상태일 때는 채널 하나만 더 신호가 나와도 2/4 논리가 만족돼요. 작업 전에 나머지 채널 상태부터 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "text": "같은 카드를 여러 채널에 넣은 뒤 이상이 보이면, 신호가 난 채널만이 아니라 같은 카드가 있는 채널을 모두 살펴봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 안전성평가, 5. 보완요구사항, 6. 결론"
+        }
+      ]
+    },
+    {
+      "text": "계측 신호가 원인으로 보여도 원자로가 정지되면 진단 절차부터 시작해 안전기능을 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 운전조치 평가, 3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "수리한 부품은 교체 설치하기 전에 재검사와 재시험을 마쳐요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 합산카드 교체작업 평가, 3.3 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "재현되지 않은 현상은 결론을 서두르지 말고 회로 분석과 다른 부위 점검으로 원인을 좁혀요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        }
+      ]
+    },
+    {
+      "text": "설계가 바뀐 부품은 바뀐 부분을 직접 확인하는 시험 항목이 있는지 살펴요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 출력 고증가율 신호 발생 원인, 3.1.3 합산카드 제작 오류 원인"
+        }
+      ]
+    },
+    {
+      "text": "여러 채널이 같은 원인으로 함께 약해지면 안전기능이 유지됐더라도 공통원인 고장으로 평가해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 안전성평가, 5. 보완요구사항, 6. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려"
+        }
+      ]
+    }
+  ]
+}
