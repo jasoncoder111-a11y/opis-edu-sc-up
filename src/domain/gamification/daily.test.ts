@@ -172,6 +172,34 @@ describe("카드 고르기", () => {
   });
 });
 
+describe("노형·발전소 선택 재정렬 (T3.18)", () => {
+  const hanbit = scenario("hanbit", "e-hanbit3", ["한빛 교훈"]);
+  const scenarios = [wolseong, hanbit];
+  const eventUnits = { [wolseong.eventId]: "월성2호기", "e-hanbit3": "한빛3호기" };
+  const days = Array.from({ length: 14 }, (_, i) => addDays(DATE, i));
+  const sceneScenarioIds = (ids: string[]) =>
+    ids.filter((id) => id.startsWith("scene|")).map((id) => resolveDailyCard(id, { scenarios, notes: [] })!.scenarioId);
+
+  it("선택 안 함이면 기존 결과와 같다", () => {
+    for (const date of days) {
+      const before = planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {} });
+      expect(planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {}, plantFocus: null, eventUnits })).toEqual(before);
+    }
+  });
+  it("내 노형 장면 카드가 먼저, 카드 구성(종류 순서·장수)은 그대로", () => {
+    for (const date of days) {
+      const before = planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {} });
+      const after = planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {}, plantFocus: { kind: "reactor", key: "opr1000" }, eventUnits });
+      expect(after.map((id) => id.split("|")[0])).toEqual(before.map((id) => id.split("|")[0]));
+      expect(sceneScenarioIds(after)[0]).toBe("hanbit");
+      const other = planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {}, plantFocus: { kind: "plant", key: "wolseong-1" }, eventUnits });
+      expect(sceneScenarioIds(other)[0]).toBe(wolseong.id);
+      // 같은 날 같은 결과
+      expect(planDailyCards({ date, seed: "u3", scenarios, notes: [], reviews: {}, plantFocus: { kind: "reactor", key: "opr1000" }, eventUnits })).toEqual(after);
+    }
+  });
+});
+
 describe("간격 반복", () => {
   it("맞히면 간격이 늘고, 놓치면 1일 뒤부터", () => {
     expect(nextReview(undefined, true, DATE)).toEqual({ stage: 1, due: "2026-12-15" });

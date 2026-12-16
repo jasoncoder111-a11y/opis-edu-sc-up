@@ -6,6 +6,7 @@ import { learnerEvents } from "@/composition.server";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
+import { MyPlantBadge } from "@/features/library/MyPlantBadge";
 import { UnitInfoCard } from "@/features/library/UnitInfoCard";
 import { RagSheet } from "@/features/rag/RagSheet";
 import { ragEventFiles } from "@/features/rag/ragView";
@@ -45,8 +46,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
           {formatDate(event.eventDate)} {event.eventTime ?? ""} · {event.unit}
         </p>
         <h1 className="mt-1 text-title">{event.title}</h1>
-        <div className="mt-2">
+        <div className="mt-2 flex flex-wrap gap-1.5">
           <EventChips event={event} />
+          <MyPlantBadge unit={event.unit} />
         </div>
       </header>
 

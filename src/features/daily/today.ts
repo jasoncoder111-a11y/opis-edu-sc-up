@@ -13,11 +13,17 @@ export function useSeoulToday(): string | null {
 }
 
 /** 오늘의 카드 계획 (아직 시작 전일 때 쓰는 목록. 시작하면 진도에 고정된 목록을 쓴다) */
-export function useDailyPlan(today: string | null, progress: Progress, scenarios: Scenario[]): string[] {
+export function useDailyPlan(
+  today: string | null,
+  progress: Progress,
+  scenarios: Scenario[],
+  /** 사건 id → 호기 (노형·발전소 선택에 따른 장면 카드 재정렬, T3.18) */
+  eventUnits?: Readonly<Record<string, string>>,
+): string[] {
   const { seed, reviews } = progress.challenge;
-  const notes = progress.notes;
+  const { notes, plantFocus } = progress;
   return useMemo(
-    () => (today ? planDailyCards({ date: today, seed, scenarios, notes, reviews }) : []),
-    [today, seed, scenarios, notes, reviews],
+    () => (today ? planDailyCards({ date: today, seed, scenarios, notes, reviews, plantFocus, eventUnits }) : []),
+    [today, seed, scenarios, notes, reviews, plantFocus, eventUnits],
   );
 }

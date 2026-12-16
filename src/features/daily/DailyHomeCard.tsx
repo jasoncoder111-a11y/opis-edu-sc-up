@@ -7,10 +7,17 @@ import { ButtonLink, Card, ProgressBar } from "@/features/ui";
 import { useDailyPlan, useSeoulToday } from "./today";
 
 /** 홈 "오늘의 3분 도전" 카드: 시작 전 / 진행 중(2/3) / 완료(내일 안내) + 이번 주 테마 */
-export function DailyHomeCard({ scenarios }: { scenarios: Scenario[] }) {
+export function DailyHomeCard({
+  scenarios,
+  eventUnits,
+}: {
+  scenarios: Scenario[];
+  /** 사건 id → 호기 (/daily와 같은 계획이 나오도록 같은 값을 넘긴다) */
+  eventUnits: Record<string, string>;
+}) {
   const [progress] = useProgress();
   const today = useSeoulToday();
-  const plan = useDailyPlan(today, progress, scenarios);
+  const plan = useDailyPlan(today, progress, scenarios, eventUnits);
   if (!today) return <DailyHomeCardSkeleton />;
 
   const status = dailyStatus(progress.challenge, today, plan);

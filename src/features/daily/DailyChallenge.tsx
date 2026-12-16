@@ -40,13 +40,16 @@ function newSeed(): string {
 export function DailyChallenge({
   scenarios,
   eventTitles,
+  eventUnits,
 }: {
   scenarios: Scenario[];
   eventTitles: Record<string, string>;
+  /** 사건 id → 호기 (노형·발전소 선택에 따른 장면 카드 재정렬, T3.18) */
+  eventUnits: Record<string, string>;
 }) {
   const [progress, save] = useProgress();
   const today = useSeoulToday();
-  const plan = useDailyPlan(today, progress, scenarios);
+  const plan = useDailyPlan(today, progress, scenarios, eventUnits);
   /** 방금 답해 해설을 보고 있는 카드 */
   const [viewing, setViewing] = useState<{ id: string; response: Response | null } | null>(null);
   const [outcome, setOutcome] = useState<DailyOutcome | null>(null);

@@ -11,6 +11,8 @@
  * 날짜는 Asia/Seoul 기준 YYYY-MM-DD (한국은 일광절약시간이 없어 UTC+9 고정).
  * 카드 구성은 (날짜, 학습자 씨앗)으로 결정적이고, 첫 응답 때 그날 목록을 고정해 저장한다.
  */
+import { focusMatcher } from "../focusOrder";
+import type { PlantFocus } from "../plantFocus";
 import { CAUSE_TAGS, type CauseTag, type Choice, type Scenario, type Scene } from "../scenario";
 import { BADGES } from "./badges";
 import { daysBetween } from "./streak";
@@ -275,12 +277,18 @@ export interface PlanInput extends DailyContext {
   date: string;
   seed: string | null;
   reviews: Record<string, ReviewState>;
+  /** 학습자 노형·발전소 선택 (T3.18). 없거나 null이면 기존 순서 그대로 */
+  plantFocus?: PlantFocus;
+  /** 사건 id → 호기 이름 (장면 카드 재정렬용) */
+  eventUnits?: Readonly<Record<string, string>>;
 }
 
 /**
  * 오늘의 카드 id 목록 (최대 DAILY_SIZE).
  * 순서: 복습할 때가 된 기억 카드 1 → 장면 카드 1(이번 주 테마 장면 먼저) → 원인 사슬·교훈 카드 1 → 남은 재료로 채움.
  * 같은 장면을 두 번 묻지 않는다.
+ * 노형·발전소를 골랐으면 장면 카드만 재정렬한다 (docs/13 5.3절, Q4): 내 발전소·테마 → 내 발전소 → 내 노형·테마 →
+ * 내 노형 → 다른 노형·테마 → 나머지. 걸러내지 않고, 카드 구성(기억 → 장면 → 구조)은 그대로.
  */
 export function planDailyCards(input: PlanInput): string[] {
   const { date, scenarios, notes, reviews } = input;
@@ -296,17 +304,24 @@ export function planDailyCards(input: PlanInput): string[] {
     .map((n) => ({ id: ["memory", n.scenarioId, n.sceneId].join(SEP), key: `${n.scenarioId}:${n.sceneId}` }))
     .filter((c) => valid(c.id));
 
+  const tierOf = focusMatcher(input.plantFocus ?? null);
+  const tierOfEvent = (eventId: string) => {
+    const unit = input.eventUnits?.[eventId];
+    return tierOf && unit ? tierOf(unit) : 2;
+  };
   const shuffledScenes = seededShuffle(
     scenarios.flatMap((s) =>
       s.scenes.map((sc) => ({
         id: ["scene", s.id, sc.id].join(SEP),
         key: `${s.id}:${sc.id}`,
         themed: (sc.causeTags ?? []).includes(theme),
+        tier: tierOfEvent(s.eventId),
       })),
     ),
     `${seed}${SEP}scene`,
   ).filter((c) => valid(c.id));
-  const scenes = [...shuffledScenes.filter((c) => c.themed), ...shuffledScenes.filter((c) => !c.themed)];
+  // 안정 정렬: 같은 단계 안에서는 섞인 순서 그대로 (선택 안 함이면 모두 같은 단계 → 기존 결과와 같다)
+  const scenes = [...shuffledScenes].sort((x, y) => x.tier - y.tier || Number(y.themed) - Number(x.themed));
 
   const structure = seededShuffle(
     scenarios.flatMap((s) => {
