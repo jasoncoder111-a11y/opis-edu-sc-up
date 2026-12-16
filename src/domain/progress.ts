@@ -1,6 +1,7 @@
 /** 학습자 진행 상태와 완료 처리 규칙 (순수 함수). 저장 방식은 ports/progressRepo가 맡는다. */
 import { cardRarity, type CardRarity, type OpisEvent } from "./event";
 import type { JobMode } from "./scenario";
+import { normalizePlantFocus, type PlantFocus } from "./plantFocus";
 import { xpForCompletion, xpForDailyCard } from "./gamification/xp";
 import {
   answerDaily,
@@ -23,6 +24,8 @@ export interface Note {
 
 export interface Progress {
   jobMode: JobMode | null;
+  /** 내 노형 또는 내 발전소 (F-USR-06). null = 선택 안 함 (기본) */
+  plantFocus: PlantFocus;
   xp: number;
   streak: Streak;
   completedScenarios: string[];
@@ -37,8 +40,11 @@ export interface Progress {
   challenge: ChallengeState;
 }
 
+const JOB_MODES: readonly unknown[] = ["operator", "maintenance", "other"] satisfies JobMode[];
+
 export const emptyProgress: Progress = {
   jobMode: null,
+  plantFocus: null,
   xp: 0,
   streak: emptyStreak,
   completedScenarios: [],
@@ -136,7 +142,8 @@ export function normalizeProgress(raw: unknown): Progress {
   const r = raw as Partial<Progress>;
   const notes = Array.isArray(r.notes) ? r.notes : [];
   return {
-    jobMode: r.jobMode ?? null,
+    jobMode: JOB_MODES.includes(r.jobMode as JobMode) ? (r.jobMode as JobMode) : null,
+    plantFocus: normalizePlantFocus(r.plantFocus),
     xp: typeof r.xp === "number" ? r.xp : 0,
     streak: { ...emptyStreak, ...(r.streak ?? {}) },
     completedScenarios: Array.isArray(r.completedScenarios) ? r.completedScenarios : [],
@@ -154,6 +161,7 @@ export function normalizeProgress(raw: unknown): Progress {
 export function isEmptyProgress(p: Progress): boolean {
   return (
     p.jobMode === null &&
+    p.plantFocus === null &&
     p.xp === 0 &&
     p.completedScenarios.length === 0 &&
     Object.keys(p.collection).length === 0 &&

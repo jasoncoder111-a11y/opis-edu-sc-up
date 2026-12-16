@@ -63,6 +63,27 @@ for (const scheme of SCHEMES) {
       }
     });
 
+    test("온보딩 2단계(노형·발전소)와 설정 카드 고르기 (T3.16)", async ({ page }) => {
+      await page.goto("/onboarding");
+      const job = page.getByRole("button", { name: /기타/ });
+      await expect(async () => {
+        await job.click();
+        await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+      }).toPass();
+      await page.getByRole("button", { name: "다음" }).click();
+      await page.getByRole("button", { name: /웨스팅하우스형/ }).click();
+      await expect(page.getByRole("button", { name: /웨스팅하우스형/ })).toHaveAttribute("aria-pressed", "true");
+      await expectNoAxeViolations(page, "온보딩 2단계 · 노형");
+      await page.getByRole("button", { name: "발전소로" }).click();
+      await page.getByRole("radio").first().check();
+      await expectNoAxeViolations(page, "온보딩 2단계 · 발전소");
+
+      await page.goto("/me/settings");
+      await page.getByRole("button", { name: "바꾸기" }).click();
+      await expect(page.getByRole("button", { name: "노형으로" })).toBeVisible();
+      await expectNoAxeViolations(page, "설정 · 내 노형 · 발전소");
+    });
+
     test("사건 상세 다섯 탭과 AI 조사관 시트", async ({ page }) => {
       await page.goto(`/events/${EVENT}`);
       const tabs = page.getByRole("tablist", { name: "사건 상세" }).getByRole("tab");

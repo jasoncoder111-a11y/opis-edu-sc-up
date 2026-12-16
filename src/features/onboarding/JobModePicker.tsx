@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { JobMode } from "@/domain/scenario";
 import { useProgress } from "@/features/progress/useProgress";
@@ -10,10 +9,10 @@ const MODES: { mode: JobMode; icon: string; label: string; desc: string }[] = [
   { mode: "other", icon: "📋", label: "기타", desc: "방사선·관리·신입" },
 ];
 
-export function JobModePicker() {
+/** 온보딩 1단계 직무 선택 (05_UXUI 5.1). 고르면 바로 저장하고 다음 단계(노형·발전소)로 */
+export function JobModePicker({ onDone }: { onDone: () => void }) {
   const [progress, save] = useProgress();
   const [picked, setPicked] = useState<JobMode | null>(null);
-  const router = useRouter();
   const current = picked ?? progress.jobMode;
   return (
     <div className="space-y-3">
@@ -42,11 +41,11 @@ export function JobModePicker() {
         onClick={() => {
           if (!current) return;
           save({ ...progress, jobMode: current });
-          router.push("/");
+          onDone();
         }}
         className="mt-4 min-h-12 w-full rounded-button bg-primary font-semibold text-on-primary disabled:opacity-40"
       >
-        시작하기
+        다음
       </button>
     </div>
   );

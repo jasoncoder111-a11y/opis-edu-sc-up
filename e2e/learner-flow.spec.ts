@@ -13,7 +13,10 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
     await job.click();
     await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
   }).toPass();
-  await page.getByRole("button", { name: "시작하기" }).click();
+  await page.getByRole("button", { name: "다음" }).click();
+  // 2단계 내 노형·발전소는 건너뛸 수 있다 (T3.16)
+  await expect(page.getByRole("heading", { name: "어디에서 일하시나요?" })).toBeFocused();
+  await page.getByRole("button", { name: "나중에 고를게요" }).click();
   await expect(page.getByRole("heading", { name: /정비원님/ })).toBeVisible();
 
   await page.goto("/sim/wolseong2-2025-maintenance-sample");
@@ -94,4 +97,39 @@ test("글자 크기는 3단계이고 고르면 앱 전체에 적용돼 이 기�
   await expect(page.locator("html")).toHaveAttribute("data-font-size", "xlarge");
   await page.goto("/me/settings");
   await expect(page.getByRole("radio", { name: "아주 크게" })).toBeChecked();
+});
+
+test("온보딩에서 발전소를 고르고 설정에서 바꾸거나 지운다 (T3.16)", async ({ page }) => {
+  await page.goto("/onboarding");
+  const job = page.getByRole("button", { name: /운전원/ });
+  await expect(async () => {
+    await job.click();
+    await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
+  await page.getByRole("button", { name: "다음" }).click();
+
+  const start = page.getByRole("button", { name: "시작하기" });
+  await expect(start).toBeDisabled();
+  await page.getByRole("button", { name: "발전소로" }).click();
+  await page.getByLabel("본부").selectOption({ label: "한빛원자력본부" });
+  await page.getByRole("radio", { name: /한빛 2발전소/ }).check();
+  await start.click();
+  await expect(page.getByRole("heading", { name: /운전원님/ })).toBeVisible();
+
+  await page.goto("/me/settings");
+  const card = page.getByRole("heading", { name: "내 노형 · 발전소" }).locator("..");
+  await expect(card).toContainText("한빛 2발전소");
+  await expect(card).toContainText("OPR1000 (한국표준형)");
+
+  // 바꾸기: 노형으로 다시 고른다
+  await card.getByRole("button", { name: "바꾸기" }).click();
+  await card.getByRole("button", { name: "노형으로" }).click();
+  await card.getByRole("button", { name: /프라마톰형/ }).click();
+  await card.getByRole("button", { name: "저장" }).click();
+  await expect(card).toContainText("프라마톰형");
+
+  await card.getByRole("button", { name: "선택 안 함" }).click();
+  await expect(card).toContainText("선택 안 함");
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "내 노형 · 발전소" }).locator("..")).toContainText("선택 안 함");
 });
