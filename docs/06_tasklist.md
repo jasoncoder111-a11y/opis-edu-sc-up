@@ -23,6 +23,7 @@
 | T0.11 | [~] Supabase CLI 마이그레이션 체계(`supabase/migrations`) + `migrate.yml` (TRD 9-1) _(진행: 마이그레이션 파일 체계와 운영 적용 완료(수동 확인 후 적용). 12-15 `migrate.yml` 작성: 수동 실행 + Environment `production` 승인, `dry_run` 기본 켬, 실제 적용 전 `backup.yml` 호출, `scripts/migrate.sh`가 `supabase_migrations.schema_migrations` 기록(없으면 `assume_applied_through`)으로 대기 파일을 정해 파일마다 한 트랜잭션으로 적용·기록, CI에서 두 번 실행 멱등 시험. main push 자동 적용 대신 수동+승인(운영 DB 변경은 KO 확인 대상). 남음: KO가 Environment `production`(required reviewer 본인) 만들기 → dry run → 실제 적용(013~023))_ | P1 | S | T0.4 | 운영 DB에 대기 마이그레이션 적용, 두 번째 실행은 적용 0개 |
 | T0.12 | [ ] (옵션) Actions → Vercel CLI 배포: deploy-preview/prod.yml, `git.deploymentEnabled=false`, 시크릿 등록, 스모크 테스트·롤백 | P2 | M | T0.6, T0.11 | 테스트 실패 시 배포 차단 확인 |
 | T0.13 | [ ] (옵션) 스테이징 Supabase 프로젝트 + keepalive 포함 | P2 | S | T0.11 | 프리뷰가 스테이징 DB 사용 |
+| T0.14 | [x] Claude Code 프로젝트 설정 공유 _(12-16: 사용자가 준 참고 묶음(에이전트 8·스킬 2·MCP 14)을 이 프로젝트에 맞게 줄여 커밋 — 에이전트 `security-auditor`(읽기 전용)·`ui-designer`·`technical-writer`, 스킬 `develop-task`(06_tasklist Task ID → PR), `.mcp.json`은 context7·playwright·markitdown·supabase 문서 전용만(버전 고정). 결제·쿠버네티스·DB 직접 접속 MCP 제외(운영 DB 변경은 KO 확인 원칙). `.claude/worktrees/`·`settings.local.json`은 무시)_ | P2 | S | — | 설정 파일 커밋 |
 
 ## M1. 데이터베이스·인증 (1~2주차)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |
