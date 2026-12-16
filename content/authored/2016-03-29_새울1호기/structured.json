@@ -1,0 +1,937 @@
+{
+  "event_id": "2016-03-29_새울1호기",
+  "metadata": {
+    "event_id": "2016-03-29_새울1호기",
+    "title": "신고리 3호기 저압터빈 고진동에 따른 터빈 점검을 위한 원자로 수동정지",
+    "unit": "새울1호기",
+    "event_date": "2016-03-29",
+    "event_time": "12:20",
+    "reactor_type": "PWR(APR1400) 2 Loops",
+    "report_no": "제2016-06호(160329SK3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "92-3 (제2016-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2013-01-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "터빈 최초 설치 후 진동 측정(2013.1.8~1.10). 최대 진폭 50 ㎛로 정상운전범위(연속운전 허용 진동값 125 ㎛ 이하)를 만족함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-01-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "최초 계통병입 후 출력상승시험 중 터빈 진동 측정(2016.1.14~1.24). 최대 진폭 79 ㎛로 정상운전범위를 만족함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-01-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "가압기 안전방출밸브(POSRV) 누설 정비 시작(2016.1.24~3.24)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-03-24",
+      "time_label": "11:45",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "가압기 안전방출밸브 정비 후 원자로 임계 도달. 시운전시험 재개를 위해 원자로를 재기동함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-03-24",
+      "time_label": "22:30",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "계통병입을 준비하며 터빈 기동. 터빈 수동정지 권고치는 진폭 254 ㎛ 이상으로 15분 이상 지속, 자동정지 설정치는 진폭 305 ㎛ 이상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-03-24",
+      "time_label": "23:14",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "터빈 수동정지(원자로출력 18.9%, 터빈 1,800 RPM). 저압터빈 #B #6 베어링 진동이 진폭 283 ㎛로 수동정지 권고치를 초과함. 사건경위 표에는 22:29로 적혀 있으나 터빈 기동 시각과 본문을 따라 23:14로 둠",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-03-25",
+      "time_label": "10:38",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "터빈을 다시 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-03-25",
+      "time_label": "17:08",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "터빈 자동정지(원자로출력 18.6%, 터빈 1,800 RPM). 저압터빈 #B #6 베어링 진동이 진폭 306 ㎛로 자동정지 설정치를 초과함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-03-27",
+      "time_label": "14:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "추가 점검을 위해 터빈을 다시 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-03-27",
+      "time_label": "18:58",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로출력 18.0%, 터빈 800 RPM에서 진동 증가추이를 확인하고, 동일증상 반복이 예상되어 터빈 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-03-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "진동이 저압터빈 #B 회전축 베어링(#5, #6)에서 높고 주파수 주성분이 1X이며 진동변화벡터가 두 베어링 간 반대방향인 점에서 저압터빈 양쪽 끝단부 문제로 추정, 저압터빈 #B를 분해점검하기로 결정(결정 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-03-29",
+      "time_label": "12:20",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "저압터빈 #B 고진동의 원인분석과 정비를 위해 원자로 수동정지(정격열출력 18%로 시운전 중)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-03-30",
+      "time_label": "01:10",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "운전모드 5(상온정지) 도달. 원자로는 상온정지 상태로 안정적으로 유지되고 방사선영향은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-03-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "저압터빈 #B 분해점검에서 전방 7단 고정링 이탈/파손, 동익 84개 중 73개 축방향 밀림(0.5 mm 이상, 최대 42.3 mm), 동익 18개와 다월핀 8개 손상, 동익 고정부 하단 스프링 손상, 스프레이 노즐 4개 손상(2개 탈락) 확인. 베어링과 축 밀봉장치는 양호함(세부 점검 항목별 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 저압터빈 분해점검 결과 및 고진동 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "복수기 내부 구조물과 온수조 육안점검을 11차에 걸쳐 실시(3.30~4.9). 고정링 7,574 mm 중 7,450 mm를 회수하고 124 mm(65 g, 약 3%)는 미회수, 탈락한 스프레이 노즐 2개는 모두 회수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.5 이물질 회수 및 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "저압터빈 #A와 #C도 분해점검(점검 날짜는 보고서에 없음). 고정링 이탈이나 동익손상은 없었으나 동익 고정부 하단 스프링 손상을 확인함: #A 6단 1개·7단 76개, #C 7단 73개",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 저압터빈 분해점검 결과 및 고진동 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 고진동 발생원인, 3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "유사사례와 운전기록 조사(날짜는 보고서에 없음). 2009년 부산복합화력 3호기에서 다수 기동/정지(788회)로 고정링이 회전하다 다월핀과의 간섭으로 이탈된 사례를 확인하고, 신고리 3호기 터닝기어는 2013년 이후 누적 5,620시간 운전된 것으로 파악함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 고진동 발생원인, 3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "고정링 이탈 원인 평가(날짜는 보고서에 없음). 신한울 2호기용 7단 고정링이 설치상태 지름 2,391 mm보다 작은 1,060 mm로 보관된 것과 Mock-up 설치 시 처짐·접촉불량을 확인하고, 고정링 18개소 중 이탈된 경우를 제외한 13개가 이탈이 용이한 구조로 설치된 것을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "저압터빈 정비와 고정링 개선(날짜는 보고서에 없음). #B 손상 동익 32개 교체, 스토퍼 설치(고정링당 4개소), 다월핀 추가 설치(전방 7단 기준 21개→42개), 모서리 형상 개선, 보관지침과 조립방향 기준 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 개선대책, 3.2.4 고진동에 따른 손상/영향 기기 정비"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "#B 로터 공장시험에서 과속도시험(정격속도의 111%)과 최종 밸런싱을 실시, 베어링 설치부위 진동측정값 7.77 ㎛로 양호함(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 개선대책, 3.2.4 고진동에 따른 손상/영향 기기 정비"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "미회수 이물질 영향평가(날짜는 보고서에 없음). 복수기 외곽 3열 세관 8,060개를 와전류탐상검사해 찍힘 2개소를 관막음하고, 거름망을 분해 점검해 손상과 이물질이 없음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.5 이물질 회수 및 영향평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "한국원자력안전기술원(KINS)",
+      "is_decision_point": false,
+      "description": "조사보고서 발행. 직접적인 원인 및 기여원인이 확인, 조치되어 기술적 측면에서 재가동은 문제가 없는 것으로 판단함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-07-13",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 기초등급 0 등급, 추가 상향 요인 해당 없음으로 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "저압터빈 #B 전방 7단 고정링이 이탈/파손되어 동익 84개 중 73개가 축방향으로 밀리고, 이로 인한 로터 불균형으로 터빈 고진동이 발생함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 고진동 발생원인, 3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 저압터빈 분해점검 결과 및 고진동 발생원인, 4.3 고정링 이탈 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "고정링이 저속회전시 Rocking(미세 흔들림) 현상으로 원주방향으로 회전 가능한 설치 구조임",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 저압터빈 분해점검 결과 및 고진동 발생원인, 4.3 고정링 이탈 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "고정링이 설치 전 실제보다 작은 반경으로 포장/보관되어 설치 후 원주방향 홈에 밀착되지 않음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 저압터빈 분해점검 결과 및 고진동 발생원인, 4.3 고정링 이탈 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "설치시 터빈로터 회전방향을 고려하지 않아 일부 고정링이 이탈이 용이한 구조로 설치됨",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 저압터빈 분해점검 결과 및 고진동 발생원인, 4.3 고정링 이탈 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "최초 고정링 설치시 설치방향에 대한 조립절차가 수립되어 있지 않아 설치방향에 일관성이 없었음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "장기간 저속운전(터닝기어 운전)으로 발생된 Rocking 현상과 터빈 승속과정에서 고정링이 이탈됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "저압터빈 #B 정밀점검 및 정비: 로터 공장 이송, 5~7단 동익 전수 해체 및 비파괴검사, 동익 32개 교체, 밸런싱(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 개선대책, 3.2.4 고진동에 따른 손상/영향 기기 정비"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "고정링 회전방지를 위한 스토퍼(stopper) 설치, 고정링당 4개소(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "다월핀 추가 설치(전방 7단 기준 21개→42개)와 손상 다월핀 8개 교체(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.4 고진동에 따른 손상/영향 기기 정비, 3.2.5 이물질 회수 및 영향평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "고정링 끝단 오버랩 부 모서리 형상을 수직에서 곡선으로 개선(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "조립전 고정링 검사 설비(Jig)를 통한 건전성 확인 등 설치전 고정링 보관지침 수립(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "고정링 조립방향 기준을 수립하고 저압터빈 로터 최종단 동익군 재조립절차서에 반영하여 개정(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "저압터빈 #A와 #C도 덮개를 개방하고 로터를 인양/점검한 후 동일한 개선대책을 적용하여 고정링 교체(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.4 고진동에 따른 손상/영향 기기 정비, 3.2.5 이물질 회수 및 영향평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "발생된 이물질 회수, 복수기 외곽지역 와전류탐상검사와 관막음 2개소, 미회수 이물질 영향평가(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동익 하부 스프링 전량 교체: 신한울 2호기 자재를 개선하여 적용(완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "고정링 상태 전수 점검, 점검 결과에 따라 점검방법 및 주기 결정",
+      "due_text": "차기 OH시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "동익 하부 스프링 설계 개선 및 교체",
+      "due_text": "차기 OH",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "같은 베어링에서 진동이 되풀이해 커지면 설정치에 닿기 전이라도 증가추이를 보고 터빈을 멈춰요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "진동은 정지 기준과만 비교하지 말고 최초 설치 때와 지난 운전 때 측정값과도 비교해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "한 대에서 부품 이탈을 찾으면 같은 부품을 쓰는 다른 터빈도 열어 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 저압터빈 분해점검 결과 및 고진동 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 고진동 발생원인, 3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "text": "회전체에 끼우는 부품은 보관 상태와 설치 방향까지 기준을 정하고 절차서에 반영해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "회수하지 못한 이물질은 이동 경로를 따라 세관과 거름망을 점검해 영향을 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.5 이물질 회수 및 영향평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 및 소내외 방사선영향 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "이미 설치된 부품의 보관 상태는 같은 형태로 보관 중인 후속호기 부품과 Mock-up으로 확인할 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        }
+      ]
+    },
+    {
+      "text": "다른 발전소 사례는 조건이 똑같지 않아도 이탈 과정을 살펴 우리 설비에 해당하는지 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 고진동 발생원인, 3.2.3 고정링 이탈원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 고정링 이탈원인"
+        }
+      ]
+    }
+  ]
+}
