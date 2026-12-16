@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- OPIS-EDU 로고 (잠정: 시안 A "갈림길", KO 선택 전). 원본 docs/branding/concept-a.svg, PNG는 npm run gen:icons -->
+  <!-- 나라면 로고 "?!" (12-16 결정, 12_브랜딩 2-1절). 글꼴 없이 선·점으로 그렸다. ? = 판단해 보기, ! = 결과로 깨닫기. PNG는 npm run gen:icons -->
   <style>
     .t{fill:#3B5BFD}.m{stroke:#FFFFFF}.d{fill:#FFFFFF}
     @media (prefers-color-scheme:dark){.t{fill:#8B9EFF}.m{stroke:#0B0F17}.d{fill:#0B0F17}}
   </style>
   <rect class="t" width="64" height="64" rx="14"/>
   <g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-    <path class="m" d="M30 34 18 22" opacity=".5"/>
-    <path class="m" d="M30 50V34l9-9"/>
+    <path class="m" d="M18 22.5a8.5 8.5 0 1 1 13 7.2c-2.6 1.6-4 3.4-4 6.3v1"/>
+    <path class="m" d="M45.5 17.5v19"/>
   </g>
-  <circle class="d" cx="42" cy="20" r="7"/>
+  <circle class="d" cx="27" cy="46" r="3.9"/>
+  <circle class="d" cx="45.5" cy="46" r="3.9"/>
 </svg>

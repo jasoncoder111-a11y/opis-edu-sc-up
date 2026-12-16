@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { OpisEvent } from "@/domain/event";
 import { BRAND } from "./colors";
+import { MARK_BANG, MARK_DOT_R, MARK_DOTS, MARK_QUESTION } from "./mark";
 import { DISCLAIMER, SITE_DESCRIPTION, SITE_NAME, SITE_SUBTITLE } from "./site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -24,14 +25,19 @@ export function ogFonts() {
   return fonts;
 }
 
-/** 로고 심볼 시안 A "갈림길" (잠정). src/app/icon.svg와 같은 도형 */
+/**
+ * 로고 심볼 "?!" (12-16 결정). 같은 도형이 세 곳에 있다: 여기(공유 그림), features/shell/TopBar.tsx(상단 바), src/app/icon.svg.
+ * 도형 값은 features/brand/mark.ts — 바꾸면 icon.svg(값을 직접 씀)도 함께 고치고 npm run gen:icons
+ */
 export function BrandMark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64">
       <rect width="64" height="64" rx="14" fill={BRAND.primary} />
-      <path d="M30 34 18 22" stroke={BRAND.onPrimary} strokeOpacity="0.5" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-      <path d="M30 50V34l9-9" stroke={BRAND.onPrimary} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx="42" cy="20" r="7" fill={BRAND.onPrimary} />
+      <path d={MARK_QUESTION} stroke={BRAND.onPrimary} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={MARK_BANG} stroke={BRAND.onPrimary} strokeWidth="6.5" strokeLinecap="round" fill="none" />
+      {MARK_DOTS.map(([cx, cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r={MARK_DOT_R} fill={BRAND.onPrimary} />
+      ))}
     </svg>
   );
 }

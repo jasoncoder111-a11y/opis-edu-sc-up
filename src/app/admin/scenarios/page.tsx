@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { ScenarioReviewView } from "@/features/admin/ScenarioReviewViews";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "시나리오 검수 · OPIS-EDU" };
+export const metadata = { title: "시나리오 검수" };
 
 /** 목록(?status=) / 상세(?id=). 상세를 동적 경로 대신 쿼리로 두어 정적 셸을 유지한다 (cacheComponents) */
 export default function ScenarioReviewPage({ searchParams }: PageProps<"/admin/scenarios">) {

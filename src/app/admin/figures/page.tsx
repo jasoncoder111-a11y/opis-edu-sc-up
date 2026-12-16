@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { FigureReviewView } from "@/features/admin/FigureReviewView";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "그림 검수 · OPIS-EDU" };
+export const metadata = { title: "그림 검수" };
 
 export default function FiguresReviewPage({ searchParams }: PageProps<"/admin/figures">) {
   return (

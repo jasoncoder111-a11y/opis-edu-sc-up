@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import manifest from "@/app/manifest";
-import { siteUrl, socialMetadata } from "./site";
+import { rootSocialMetadata, SITE_SUBTITLE, siteUrl, socialMetadata, TITLE_TEMPLATE } from "./site";
 
 describe("siteUrl", () => {
   it("NEXT_PUBLIC_SITE_URL을 먼저 쓴다", () => {
@@ -23,9 +23,11 @@ describe("siteUrl", () => {
 describe("socialMetadata", () => {
   it("공유 제목·설명을 openGraph·twitter에 같이 넣고 사이트 공통 필드를 유지한다", () => {
     const m = socialMetadata("사건", "설명");
-    expect(m.title).toBe("사건 · OPIS-EDU");
-    expect(m.openGraph).toMatchObject({ title: "사건 · OPIS-EDU", description: "설명", siteName: "OPIS-EDU", locale: "ko_KR" });
-    expect(m.twitter).toMatchObject({ card: "summary_large_image", title: "사건 · OPIS-EDU" });
+    // 탭 제목은 레이아웃 템플릿("%s · 나라면")이 이름을 붙이므로 앞부분만, 공유 제목은 이름까지
+    expect(m.title).toBe("사건");
+    expect(TITLE_TEMPLATE).toBe("%s · 나라면");
+    expect(m.openGraph).toMatchObject({ title: "사건 · 나라면", description: "설명", siteName: "나라면", locale: "ko_KR" });
+    expect(m.twitter).toMatchObject({ card: "summary_large_image", title: "사건 · 나라면" });
   });
   it("덮어쓴 openGraph에도 사이트 기본 그림을 넣고, 자기 그림이 있는 화면은 비워 둔다", () => {
     expect(JSON.stringify(socialMetadata("사건", "설명").openGraph)).toContain("/opengraph-image");
@@ -36,10 +38,19 @@ describe("socialMetadata", () => {
   });
 });
 
+describe("보이는 이름 (12-16 결정)", () => {
+  it("부제와 사이트 기본 공유 문구에 부제·비공식 표기를 넣는다", () => {
+    expect(SITE_SUBTITLE).toBe("그 순간, 나라면 어떻게 했을까");
+    expect(rootSocialMetadata.openGraph).toMatchObject({ siteName: "나라면" });
+    expect(String(rootSocialMetadata.openGraph?.description)).toMatch(/^그 순간, 나라면 어떻게 했을까\..*비공식 교육용$/);
+  });
+});
+
 describe("manifest", () => {
   const m = manifest();
   it("이름·시작 주소·표시 방식", () => {
-    expect(m).toMatchObject({ short_name: "OPIS-EDU", start_url: "/", display: "standalone", lang: "ko" });
+    expect(m).toMatchObject({ short_name: "나라면", start_url: "/", display: "standalone", lang: "ko" });
+    expect(m.name).toBe("나라면 — 그 순간, 나라면 어떻게 했을까");
   });
   it("192·512 아이콘과 마스커블 512를 갖는다", () => {
     const icons = m.icons ?? [];

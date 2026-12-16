@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { InviteAdminView } from "@/features/admin/InviteAdminView";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "초대 관리 · OPIS-EDU" };
+export const metadata = { title: "초대 관리" };
 
 export default function InvitesPage() {
   return (
