@@ -7,6 +7,8 @@ const CHOICES = plantChoices();
 type Tab = "reactor" | "plant";
 
 const pressedCls = (on: boolean) => (on ? "border-primary bg-primary-soft" : "border-line bg-surface");
+// 고른 카드 배경(primary-soft)에서는 보조 글자색 대비가 4.5:1에 못 미쳐 본문 색으로 쓴다
+const subCls = (on: boolean) => `text-caption ${on ? "text-ink" : "text-ink-sub"}`;
 
 /**
  * 내 노형 또는 내 발전소 고르기 (05_UXUI 5.1-2, docs/13 5.2·5.6절). 온보딩 2단계와 설정 카드가 같이 쓴다.
@@ -68,7 +70,7 @@ export function PlantFocusPicker({
               className={`block min-h-12 w-full rounded-card border p-4 text-left ${pressedCls(reactor === r.key)}`}
             >
               <span className="block font-semibold">{r.label}</span>
-              <span className="text-caption text-ink-sub">{REACTOR_UNITS[r.key]}</span>
+              <span className={subCls(reactor === r.key)}>{REACTOR_UNITS[r.key]}</span>
             </button>
           ))}
         </div>
@@ -106,7 +108,7 @@ export function PlantFocusPicker({
                   />
                   <span>
                     <span className="block font-semibold">{c.label}</span>
-                    <span className="text-caption text-ink-sub">{reactorLabel(c.reactor)}</span>
+                    <span className={subCls(plant === c.key)}>{reactorLabel(c.reactor)}</span>
                   </span>
                 </label>
               ))}

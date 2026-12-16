@@ -71,7 +71,8 @@ for (const scheme of SCHEMES) {
         await expect(job).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
       }).toPass();
       await page.getByRole("button", { name: "다음" }).click();
-      await expect(page.getByRole("button", { name: /웨스팅하우스형/ })).toBeVisible();
+      await page.getByRole("button", { name: /웨스팅하우스형/ }).click();
+      await expect(page.getByRole("button", { name: /웨스팅하우스형/ })).toHaveAttribute("aria-pressed", "true");
       await expectNoAxeViolations(page, "온보딩 2단계 · 노형");
       await page.getByRole("button", { name: "발전소로" }).click();
       await page.getByRole("radio").first().check();
