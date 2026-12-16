@@ -1,5 +1,90 @@
 [
   {
+    "id": "2020-09-03_고리2호기",
+    "opisEventSeqn": 965,
+    "eventDate": "2020-09-03",
+    "eventTime": "02:54",
+    "unit": "고리2호기",
+    "title": "태풍(마이삭) 영향으로 인한 고리 2호기 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-4 (제2020-02차)",
+    "files": [
+      "2020-09-03_고리2호기_조사보고서.pdf",
+      "2020-09-03_고리2호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2020-09-03_고리3호기",
+    "opisEventSeqn": 962,
+    "eventDate": "2020-09-03",
+    "eventTime": "02:53",
+    "unit": "고리3호기",
+    "title": "태풍(마이삭) 영향으로 인한 고리 3호기 원자로 자동정지 및 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-2 (제2020-02차)",
+    "files": [
+      "2020-09-03_고리3호기_조사보고서.pdf",
+      "2020-09-03_고리3호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2020-09-03_신고리1호기",
+    "opisEventSeqn": 960,
+    "eventDate": "2020-09-03",
+    "eventTime": "00:59",
+    "unit": "신고리1호기",
+    "title": "태풍(마이삭) 영향으로 인한 신고리 1호기 원자로 자동정지 및 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-2 (제2020-02차)",
+    "files": [
+      "2020-09-03_신고리1호기_조사보고서.pdf",
+      "2020-09-03_신고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2018-10-06_한울3，한울4",
+    "opisEventSeqn": 945,
+    "eventDate": "2018-10-06",
+    "eventTime": "13:37",
+    "unit": "한울3，한울4",
+    "title": "태풍(콩레이) 통과 중 강풍으로 인한 방사선 백색비상 발령",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "102-4 (제2019-01차)",
+    "files": [
+      "2018-10-06_한울3，한울4_조사보고서.pdf",
+      "2018-10-06_한울3，한울4_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-12-20_한울5호기",
+    "opisEventSeqn": 921,
+    "eventDate": "2016-12-20",
+    "eventTime": "08:00",
+    "unit": "한울5호기",
+    "title": "한울 5호기 원자로 HJTC 배기구 누설 정비를 위한 원자로 수동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "95-1 (제2017-02차)",
+    "files": [
+      "2016-12-20_한울5호기_조사보고서.pdf",
+      "2016-12-20_한울5호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
     "id": "2020-09-07_한울1，한울2",
     "opisEventSeqn": 966,
     "eventDate": "2020-09-07",
