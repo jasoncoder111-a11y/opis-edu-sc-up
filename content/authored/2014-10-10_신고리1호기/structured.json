@@ -1,0 +1,1027 @@
+{
+  "event_id": "2014-10-10_신고리1호기",
+  "metadata": {
+    "event_id": "2014-10-10_신고리1호기",
+    "title": "신고리 1호기 765kV 스위치야드 차단기 비정상 작동으로 인한 원자로 자동정지",
+    "unit": "신고리1호기",
+    "event_date": "2014-10-10",
+    "event_time": "16:14",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "2014-15호(141010SK1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "87-3 (제2015-01차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "표지·사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2000-04-20",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "미국 Sequoyah 1호기에서 스위치야드 작업 중 실수 접지에 의해 PCB 3개가 동시 개방된 사례 발생(신고리 1호기 사건 뒤 KINS 조사팀이 해외사례로 검토)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2004-02-09",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "미국 Arkansas 2 원전에서 역전력계전기 오작동에 의한 발전기 정지 사건 발생. 신고리 1호기와 동일한 유형의 역전력계전기로, DIR 접점 구동회전축 상단의 End Play가 0.4㎜ 이하로 축소되어 회전부 마찰력이 증가했고 DIR 접점이 Close 상태로 고착된 것이 원인으로 규명됨(신고리 1호기 사건 뒤 원전운영자가 확인)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-02-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "신고리 1호기 상업운전일. 역전력계전기 332MB의 인수검사와 설치검사는 날짜가 보고서에 없어 이 항목에 묶음. 제작사 사용지침서(GEK-34117G)는 인수검사 시 DIR 구동회전축 상단의 End Play 간격이 0.4㎜로 유지되고 있는지 점검하도록 제시하고 있으나, 인수검사 및 설치검사에서 전기적 작동시험만 수행되었고 End Play 간격 점검은 수행되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-10-10",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "전출력 정상운전 중. 원자로 열출력 100%, 발전기 출력 1,043 MWe. 765kV 스위치야드 81계열 베이의 PCB 8171 및 8172는 투입, PCB 8100은 개방 상태. 신고리 1호기와 2호기의 발전기가 81계열 베이에 함께 연결되어 있음. 주제어실 ‘MCR 선택스위치’는 ‘MCR’로 선택되어 기존 연동 접점이 Close 상태로 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-10-10",
+      "time_label": "16:13:40",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "765kV 스위치야드 차단기(PCB) 8171, 8172 비정상 자동개방. 외부전력망과의 연결이 차단됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-10-10",
+      "time_label": "16:13:40",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 1호기 소내부하 운전 전환. 원자로출력급감발계통 및 증기우회제어계통이 작동되어 원자로 출력 100→43%, 발전기 출력 1,043→31MWe로 감소. 신고리 2호기도 소내부하운전 상태로 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-10-10",
+      "time_label": "16:13:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "PCB 8100, 8171, 8172 비정상 자동투입. 신고리 1호기 발전기가 외부전력망과 비동기 상태로 연결되어 발전기 방향으로의 역전력이 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-10-10",
+      "time_label": "16:13:42",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "발전기 동기탈조계전기(378B) 작동으로 PCB 8100, 8172 개방(투입 0.8초 후). 역전력 소멸. 신고리 1호기는 소내부하운전 상태가 계속되고, 신고리 2호기는 외부전력망과 다시 연결된 상태를 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-10-10",
+      "time_label": "16:14:20",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "발전기 역전력계전기(332MB) 작동. 후비보호 폐쇄계전기가 작동되어 발전기 차단기(GCB)가 개방되고 터빈 및 발전기가 정지됨. PCB 8100 및 8172가 다시 개방된 38초 후로, 역전력계전기가 작동될 가능성이 낮은 상태였음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-10-10",
+      "time_label": "16:14:21",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "소내전력계통 고압모선 전원 공급회로가 잔류전압 절체 방식으로 소내보조변압기(UAT)에서 대기보조변압기(SAT)로 자동절체. 절체가 0.2초 이상 지연되어 13.8kV 비안전모선으로부터 전원을 공급받는 원자로냉각재펌프 4대가 모두 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-10-10",
+      "time_label": "16:14:21",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "원자로보호계통 ‘저-핵비등이탈률’ 신호 발생에 의한 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-10-10",
+      "time_label": "16:14:21~16:35",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 우선-01(원자로 트립 후 조치), 우선-02(사고진단) 및 비상-06(소외전원/강제순환 상실)을 수행하여 고온대기(운전모드 3) 상태 안정화. 순환수펌프, 복수펌프, 2차기기냉각수펌프 등 비안전등급 대형전동기 펌프도 자동정지되어 기동공정 절차(신고1-발전-27)에 따라 필요 기기들을 다시 기동. 16시 14분에 운전제한조건 3.8.1항(교류전원 : 운전 중) 불만족 상태 1과 3.4.5항(원자로냉각재계통 유로 : 운전모드 3) 불만족 상태 1을 적용(제한시간 각각 72시간)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-10-10",
+      "time_label": "16:35",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 02B 수동 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-10-10",
+      "time_label": "17:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 02A 수동 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-10-11",
+      "time_label": "03:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로냉각재펌프 01B 수동 기동. 원전운영자는 이후 전력설비 건전성 점검을 위해 원자로를 냉각하여 상온정지 상태로 진입·유지하기로 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "표지·사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-10-11",
+      "time_label": "17:10",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "운전모드 하향 변경을 위한 냉각운전 착수. 원자로냉각재펌프 01B 수동 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-10-11",
+      "time_label": "21:45",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "고온정지(운전모드 4) 상태 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-10-12",
+      "time_label": "05:25",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "상온정지(운전모드 5) 상태 진입. 운전제한조건 3.8.1항 불만족 상태 1의 제한시간(72시간) 이내에 진입함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "스위치야드 PCB 작동 신호원 점검(날짜 없음, 조사보고서 발행일에 묶음). 전력계통 고장기록장치 기록, 사건전개기록지, 폐쇄계전기 작동여부, SCADA 제어이력 등을 점검한 결과, 사건 당시 PCB를 개방 또는 투입시킬 수 있는 제어신호가 발생된 바 없고 운전원의 수동 조작도 없었다는 것을 확인. PCB에 대한 건전성 시험 및 작동시험에서도 고장이 없는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "산업통상자원부 합동조사반",
+      "is_decision_point": true,
+      "description": "합동조사반 점검(날짜 없음). PCB 비정상 작동 원인을 명확하게 확인하지 못함. 다만 PCB 직류 제어전원에서 우발적·일시적인 접지, 단락 또는 혼촉이 발생하여 오작동을 유발하는 신호가 발생하였을 가능성을 배제할 수 없는 것으로 평가. 사건 당시 N 계열의 직류 제어전원 접지검출장치가 정지된 상태였고, 82계열 베이 지역에서 제어케이블 설치 공사가 진행 중이었으나 작업 위치 등을 확인할 수 있는 CCTV 기록이 없어 영향 여부는 확인할 수 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자·한국전력",
+      "is_decision_point": true,
+      "description": "오작동 가능성 방지를 위한 회로 변경(날짜 없음). 원전운영자는 주제어실 PCB 수동투입 회로의 투입계전기와 (-)직류제어전원 회로 사이에 ‘MCR 선택스위치’ 연동 접점을 추가하는 계획을 수립. 한국전력은 SCADA에 연결된 PCB 8100, 8172의 수동개방·수동투입 회로와 8171의 수동투입 회로를 제거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": false,
+      "description": "PCB 작동 가능 경로를 검토하여 PCB의 비정상 작동은 수동작동 회로를 통해 오신호가 유입되어 발생된 것으로 평가하고, 수동개방 회로에 대해서도 오신호의 유입을 방지할 수 있도록 조치할 것을 요구. 원전운영자는 수동개방 회로에도 연동 접점을 추가하는 계획을 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "역전력계전기 332MB 점검(날짜 없음). 입력신호 공급 변성기 회로, 계전기 회로, 작동 설정치 및 작동시간 특성은 모두 정상. 구동회전축과 상부고정체 사이 간격(End Play)은 현장품 0.17㎜(전면부)·0.07㎜(후면부), 예비품 0.44㎜·0.38㎜. 고정접점부-이동접점부 간격도 현장품 0.4㎜, 예비품 0.7㎜. 모의신호를 주입하는 시험에서 DIR 접점의 고착은 재현되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "역전력계전기 오작동 원인 평가(날짜 없음). End Play 축소로 회전부의 마찰력이 증가하여 DIR 접점의 Close 상태가 비정상적으로 계속 유지된 것으로 평가. 매 계획예방정비 때마다 정비 및 성능시험을 수행하고 있으나, 정비절차서(정비-5702D)에는 End Play 간격에 대한 점검 절차가 반영되어 있지 않은 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기 조치 완료(날짜 없음). 한국전력 측 수동 개방/투입 회로 제거, 차기 계획예방정비 시까지 ‘MCR 선택스위치’를 ‘Switchyard’로 선택하여 운전, 역전력계전기 332MB 신품 교체 및 성능점검, 입력신호 공급회로 건전성 점검, 정비절차서 점검항목 추가 개정, 주전력설비 건전성 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2014-11-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "장기 조치 제시. 주제어실 수동제어 회로 개선, 신고리 1호기 발전기를 81계열 베이에서 84계열 베이로 변경하여 연결, PCB 제어회로 광통신 전송방안 타당성 검토, 역전력계전기 End Play 간격 축소 원인 제작사 정밀점검 등. KINS는 동일사건 재발방지대책으로 타당하다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.3 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2015-01-22",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 심층방어 기능 저하 기초등급 0, 추가 상향 요인 없음, 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "소내부하 운전 중 발전기가 정지되어 소내전력계통 전원 공급회로가 잔류전압 절체 방식으로 UAT에서 SAT로 절체됨에 따라 원자로냉각재펌프 4대가 모두 정지되었고, 원자로보호계통에서 저-핵비등이탈률 신호가 발생하여 원자로가 자동정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.3 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "역전력계전기 332MB의 DIR 접점이 역전력이 소멸된 뒤에도 Close 상태로 비정상적으로 계속 유지되어 역전력계전기가 오작동하고 발전기가 정지됨. 모의신호 시험에서 고착이 재현되지는 않았으나 KINS는 평가결과가 적절하다고 판단",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "DIR 접점 구동회전축 상단의 End Play 축소로 회전부의 마찰력이 증가하여, 접점을 Open 상태로 복원시키는 스프링 힘이 마찰력을 극복하지 못하는 상황이 일시적으로 발생한 것으로 평가. 간격 축소의 상세원인은 제작사 정밀점검 예정",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "스위치야드 PCB의 비정상 개방 및 투입은 신고리 1호기 주제어실 또는 한국전력 SCADA의 수동작동 회로를 통해 오신호가 유입되어 발생된 것으로 평가됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "PCB 직류 제어전원계통의 접지, 단락 또는 혼촉에 따른 직류 제어전원의 불안정으로 오신호가 발생했을 가능성이 큰 것으로 판단. 합동점검에서 원인이 명확하게 확인되지는 않음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "제작사 사용지침서는 인수검사 시 End Play 간격을 점검하도록 제시하고 있으나, 인수검사 및 설치검사에서는 전기적 작동시험만 수행되었고 정비절차서(정비-5702D)에도 End Play 간격에 대한 점검 절차가 반영되어 있지 않음",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "한국전력 측 수동 개방/투입 회로 제거: PCB 8100 및 8172는 SCADA에 연결된 수동개방 회로 및 수동투입 회로를, 신고리 2호기와 연결된 PCB 8171은 수동투입 회로를 제거",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "차기 계획예방정비 시까지 주제어실내 차단기 제어용 ‘MCR 선택스위치’를 ‘Switchyard’로 선택하여 기존의 연동 접점을 Open 상태로 유지하여 운전",
+      "due_text": "차기 계획예방정비 시까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "역전력계전기 332MB 신품 교체 및 성능점검, 332MA 성능점검, 332MB 입력신호 공급회로(변성기, 변류기) 건전성 점검",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "역전력계전기 정비절차서(정비-5702D)에 DIR 접점 구동회전축 End Play 간격 및 Close→Open 복원력 점검 추가 개정",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "주변압기, 소내보조변압기, 여자변압기, 발전기, 여자기, 상분리모선 및 발전기 차단기 등 주전력설비 건전성 점검",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주제어실의 스위치야드 PCB 수동투입 회로와 수동개방 회로에 ‘MCR 선택스위치’ 연동 접점 추가",
+      "due_text": "‘15.7",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "스위치야드 PCB 8171에 대한 한국전력측 수동개방 회로 제거",
+      "due_text": "‘15.7",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "신고리 1호기-765kV 스위치야드간 PCB 제어회로 광통신 전송방안 타당성 검토",
+      "due_text": "‘15.7",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "스위치야드 1개 베이당 1개 발전기만 연결되도록 신고리 1호기 발전기를 81계열 베이에서 84계열 베이로 변경하여 연결",
+      "due_text": "‘15.7",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "DC 제어전원 불안정에 따른 PCB 오작동 가능성 분석",
+      "due_text": "‘15.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "합동조사반 조사결과 중 원전운영자 관련 기타 재발방지대책 사항 이행",
+      "due_text": "‘15.7",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "합동조사반 재발방지대책의 타 원전부지 적용에 대한 원전운영자 및 스위치야드 운영자 이행계획 수립",
+      "due_text": "‘14.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "역전력계전기 End Play 간격 축소 원인 제작사(GE사) 정밀점검",
+      "due_text": "‘15.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "원자로냉각재펌프가 한꺼번에 멈추면 펌프 하나하나보다 모선 전원과 절체 상태를 함께 보고, 비상운전절차서로 안정화해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "전원이 절체된 뒤에는 멈춘 펌프와 계속 도는 펌프를 나눠 확인하고, 절차에 따라 필요한 기기를 다시 기동해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "쓰지 않는 수동조작 회로는 선택스위치로 끊어 두면 오신호가 들어와도 차단기가 움직이지 않아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "계전기를 인수할 때는 전기적 작동시험과 함께 제작사 지침서의 기계적 간격 점검 항목도 확인해요.",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "고장이 재현되지 않아도 예비품과 비교한 치수와 같은 유형의 고장사례를 함께 보고 판단해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.1.3 발전기 역전력계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "원인을 하나로 확정하지 못해도, 신호가 들어올 수 있는 경로를 모두 펼쳐 투입과 개방 양쪽을 막아요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "기록과 검출장치가 비어 있으면 원인을 확인할 수 없어요. 확인한 것과 확인하지 못한 것을 나눠 적어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.2 스위치야드 PCB 비정상 작동 원인"
+        }
+      ]
+    }
+  ]
+}
