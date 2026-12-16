@@ -1,0 +1,1306 @@
+{
+  "event_id": "2014-10-17_한빛3호기",
+  "metadata": {
+    "event_id": "2014-10-17_한빛3호기",
+    "title": "한빛 3호기 증기발생기 세관 누설 정비를 위한 출력감발 중 원자로 자동정지",
+    "unit": "한빛3호기",
+    "event_date": "2014-10-17",
+    "event_time": "02:09",
+    "reactor_type": "PWR(KHIC) 2Loops",
+    "report_no": "2014-16호(141017Y3)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "88-1 (제2015-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요·2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건 개요"
+      },
+      {
+        "document": "grade",
+        "page": 14,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-03-01",
+      "time_label": null,
+      "actor": "한빛 2발전소(N-16 누설감시기 교정절차 담당)",
+      "is_decision_point": true,
+      "description": "N-16 누설감시기 교정절차서 개정(조사보고서는 '12.03월, 등급평가는 '12.7로 적음. 날짜는 1일로 둠). 당초 제작사 제공 매뉴얼에 근거하여 작성한 교정절차서를 운영해 오던 중, N-16 채널 교정결과 확인용 선원(Cm-244/C-13 혼합선원)의 사용기간이 경과하여 교정 후 N-16 채널의 계수율이 초기계수율을 붕괴보정하여 계산한 기준계수율보다 낮아지게 됨. 오차판정기준(±20%)을 맞추도록 제작사 매뉴얼에 없는 광전자증배관 인가전압 조정절차를 추가함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.2·4.3"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-10-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "직전 계획예방정비(14차) 전열관 와전류검사 수행('12.10월~11월). 마모 및 이물질 신호가 관찰되지 않음(날짜는 시작 월의 1일로 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "4.3·5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "방사선안전팀",
+      "is_decision_point": false,
+      "description": "13:30 전출력 운전 중 복수기 공기추출계통 방사선감시기(RE-063) 지시값 증가 인지. 경고·경보 설정치에는 미치지 않음. 해당 유로의 배출기체 시료 채취에 들어감",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "방사선안전팀",
+      "is_decision_point": true,
+      "description": "13:52 복수기 공기추출계통 배기기체 시료 채취/분석(1차, 14:19 분석 완료). Xe-133 등 핵종이 검출되어 SG 세관누설이 있음을 확인. 경보가 발생되지 않아 시료 분석결과에 따른 누설률 계산과 발전팀 통보는 이때 수행되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.1 비정상절차서 진입"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "방사선안전팀",
+      "is_decision_point": true,
+      "description": "15:20 SG #1 취출수계통 RMS(RE-151) 지시값이 경보 및 경고 설정치 미만에서 상승하고 있는 것을 인지, 16:01 해당 유로 시료를 채취하여 핵종 분석(16:27 완료). 방사성핵종 미검출. SG #2 취출수계통 RMS(RE-152)는 지시값 변화 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "방사선안전팀 → 발전운영팀 → 주제어실",
+      "is_decision_point": false,
+      "description": "17:00~17:20 SG 누설징후 통보. 발전운영팀이 주제어실에 SG 세관누설에 대한 비정상절차서(비정상-3431C/D) 수행을 요청하여 수행 시작. 수행개시 시점에 N-16 누설감시기 지시치 변화는 없었고 원자로 냉각재 재고량 변화에 근거한 누설률 감시결과도 정상운전상태의 값을 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "17:55 SG #1/#2 취출수계통 시료 채취/분석(SG #1 18:49, SG #2 19:07 완료). 둘 다 방사성핵종 미검출",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "발전팀",
+      "is_decision_point": true,
+      "description": "20:50 복수기 공기추출계통 배기기체 시료 채취/분석(2차, 21:15 완료), SG 누설률 평가 15.3 L/h, 증가속도 시간당 0.85 L/h. 비정상-3431C의 조치 2단계(누설률 10 L/h 이상이고 증가속도 시간당 4.7 L/h 미만: 1시간 이내 발전소 출력을 50% 이하로 감발하고 이후 6시간 이내 고온대기로 진입)를 적용하기로 함. 방사선감시기에 의한 연속감시 불능 시에는 조치 3단계(이후 2시간 이내 고온대기로 진입)를 적용하도록 되어 있음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.3·3.4.1"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "23:00 출력감발 착수(비정상-3431C의 조치 2단계 적용)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "23:30 복수기 공기추출계통 배기기체 시료 채취/분석(3차, 23:56 완료), SG 누설률 평가 20.3 L/h",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-10-16",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "23:59 원자로출력 50% 도달, 이후 고온대기 진입을 위해 출력감발률 변경. 그러나 붕산주입에 따른 지연효과와 출력감소에 의한 제논 축적증가로 부반응도가 지속적으로 주입되어 출력이 목표 감발률보다 더욱 급격하게 감소",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "00:00 복수기 공기추출계통 배기기체 시료 채취/분석(4차, 00:39 완료), SG 누설률 평가 22.6 L/h. 00:37경 RE-063이 최초로 경고치에 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "00:47 출력감발 중 대기로 배출되던 복수기 공기추출계통 배출유로를 원자로건물(격납건물)로 전환",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1·3.4.2"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "01:10 복수기 공기추출계통 배기기체 시료 채취/분석(5차, 01:36 완료), SG 누설률 평가 0.34 L/h",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "02:00경부터 계통병해를 위한 급전과의 전력계통 협조를 위해 원자로를 저출력 상태로 유지. 주제어실 지시 출력은 노심보호연산기가 축방향출력편차 원자로 정지신호를 우회하는 기준(감발 시 15% 이하)보다 낮았음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원자로보호계통 · 주제어실 운전원",
+      "is_decision_point": false,
+      "description": "02:09 원자로 자동정지. 노외핵계측기 채널 B와 C에서 축방향출력편차 값이 설정치 범위를 초과하여 원자로보호계통 핵비등이탈률 '저' 신호 발생. 비상운전절차서 우선-01(원자로트립 후 조치) 및 비상-01(원자로트립) 수행. 주요 운전변수는 고온대기 조건에서 안정적으로 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.1 원자로 정지 전 사건전개 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.3·3.4.1"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "02:50 N-16 누설감시기와 SG #2 취출수 RMS에 지시치 변화가 없고 시료에서 방사성핵종이 미검출된 상태에서, SG #1 취출수 RMS(RE-151)의 지시치만 상승함에 따라 이를 근거로 누설 추정 SG #1 격리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "03:50 SG #1을 격리한 후부터 SG 취출수 공통모관 방사선감지기(RE-104)의 지시치가 증가하기 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "06:00 및 08:10 SG #1/#2 취출수계통 시료 채취/분석. 두 차례 모두 SG #1 미검출, SG #2 검출. 해당 SG #2의 RMS(RE-152) 지시치에는 변화가 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "09:30 SG #1/#2 취출수계통 RMS 유로점검 수행. 10:35 SG #2 취출수계통 RMS(RE-152) 시료유로 막힘 및 유량계 고착에 의한 지시치 오류 확인. 취출수 RMS 유로 배수작업을 수회 수행한 후 지시치 증가 확인(10:40)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.2.1 SG #2 취출시료 RMS 미작동 원인 확인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "시료분석결과 및 RMS 지시치를 기준으로 누설 SG를 #1에서 #2로 정정. 10:48 SG #1 계통 복귀, 11:33 누설 SG(#2) 격리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2014-10-17",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "12:50 원자로냉각재계통 냉각/감압 착수, 20:00 운전모드 4(고온정지) 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2014-10-18",
+      "time_label": null,
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "03:16 운전모드 5(저온정지) 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2014-10-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "누설로 오염된 2차 계통수 정화운전 시작. 비정상절차서에 따라 정화계획(안)을 수립하여 SG 취출계통과 복수정화설비, 액체폐기물처리계통을 이용, '14.12.5일에 정화를 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.4.4 제염(정화) 및 방사선안전관리 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2015-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "세관누설 원인 분석(조사보고서 표지 날짜에 묶음). SG #2 고온관측 결함전열관을 발관하고 6단 관지지판 위치에서 확인된 이물질을 회수하여 상세분석. 탄소강재 가공시 발생되는 금속칩의 반복접촉에 의한 마모·손상으로 평가. 직전 검사에 신호가 관찰되지 않은 점을 근거로 그 이후에 유입된 것으로 평가하고, 금속칩이 작업복, 발판, 공기구 상자 등에 부착·운반되어 증기발생기와 연결되는 개구부를 통해 유입된 것으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "4.3·5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2015-03-20",
+      "time_label": null,
+      "actor": "원전운영자 · KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "N-16 누설감시기 미감지 원인 확인(조사보고서 표지 날짜에 묶음). 교정절차 변경 영향을 다중채널분석기 스펙트럼 측정으로 확인한 결과 감시영역이 당초 측정하고자 하는 영역에서 크게 벗어나 있었음. 사건조사팀 요구로 재교정한 계측기를 운전 중인 한빛 4호기에 설치해 실증시험, 제작사 매뉴얼과 권고에 따라 교정절차 재개정. 감시기 4대는 제작사로 반출하여 점검 및 정비",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2015-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "SG #2 취출시료 RMS(RE-152) 미작동 원인 분석(조사보고서 표지 날짜에 묶음). 교정을 수행하여 감시기 자체의 기능에 문제가 없음을 확인. 유량계 및 관련 배관 등의 분해점검 결과 시료챔버, 열교환기, 배관과 유량계 내부에 이물질 잔류 확인, 성분은 대부분 철산화물",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.2.1 SG #2 취출시료 RMS 미작동 원인 확인 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.2·4.3"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2015-03-20",
+      "time_label": null,
+      "actor": "원전운영자 · KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "누설량·소외배출량 재평가(조사보고서 표지 날짜에 묶음). 사건조사팀 요구에 따라 시간 간격의 최대 누설률을 적용하고 터빈 증기밀봉계통 배기구, 삼중수소, 방사성탄소를 추가하여 재평가. 배출된 방사성물질의 농도는 배출관리기준 미만이고 영향은 미미할 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1·3.4.2"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2 누설로 인한 소외 방사선 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.4.3 환경영향 평가 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2015-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "재발방지대책(조사보고서 표지 날짜에 묶음). 종합운전절차서 개정, N-16 누설감시기 교정절차서 보완, 취출수 RMS 유로 분해점검과 세척, RMS 지시치 비정상 증가시 즉시 발전팀 통보, 이물질유입방지 프로그램 관리 강화 등 단기조치 완료. KINS는 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "3.5·5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "date": "2015-06-23",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가. 기초등급 0에 추가 상향 요인인 안전문화 결여를 적용하여 최종 1등급. N-16 감시기 교정절차서가 기술적 검토가 미흡한 상태에서 부적절하게 개정되었고 취출수 RMS 유로가 막혀 누설 SG 확인 및 격리가 지연된 점을 근거로 듦",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 12,
+          "section": "2.2 심층방어 영향 평가"
+        },
+        {
+          "document": "grade",
+          "page": 14,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "노심보호연산기가 축방향출력편차 원자로 정지신호 우회 기준으로 보정 전 노외핵계측기 출력을 사용하여, 실제 운전원에게 제공되는 출력값과 약간의 차이가 있었음. 주제어실 출력은 기준(15%)보다 낮았으나 채널 C와 B의 기준출력은 우회기준을 초과하여 자동정지 신호 발생",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "3. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "증기발생기 세관누설은 탄소강재 가공시 발생되는 금속칩이 2차측으로 유입되어 세관과 반복접촉하면서 생긴 마모·손상으로 평가",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "4.3·5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "금속칩이 현장 또는 기계공작실에서 기계가공시 발생하여 작업복, 발판, 공기구 상자 등에 부착·운반되어 증기발생기와 연결되는 개구부를 통해 유입된 것으로 추정(유입시기와 유입원인은 명확히 확인되지 않음)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "4.3·5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "N-16 누설감시기 미감지. 오차판정기준을 맞추도록 제작사 매뉴얼에 없는 광전자증배관 인가전압 조정절차를 추가하여 교정절차서를 개정함에 따라 감시영역이 당초 측정하고자 하는 영역에서 벗어남",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.2·4.3"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "SG #2 취출수계통 RMS(RE-152) 미작동. 취출수에 존재하던 산화철이 장기적으로 석출 및 유입되어 시료유로가 막히고 유량계 구동축이 고착된 것으로 추정",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.2.1 SG #2 취출시료 RMS 미작동 원인 확인 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.2·4.3"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "시료 분석으로 세관누설이 있음을 확인하였음에도 경보가 발생되지 않아 누설률 계산이 수행되지 않았고, 누설징후를 재차 확인하고자 시료 분석을 추가로 실시하여 비정상절차서 진입에 시간이 소요됨",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.1 비정상절차서 진입"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "절차서의 '연속감시 불능'에 대한 정의 불명확. 수동 시료채취/분석으로 누설률을 평가하였음에도 연속감시가 가능한 경우에 해당하는 조치 단계로 진입",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "안전문화 결여. N-16 감시기 교정절차서가 기술적 검토가 미흡한 상태에서 부적절하게 개정되었고 취출수 RMS 유로가 막혀 운전원의 누설 SG 확인 및 격리가 지연되었으며, 2차측 냉각재의 불필요한 추가 오염이 발생",
+      "cause_tags": [
+        "절차 준수",
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 12,
+          "section": "2.2 심층방어 영향 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "축방향 출력편차 원자로 정지신호 관련 종합운전절차서 개정: 우회기준 출력의 정의 명확화 및 우회여부 확인을 위한 수계산 절차 반영",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "N-16 누설감시기 교정절차서 보완/개정: N-16 채널의 운전전압 조정절차 삭제, 다중채널분석기를 이용한 감마스펙트럼 위치 확인, Offset 제거",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "N-16 누설감시기 전수(4대) 제작사 점검 및 정비 실시",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "SG 취출수 RMS 유로 분해점검 실시 및 매 OH시 유량계를 분해 점검토록 절차 개정, 유로 주기적 세척(매 분기) 및 주간 점검시 압력계 확인 등 점검절차 보완",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "SG 세관누설 대응 비정상절차서 보완/개정: 배기유로의 신속전환, 누설량 연속감시 불능상태 명확화",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "RMS 지시치 비정상 증가시 즉시 발전팀에 통보토록 절차 보완",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.1 비정상절차서 진입"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "배기유로를 통한 방사성물질 소외누출시 시료분석절차 명확화",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2 누설로 인한 소외 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "금속 칩 발생구역 특별관리: 기계공작실 내 선반 및 드릴머신 사용구역 별도 설정",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "이물질유입방지 프로그램 관리 강화를 위한 절차서 개정: SG 이물질 유입가능 개구부 작업 시 이물질 유입방지감시원 배치, 인원 및 물질 출입일지 작성, 클린작업복 환복 등",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "전 원전 SG 취출수 RMS 유로/유량계 점검과 N-16 누설감시기 교정절차 적합성 및 감시범위 적절성 확인(적합)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "축방향출력편차 우회 기준출력 지시계 확보 설계 변경 검토(차기 OH 완료시까지)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "N-16 누설감시기 교정확인용 대체선원 구매(차기 OH 완료시까지)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "SG 취출수 RMS 유로 유량계 설계변경 검토: 취출수의 철산화물 영향을 받지 않는 형식으로 모델 변경(차기 OH 완료시까지)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전 원전 N-16 누설감시기 교정 관련 선원 유효성 확인 및 조치(차기 OH 완료시까지)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "경보가 울리지 않아도 시료에서 누설이 확인되면 바로 발전팀에 알리고 누설률부터 평가해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.1 비정상절차서 진입"
+        }
+      ]
+    },
+    {
+      "text": "보호계통이 판단에 쓰는 출력과 주제어실에 보이는 출력은 다른 값이라, 저출력에서 유지하기 전에 우회 기준이 되는 출력을 따로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.2 원자로 자동정지 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "감시기가 조용하다고 누설이 없는 것은 아니에요. 시료, 다른 감시기, 공통모관 지시를 함께 맞춰 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.2.2 원자로 정지 후 누설 SG 식별조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "판정기준을 못 맞추면 기준에 맞게 조정하기 전에 왜 안 맞는지부터 확인하고, 제작사 매뉴얼과 다른 조정은 기술 검토를 받아요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.1 SG 세관 누설 감시계통 작동 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.2·4.3"
+        }
+      ]
+    },
+    {
+      "text": "감시기 지시가 이상하면 감시기뿐 아니라 시료가 지나가는 유로와 유량계까지 같이 점검해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.2.1 SG #2 취출시료 RMS 미작동 원인 확인 및 조치"
+        }
+      ]
+    },
+    {
+      "text": "증기발생기 개구부 작업에서는 작업복, 발판, 공기구 상자에 묻은 금속칩도 이물질로 보고 들어가기 전에 막아요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.1.3 증기발생기 세관누설원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "과도상태의 누설량과 배출량은 확인되지 않은 경로와 핵종까지 넣어 보수적으로 평가해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1·3.4.2"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2 누설로 인한 소외 방사선 영향 평가"
+        }
+      ]
+    }
+  ]
+}
