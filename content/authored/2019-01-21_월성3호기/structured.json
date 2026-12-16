@@ -1,0 +1,1488 @@
+{
+  "event_id": "2019-01-21_월성3호기",
+  "metadata": {
+    "event_id": "2019-01-21_월성3호기",
+    "title": "월성 3호기 써지보호기 손상에 따른 원자로냉각재펌프 1번 정지 및 이로 인한 원자로 자동정지",
+    "unit": "월성3호기",
+    "event_date": "2019-01-21",
+    "event_time": "08:58",
+    "reactor_type": "PHWR(CANDU) 2 Loops",
+    "report_no": "2019-02호(190121W3)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "103-1 (제2019-02차)",
+    "report_basis": "보고 및 공개규정(원자력안전위원회 고시 제2018-3호) 별표 3.1 “시설의 고장 또는 실수에 의한 원자로 정지” 및 별표 1.9 “화재 등으로 인한 외부소방대 신고”(등급평가 대상은 별표 3.1항)",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 4,
+        "section": "3. 사건으로 인한 영향"
+      },
+      {
+        "document": "grade",
+        "page": 15,
+        "section": "추가 요인 고려(안전 문화)"
+      },
+      {
+        "document": "grade",
+        "page": 16,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2013-05-19",
+      "time_label": null,
+      "actor": "원전운영자(절차서 작성)",
+      "is_decision_point": true,
+      "description": "’12.01월 월성 1호기 경험을 계기로 비정상운전절차서(비정상-23312B, 냉각재펌프 1대 정지)를 신규 작성(’13.05.19). 원자로냉각재펌프 1대가 정지되면 정지된 펌프의 제동장치를 작동하고, 같은 루프 상에서 대칭되는 펌프도 수동정지 및 제동장치 수동 작동하도록 함. 제동장치를 작동시켰음에도 감속되지 않으면 해제하는 내용은 주의사항으로만 기술됨(운전지침서: 10초 이내 0 rpm으로 감속되지 않으면 해제)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.3.4 제동장치 운전절차 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 47,
+          "section": "붙임 11 현행 비정상운전절차서 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 48,
+          "section": "붙임 11 관련 설계 및 운전지침서"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2015-09-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "고리 4호기 사건(써지보호기 손상에 따른 원자로냉각재펌프 ‘B’ 정지로 인한 원자로 자동정지) 발생. 기초등급은 0등급이었으나 써지보호기 점검 관련 제작사 권고사항에 대한 기술검토 미흡 등이 안전문화 결여에 해당하여 1등급 상향. 원전운영자는 재발방지를 위해 월성 3호기 원자로냉각재펌프 전동기측 써지보호기를 제거하는 후속조치를 수립하고, ’15.12월 계획예방정비 중 써지보호기 일부를 신품으로 교체함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 12,
+          "section": "7.1 써지보호기 손상으로 인한 원자로냉각재펌프 정지 사례"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        },
+        {
+          "document": "investigation",
+          "page": 33,
+          "section": "붙임 6 제거 추진 이력"
+        },
+        {
+          "document": "investigation",
+          "page": 34,
+          "section": "붙임 6 써지보호기 설계변경 용역 발주 지연"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-12-29",
+      "time_label": null,
+      "actor": "원전운영자(설계변경)",
+      "is_decision_point": false,
+      "description": "제작사 자료와 중앙연구원 기술검토(’16.05월, 써지보호기 제거 타당)를 거쳐 원자로냉각재펌프 전동기측 써지보호기를 제거하는 설계변경제안서를 작성하고 위원회 상정을 기다림(’16.12.29)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 33,
+          "section": "붙임 6 제거 추진 이력"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 12,
+          "section": "7.1 유사사건"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2017-03-16",
+      "time_label": null,
+      "actor": "원전운영자(설계용역 관리)",
+      "is_decision_point": true,
+      "description": "써지보호기 제거 설계변경제안서 승인(’17.3.16). 2017년 설계용역 역무에 포함되지 못하여 다음 연도로 지연됨. 긴급역무제도는 운영 중이었으나, 써지보호기를 신품으로 일부 교체하여 긴급도가 떨어지는 것으로 판단하여 긴급역무에서 제외된 것으로 추정됨. 고리 4호기 사건의 재발방지를 위해 원자로냉각재펌프 전동기측 써지보호기를 제거하는 후속조치를 수립하였으나 적시에 이행하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 33,
+          "section": "붙임 6 제거 추진 이력"
+        },
+        {
+          "document": "investigation",
+          "page": 34,
+          "section": "붙임 6 결론"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2018-02-14",
+      "time_label": null,
+      "actor": "정비원(전기)",
+      "is_decision_point": true,
+      "description": "설계용역 계약(’18.2.14). 같은 해 계획예방정비에서 원자로냉각재펌프 전동기측 써지보호기는 정비절차에 따른 점검(정전용량 측정)을 만족하였고, 제동장치는 교체됨(’18.7월). 월성 3호기는 차기 계획예방정비(’19.09월) 시 원자로냉각재펌프 전동기측 써지보호기를 제거할 계획이었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 32,
+          "section": "붙임 5 써지보호기 정전용량 점검이력"
+        },
+        {
+          "document": "investigation",
+          "page": 34,
+          "section": "붙임 6 써지보호기 설계변경 용역 발주 지연"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.3 PHT 펌프 #1,#3 제동장치 화재발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "5.3 전동기측 써지보호기 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2019-01-21",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 발전소 상태(08시 52분 기준): 원자로출력 90.5 %FP(운전모드 1, 출력 운전), 터빈출력 677 MWe, 원자로냉각재 온도, 압력 306 ℃, 9.7 MPa(g). 정상 출력운전 중",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "2. 사건 발생 전 발전소 상태"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.1 사건 전 발전소 운전상태"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 42,
+          "section": "붙임 9 통신카드 Fail 발생 시점"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2019-01-21",
+      "time_label": "08:58:26",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 #1 정지 경보 발생. 원자로냉각재펌프 #1 전력공급 모선에 지락이 발생하였고, 934 A의 고장전류가 0.61초 동안 지속되어 지락보호계전기(50GS) 동작으로 원자로냉각재펌프 #1 차단기가 개방됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.2 원자로냉각재펌프 #1 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 PHT 펌프 #1 차단기 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2019-01-21",
+      "time_label": "08:58:30",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "냉각재 저유량 원자로보호신호 발생 → 원자로 자동정지(제1정지계통). 원자로냉각재펌프 #1 정지 및 원자로냉각재 저유량 보호신호로 원자로 자동정지 발생. 등급평가 주요내용은 ‘8시 53분경’으로 적음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "2. 사건 발생 전 발전소 상태"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2019-01-21",
+      "time_label": "09:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "운전원은 비상운전절차서(EOP-001, ‘출력감발 시 우선조치’)에 따라 발전소 안정상태를 확인하고, 비정상운전절차서에 따라 정지된 원자로냉각재펌프 #1의 제동장치를 작동시켰으며 같은 루프 상에서 대칭되는 원자로냉각재펌프 #3을 수동정지 및 제동장치 수동 작동함. 사후 분석: 운전 중인 펌프(#2, 4)의 냉각재 유동이 제동장치에 부하로 작용하여 해당펌프는 저속(20~30 rpm)으로 회전하였으며 #1 제동장치는 약 7분간, #3 제동장치는 약 3분간 유지되다가 Fusible Plug가 용융되면서 펌프 회전속도가 500 rpm으로 증가됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향(운전원 대응)"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.3 PHT 펌프 #1,#3 제동장치 화재발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 38,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2019-01-21",
+      "time_label": "09:35",
+      "actor": "원자로차장",
+      "is_decision_point": true,
+      "description": "주제어실 운전원이 원자로냉각재펌프 #1, 3 회전수 500 rpm 확인 및 현장 확인 지시(현장운전원은 09:15경부터 원자로건물 출입을 준비 중이었음). 09:23경 터빈발전기 수동정지",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 38,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2019-01-21",
+      "time_label": "09:48",
+      "actor": "현장운전원",
+      "is_decision_point": true,
+      "description": "현장운전원이 원자로냉각재펌프 #1, 3 상부에서 연기 확인. 현장운전원은 과거 제동 때보다 연기가 더 많다고 보고함(원전운영자는 비정상적인 연기로 확인). 주제어실에는 화재감지기 경보가 발생되지 않았음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 38,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2019-01-21",
+      "time_label": "09:50",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "주제어실 CCTV로 원자로건물 내부 연기 확인. 09:52경 운전원이 원자로냉각재펌프 #1, 3 제동장치 해제를 시도하였으나 Fusible Plug가 용융되어 조작되지 않음. 09:53경 원자로냉각재계통 냉각 및 감압 시작",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.4 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 39,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2019-01-21",
+      "time_label": "09:56",
+      "actor": "원자로차장",
+      "is_decision_point": true,
+      "description": "원전운영자는 09:56경 원자로냉각재펌프 #1의 불꽃을 확인함(현장운전원 보고). 현장운전원은 소화기를 확보하고, 주제어실은 발전팀장에게 상황을 보고함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 39,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2019-01-21",
+      "time_label": "10:00",
+      "actor": "원전운영자(주제어실·초동소방대)",
+      "is_decision_point": true,
+      "description": "초동소방대 및 자체소방대 출동 지시/요청, 외부소방대의 현장출동을 요청. 안전차장은 비상운전절차서 수행 중이어서 발전과장이 초동소방대를 맡음. 10:25경 화재현장에 도착한 소방대는 분말소화기를 가지고 수직사다리를 올라가기 어렵다고 판단하여 사다리를 요청함. 화재수신반에는 10:01경부터 연기감지기 예비경보가 있었으나 주제어실 경보는 발생되지 않음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향(운전원 대응)"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 39,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2019-01-21",
+      "time_label": "10:33",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 #1의 불꽃은 자연적으로 소화됨(CCTV 확인)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 39,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2019-01-21",
+      "time_label": "10:53",
+      "actor": "주제어실 운전원·자체소방대장",
+      "is_decision_point": true,
+      "description": "원자로냉각재펌프 #2, 4 수동정지 및 제동장치 수동 작동(10:49경 정지냉각펌프 기동 후). 같은 시각 초동소방대 및 자체소방대 추가 인력이 도착하였고, 자체소방대장은 기존 수직사다리로 화재 진압이 가능하다고 판단함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.4 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 40,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2019-01-21",
+      "time_label": "11:00",
+      "actor": "자체소방대",
+      "is_decision_point": false,
+      "description": "초동소방대 및 자체소방대가 수직사다리, 분말소화기(5대)를 이용하여 원자로냉각재펌프 #3의 화재 진압. 자체소방대장이 수직사다리 상부에서 분말소화기를 전달받아 제동장치에 분사함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향(운전원 대응)"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 화재인지 후 대응 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 40,
+          "section": "붙임 8 화재발생 및 대응 상세 경위"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2019-01-21",
+      "time_label": "23:45",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "운전모드 5(보증정지) 진입. 원자로 자동정지 이후 노심냉각, 열제거원 확보 등 발전소 안전기능이 적절하게 유지되었음. 또한, 소내․외로의 방사성물질 방출 또한 없었음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향(안전성 영향)"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.4 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2019-01-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "전동기 제작사(GE) 서신으로 전동기 절연내력 시험전압 60 kV 확인, 써지보호기 제거 설계변경서 발전소 승인(’19.1.23). 써지보호기 손상이 이번 원자로 자동정지 원인으로 확인됨에 따라 차기 계획예방정비(’19.09월) 시 제거할 계획이었던 원자로냉각재펌프 전동기측 써지보호기를 즉시 제거하기로 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 유사부위 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 34,
+          "section": "붙임 6 써지보호기 설계변경 용역 발주 지연"
+        },
+        {
+          "document": "investigation",
+          "page": 36,
+          "section": "붙임 7 냉각재펌프 전동기 내써지 절연성능 검토"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2019-01-25",
+      "time_label": null,
+      "actor": "원전운영자(절차서 개정)",
+      "is_decision_point": true,
+      "description": "중수로 설계사(CANDU Energy) 권고(’19.1.25): 원자로냉각재펌프 1대 정지 시 제동장치를 작동하지 않고, 같은 루프 상에서 대칭되는 펌프를 수동정지한 뒤 원자로냉각재계통 냉각, 나머지 펌프 수동정지 후 200 rpm 이하에서 제동장치 작동. 원전운영자는 이를 반영하여 비정상운전절차서 등 제동장치 운전관련 절차서를 개정함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.3.4 제동장치 운전절차 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.3.4 제동장치 운전절차 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 49,
+          "section": "붙임 11 중수로 설계사 권고사항"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2019-02-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "써지보호기 손상 원인 분석: 원전운영자는 손상 써지보호기와 정상 써지보호기를 분해 점검한 결과(첫 번째 직렬연결 소체의 모서리 아크탄화, 절연필름 용융, 케이스 천공 등), 써지보호기 제작과정에서 절연물 미세손상으로 인한 커패시터 소체와 케이스 사이의 부분방전으로 절연성능이 저하되어 손상된 것으로 평가함(차단기 인출상태 절연저항 54 kΩ). 손상 써지보호기는 제작사 공장시험과 정비절차에 따른 점검(정전용량 측정)을 모두 만족하였음. KINS 사건조사팀은 탄화되어 추정원인 적절성을 직접적으로 확인할 수 없으나, 제작 시 수작업으로 절연물을 굽힘에 따라 제작 중 미세결함이 발생될 개연성이 있는 것으로 판단함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.2 원자로냉각재펌프 #1 차단기 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "5.3 전동기측 써지보호기 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.3 전동기측 써지보호기 손상 원인(KINS 판단)"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2·3.2.3"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전동기측 써지보호기('C'상) 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 29,
+          "section": "붙임 3 지락보호계전기 동작 원인 점검결과"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2019-02-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "써지보호기 제거 적절성 검토: 2012년 차단기 설계변경으로 차단기측 써지보호기가 추가되어 전동기측 써지보호기의 역할이 축소되었고, 전동기 절연 시험전압 60 kV가 절연설계 기준(37.7 kV)을 만족함. KINS는 재가동 전 제거가 적절한 것으로 판단함. 다른 제작사의 커패시터 형식 써지보호기가 설치된 펌프는 손상 시 대기 펌프가 운전되어 발전소 안전기능 영향은 없는 것으로 평가됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 유사부위 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.5 전동기측 써지보호기 제거 적절성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.5 전동기측 써지보호기 제거 적절성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 35,
+          "section": "붙임 7 전동기측 써지보호기 제거 적절성 검토"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "5.3 전동기측 써지보호기 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.2 원자로냉각재펌프 #1 차단기 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2019-02-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "화재 원인 평가: 비정상운전절차서에 따라 제동시킨 원자로냉각재펌프 #1, 3 제동장치에서, 운전 중인 펌프(#2, 4)의 냉각재 유동이 정지된 펌프의 제동장치에 부하로 작용하여 브레이크 패드와 드럼의 마찰로 온도가 증가하였고, 이후 불완전 해제된 제동장치의 브레이크 패드와 드럼이 지속적으로 마찰하면서 연기와 불꽃이 발생한 것으로 평가됨(Fusible Plug는 약 248oC에서 용융되어 브레이크 튜브 내부의 공기를 배기시키는 기능). 화재수신반 통신카드는 써지보호기 고장전류의 유도전압으로 일시 고장되어 하부 연기감지기 정보가 전송되지 않은 것으로 평가됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "5.4 Fusible Plug"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.3 PHT 펌프 #1,#3 제동장치 화재발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 46,
+          "section": "붙임 10 Fusible Plug 용융조건 재현시험 결과"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.2 원자로냉각재펌프 #1 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2019-02-25",
+      "time_label": null,
+      "actor": "원전운영자·KINS",
+      "is_decision_point": false,
+      "description": "주요 시정조치 및 재발방지대책 수립. 단기 조치(완료): 원자로냉각재펌프 #1, 3 전기적/기계적 건전성 점검, 원자로냉각재펌프 전동기측 써지보호기 제거, 원자로냉각재펌프 차단기측 써지보호기 점검, 제동장치 운전관련 절차서 개정, 원자로냉각재펌프 #1, 3 제동장치 교체 및 기능시험. 장기 조치: 보고사건 재발방지대책 적기 이행 강화, 제동장치 운전관련 설계변경, 비정상운전절차서 유효성 평가 추진 및 신규/개정 절차서 품질 개선, 소방대 화재대응 교육/훈련 강화",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.5 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "원자로냉각재펌프 #1 전동기 전원 ‘C’상 써지보호기 손상으로 전력공급 모선에 지락이 발생하였고, 이로 인한 지락보호계전기(50GS) 동작으로 원자로냉각재펌프 #1 차단기가 개방되어 해당 펌프가 정지됨. 이에 따른 냉각재 저유량 원자로보호신호로 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건으로 인한 영향(사건 요약)"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1·5.2"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 PHT 펌프 #1 차단기 개방원인(KINS 판단)"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(화재) 비정상운전절차서에 따라 제동시킨 원자로냉각재펌프 #1, 3 제동장치에서, 운전 중인 펌프(#2, 4)의 냉각재 유동이 같은 루프 상에서 정지된 펌프의 제동장치에 부하로 작용하여 브레이크 패드와 드럼의 마찰로 온도가 증가하였고, Fusible Plug 용융 뒤 불완전 해제된 제동장치의 브레이크 패드와 드럼이 지속적으로 마찰하면서 연기와 불꽃이 발생함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.3 PHT 펌프 #1,#3 제동장치 화재발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.3 KINS 판단"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(써지보호기 손상) 써지보호기 제작과정에서 절연물 미세손상으로 커패시터 소체와 케이스 사이의 부분방전으로 절연성능이 저하되었고, 운전 중 13.8 kV 인입도선의 첫 번째 커패시터 소체 연결부와 접지된 케이스 사이 절연이 파괴되어 아크를 동반한 지락고장이 발생된 것으로 추정됨(KINS: 탄화로 직접 확인할 수 없으나 제작 중 미세결함 발생 개연성이 있음)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "5.3 전동기측 써지보호기 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.3 KINS 판단"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 전동기측 써지보호기('C'상) 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 31,
+          "section": "붙임 4 고장원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "description": "(안전문화 결여) 고리 4호기 사건(2015.09.03.)의 재발방지를 위해 원자로냉각재펌프 전동기측 써지보호기를 제거하는 후속조치를 수립하였으나, 이를 적시에 이행하지 않아 동일 원인에 의한 사건이 재발됨. 이는 IAEA INES manual에서 제시하고 있는 안전문화 결여의 사례 중 최초 발생한 사건의 교훈 또는 재발방지대책을 적절하게 이행하지 않아 사건이 재발한 경우에 해당함",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 유사부위 점검결과"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "CAP"
+      ],
+      "description": "(후속조치 지연) 고리 4호기 사건의 재발방지를 위해 수립한 원자로냉각재펌프 전동기측 써지보호기 제거 후속조치는 설계용역 역무에 포함되지 못하여 지연됨. 긴급역무제도는 운영 중이었으나, 써지보호기를 신품으로 일부 교체하여 긴급도가 떨어지는 것으로 판단하여 긴급역무에서 제외된 것으로 추정됨. 차기 계획예방정비(’19.09월) 시 제거할 계획이었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 유사부위 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 34,
+          "section": "붙임 6 결론"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "(제동장치 운전절차) 비정상운전절차서에 따라 원자로냉각재펌프 #1, 3 제동장치를 작동시켰으나, 운전 중인 펌프(#2, 4)의 냉각재 유동이 같은 루프 상에서 제동장치에 부하로 작용하여 해당펌프는 저속으로 회전하였고 제동장치를 제때 해제하지 못함. 절차서에는 10초 이내에 0 rpm으로 감속되지 않으면 해제하는 운전지침서 내용이 정확히 반영되지 않았음(KINS: 절차서가 미흡하게 작성됨)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.3.4 KINS 판단"
+        },
+        {
+          "document": "investigation",
+          "page": 48,
+          "section": "붙임 11"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(화재 인지) 원자로냉각재펌프 #1, 3 상부에서 연기와 불꽃이 발생하였으나 주제어실 화재 경보는 발생하지 않았고, 화재는 현장운전원의 연기 확인과 주제어실 CCTV로 원자로건물 내부 연기 확인을 통해 인지됨(화재수신반 통신카드 일시 고장)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 화재감지기 작동 적절성 평가"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(써지보호기 점검방법) 손상 써지보호기는 제작사 공장시험(정전용량, 내전압시험, 절연저항 등)과 정비절차에 따른 점검(정전용량 측정)을 모두 만족하였음. 제작 중 미세결함은 정전용량 측정만으로 확인되지 않으므로, 써지보호기 절연저항 측정 등 점검방법 개선이 필요함(KINS)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전동기측 써지보호기('C'상) 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "5.3 전동기측 써지보호기 손상 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "description": "(화재 진압) 원자로 자동정지와 원자로냉각재펌프 정지, 화재가 함께 발생한 상황에서 제동장치(전동기 상부)는 수직사다리로만 접근할 수 있어, 초동소방대 및 자체소방대는 현장에서 진압 방법을 검토한 뒤 수직사다리, 분말소화기(5대)를 이용하여 화재를 진압함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 화재인지 후 대응 조치(KINS 판단)"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "그림 4"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로냉각재펌프 #1, 3 전기적/기계적 건전성 점검(전동기 분해점검 등)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로냉각재펌프 전동기측 써지보호기 제거(차기 계획예방정비(’19.09월) 시 제거할 계획이었던 것을 재가동 전 시행)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로냉각재펌프 차단기측 써지보호기 점검",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 20,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "제동장치 운전관련 절차서 개정: 원자로냉각재펌프 1대 정지 시 모든 원자로냉각재펌프를 정지한 후 제동장치 작동(비정상운전절차서 등)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로냉각재펌프 #1, 3 제동장치 교체 및 기능시험(Fusible Plug 포함)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "Fusible Plug"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~ ‘19.06.",
+      "description": "보고사건 재발방지대책 적기 이행 강화: 재발방지대책 중 설계변경 사항은 본사 차원에서 긴급역무 등으로 처리(표준지침 개정)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 15,
+          "section": "추가 요인 고려(안전 문화)"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "3.5 중장기조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~ ‘20.12.",
+      "description": "제동장치 운전관련 설계변경: 제동장치 작동 후 10초 이내 0 rpm 미도달 시 주제어실 경보, Fusible Plug 용융 시 공기 차단 등",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "Fusible Plug"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 중장기조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~ ‘19.08.",
+      "description": "비정상운전절차서 유효성 평가 추진 및 신규/개정 절차서 품질 개선(설계·운전 기술자료와 절차서 불일치 검토)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 중장기조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~ ‘19.12.",
+      "description": "소방대 화재대응 교육/훈련 강화(초동소방대 고소지역 화재대응 훈련, 자체소방대 발전소 설비 교육)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "5.5 주요 시정조치 및 재발방지대책"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "5.4 화재발생 원인 및 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "3.5 중장기조치"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "제동장치를 작동한 뒤에는 회전속도가 실제로 0 rpm까지 떨어지는지 확인하고, 떨어지지 않으면 해제 기준대로 제동장치를 풀어요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17
+        },
+        {
+          "document": "investigation",
+          "page": 48
+        },
+        {
+          "document": "grade",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "text": "화재감지기 경보가 없어도 현장 보고나 CCTV로 연기와 불꽃이 확인되면 화재로 보고 소화기 확보와 소방대 출동을 서둘러요.",
+      "cause_tags": [
+        "비상조치",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11
+        },
+        {
+          "document": "investigation",
+          "page": 13
+        },
+        {
+          "document": "grade",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "text": "써지보호기는 정전용량 기준 만족만으로 건전하다고 보지 말고, 절연저항 측정 등 점검방법을 보완해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        },
+        {
+          "document": "investigation",
+          "page": 32
+        },
+        {
+          "document": "grade",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "설비를 떼어 내는 대책은 전동기 절연내력과 최대 써지를 비교해 제거해도 되는지 확인한 뒤 시행해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        },
+        {
+          "document": "investigation",
+          "page": 36
+        }
+      ]
+    },
+    {
+      "text": "다른 발전소 사건의 재발방지대책, 특히 설비 제거 같은 설계변경은 일부 교체로 긴급도를 낮추지 말고 적기에 이행해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 15
+        },
+        {
+          "document": "investigation",
+          "page": 34
+        }
+      ]
+    },
+    {
+      "text": "비정상운전절차서를 만들 때는 설계·운전지침서에 흩어진 기술근거를 종합해 반영하고, 설계사·해외 원전 운전경험도 확인해요.",
+      "cause_tags": [
+        "절차 준수",
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17
+        },
+        {
+          "document": "investigation",
+          "page": 48
+        },
+        {
+          "document": "investigation",
+          "page": 50
+        }
+      ]
+    },
+    {
+      "text": "수직사다리만 있는 고소지역 화재는 접근과 진압 방법을 미리 화재시나리오로 만들어 훈련해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12
+        },
+        {
+          "document": "investigation",
+          "page": 13
+        },
+        {
+          "document": "investigation",
+          "page": 22
+        }
+      ]
+    }
+  ]
+}
