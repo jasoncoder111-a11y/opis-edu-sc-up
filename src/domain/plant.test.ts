@@ -8,15 +8,28 @@ import {
 const events = parseIndexCsv(readFileSync("data/index.csv", "utf8"));
 
 describe("발전소 기준표", () => {
-  it("index.csv의 모든 호기(56건)가 선택 가능한 호기로 해석된다", () => {
-    expect(events).toHaveLength(56);
+  it("index.csv의 모든 호기(61건)가 기준표 호기로 해석되고, 선택지가 아닌 호기는 영구정지 월성1호기뿐", () => {
+    expect(events).toHaveLength(61);
     const units = [...new Set(events.map((e) => e.unit))];
-    const missing = units.filter((u) => {
-      const r = resolveUnit(u);
-      return !r || !isSelectableStatus(r.unit.status);
-    });
-    expect(missing).toEqual([]);
-    expect(units).toHaveLength(24);
+    expect(units.filter((u) => !resolveUnit(u))).toEqual([]);
+    const notSelectable = units.filter((u) => !isSelectableStatus(resolveUnit(u)!.unit.status));
+    expect(notSelectable).toEqual(["월성1호기"]);
+    expect(new Set(units.map((u) => resolveUnit(u)!.unit.name)).size).toBe(25);
+  });
+
+  it("여러 호기 공동 사건(수집기가 쉼표를 전각으로 바꾼 이름)은 첫 호기로 해석한다", () => {
+    expect(resolveUnit("한울1，한울2")?.unit.name).toBe("한울1호기");
+    expect(resolveUnit("한빛3，한빛4")?.plant.id).toBe("hanbit-2");
+    expect(resolveUnit("고리3，4호기")?.unit.name).toBe("고리3호기");
+    expect(reactorOf("한울1，한울2")).toBe("framatome");
+    expect(parseUnitName("한빛3，한빛4")).toEqual({ hq: "hanbit", newSite: false, unitNo: 3, reactor: "opr1000" });
+  });
+
+  it("영구정지 월성1호기도 해석은 된다 (선택지에는 없음)", () => {
+    const r = resolveUnit("월성1호기");
+    expect(r?.plant.id).toBe("wolseong-1");
+    expect(r && isSelectableStatus(r.unit.status)).toBe(false);
+    expect(plantChoices().some((c) => c.units.includes("월성1호기"))).toBe(false);
   });
 
   it("호기 이름은 표 전체에서 한 번만 나온다 (옛 이름 포함)", () => {

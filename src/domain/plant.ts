@@ -190,9 +190,15 @@ export interface ResolvedUnit {
   plant: PlantInfo;
 }
 
-/** "한빛 5호기", "고리원전 4호기", "신고리3호기"(옛 이름)도 같은 호기로 본다 */
+/**
+ * "한빛 5호기", "고리원전 4호기", "신고리3호기"(옛 이름)도 같은 호기로 본다.
+ * 여러 호기 공동 사건(수집기가 쉼표를 전각으로 바꾼 "한울1，한울2"·"고리3，4호기")은 첫 호기(대표 호기)로 본다 — 같은 발전소 호기라 노형·발전소가 같다
+ */
 export function normalizeUnitName(raw: string): string {
-  return raw.replace(/\s+/g, "").replace(/(원전|원자력발전소|원자력)(?=\d)/, "");
+  const name = raw.replace(/\s+/g, "").replace(/(원전|원자력발전소|원자력)(?=\d)/, "");
+  const [first, ...rest] = name.split(/[，,]/);
+  if (rest.length === 0) return name;
+  return /호기$/.test(first) ? first : `${first}호기`;
 }
 
 const BY_NAME: ReadonlyMap<string, ResolvedUnit> = new Map(
@@ -236,7 +242,7 @@ export interface ParsedUnitName {
 
 /** 호기 이름을 접두어·번호로 나눈다. 기준표에 없는 이름(예: 새울4호기)도 본부·번호는 읽는다 (도감 그림 등) */
 export function parseUnitName(raw: string): ParsedUnitName {
-  const name = raw.trim();
+  const name = normalizeUnitName(raw);
   const hit = NAME_PREFIXES.find((p) => name.startsWith(p.prefix));
   const m = /(\d+)\s*호기/.exec(name);
   return {

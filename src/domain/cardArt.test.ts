@@ -26,6 +26,10 @@ describe("부지·호기 해석", () => {
     expect(parseUnit("신월성2호기").reactor).toBe("pwr");
     expect(parseUnit("한빛2호기").reactor).toBe("pwr");
   });
+  it("영구정지 월성1호기·여러 호기 공동 사건 이름도 해석된다", () => {
+    expect(parseUnit("월성1호기")).toEqual({ site: "wolseong", newSite: false, unitNo: 1, reactor: "phwr" });
+    expect(parseUnit("한울1，한울2")).toMatchObject({ site: "hanul", newSite: false, unitNo: 1, reactor: "pwr" });
+  });
   it("모르는 이름도 깨지지 않는다", () => {
     expect(parseUnit("미상")).toEqual({ site: "other", newSite: false, unitNo: null, reactor: "pwr" });
   });

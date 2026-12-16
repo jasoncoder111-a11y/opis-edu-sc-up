@@ -27,6 +27,15 @@ describe("이 호기 정보 (T3.19)", () => {
     expect(asObject(unitInfoRows("고리1호기"))).toMatchObject({ 운영허가일: "확인 중", 상태: "영구정지" });
   });
 
+  it("영구정지 월성1호기 사건도 정보 카드·안내가 나온다 (상태 영구정지)", () => {
+    expect(asObject(unitInfoRows("월성1호기"))).toMatchObject({ 호기: "월성1호기", 노형: "가압중수로 (CANDU)", 상태: "영구정지" });
+    expect(unitBasisNote("월성1호기")).toContain("월성1호기");
+  });
+
+  it("여러 호기 공동 사건은 첫 호기 정보", () => {
+    expect(asObject(unitInfoRows("한빛3，한빛4")).호기).toBe("한빛3호기");
+  });
+
   it("옛 이름·띄어쓰기도 같은 호기, 기준표에 없는 호기는 null", () => {
     expect(asObject(unitInfoRows("신고리 4호기")).호기).toBe("새울2호기");
     expect(unitInfoRows("새울4호기")).toBeNull();

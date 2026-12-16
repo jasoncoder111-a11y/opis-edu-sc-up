@@ -70,19 +70,19 @@ describe("사건 규칙", () => {
   });
 
   describe("노형·발전소 필터 (T3.17)", () => {
-    // 2026-08-19까지의 56건 기준으로 센다: 주 1회 수집으로 새 사건이 붙어도 이 기준 건수는 그대로다
+    // 2026-08-19까지의 61건 기준으로 센다: 주 1회 수집으로 새 사건이 붙어도 이 기준 건수는 그대로다
     const base = events.filter((e) => e.eventDate <= "2026-08-19");
-    it("기준 56건의 노형별 건수, 합은 전체와 같다", () => {
-      expect(base).toHaveLength(56);
+    it("기준 61건의 노형별 건수, 합은 전체와 같다", () => {
+      expect(base).toHaveLength(61);
       const counts = Object.fromEntries(REACTORS.map((r) => [r.key, filterEvents(base, { reactor: r.key }).length]));
-      expect(counts).toEqual({ wh: 11, framatome: 5, opr1000: 21, apr1400: 6, candu: 13 });
+      expect(counts).toEqual({ wh: 12, framatome: 7, opr1000: 22, apr1400: 6, candu: 14 });
       expect(REACTORS.reduce((n, r) => n + filterEvents(events, { reactor: r.key }).length, 0)).toBe(events.length);
     });
     it("발전소를 고르면 그 발전소 호기 사건만", () => {
       const r = filterEvents(base, { plant: "wolseong-2" });
       expect(r).toHaveLength(10);
       expect(new Set(r.map((e) => e.unit))).toEqual(new Set(["월성3호기", "월성4호기"]));
-      expect(filterEvents(base, { plant: "hanbit-2" })).toHaveLength(2);
+      expect(filterEvents(base, { plant: "hanbit-2" })).toHaveLength(3);
     });
     it("나눈 발전소 선택지 키(`<발전소 id>:<호기들>`)면 그 호기만 (T3.18 발전소 드롭다운)", () => {
       expect(filterEvents(base, { plant: "wolseong-2:월성3호기" }).every((e) => e.unit === "월성3호기")).toBe(true);
