@@ -282,7 +282,7 @@
       "time_label": "20:14",
       "actor": "원전운영자",
       "is_decision_point": true,
-      "description": "SAT 인입차단기 점검과 제어루프 제어카드 8매 교체 후 안전모선 ‘B’의 전력공급을 UAT에서 SAT로 절체하고, UAT 인입차단기 및 제어루프 점검 착수(본문 8쪽에는 22시 14분으로 적힘). 이후 UAT 제어루프 제어카드 8매도 교체",
+      "description": "SAT 인입차단기 점검과 제어루프 제어카드 8매 교체 후 안전모선 ‘B’의 전력공급을 UAT에서 SAT로 절체하고, UAT 인입차단기 및 제어루프 점검 착수(본문에는 22시 14분으로 적힌 곳도 있음). 이후 UAT 제어루프 제어카드 8매도 교체",
       "citations": [
         {
           "document": "investigation",
