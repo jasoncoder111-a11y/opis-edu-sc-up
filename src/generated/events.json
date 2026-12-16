@@ -1,5 +1,85 @@
 [
   {
+    "id": "2020-07-19_한울6호기",
+    "opisEventSeqn": 959,
+    "eventDate": "2020-07-19",
+    "eventTime": "12:05",
+    "unit": "한울6호기",
+    "title": "한울 6호기 원자로냉각재펌프 2대 정지로 인한 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "106-1 (제2020-02차)",
+    "files": [
+      "2020-07-19_한울6호기_조사보고서.pdf",
+      "2020-07-19_한울6호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2019-09-06_신월성2호기",
+    "opisEventSeqn": 956,
+    "eventDate": "2019-09-06",
+    "eventTime": "21:44",
+    "unit": "신월성2호기",
+    "title": "신월성 2호기 증기발생기(#1) 저수위에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "104-4 (제2019-03차)",
+    "files": [
+      "2019-09-06_신월성2호기_조사보고서.pdf",
+      "2019-09-06_신월성2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2019-05-10_한빛1호기",
+    "opisEventSeqn": 954,
+    "eventDate": "2019-05-10",
+    "eventTime": "10:32",
+    "unit": "한빛1호기",
+    "title": "한빛 1호기 부주의한 제어봉 인출에 따른 보조급수계통 작동 및 원자로 수동정지",
+    "inesGrade": 2,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "104-2 (제2019-03차)",
+    "files": [
+      "2019-05-10_한빛1호기_조사보고서.pdf",
+      "2019-05-10_한빛1호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2019-01-24_한빛2호기",
+    "opisEventSeqn": 949,
+    "eventDate": "2019-01-24",
+    "eventTime": "12:23",
+    "unit": "한빛2호기",
+    "title": "한빛 2호기 증기발생기 'C' 저수위에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "103-2 (제2019-02차)",
+    "files": [
+      "2019-01-24_한빛2호기_조사보고서.pdf",
+      "2019-01-24_한빛2호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "2018-06-11_월성3호기",
+    "opisEventSeqn": 935,
+    "eventDate": "2018-06-11",
+    "eventTime": "18:43",
+    "unit": "월성3호기",
+    "title": "월성 3호기 계획예방정비 중 가압기 배수밸브 오조작에 의한 원자로냉각재 누설",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "101-1 (제2018-04차)",
+    "files": [
+      "2018-06-11_월성3호기_조사보고서.pdf",
+      "2018-06-11_월성3호기_등급평가.pdf"
+    ],
+    "status": "published"
+  },
+  {
     "id": "2026-08-19_한울4호기",
     "opisEventSeqn": 1034,
     "eventDate": "2026-08-19",

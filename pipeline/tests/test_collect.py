@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.collect import (
+    DEFAULT_SINCE,
     DocLink,
     EventDetail,
     ListedEvent,
@@ -58,7 +59,9 @@ def index(tmp_path: Path) -> Path:
 
 
 def _existing() -> list[ListedEvent]:
-    return [ListedEvent(r["OPIS_eventSeqn"], r["사건명"], date.fromisoformat(r["사건발생일"])) for r in read_index(INDEX_CSV)]
+    """기본 범위(2021년~) 목록에 나오는 기존 사건. --only로 받은 2017~2020 사건(12-16)은 기본 목록에 안 나온다."""
+    rows = [ListedEvent(r["OPIS_eventSeqn"], r["사건명"], date.fromisoformat(r["사건발생일"])) for r in read_index(INDEX_CSV)]
+    return [e for e in rows if e.occurred_on >= DEFAULT_SINCE]
 
 
 def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path) -> None:
@@ -174,7 +177,7 @@ def test_unexpected_error_keeps_rows_for_saved_pdfs(index: Path, tmp_path: Path)
     with pytest.raises(RuntimeError):
         collect(src, index, tmp_path / "reports")
     rows = read_index(index)
-    assert len(rows) == len(_existing()) + 1 and rows[0]["OPIS_eventSeqn"] == "2001"
+    assert len(rows) == len(read_index(INDEX_CSV)) + 1 and rows[0]["OPIS_eventSeqn"] == "2001"
     assert (tmp_path / "reports" / "2026" / rows[0]["폴더"]).is_dir()
 
 
@@ -226,3 +229,43 @@ def test_cli_prints_excluded_count_by_reason(monkeypatch: pytest.MonkeyPatch, in
     out = capsys.readouterr().out
     assert "기존 0건 · 제외 3건(등급 평가예정 1 · 등급 비대상 2) · 신규 1건" in out
     assert "  제외: eventSeqn=2006 (등급 비대상)" in out and "  신규(dry-run): eventSeqn=2001" in out
+
+
+def test_only_takes_listed_seqns_and_keeps_rules(index: Path, tmp_path: Path) -> None:
+    """--only: 지정한 eventSeqn만 본다. 기존·등급 '-' 제외 규칙은 그대로, 목록에 없는 번호는 실패로 알린다 (12-16 KO 결정)."""
+    known = _existing()[0]
+    listed = [
+        ListedEvent("9954", "한빛1호기 가상 사건", date(2019, 5, 11), "한빛 1호기", "2"),
+        ListedEvent("9955", "지정 안 한 사건", date(2019, 6, 1), "고리2호기", "0"),
+        ListedEvent("9957", "등급 비대상 사건", date(2019, 7, 1), "고리3호기", "-"),
+        known,
+    ]
+    src = FakeSource(listed, {"9954": _detail("9954", "2019-05-11", "한빛 1호기", "가")})
+    only = frozenset({"9954", "9957", known.external_id, "9999"})
+    res = collect(src, index, tmp_path / "reports", since=date(2017, 1, 1), only=only)
+    assert src.fetched == ["9954"] and res.added == ["2019-05-11_한빛1호기"] and res.known == 1
+    assert res.excluded == [("eventSeqn=9957", "등급 비대상")]
+    assert len(res.errors) == 1 and "eventSeqn=9999" in res.errors[0]
+    assert (tmp_path / "reports" / "2019" / "2019-05-11_한빛1호기").is_dir()
+
+    dry = collect(FakeSource(listed, {}), index, tmp_path / "reports", since=date(2017, 1, 1), dry_run=True, only=frozenset({"9955"}))
+    assert dry.pending == ["9955"] and dry.excluded == [] and not dry.errors
+
+
+def test_cli_only_parses_and_rejects_bad_list(monkeypatch: pytest.MonkeyPatch, index: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    import pipeline.opis
+
+    class Listed:
+        def __init__(self, *a: object) -> None: ...
+
+        def list_events(self, since: date) -> list[ListedEvent]:
+            assert since == date(2017, 1, 1)
+            return [ListedEvent("9954", "가", date(2019, 5, 10), "한빛1호기", "2"), ListedEvent("2001", "나", date(2026, 1, 1))]
+
+    monkeypatch.setattr(pipeline.opis, "OpisSource", Listed)
+    assert main(["--index", str(index), "--since", "2017-01-01", "--only", "9954, 9959", "--dry-run"]) == 4
+    captured = capsys.readouterr()
+    assert "신규(dry-run): eventSeqn=9954" in captured.out and "2001" not in captured.out and "eventSeqn=9959" in captured.err
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--index", str(index), "--only", "9954,abc"])
+    assert exit_info.value.code == 2
