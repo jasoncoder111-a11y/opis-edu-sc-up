@@ -1,0 +1,378 @@
+{
+  "title": "신호는 어디서 왔을까",
+  "summary": "조작하지 않은 차단기가 스스로 움직였어요. 계측·전기 정비를 맡은 사람의 관점에서 기록계 설치부터 차단기 점검, 전자카드 시험까지 판단해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "SAT 인입차단기 비정상 자동투입, 점검에서 특이사항 없음",
+    "제어루프 출력단에 기록계를 설치해 감시",
+    "기록계에서 비정상 투입·개방 작동신호 확인",
+    "인입차단기 자체는 건전, 제어루프 출력카드에서 오신호 재현"
+  ],
+  "lessons": [
+    "원인을 찾지 못했다면 다음 이상 때 신호를 잡을 수단을 남겨요.",
+    "신호를 만든 쪽과 신호를 받아 움직인 쪽을 모두 점검해 원인을 좁혀요.",
+    "한 가지 시험에서 이상이 없어도, 다른 방법으로 한 번 더 확인해요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 2,
+      "clockLabel": "5월 17일 19:16 이후",
+      "narrative": "나는 계측 정비 담당이에요. 저절로 투입됐던 SAT 인입차단기는 수동으로 개방됐고, 전원은 정상 배열로 돌아왔어요. 차단기와 제어루프, 신호선까지 점검했지만 특이사항은 없었어요.",
+      "visibleInfo": [
+        "SAT 인입차단기: 운전원 조작 없이 투입됐음",
+        "UAT 인입차단기: 그때 개방되지 않았음",
+        "PCS 제어루프 작동 상태·신호선 상태: 특이사항 없음",
+        "UAT, SAT, 주변압기 상태: 특이사항 없음"
+      ],
+      "question": "다음에 무엇을 할까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "점검에서 특이사항이 없고 배열도 정상이니, 일시적인 현상으로 정리해요",
+          "isBest": false,
+          "outcomeText": "실제로는 그날 밤 인입차단기 비정상 원인분석용 기록계를 설치하고 감시에 착수했어요. 다음 날 SAT 인입차단기는 다시 비정상적으로 투입됐어요.",
+          "whyPlausible": "모든 점검 결과가 깨끗했고 차단기도 제자리로 돌아와 있었어요.",
+          "missedCues": "SAT 인입차단기가 비정상적으로 투입되고 UAT 인입차단기가 개방되지 않은 이유가 하나도 설명되지 않았어요.",
+          "correctAction": "특이사항을 확인하지 못했더라도 인입차단기 비정상 원인분석을 위한 감시를 이어 가요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "인입차단기 비정상 원인분석용 Recorder 설치 및 감시 착수"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "제어루프 출력단에 기록계를 달아, 차단기로 나가는 작동신호를 감시해요",
+          "isBest": true,
+          "outcomeText": "실제로 PCS 제어루프 출력단 연결회로에 기록계를 설치했고, 다음 날 이상이 다시 발생했을 때 비정상 투입·개방 작동신호가 확인됐어요.",
+          "whyPlausible": "이상이 사라진 뒤의 점검으로는 잡히지 않았으니, 일어나는 순간을 남길 수단이 필요했어요.",
+          "missedCues": "차단기가 움직인 것은 사실인데, 작동신호가 있었는지는 아직 확인하지 못했어요.",
+          "correctAction": "PCS의 인입차단기 제어루프 출력단 연결회로에 기록계를 설치해 작동신호의 발생 여부를 감시해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "제어루프 출력단 연결회로에 설치한 기록계(Recorder)를",
+            "인입차단기 작동신호의 발생 여부를 감시하던"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "움직인 것은 차단기이니 SAT 인입차단기를 새것으로 교체해요",
+          "isBest": false,
+          "outcomeText": "보고서에 차단기를 교체한 기록은 없고, 실제로는 기록계로 작동신호를 감시했어요. 이후 점검에서 SAT 인입차단기의 작동회로와 작동성능은 모두 건전했어요.",
+          "whyPlausible": "눈에 보이는 이상은 차단기에서 나타났으니 차단기를 바꾸면 끝날 것 같았어요.",
+          "missedCues": "인입차단기는 PCS 제어루프에서 작동신호를 받아 움직이는 설비였고, 차단기 상태 점검에서도 특이사항이 없었어요.",
+          "correctAction": "차단기를 바꾸기 전에 제어루프의 작동신호가 차단기를 움직였는지부터 기록계로 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "작동 성능은 모두 건전한 것을 확인하였다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 9,
+      "clockLabel": "5월 18일 15:23 이후",
+      "narrative": "오늘 SAT 인입차단기가 투입, 개방, 재투입을 되풀이했어요. 안전모선 ‘B’의 공급을 UAT로 옮겨, 이제 SAT 쪽을 점검할 수 있어요. 기록계에는 차단기로 나간 비정상 작동신호가 남아 있어요.",
+      "visibleInfo": [
+        "기록계: 비정상 투입·개방 작동신호가 기록됨",
+        "신호의 출처: PCS 제어루프 또는 SAT 쪽으로 추정, 아직 가려지지 않음",
+        "SAT 인입차단기: 인출해서 점검 가능",
+        "안전모선 보호계전기도 차단기를 작동시킬 수 있음"
+      ],
+      "question": "SAT 쪽 점검을 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "차단기를 인출해 작동회로·성능·보호계전기를 점검하고, 제어루프 카드도 교체해 살펴봐요",
+          "isBest": true,
+          "outcomeText": "실제로 SAT 인입차단기를 인출해 점검한 결과 작동회로와 작동성능은 건전했고, 자체결함이나 보호계전기 작동은 원인이 아니라고 평가했어요. 제어루프 제어카드 8매도 교체했어요.",
+          "whyPlausible": "출처가 둘 중 어느 쪽인지 모르니, 양쪽을 모두 확인해야 하나를 지울 수 있었어요.",
+          "missedCues": "기록계의 신호는 PCS 제어루프 또는 SAT 자체에서 발생한 것으로 추정됐을 뿐이었어요.",
+          "correctAction": "SAT 인입차단기를 인출해 작동회로, 작동 특성, 보호계전기 작동 상태를 점검하고, 제어루프에서 교체한 전자카드도 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "자체결함에 의한 오작동 또는 안전모선 보호계전기 작동에 의해",
+            "제어카드 8매를 교체하고"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "기록계에 신호가 잡혔으니 제어루프 카드만 교체하고 차단기는 그대로 써요",
+          "isBest": false,
+          "outcomeText": "실제로는 카드 교체와 함께 SAT 인입차단기도 인출해 외관상태, 작동회로 건전성, 접점 단자 조임 상태 등을 점검했고, 모두 건전한 것을 확인했어요.",
+          "whyPlausible": "신호가 나갔다는 기록이 있으니 제어 쪽 문제로 좁혀진 것처럼 보였어요.",
+          "missedCues": "기록된 신호가 PCS 제어루프에서 나온 것인지 SAT 자체에서 나온 것인지는 가려지지 않았어요.",
+          "correctAction": "카드만 교체하지 말고, 인입차단기를 인출해 투입·개방 작동회로와 보호계전기 작동 상태까지 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "PCS 제어루프 또는 SAT 자체에서 발생한 것으로 추정되는"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "되풀이해 움직인 차단기의 접점과 구동부를 중심으로 점검하고, 카드는 나중에 봐요",
+          "isBest": false,
+          "outcomeText": "실제로 SAT 인입차단기는 작동회로와 작동성능이 모두 건전했고, 원전운영자는 같은 날 제어루프 제어카드 8매도 교체했어요.",
+          "whyPlausible": "세 번이나 움직인 차단기라 기계 쪽 손상부터 걱정됐어요.",
+          "missedCues": "기록계에는 차단기로 나간 비정상 투입·개방 작동신호가 확인되어 있었어요.",
+          "correctAction": "차단기 점검에 그치지 말고, 작동신호가 나온 PCS 인입차단기 제어루프의 전자카드까지 함께 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "SAT 인입차단기 점검 및 SAT 인입차단기 제어루프 제어카드"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 10,
+      "clockLabel": "5월 18일 저녁, SAT 쪽 교체 뒤",
+      "narrative": "SAT 인입차단기 점검과 제어루프 카드 교체를 마쳤어요. 다음은 UAT 쪽이에요. UAT 인입차단기는 어제 개방되지 않았지만, 오늘 13시대에는 정상으로 개방됐어요.",
+      "visibleInfo": [
+        "UAT 인입차단기: 어제 SAT 투입 때 미개방, 오늘 SAT 투입 때 개방",
+        "제어루프: 차단기마다 동일한 루프 2개가 병렬로 설치된 이중화 설계",
+        "루프 하나가 고장 나도 다른 루프로 차단기 작동 가능",
+        "제어루프 하나는 전자카드 4개로 구성"
+      ],
+      "question": "UAT 쪽은 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "오늘은 정상으로 개방됐으니 UAT 쪽은 손대지 않고 감시만 해요",
+          "isBest": false,
+          "outcomeText": "실제로는 전력 공급을 SAT로 절체한 후 UAT 인입차단기도 점검하고 제어카드 8매를 교체했어요. 이후 시험에서 UAT 쪽 카드에서도 기능 비정상이 확인됐어요.",
+          "whyPlausible": "가장 최근 동작이 정상이니 어제 일은 일시적이었다고 볼 만했어요.",
+          "missedCues": "UAT 인입차단기는 어제 개방되지 않았고, 왜 오늘은 개방됐는지 설명할 근거가 없었어요.",
+          "correctAction": "개방 실패 원인을 확인하기 위하여 전력 공급을 SAT로 절체한 후 UAT 인입차단기와 제어루프를 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "개방 실패 원인을 확인하기 위하여"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "이중화 설계라 한 루프면 충분하니, 루프 한쪽의 카드만 교체해요",
+          "isBest": false,
+          "outcomeText": "실제로는 두 루프의 카드 8매를 모두 교체했어요. 이후 시험에서 제어루프 #1의 루프제어기 카드와 제어루프 #2의 출력카드 양쪽에서 기능 비정상이 확인됐어요.",
+          "whyPlausible": "한 루프만 확실히 살려도 차단기는 작동하도록 만들어져 있었어요.",
+          "missedCues": "이중화되어 있는데도 어제 UAT 인입차단기가 개방되지 않았다면, 한 루프만의 문제로는 설명되지 않았어요.",
+          "correctAction": "이중화된 제어루프 2개를 모두 대상으로 UAT 인입차단기 제어루프 제어카드를 교체하고 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "1개 제어루프의 고장이 발생하여도 다른 제어루프를 통하여"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "SAT로 전원을 옮긴 뒤 UAT 차단기를 인출 점검하고, 두 루프의 카드를 모두 교체해요",
+          "isBest": true,
+          "outcomeText": "실제로 20시 14분에 전원을 SAT로 절체한 후 이렇게 점검했어요. UAT 인입차단기는 작동회로와 작동성능이 건전했고, 제어카드 8매를 교체한 뒤 전력공급을 UAT로 다시 절체했어요.",
+          "whyPlausible": "어제의 미개방이 설명되지 않은 채로는 전원 배열을 믿기 어려웠어요.",
+          "missedCues": "두 루프가 병렬인데도 어제 개방되지 않았고, 오늘은 개방되어 상태가 일정하지 않았어요.",
+          "correctAction": "안전모선 ‘B’의 전력 공급을 SAT로 절체한 후 UAT 인입차단기를 인출해 점검하고, 제어루프 제어카드 8매를 교체해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "UAT 인입차단기 점검 및 인입차단기 제어루프 제어카드 8매를 교체",
+            "UAT 인입차단기를 인출하여 외관상태"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 13,
+      "clockLabel": "사건 뒤, 떼어 낸 카드 점검",
+      "narrative": "전력계통은 정상화됐고, 떼어 낸 전자카드를 점검하고 있어요. SAT 제어루프 #1의 작동신호 출력카드를 Pinpoint 장비로 시험했더니 이상이 없었어요.",
+      "visibleInfo": [
+        "Pinpoint: 입·출력 신호를 정상 카드의 데이터베이스와 비교해 논리기능을 점검",
+        "Hot Spare Panel: 현장 PCS와 거의 유사한 모의설비에서 전원을 가압해 작동 기능을 점검",
+        "Huntron: 카드 내 소자에 직접 접촉해 특성을 정상 카드와 비교",
+        "SAT 인입차단기 자체는 점검 결과 건전"
+      ],
+      "question": "이 카드를 어떻게 판정할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "논리기능에 이상이 없으니 정상으로 판정하고 다른 카드로 넘어가요",
+          "isBest": false,
+          "outcomeText": "실제로 이 카드는 Hot Spare Panel 장비를 사용한 시험에서 입력변화가 없는데도 투입 및 개방 오신호가 발생하는 것이 재현됐어요.",
+          "whyPlausible": "정상 카드와 비교한 시험을 통과했으니 문제가 없는 카드로 보였어요.",
+          "missedCues": "Pinpoint는 카드의 논리기능을 보는 시험이었고, 현장과 유사한 조건에서 전원을 가압한 시험은 아직이었어요.",
+          "correctAction": "Pinpoint 시험에서 이상이 없었더라도 Hot Spare Panel과 Huntron 장비를 이용한 시험까지 한 뒤 판정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 8
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "Pinpoint 장비를 이용한 기능시험에서 이상이 없었으나"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "전원을 가압하는 Hot Spare Panel과 소자를 보는 Huntron 시험까지 해 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 Hot Spare Panel 시험에서 투입 및 개방 오신호 발생이 재현됐고, Huntron 시험에서도 집적회로 소자의 기능 불량이 확인됐어요.",
+          "whyPlausible": "차단기가 실제로 움직인 때와 비슷한 조건을 만들어 봐야 이상이 나타날 수 있었어요.",
+          "missedCues": "SAT 인입차단기 자체는 건전했고 비정상 작동신호는 기록되어 있어, 제어루프 카드를 더 확인할 이유가 있었어요.",
+          "correctAction": "현장에 설치된 PCS와 유사한 조건에서 전원을 가압해 시험하고, 소자의 건전성도 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "출력단에서 투입 및 개방 오신호가 발생하",
+            "집적회로(Integrated Circuit ; IC) 소자의 기능 불량이 확인되었다"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "이미 새 카드로 바꿨으니 시험은 여기서 마치고 떼어 낸 카드는 폐기해요",
+          "isBest": false,
+          "outcomeText": "실제로는 떼어 낸 카드의 점검을 이어 갔고, 제작사 상세점검에서 카드 내 인버터 IC칩 접지핀의 접촉 불량이 원인으로 평가됐어요.",
+          "whyPlausible": "현장은 새 카드로 정상화됐으니 헌 카드에 시간을 더 쓸 이유가 없어 보였어요.",
+          "missedCues": "떼어 낸 카드는 비정상 작동신호가 어디서 나왔는지 알려 줄 실물이었고, 아직 원인이 확인되지 않았어요.",
+          "correctAction": "취외한 전자카드를 남겨 기능점검과 소자 건전성 점검을 하고, 제작사의 상세점검으로 이어 가요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            },
+            {
+              "document": "investigation",
+              "page": 10
+            }
+          ],
+          "evidence": [
+            "접지핀(U1-7) 접촉 불량이 출력카드 기능 비정상의 원인"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,811 @@
+{
+  "event_id": "2014-05-18_한울5호기",
+  "metadata": {
+    "event_id": "2014-05-18_한울5호기",
+    "title": "4.16kV 안전모선 B 저전압에 의한 비상디젤발전기 자동기동",
+    "unit": "한울5호기",
+    "event_date": "2014-05-18",
+    "event_time": "13:30",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "제2014-06호(140518HU5)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "85-1 (제2014-03차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.2 마.항 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동기동되어 전력을 공급한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2.2 시간대별 사건전개 과정"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2014-05-17",
+      "time_label": "16:54",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "전출력 정상운전 중 4.16kV 안전모선 ‘B’ 대기보조변압기(SAT) 인입차단기가 비정상적으로 자동투입됨. 소내보조변압기(UAT) 인입차단기가 개방되지 않아 두 인입차단기가 동시에 투입된 상태가 됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2014-05-17",
+      "time_label": "19:16",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "인입차단기와 변압기 상태, 발전소제어계통(PCS) 제어루프의 작동 상태 및 신호선을 점검했으나 특이사항을 확인하지 못함(점검 시각은 보고서에 없음). 운전 중이던 충전펌프 ‘B’를 ‘A’로 교체한 후 SAT 인입차단기를 수동으로 개방해 UAT 공급으로 정상화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-05-17",
+      "time_label": "22:19",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "SAT 및 UAT 인입차단기 비정상 원인분석용 기록계(Recorder)를 PCS 제어루프 출력단 연결회로에 설치하고 감시 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-05-18",
+      "time_label": "13:04",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "SAT 인입차단기가 비정상적으로 자동투입되고 이번에는 UAT 인입차단기가 개방되어, 안전모선 ‘B’의 전력공급이 UAT에서 SAT로 절체됨(본문에는 13시 05분으로 적힌 곳도 있음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-05-18",
+      "time_label": "13:30",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "비정상 전원절체를 점검하던 중 SAT 인입차단기가 비정상 자동개방되어 안전모선 ‘B’ 저전압 발생. 비상디젤발전기(EDG) ‘B’가 자동기동되어 안전모선 전원을 복구하고, 자동부하순차투입기에 의해 안전설비가 순서대로 자동기동됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-05-18",
+      "time_label": "13:30",
+      "actor": "운전조",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 13:30 저전압 이후) 비정상-3823(C-1E 4.16kV 모선 저전압) 절차서를 적용하고, 운영기술지침서 운전제한조건 3.8.1항(교류전원: 운전중) 불만족상태 1(복구 제한시간 72시간)을 적용해 나머지 소외전원회로를 주기적으로 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-05-18",
+      "time_label": "14:59",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "SAT 인입차단기가 다시 비정상 자동투입되어 비동기 상태의 소외전력이 안전모선 ‘B’에 공급됨. 지락계전기가 작동해 하부 부하차단기(LC01B)가 개방되면서 충전기(BC01B) 전원이 상실되고, EDG ‘B’의 출력이 빠르게 감소함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-05-18",
+      "time_label": "15:01",
+      "actor": "운전조",
+      "is_decision_point": true,
+      "description": "비상디젤발전기 보호를 위해 EDG ‘B’ 인입차단기를 수동개방. 충전기 전원상실에 대해 운전제한조건 3.8.4항(직류전원: 운전중) 불만족상태 2를 적용(적용 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-05-18",
+      "time_label": "15:23",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(앞서 15시 17분에 부하차단기 LC01B를 수동으로 투입해 충전기 전원을 복구하고 운전제한조건 3.8.4항 불만족상태 2의 적용을 해제) 안전모선 ‘B’의 전력공급을 SAT에서 UAT로 절체하고 SAT 인입차단기 및 PCS 제어루프 점검 착수. 기록계에서는 PCS 제어루프 또는 SAT 자체에서 발생한 것으로 추정되는 비정상 투입·개방 작동신호가 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-05-18",
+      "time_label": "17:04",
+      "actor": "운전조",
+      "is_decision_point": true,
+      "description": "점검 과정 중 안전모선 ‘B’의 저전압 발생을 방지하기 위해 EDG ‘B’ 인입차단기를 다시 투입해 3MW 출력으로 운전(저전압 재발 시 필요한 부하용량 약 2.7MW 고려)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 발전소 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-05-18",
+      "time_label": "20:14",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "SAT 인입차단기 점검과 제어루프 제어카드 8매 교체 후 안전모선 ‘B’의 전력공급을 UAT에서 SAT로 절체하고, UAT 인입차단기 및 제어루프 점검 착수(본문에는 22시 14분으로 적힌 곳도 있음). 이후 UAT 제어루프 제어카드 8매도 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-05-18",
+      "time_label": "23:25",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "안전모선 ‘B’의 전력공급을 SAT에서 UAT로 다시 절체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-05-19",
+      "time_label": "00:03",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG ‘B’를 수동정지하고 전력계통 정상화 완료. 운전제한조건 3.8.1항 불만족상태 1의 적용을 해제(제한시간 이내)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-07-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(점검 날짜는 보고서에 없어 등급평가위원회 상정일로 표기) 취외한 전자카드 점검 결과, SAT 제어루프 #1 작동신호 출력카드에서 투입·개방 오신호 발생이 재현됨. UAT 제어루프 #1 루프제어기 카드와 제어루프 #2 작동신호 출력카드에서도 기능 비정상을 확인. 교체된 카드는 제작사에서 상세점검 중",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 대기보조변압기 인입차단기 비정상 투입·개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-11-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 월만 있어 월 첫날로 표기) 한울 5호기 제8차 계획예방정비 중 PCS 내부 21종 1,026개 전자카드 전량 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2015-11-10",
+      "time_label": null,
+      "actor": "PCS 제작사",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없어 조사보고서 작성일로 표기) 제작사 상세점검 결과, SAT 출력카드는 인버터 IC칩 접지핀의 접촉 불량, UAT 루프제어기 카드는 메모리 IC칩 입·출력핀 접촉불량, UAT 출력카드는 장시간 사용에 따른 광커플러 소자의 기능 저하가 원인인 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 인입차단기 제어루프 전자카드 고장 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2015-11-10",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(조사보고서 작성일) 전자카드 정밀점검·교체 주기 강화, 이력 관리 강화 등 완료된 조치와 한울 6호기 전자카드 전량 교체 등 장기조치 계획이 재발방지를 위한 대책으로 타당하다고 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "6. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "4.16kV 안전모선 ‘B’에 전력을 공급하던 SAT 인입차단기가 비정상적으로 개방되어 안전모선 ‘B’ 저전압이 발생하고 비상디젤발전기 ‘B’가 자동기동",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.1 비상디젤발전기 자동기동 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "PCS 내 SAT 인입차단기 제어루프 #1의 작동신호 출력카드 기능 고장 때문에, 투입 또는 개방을 요구하는 상황이 없었는데도 잘못된 작동신호가 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 대기보조변압기 인입차단기 비정상 투입·개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "SAT 출력카드 내 인버터 IC칩 접지핀의 접촉 불량. 장시간의 사용 기간 중 회로기판 내부 접지면 재질의 수축 및 팽창으로 접지면과 구멍 내벽의 Cu 도포층이 분리된 것으로 제작사가 평가",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 인입차단기 제어루프 전자카드 고장 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "5월 17일 UAT 인입차단기 미개방: 제어루프 #1은 루프제어기 카드의 기능 고장으로 이미 작동신호를 발생시킬 수 없는 상태였고, 제어루프 #2도 작동신호 출력카드 기능 비정상으로 개방 작동신호가 발생하지 않음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.3 소내보조변압기 인입차단기 개방 실패 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "UAT 제어루프 카드의 소자 결함: 메모리 IC칩 입·출력핀의 접촉불량과, 출력카드 장시간 사용에 따른 광커플러 소자의 기능 저하",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 인입차단기 제어루프 전자카드 고장 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "SAT 인입차단기의 비정상적인 재투입으로 비동기 상태의 소외전력이 안전모선에 공급되어 상간 불평형 전류가 발생하고, 지락계전기가 작동해 부하차단기(LC01B)가 개방되어 충전기 입력전원이 상실",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "PCS로 제어되는 인입차단기 제어루프 전자카드의 정밀점검 주기와 교체 주기가 ‘필요시’로 되어 있었음(재발방지 조치에서 주기를 강화)",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "안전모선 ‘B’ UAT 및 SAT 인입차단기 건전성 및 작동상태 점검(인출 후 투입·개방 성능, 작동회로 건전성, 외관 상태): 결과 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PCS 안전모선 ‘B’ 인입차단기 제어루프 전자카드 신품교체(UAT 8장, SAT 8장) 및 교체 후 UAT↔SAT 전원절체 점검: 결과 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "2014.11",
+      "description": "한울 5호기 제8차 계획예방정비 중 PCS 내부 21종 1,026개 전자카드 전량 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PCS로 제어되는 인입차단기 제어루프 전자카드의 정밀점검 주기(필요시→2주기) 및 교체 주기(필요시→7주기)를 강화하여 전자카드 관리지침(계측지침-6900-05) 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "A, B 등급 전자카드에 QR 코드를 적용하여 고장경향 분석, 예방 및 예측정비에 활용하는 이력 관리 강화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2017.5 예정",
+      "description": "한울 6호기 제9차 계획예방정비 중 PCS 내부 전자카드 전량 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2016.1 예정",
+      "description": "A 등급 및 안전성 관련 전자카드 설치 전 정밀진단 장비(Hot Panel, Pinpoint, Huntron)를 통한 건전성 확인절차 추가(정비-6771C) 반영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2017.6 예정",
+      "description": "신품 전자카드 신뢰성 검증장비(신규 Hot Panel) 개발·적용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "전원을 바꾸는 조작을 하기 전에, 그 모선에서 전원을 받아 운전 중인 기기를 먼저 다른 계열로 옮겨요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "text": "비상디젤발전기가 전원을 살려 놓았더라도 저전압 절차서와 운전제한조건을 적용하고, 남은 소외전원을 주기적으로 점검해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "text": "전원을 점검하는 동안 공급원이 하나만 남는다면, 비상디젤발전기를 함께 투입해 전원의 다중성을 확보해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "text": "점검에서 특이사항이 없는데 원인을 모른다면, 기록계를 설치해 다음 이상 때 신호를 잡아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "한 가지 시험에서 이상이 없어도 카드가 정상이라고 정하지 않아요. 시험 방법마다 찾아내는 이상이 달라요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        },
+        {
+          "document": "investigation",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "이중화된 제어루프는 한쪽이 고장 나도 겉으로 드러나지 않을 때가 있어요. 두 루프를 각각 점검해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "오래 쓴 전자카드는 고장 난 뒤에 바꾸기보다 점검 주기와 교체 주기를 정하고 이력으로 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12
+        },
+        {
+          "document": "investigation",
+          "page": 15
+        },
+        {
+          "document": "investigation",
+          "page": 16
+        }
+      ]
+    }
+  ]
+}
