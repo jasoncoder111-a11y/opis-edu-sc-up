@@ -62,6 +62,21 @@ test("사건 라이브러리 필터가 동작한다", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /감속재정화계통/ })).toBeVisible();
 });
 
+test("사건 라이브러리 노형 필터는 다른 필터와 함께 걸리고, 0건이면 빈 상태를 보여 준다", async ({ page }) => {
+  // 가압중수로(CANDU) = 월성1~4호기 (신월성은 OPR1000)
+  const events = JSON.parse(readFileSync("src/generated/events.json", "utf8")) as { unit: string }[];
+  const candu = events.filter((e) => /^월성\d호기$/.test(e.unit)).length;
+  await page.goto("/events");
+  await page.getByRole("combobox", { name: "노형" }).selectOption({ label: "가압중수로 (CANDU)" });
+  await expect(page.getByText(`${candu}건`, { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /중수누설/ }).first()).toContainText("가압중수로 (CANDU)");
+  await page.getByRole("combobox", { name: "호기" }).selectOption("한빛1호기");
+  await expect(page.getByText("0건", { exact: true })).toBeVisible();
+  await expect(page.getByText("조건에 맞는 사건이 없어요")).toBeVisible();
+  await page.getByRole("combobox", { name: "노형" }).selectOption({ label: "노형 전체" });
+  await expect(page.getByText("0건", { exact: true })).toBeHidden();
+});
+
 test("글자 크기는 3단계이고 고르면 앱 전체에 적용돼 이 기기에 남는다", async ({ page }) => {
   await page.goto("/me/settings");
   const group = page.getByRole("group", { name: "글자 크기" });

@@ -13,6 +13,7 @@ import {
   sortByDateDesc,
 } from "./event";
 import { parseIndexCsv } from "./indexCsv";
+import { REACTORS } from "./plant";
 import generated from "@/generated/events.json";
 
 const csv = readFileSync("data/index.csv", "utf8");
@@ -66,6 +67,36 @@ describe("사건 규칙", () => {
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((e) => e.inesGrade >= 1 && e.safetyCultureUpgrade)).toBe(true);
     expect(filterEvents(events, { query: "월성2" }).every((e) => e.title.includes("월성2") || e.unit.includes("월성2"))).toBe(true);
+  });
+
+  describe("노형·발전소 필터 (T3.17)", () => {
+    // 2026-08-19까지의 51건 기준으로 센다: 주 1회 수집으로 새 사건이 붙어도 이 기준 건수는 그대로다
+    const base = events.filter((e) => e.eventDate <= "2026-08-19");
+    it("기준 51건의 노형별 건수, 합은 전체와 같다", () => {
+      expect(base).toHaveLength(51);
+      const counts = Object.fromEntries(REACTORS.map((r) => [r.key, filterEvents(base, { reactor: r.key }).length]));
+      expect(counts).toEqual({ wh: 10, framatome: 5, opr1000: 19, apr1400: 5, candu: 12 });
+      expect(REACTORS.reduce((n, r) => n + filterEvents(events, { reactor: r.key }).length, 0)).toBe(events.length);
+    });
+    it("발전소를 고르면 그 발전소 호기 사건만", () => {
+      const r = filterEvents(base, { plant: "wolseong-2" });
+      expect(r).toHaveLength(9);
+      expect(new Set(r.map((e) => e.unit))).toEqual(new Set(["월성3호기", "월성4호기"]));
+      expect(filterEvents(base, { plant: "hanbit-2" })).toHaveLength(2);
+    });
+    it("다른 조건과 함께 적용되고, 맞는 사건이 없으면 빈 목록", () => {
+      const r = filterEvents(events, { reactor: "candu", query: "월성2" });
+      expect(r.length).toBeGreaterThan(0);
+      expect(r.every((e) => e.unit === "월성2호기")).toBe(true);
+      expect(filterEvents(events, { reactor: "candu", unit: "한빛1호기" })).toEqual([]);
+      expect(filterEvents(events, { plant: "hanbit-1", reactor: "candu" })).toEqual([]);
+    });
+    it("기준표에 없는 호기 사건은 노형·발전소를 고르면 빠지고, 고르지 않으면 남는다", () => {
+      const odd = { ...base[0], id: "x", unit: "없는1호기" };
+      expect(filterEvents([odd], { reactor: "wh" })).toEqual([]);
+      expect(filterEvents([odd], { plant: "kori-1" })).toEqual([]);
+      expect(filterEvents([odd], {})).toEqual([odd]);
+    });
   });
   it("최신순 정렬", () => {
     const s = sortByDateDesc(events);

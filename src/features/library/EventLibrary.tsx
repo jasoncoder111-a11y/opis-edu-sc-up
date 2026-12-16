@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { filterEvents, type EventFilter, type OpisEvent } from "@/domain/event";
 import { mascotFor } from "@/domain/mascot";
+import { REACTORS, reactorOf, type ReactorKey } from "@/domain/plant";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { useProgress } from "@/features/progress/useProgress";
 import { EventChips, formatDate } from "@/features/ui";
@@ -15,10 +16,17 @@ const CHIPS: { key: ChipKey; label: string }[] = [
   { key: "todo", label: "미완료" },
 ];
 
+/** 카드 머리 줄 `날짜 · 호기 · 노형`. 기준표에 없는 호기면 노형을 빼고 둔다 */
+function reactorLabelOf(unit: string): string | undefined {
+  const key = reactorOf(unit);
+  return REACTORS.find((r) => r.key === key)?.label;
+}
+
 export function EventLibrary({ events }: { events: OpisEvent[] }) {
   const [progress] = useProgress();
   const [chip, setChip] = useState<ChipKey>("all");
   const [unit, setUnit] = useState("");
+  const [reactor, setReactor] = useState<ReactorKey | "">("");
   const [query, setQuery] = useState("");
   const units = useMemo(() => [...new Set(events.map((e) => e.unit))].sort(), [events]);
 
@@ -26,6 +34,7 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
     grade1: chip === "grade1",
     safetyCulture: chip === "culture",
     unit: unit || undefined,
+    reactor: reactor || undefined,
     query,
   };
   let list = filterEvents(events, filter);
@@ -56,6 +65,19 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
           </button>
         ))}
         <select
+          value={reactor}
+          onChange={(e) => setReactor(e.target.value as ReactorKey | "")}
+          aria-label="노형"
+          className="min-h-10 shrink-0 rounded-chip border border-line bg-surface px-3 text-ink-sub"
+        >
+          <option value="">노형 전체</option>
+          {REACTORS.map((r) => (
+            <option key={r.key} value={r.key}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+        <select
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           aria-label="호기"
@@ -76,6 +98,7 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
             <Link href={`/events/${e.id}`} className="block rounded-card border border-line bg-surface p-4 shadow-card">
               <p className="text-caption text-ink-sub">
                 {formatDate(e.eventDate)} · {e.unit}
+                {reactorLabelOf(e.unit) && ` · ${reactorLabelOf(e.unit)}`}
                 {progress.collection[e.id] && <span className="ml-2 text-green-700 dark:text-green-300">✓ 완료</span>}
               </p>
               <p className="mt-1 line-clamp-2 font-semibold">{e.title}</p>
