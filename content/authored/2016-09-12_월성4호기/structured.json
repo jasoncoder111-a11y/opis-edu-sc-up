@@ -1,0 +1,849 @@
+{
+  "event_id": "2016-09-12_월성4호기",
+  "metadata": {
+    "event_id": "2016-09-12_월성4호기",
+    "title": "경주 인근 지역 지진 발생에 따른 월성 4호기 지진감시기 작동 및 원자로 수동정지",
+    "unit": "월성4호기",
+    "event_date": "2016-09-12",
+    "event_time": "19:44",
+    "reactor_type": "PHWR",
+    "report_no": "2016-17호(160912W공통)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "94-2 (제2017-01차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 2.4 “지진 등이 발생하여 시설에 설치된 지진감시기가 작동하였거나 작동했어야 할 경우” 및 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-07-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "7월 5일 지진발생 시 월성 2호기에서만 지진경보가 발생하고 월성 3,4호기에서는 지진경보가 발생하지 않음. 월성 3,4호기는 월성 2호기에서 신호를 전달받아 경보를 발생시키는 구조임. 단기 조치로 릴레이 교체 등을 수행하였고 장기조치로 경보장치의 전원공급 분리를 추진(보고서에는 연도 없이 7월 5일로만 적혀 있음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4.1 지진감시설비 계측 결과 점검"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-09-12",
+      "time_label": "19:44:32",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "규모 5.1 지진 발생(경주시 남남서쪽 8.2km 지역). 원자로출력 75.0%로 운전 중이던 월성 4호기를 포함해 월성 1~4호기에 지진경보가 발생하고 냉각재펌프 고진동경보 등 다수 경보가 발생/소멸함. 비정상절차서(지진 발생 시 조치)에 따른 대응 및 보고, 2단계 조치사항(주제어실 운전변수 및 운전원 현장 점검) 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-09-12",
+      "time_label": "20:32:54",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "규모 5.8 지진 발생(경주시 남남서쪽 8.7km 지역). 월성 1~4호기 지진경보 발생, 1,2호기 계측신호 트리거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4.1 지진감시설비 계측 결과 점검"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-09-12",
+      "time_label": "20:33",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "계측 지진 응답스펙트럼분석 결과 운전기준지진 응답스펙트럼 초과를 확인하고 월성 1~4호기 원자로 수동정지를 결정(결정한 시각은 따로 적혀 있지 않음). 월성 3,4호기는 월성 2호기 대표지진계 값을 공유함. 비정상절차서의 2,3단계 조치사항(주제어실 운전변수, 운전원 현장 점검 및 관련부서 합동 현장점검) 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 운전/대응 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-09-12",
+      "time_label": "22:00",
+      "actor": "KINS 현장조사팀",
+      "is_decision_point": false,
+      "description": "지진발생 현황, 지진에 의한 원전 안전성 영향, 원전운영자 대응 조치 적절성 확인을 위해 KINS 현장조사팀이 월성원전으로 파견됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3. KINS 점검개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-09-12",
+      "time_label": "23:56",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "월성 1호기 원자로 수동정지(제1정지계통)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-09-13",
+      "time_label": "00:04",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "월성 2호기 원자로 수동정지(제1정지계통), 이어서 00:10 월성 3호기 원자로 수동정지(제1정지계통)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-09-13",
+      "time_label": "00:15",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "월성 4호기 원자로 수동정지(제1정지계통), 비상-001(출력감발 시 우선조치) 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-09-13",
+      "time_label": "09:30",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "월성 4호기 냉각/감압 완료(냉각재온도 54℃이하)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-09-13",
+      "time_label": "11:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "월성 4호기 원자로 보증정지 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-09-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로정지 후 9.13~9.15일에 월성 1~4호기 원자로건물 내 삼중수소 농도가 평소 변동 범위인 0.1~1.3 DAC 수준에서 0.21~4.13 DAC 수준으로 증가하고, 일부 격실의 최대 농도는 0.1에서 1.8 DAC로 증가함. 동시 정지시 필요한 보조보일러의 기동이 지연됨에 따라 원자로건물 내 흡입 공기 건조 기능이 정지되어 발생. 비정상 대응 절차의 경보기준은 50 DAC, 24시간",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4.2, 4.3 원전 운전변수 점검"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-09-19",
+      "time_label": "20:33:58",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "규모 4.5 지진 발생(경주시 남남서쪽 11km 지역). 월성 2~4호기 지진경보 발생, 2호기 계측신호 트리거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-09-21",
+      "time_label": "11:53:54",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "규모 3.5 지진 발생(경주시 남남서쪽 10km 지역). 월성 2~4호기 지진경보 발생, 2호기 계측신호 트리거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "여진으로 인한 트리거 경보발생 미만의 유감 지진 발생 시에도 비정상 절차를 수행하여, 10월 12일까지 총 11회의 비정상절차에 따른 점검을 실시함. 주제어실 운전변수 및 현장 육안점검결과 특이사항이 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4.2, 4.3 원전 운전변수 점검"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-10-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "월성 1~4호기 지진발생시 조치 비정상절차서 개정. 운전기준지진 초과 판정기준 및 지진으로 인한 정지후 점검을 구체화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "4.1, 4.2 운전/대응 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "규제지침 4.19를 준용한 집중검사. 월성 4호기는 집중검사 대상 58개 항목과 지진손상표시기(SDI) 7개 항목을 점검하였고 손상이 발견되지 않음. 월성본부 및 사외전문가로 구성된 EPRI 손상도 결정위원회를 개최하여 손상도 “0”등급으로 판정(점검 날짜는 보고서에 없어 조사보고서 발행일에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "사건조사팀·원전운영자",
+      "is_decision_point": true,
+      "description": "비정상 경보 점검. 월성 4호기에서 발생한 경보는 중복을 제외하면 61건(안전 9, 비안전 52 / 계통(진동) 41, 전기 1, 계측 19)이며 지진이후 모두 소멸됨. 제1정지계통(PDC) 가압기 F채널 저수위 경보는 냉각재계통 가압기 수위기록과 비교해 지진동에 의한 일시적 수위 변동으로 판단하고, 변압기 충격압력계전기(SPR) 경보는 내부접점 떨림 현상으로 추정하여 계전기 점검과 변압기 특성시험을 수행(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "6.1 비정상 경보발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "6.1, 6.2 비정상 경보 관련기기 건전성 점검"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건 조사 중 계획예방정비를 수행한 월성 4호기는 계획된 증기발생기 #1과 #3 세관 검사(Bobbin 100%, MRPC 50%)가 운전기준지진 응답스펙트럼 초과시 필요한 견본검사 범위보다 많아 별도 검사를 수행하지 않음. 월성 1~3호기는 증기발생기 2대에서 각 40%의 세관을 표본검사. 검사 결과 세관에 특이 사항이 확인되지 않음(검사 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "5.2.2, 5.2.3 증기발생기 세관 검사 결과"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "규제지침 요건 외 자체 추가 점검과 시험. 월성 4호기는 설비 7,631기기를 육안 점검하고, 펌프 및 밸브 가동중시험을 밸브 248대 중 244대, 펌프 30대 전량에 수행. 남은 액체방출밸브(LRV) 4대는 임계 후(원자로출력 1.8%FP) 수행 예정(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5.2.1, 5.2.2 누적 피로 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건조사팀의 요구로 규모 5.1, 5.8 지진 및 이후 500여회의 여진에 의한 기기 누적피로 영향평가를 수행. 안전등급 1 기기의 피로에 미치는 영향은 설계기준지진의 약 20% 수준으로 평가되어 기존 피로설계 평가결과는 유효한 것으로 확인됨(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5.2.1, 5.2.2 누적 피로 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "5.2.2, 5.2.3 증기발생기 세관 검사 결과"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "운영기술지침서 점검사항관련 정주기 시험. 월성 4호기는 전체 573항목 중 498항목을 완료(운전모드 5, 4, 3 전부)하였고, 운전모드 2와 1의 75개 항목은 재가동(임계)후 수행할 예정. 시험결과는 판정기준을 충족(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-12-02",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "사건조사팀이 단기조치 결과와 장기조치 이행계획을 검토하여 기술적인 측면에서 월성 1~4호기의 재가동은 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2017-01-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "월성 1~4호기 원자로 수동 정지 사건 등급평가 안건 상정. 예상된 사건, 안전기능 완전충족으로 기초등급 0 등급, 추가 상향 요인 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "1. 의결주문, 3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "월성 2호기 자유장 대표지진계의 응답스펙트럼이 규모 5.8 지진에서 운전기준지진 응답스펙트럼을 초과(7.1Hz, 0.33g / 기준 0.285g)하여 원전운영자가 발전소 안전성 점검을 위해 원자로 수동정지를 결정함. 월성 3,4호기는 월성 2호기 대표지진계 값을 공유함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "4.1, 4.2 운전/대응 조치 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 운전/대응 조치 적절성"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "경주지역 지진에 의해 월성원전 1~4호기의 지진감시기가 작동함. 최대지반가속도는 운전기준지진(0.1g) 미만이었으나 대표지진계에서 운전기준지진 응답스펙트럼이 초과됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "7.2 장기조치, 9. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "비정상절차서의 운전기준지진 초과 판정기준이 2~10Hz 구간으로 설정되어 관련 규제기준의 요구조건(0.1~33Hz 구간)을 만족시키지 못함(원자로 정지의 원인이 아니라 조사에서 확인된 개선 사항)",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "4.1, 4.2 운전/대응 조치 적절성"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "월성 1~4호기 동시 정지시 필요한 보조보일러의 기동이 지연되어 원자로건물 내 흡입 공기 건조 기능이 정지되고, 습분 증가에 따라 삼중수소 농도가 일시적으로 증가함(정지 뒤 나타난 현상의 원인)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4.2, 4.3 원전 운전변수 점검"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "지진동에 의한 회전기기 진동값의 순간적 증가와 계측기 작동, 변압기 충격압력계전기 내부접점 떨림으로 경보가 일시적으로 발생함(경보의 원인)",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "6.1 비정상 경보발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "6.1, 6.2 비정상 경보 관련기기 건전성 점검"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "규제지침 4.19에 따른 집중점검 및 추가확대점검 등 설비 건전성 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "증기발생기통합관리프로그램(SGMP)에 따른 증기발생기 세관 검사. 월성 4호기는 계획예방정비(OH) 관련 확대 검사로 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "5.2.2, 5.2.3 증기발생기 세관 검사 결과"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "지진발생시 조치 비정상절차서 개정: 운전기준지진 판정기준 및 지진으로 인한 정지후 점검 구체화",
+      "due_text": "10.18",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "지진 및 500여회 여진에 의한 안전등급 1 기기 누적피로 영향평가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5.2.1, 5.2.2 누적 피로 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "5.2.2, 5.2.3 증기발생기 세관 검사 결과"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "규제지침 요건 외 추가 성능 시험으로 펌프 및 밸브에 대한 가동중시험 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5.2.1, 5.2.2 누적 피로 영향 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "원자로냉각재계통의 액체방출밸브 작동시험, 터빈 과속도정지장치 시험, 열수송 펌프의 운전성능 시험 수행",
+      "due_text": "원자로 임계 후",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "월성 2~4호기 내진해석 층응답스펙트럼과 금번 지진으로 인한 층응답스펙트럼 비교, 필요시 내진안전성 재평가 및 후속조치수행",
+      "due_text": "~‘19.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 24,
+          "section": "6.2, 7.1 단기조치, 7.2 장기조치"
+        },
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "7.2 장기조치, 9. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "지진 가속도 시간이력과 층응답스펙트럼을 고려하여 응력기반의 기기 피로영향 평가 수행",
+      "due_text": "~‘18.3",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "7.2 장기조치, 9. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "월성 3,4호기 지진경보 관련 경보장치의 전원공급 분리 추진(7월 5일 지진의 장기조치)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4.1 지진감시설비 계측 결과 점검"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "지진이 지나간 뒤 사라진 경보도 기록을 비교하고 시험해서 설비가 건전한지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 22,
+          "section": "6.1 비정상 경보발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 23,
+          "section": "6.1, 6.2 비정상 경보 관련기기 건전성 점검"
+        }
+      ]
+    },
+    {
+      "text": "이미 정지한 발전소라도 지진이 다시 오면 비정상절차에 따라 운전변수와 현장을 다시 점검해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4.2, 4.3 원전 운전변수 점검"
+        }
+      ]
+    },
+    {
+      "text": "재가동 전에는 끝난 시험과 임계 후에 할 시험을 운전모드별로 나눠 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "다른 호기에서 신호를 받는 경보는 받는 쪽에서도 경보가 나오는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4.1 지진감시설비 계측 결과 점검"
+        }
+      ]
+    },
+    {
+      "text": "필요한 검사 범위와 이미 계획된 검사 범위를 비교해 빠짐이나 겹침이 없게 해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "5.1 점검 기준"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "5.2.2, 5.2.3 증기발생기 세관 검사 결과"
+        }
+      ]
+    },
+    {
+      "text": "손상도는 점검 결과를 모아 정해진 기준에 따라 판정하고 근거를 남겨요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5.1 점검 기준"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5.2.1 규제지침 4.19에 따른 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "재가동 뒤에 할 장기 평가는 내용과 기한을 정해 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "5.1 점검 기준"
+        },
+        {
+          "document": "investigation",
+          "page": 25,
+          "section": "7.2 장기조치, 9. 결론"
+        }
+      ]
+    }
+  ]
+}
