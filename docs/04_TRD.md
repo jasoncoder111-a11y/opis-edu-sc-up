@@ -1,6 +1,6 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.9 (2026-12-13, 초안 적재·시나리오 검수 반영)
+- 버전: v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
 - 근거: 03_PRD.md v0.6
 - 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
@@ -88,7 +88,9 @@ ai_provenance(id, target_type, target_id, model, profile_id, purpose,
 -- 사용자
 profiles(id uuid PK=auth.users.id, display_name, job_mode text check in ('operator','maintenance','other'),
          team_id, role text check in ('learner','reviewer','admin') default 'learner', created_at,
-         league_opt_in bool default false)                                  -- 팀 순위에 내 이름 보이기 (013)
+         league_opt_in bool default false,                                  -- 팀 순위에 내 이름 보이기 (013)
+         plant_focus_kind text null check in ('reactor','plant'),            -- (T3.16, 예정) 학습자 노형/발전소 선택. 둘 다 null = 선택 안 함
+         plant_focus_key text null)                                          --   키 값은 domain/plant.ts 기준표가 검사(13_노형별학습 5.2)
 teams(id, name, plant, weekly_goal int null)                              -- 비우면 앱 기본 목표 (013)
 weekly_activity(user_id, week_start date(월), xp, scenario_ids text[], daily_days, last_daily_on, xp_mark, updated_at)
   -- PK(user_id, week_start). learner_progress 저장 트리거만 쓴다. 본인만 읽음. 8주 보존 (013)
@@ -100,6 +102,8 @@ allowed_email_domains(domain text PK check (domain = lower(domain)), created_at)
 events(id, opis_event_seqn int unique, source_folder text unique, event_date date, event_time time, unit text, reactor_type text,
        title text, ines_grade int, safety_culture_upgrade bool, report_no text, agenda_no text, report_basis text,
        status text check in ('draft','review','published'), created_at)
+  -- reactor_type = 원문 표지 "원자로형" 칸 그대로(정규화 안 함, 표시용). 학습용 노형(분류)·발전소·설비용량·운영허가일은 DB에 두지 않고
+  --   src/domain/plant.ts 기준표에서 unit으로 계산한다. 값의 출처(원문 표지·한수원·원안위 공개 자료)와 확인 상태는 13_노형별학습 4절 표
 documents(id, event_id FK, kind text check in ('investigation','grade'), storage_path, page_count, sha256)
 chunks(id, document_id FK, page int, section text, content text, embedding vector(1024), embedding_model text, tsv tsvector)
 figures(id, event_id FK, document_id FK, page int, figure_no text, caption text, storage_path,
@@ -177,6 +181,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
+- 노형/발전소 선택 열(T3.16, 마이그레이션 예정 — 운영 적용은 KO): `plant_focus_kind`·`plant_focus_key`를 학습자 열 권한에 더한다(본인 행만, 기존 `profiles_read_own`·`profiles_update_own` 정책 그대로). 두 열은 함께 null이거나 함께 값(check), 키는 `^[a-z0-9:,가-힣-]{1,80}$` 길이·글자 제한만 DB에서, 기준표에 있는 키인지는 앱(`domain/plant.ts`)이 검사한다(발전소 표가 바뀌어도 마이그레이션 없음). 원천은 `learner_progress.data.plantFocus`이고 `profiles`는 `job_mode`처럼 저장 때 같이 쓰는 사본(관리자 통계·팀 기본값용)
 - 역할 변경(016): `profiles.role`은 열 권한으로 학습자·검수자가 직접 못 바꾼다(위 열 권한에 없음). 관리자만 `set_user_role(user, role)`(security definer·`search_path=''`, 비로그인 실행 불가)로 바꾸고, 마지막 관리자를 관리자가 아닌 역할로 바꾸면 거절한다(관리자 행을 잠근 뒤 셈, 잠김 방지). 화면은 `/admin/users`(가입한 사용자 표시 이름·이메일·역할·가입일). 별도 변경 기록 표는 없다
 - 사용자 목록(018): 이메일은 `auth.users`에만 있어 `profiles`로는 못 읽는다. 관리자만 `admin_list_users()`(security definer·`search_path=''`, 관리자가 아니면 42501, 비로그인 실행 불가)로 id·이메일·표시 이름·역할·가입일 다섯 열만 읽는다(`auth.users`의 다른 열은 내보내지 않음, 서비스 롤 키 미사용). 이메일은 개인정보라 서버 기록에 남기지 않고 관리자 화면에만 그린다. 018 적용 전 DB에서는 이메일 없이 `profiles`(RLS: 관리자는 전체)로 목록을 읽는다
 - 웅찌 버킷(022, T10.3): 캐릭터 이미지는 공개 저장소에 두지 않는다(공식 페이지 "무단 복제·배포 불가"). 비공개 Storage 버킷 `mascot`(public=false, webp만, 1MB 이하)에 `storage.objects` SELECT 정책 `mascot_objects_read`(authenticated, `bucket_id='mascot'`)만 둔다. 넣기·바꾸기·지우기 정책이 없어 앱에서는 못 쓰고, 담당자가 Supabase 대시보드로 올린다
@@ -431,6 +436,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 src/
   domain/            # 순수 타입·규칙 (외부 의존 없음)
     event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
+    plant.ts           # 발전소 기준표(본부→발전소→호기, 노형·루프·설비용량·운영허가일) + 호기 이름 해석 (T3.15)
   ports/             # 인터페이스 (DIP의 "추상")
     llm.ts(TextGenerator·Embedder)  contentRepo.ts  progressRepo.ts  …   # EventSource·Evaluator는 파이프라인(Python)에 둔다
   adapters/          # 구현 (교체 가능)
