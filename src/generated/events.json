@@ -1,5 +1,90 @@
 [
   {
+    "id": "2019-01-21_월성3호기",
+    "opisEventSeqn": 948,
+    "eventDate": "2019-01-21",
+    "eventTime": "08:58",
+    "unit": "월성3호기",
+    "title": "월성 3호기 써지보호기 손상에 따른 원자로냉각재펌프 1번 정지 및 이로 인한 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "103-1 (제2019-02차)",
+    "files": [
+      "2019-01-21_월성3호기_조사보고서.pdf",
+      "2019-01-21_월성3호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2018-08-21_새울1호기",
+    "opisEventSeqn": 939,
+    "eventDate": "2018-08-21",
+    "eventTime": "10:53",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 제어봉집합체 시험 중 부적절한 제어봉 삽입에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "101-3 (제2018-04차)",
+    "files": [
+      "2018-08-21_새울1호기_조사보고서.pdf",
+      "2018-08-21_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2018-06-03_한울6호기",
+    "opisEventSeqn": 934,
+    "eventDate": "2018-06-03",
+    "eventTime": "19:25",
+    "unit": "한울6호기",
+    "title": "한울 6호기 발전소제어계통 전자카드 고장에 따른 원자로냉각재펌프 정지로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "100-2 (제2018-03차)",
+    "files": [
+      "2018-06-03_한울6호기_조사보고서.pdf",
+      "2018-06-03_한울6호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2018-05-11_고리3호기",
+    "opisEventSeqn": 933,
+    "eventDate": "2018-05-11",
+    "eventTime": "01:39",
+    "unit": "고리3호기",
+    "title": "고리 3호기 영출력 원자로 특성시험 중 전동기구동 보조급수펌프 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "102-1 (제2019-01차)",
+    "files": [
+      "2018-05-11_고리3호기_조사보고서.pdf",
+      "2018-05-11_고리3호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2017-07-05_한울5호기",
+    "opisEventSeqn": 926,
+    "eventDate": "2017-07-05",
+    "eventTime": "18:11",
+    "unit": "한울5호기",
+    "title": "한울 5호기 발전소제어계통 전자카드 고장에 따른 원자로냉각재펌프 정지로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "97-2 (제2017-04차)",
+    "files": [
+      "2017-07-05_한울5호기_조사보고서.pdf",
+      "2017-07-05_한울5호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
     "id": "2020-10-26_한빛5호기",
     "opisEventSeqn": 967,
     "eventDate": "2020-10-26",

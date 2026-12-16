@@ -8,15 +8,15 @@ import {
 const events = parseIndexCsv(readFileSync("data/index.csv", "utf8"));
 
 describe("발전소 기준표", () => {
-  it("index.csv의 모든 호기(51건)가 선택 가능한 호기로 해석된다", () => {
-    expect(events).toHaveLength(51);
+  it("index.csv의 모든 호기(56건)가 선택 가능한 호기로 해석된다", () => {
+    expect(events).toHaveLength(56);
     const units = [...new Set(events.map((e) => e.unit))];
     const missing = units.filter((u) => {
       const r = resolveUnit(u);
       return !r || !isSelectableStatus(r.unit.status);
     });
     expect(missing).toEqual([]);
-    expect(units).toHaveLength(23);
+    expect(units).toHaveLength(24);
   });
 
   it("호기 이름은 표 전체에서 한 번만 나온다 (옛 이름 포함)", () => {
@@ -95,6 +95,8 @@ describe("발전소 기준표", () => {
     expect(resolveUnit("한빛 5호기")?.unit.name).toBe("한빛5호기");
     expect(resolveUnit("고리원전 4호기")?.unit.name).toBe("고리4호기");
     expect(resolveUnit("신고리3호기")?.unit.name).toBe("새울1호기");
+    expect(resolveUnit("새울1호기")?.plant.id).toBe("saeul-1");
+    expect(resolveUnit("신고리3호기")?.plant.id).toBe("saeul-1");
     expect(resolveUnit("신고리 5호기")?.unit.name).toBe("새울3호기");
   });
 
