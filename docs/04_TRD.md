@@ -437,6 +437,7 @@ src/
   domain/            # 순수 타입·규칙 (외부 의존 없음)
     event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
     plant.ts           # 발전소 기준표(본부→발전소→호기, 노형·루프·설비용량·운영허가일·상태) + 호기 이름 해석(cardArt도 사용) (T3.15)
+    unitInfo.ts        # 사건 상세 "이 호기 정보" 줄·시뮬레이션 시작 안내 문구 (plant.ts 값만, T3.19)
   ports/             # 인터페이스 (DIP의 "추상")
     llm.ts(TextGenerator·Embedder)  contentRepo.ts  progressRepo.ts  …   # EventSource·Evaluator는 파이프라인(Python)에 둔다
   adapters/          # 구현 (교체 가능)

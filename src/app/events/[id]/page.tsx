@@ -6,6 +6,7 @@ import { learnerEvents } from "@/composition.server";
 import { EventFigures } from "@/features/figures/EventFigures";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
+import { UnitInfoCard } from "@/features/library/UnitInfoCard";
 import { RagSheet } from "@/features/rag/RagSheet";
 import { ragEventFiles } from "@/features/rag/ragView";
 import { REPORT_DOC_TITLE, reportDocumentOf, reportViewerHref } from "@/domain/event";
@@ -48,6 +49,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
           <EventChips event={event} />
         </div>
       </header>
+
+      {/* T3.19: 머리말 아래 "이 호기 정보" 접힘 카드 (호기 고정 정보만) */}
+      <UnitInfoCard event={event} />
 
       {/* F-RAG-01: 사건 상세에서 AI 조사관에게 묻기 (05_UXUI 5.8) */}
       <RagSheet eventId={event.id} events={events} loginNext={`/events/${encodeURIComponent(event.id)}`} />
