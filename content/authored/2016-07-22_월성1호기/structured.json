@@ -1,0 +1,938 @@
+{
+  "event_id": "2016-07-22_월성1호기",
+  "metadata": {
+    "event_id": "2016-07-22_월성1호기",
+    "title": "월성 1호기 제2정지계통 수동정지시험 중 가돌리늄(Gd) 비정상 주입에 의한 원자로 자동정지",
+    "unit": "월성1호기",
+    "event_date": "2016-07-22",
+    "event_time": "11:24",
+    "reactor_type": "PHWR",
+    "report_no": "2016-13호(160722W1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "93-2 (제2016-03차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "3. 사건 전개과정"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2015-11-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제2정지계통 채널 기능시험 후 급속개방밸브 PV-1H에서 내부누설이 확인되어, PV-1H와 동일 유로에 있는 PV-2G에 대해 기계적 고정을 수행함. 고정 툴을 설치하고 스프링 조절나사를 조정하여 디스크와 시트 사이에 밀착력을 추가한 방식. 당시 채널 기능시험 중 PV-2G의 내부누설은 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-04-14",
+      "time_label": null,
+      "actor": "정비부서",
+      "is_decision_point": true,
+      "description": "제24차 계획예방정비(2016.2.29.~4.14.) 중 급속개방밸브 PV-1G, 1H, 1J의 내장품(디스크, 오링, 가스켓)을 교체함. 밸브 분해점검 시 밸브 시트면에서 특이한 사항이 확인되지 않아 래핑 등의 정비는 수행하지 않음(정비 기간의 끝 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-07-18",
+      "time_label": "01:23",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제2정지계통 노심차압 유로채널 트립시험(G 채널) 종료 후 PV-1G 후단 배기밸브(PV-3G)를 통한 헬륨 누설로 PV-1G 내부누설 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-07-18",
+      "time_label": "05:27",
+      "actor": "정비부서",
+      "is_decision_point": true,
+      "description": "누설 차단을 위해 PV-1G 밸브 행정거리 조정 작업(2회 열림/닫힘 수행). 디스크와 시트가 압착되도록 조치하였으나 계속적인 누설이 확인됨. 운영기술지침서 3.1.3 적용, 해당 유로 차단을 결정(결정한 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-07-18",
+      "time_label": "19:52",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "PV-1G, PV-2J 기계적 고정, PV-3G 닫힘 상태 유지. 헬륨 주입 유로를 3개에서 2개로 변경(PV-1H 열림, PV-3H 닫힘 상태). 이번 고정은 고정 툴을 설치하고 툴에 설치된 스터드를 조정하여 밀착력을 추가한 방식",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "3. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-07-22",
+      "time_label": "10:21~10:40",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "기계적 고정 이후 최초의 제2정지계통 기능시험. 제2정지계통 수동정지시험(G 채널) 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-07-22",
+      "time_label": "10:50~11:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "제2정지계통 수동정지시험(H 채널) 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-07-22",
+      "time_label": "11:23",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "제2정지계통 수동정지시험(J 채널) 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-07-22",
+      "time_label": "11:24:14",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "주제어실에서 제2정지계통 J 채널 수동정지 신호 투입(11:24:14.576), 이어서 J 채널 급속개방밸브 PV-1J 개방(11:24:14.708). 기계적으로 고정된 PV-2J도 미세 개방",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-07-22",
+      "time_label": "11:24:15",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제2정지계통 가돌리늄 저장탱크 저수위경보 발생(2.8→0.7 m). 제2정지계통 작동신호가 발생되지 않은 상태에서 가돌리늄이 감속재로 주입됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-07-22",
+      "time_label": "11:24:47",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로 미임계(원자로 대수출력 0.1% 미만 경보 발생). 운전원은 액체물질 주입에 따른 원자로 미임계 상태를 확인하고 비상운전절차서(비상-001, 출력감발시 우선 조치)로 전환함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-07-22",
+      "time_label": "11:57",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 냉각 및 감압 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-07-22",
+      "time_label": "12:45~12:46",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로건물 환기계통 정지로 원자로건물 압력이 감소되어 운전제한조건 3.6.5(원자로건물 압력) 불만족에 진입하였으나 진입 직후 복구되어 적용을 해제함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-07-22",
+      "time_label": "12:57~13:18",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로 출력감발 및 냉각에 따라 중수저장탱크 수위가 1.4 m 미만으로 감소하여 운전제한조건 3.4.10 불만족에 진입하였으며, 중수를 수동으로 충수하여 적용을 해제함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-07-22",
+      "time_label": "14:18",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "정지냉각펌프 기동 및 정지냉각계통 운전 개시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-07-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "헬륨 누설 경로 확인 시험: PV-2J의 구동공기 수동 배기 및 J 채널 수동트립 시 밸브 스템이 열림방향으로 미세하게 이동(약 0.1 mm)하고, 밸브 후단 압력 상승과 함께 가돌리늄 저장탱크 수위가 변하는 것이 확인됨(시험 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-07-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "2015년 11월에 사용된 기계적 고정방식으로 변경하였지만 동일한 현상이 발생함. 스프링 조절나사를 추가 조정한 후에는 미세한 개방은 발생(약 0.07 mm)하였으나 후단 압력은 상승되지 않음. 스템 이동거리 0.03 mm의 차이로 밀봉기능 유지 여부가 달라짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-07-23",
+      "time_label": "18:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 보증정지 도달. 가돌리늄 저장탱크 농도 불만족으로 진입한 운전제한조건 3.1.2의 적용도 이때까지임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-07-27",
+      "time_label": null,
+      "actor": "밸브 제작사",
+      "is_decision_point": true,
+      "description": "제작사가 디스크 및 오링 등 밸브 내장품의 보관기간을 10년이라 제시하였으나 기술적 근거는 제공하지 않음. 교체된 PV-1G의 디스크는 자재창고에 약 13년 보관된 제품이었고, 원전운영자는 EPRI 권고사항의 25년 기준을 적용하여 운영하였음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-08-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "전문분석기관 분석 결과 13년 동안 보관된 디스크와 신규 입고된 디스크는 열화유무 및 성분 측면에서 차이가 없음. PV-1G 분해점검에서 시트면의 관통 흠집, 피스톤 하부의 버어(최대 높이 0.33 mm), 디스크 손상이 확인되고, 디스크 파편은 전량 회수됨(분석·점검 날짜가 원문에 없어 보고서 발행일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-08-12",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "누설 자체보다, 누설을 인지하고 기계적 고정으로 기기 수준의 문제점이 발전소 수준으로 확대되는 것을 방지할 수 있다고 판단한 기술적 검토 미흡을 주 원인으로 판단함(보고서 발행일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.5 사건 발생원인 종합 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-08-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "급속개방밸브 6대 버어 제거·시트면 연마·내장품 교체, 내부 누설 시 기계적 고정 적용 금지, 내부 누설 감시 강화를 완료하고, 교육·예방정비 주기변경·절차서 개정·표준화 지침 수립·On-line 누설 감시설비 신설 검토를 장기조치로 제시함. 교체 후 열림시간은 판정기준(160 ms 이내)을 만족함(보고서 발행일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-10-20",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2016-3차 원전사건등급평가위원회에 등급평가 결과(안) 상정. 예상된 사건, 안전기능 완전충족, 추가 요인 해당 없음으로 0 등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "PV-2J의 기계적 고정 미흡. 닫힘 유지에 필요한 조임력의 크기(닫힘에 필요한 공기압에 상응하는 힘)에 대한 평가 없이 수행되어, 구동공기압 상실 시 스프링 탄성에 의해 부분적으로 개방됨",
+      "cause_tags": [
+        "확인 수단",
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "급속개방밸브 PV-1G의 내부누설이 발생한 상태에서 PV-2J가 닫힘 상태를 충분히 유지하지 못해, J 채널 기능시험 시 고압의 헬륨이 두 밸브를 통과하여 가돌리늄 탱크 상부를 가압시키고 가돌리늄이 감속재로 주입됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "누설을 인지하고 기계적 고정을 통해 기기 수준의 문제점이 발전소 수준으로 확대되는 것을 방지할 수 있다고 판단한 기술적 검토 미흡. 다른 밸브의 오작동에 대한 대응방안은 검토되었으나 기계적 고정의 적합성은 검토되지 않음",
+      "cause_tags": [
+        "절차 준수",
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.5 사건 발생원인 종합 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "계통특성상 격리 후 확인할 수 있는 설비가 없어 기계적 고정의 적절성을 확인할 수 없음(정비 후 정비 적절성을 평가할 수 없는 계통 특성)",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "PV-1G 내부누설: 피스톤 하부표면의 버어로 디스크가 기울어져 밀봉력이 균등하지 않은 상태에서, 밀봉력이 약화된 부위와 밸브 시트의 관통 흠집 부위가 맞닿아 조립되고 정기시험의 잦은 열림/닫힘 동작으로 초기 누설이 발생한 것으로 추정",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.5 사건 발생원인 종합 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "피스톤 하부표면은 피스톤 점검시 필수 점검부위가 아니어서 버어가 확인·제거되지 않았고, 현행 절차서 상의 방법(Dye Check)으로는 시트면의 미세 관통 흠집이 확인되지 않음",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.5 사건 발생원인 종합 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "PV-1G 디스크 손상: 내부누설이 우선 발생하고, 헬륨 단열팽창으로 냉각된 상태에서 저온취성파괴 메커니즘이 작용하여 디스크가 파손된 것으로 추정(누설의 시작 원인이 아니라 누설 뒤에 생긴 손상)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "급속개방밸브(총 6대) 버어 제거, 밸브 시트면 연마 및 정밀검사",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "급속개방밸브(총 6대) 내장품 교체 정비 실시, 교체 후 누설점검 및 성능시험",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "급속개방밸브 내부 누설 시 기계적 고정 적용 금지 조치",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "급속개방밸브 내부 누설 감시 강화",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "감독자 및 작업자 재발방지 교육(경험사례, 절차서개정 내역) 시행",
+      "due_text": "~‘16.9.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "급속개방밸브 예방정비 주기변경(5주기→3주기)",
+      "due_text": "~‘16.9.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "급속개방밸브 관련 계통 및 정비절차서 개정: 헬륨 누설 시 단열팽창에 의한 급속냉각 현상 기술, 밸브 분해조립 시 디스크 접촉면 점검 및 밸브 시트 연마 반영",
+      "due_text": "~‘16.9.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "밸브 특성을 고려한 기계적 고정 가능 밸브 선별 및 방법에 대한 표준화 지침 수립. 지침 작성 전까지 설계적으로 기계적 고정이 허용된 밸브를 제외하고 원칙적으로 기계적 고정 조치 금지",
+      "due_text": "~‘17.6.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "On-line 누설 감시설비 신설 검토",
+      "due_text": "~‘17.6.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "밸브를 임시로 고정할 때는 구동공기압이 빠졌을 때도 닫힘을 유지할 조임력인지 먼저 평가해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "text": "고정한 밸브가 있는 계통을 처음 시험하기 전에는 그 밸브의 닫힘이 어떻게 확인됐는지 물어봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        }
+      ]
+    },
+    {
+      "text": "작동신호가 없어도 저수위경보와 원자로 출력 경보가 함께 나오면 미임계를 확인하고 비상운전절차서로 전환해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 발전소 계통·기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "text": "지난번에 누설이 없었던 고정 사례는 방식과 밀착력 정도까지 견줘 보고 써요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        }
+      ]
+    },
+    {
+      "text": "필수 점검부위가 아니어도 디스크가 접촉하는 면은 분해조립 때 함께 점검해요.",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "임시 조치를 검토할 때는 조치 자체가 밸브특성에 맞는지와 조치 뒤 확인할 수단이 있는지도 검토해요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 급속개방밸브(PV-2J)의 기계적 고정 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.2.5 사건 발생원인 종합 평가"
+        }
+      ]
+    },
+    {
+      "text": "자재 보관기간 기준이 서로 다르면 기술적 근거를 묻고 분석 결과로 판단해요.",
+      "cause_tags": [
+        "CAP",
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4 급속개방밸브(PV-1G) 누설 및 디스크 손상 원인 확인"
+        }
+      ]
+    }
+  ]
+}
