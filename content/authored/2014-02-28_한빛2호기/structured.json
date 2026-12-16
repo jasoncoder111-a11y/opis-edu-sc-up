@@ -1,0 +1,834 @@
+{
+  "event_id": "2014-02-28_한빛2호기",
+  "metadata": {
+    "event_id": "2014-02-28_한빛2호기",
+    "title": "M-G set 출력차단기의 부적절한 개방에 의한 원자로정지 및 안전주입",
+    "unit": "한빛2호기",
+    "event_date": "2014-02-28",
+    "event_time": "10:50",
+    "reactor_type": "PWR(W) 3 Loops",
+    "report_no": "2014-3호(140228Y2)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "84-2 (제2014-02차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2013-50호) 별표 3.1 “원자로정지” 및 별표 3.2 “비상노심냉각계통 작동”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2.2 사건 전개과정"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "2.3 심층방어 기능 저하"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-08-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "ASTS(지진발생시 원자로 자동정지 시스템) 초기 설치를 위한 설계변경서 승인(rev. 0). 설계변경관리절차서에는 승인 후 추가 개정내용을 타 원전에 전파하는 절차가 미비했음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-09-30",
+      "time_label": null,
+      "actor": "공급사·원전운영자",
+      "is_decision_point": false,
+      "description": "한빛 2호기 ASTS 최초설치. 현장인수시험은 M-G set 연결 후 우회/차단 스위치를 Close한 상태에서 채널트립 신호 인가시 M-G set 출력차단기 개방여부를 확인하는 것이었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-10-01",
+      "time_label": null,
+      "actor": "공급사·원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 월만 있어 월 첫날로 표기) 고리 4호기에서 ASTS 설치중 (-) 전원 공통연결 문제점이 발견되어 현장수정 및 시공이 이루어짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 M-G set 출력차단기의 부적절한 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-10-01",
+      "time_label": null,
+      "actor": "공급사",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 고리 4호기 현장수정 이후) 고리 1,2호기는 동일 작업팀에 의해 수정내용이 반영되어 시공됨. 이미 시공이 완료된 한빛 1발전소에는 공급사의 수정내용 미통보로 반영되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-11-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 월만 있어 월 첫날로 표기) ASTS와 M-G set 연결. 기능 적합성 확인을 위하여 우회/차단 스위치를 Close한 상태에서 M-G set 출력차단기가 개방됨을 확인하는 시험(교정절차서, 주기-6762D, 매 OH기간)만 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-02-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없음) ASTS 기능시험 작업전회의. ASTS 기능시험은 중요시험으로 분류되지 않았고, 작업전회의에서 ‘시험 중 원자로정지 유발 가능성’ 등 중요 사항이 사전에 검토되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-02-28",
+      "time_label": "10:21",
+      "actor": "시험원",
+      "is_decision_point": false,
+      "description": "정상운전 중(원자로출력 95.6%) ASTS 기능시험(주기-6762E, 6개월 주기) 착수. 가압된 M-G set가 연결된 상태에서 한 채널씩 우회/차단 스위치를 Open하고 지진모의신호를 주입하는 시험은 이번이 처음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-02-28",
+      "time_label": "10:46:20",
+      "actor": "시험원",
+      "is_decision_point": true,
+      "description": "(10:46:20.203) ASTS ‘채널 1’ 트립신호 발생. M-G set #1 출력차단기가 부적절하게 개방됨(당시 운전원과 시험원은 이를 인지 못함). ASTS 패널화면에 “Ch 1 Trip” 상태가 표시된 후 곧바로 사라짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-02-28",
+      "time_label": "10:46:20",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "같은 시각 주제어실 경보창에 “ASTS Ch 1 Trip” 경보 발생. 운전원의 경보 확인(Acknowledge) 및 Reset 과정(시각은 보고서에 없음)에서 M-G set 출력차단기가 개방상태임에도 경보가 소멸됨. “Rod Drive M-G set Trouble” 경보는 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-02-28",
+      "time_label": "10:50:01",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(10:50:01.202) ASTS ‘채널 2’ 트립신호 발생. M-G set #2 출력차단기도 개방되어 제어봉 구동전원이 상실되고 제어봉집합체가 낙하하여 원자로 정지. 원자로보호신호에 의한 정지가 아니어서 터빈정지 신호는 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-02-28",
+      "time_label": "10:50:10",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "(10:50:10.708) 주증기관 저-압력에 의한 안전주입신호 발생(설정치 41.14㎏/㎠). 이어 보조급수펌프 기동신호(10:50:10.728), 원자로 보호신호(10:50:10:787), 터빈-발전기 정지(10:50:11:072). 증기발생기 압력은 64.6㎏/㎠에서 61.4㎏/㎠까지 감소했고, 보상함수로 계산된 압력이 설정치 미만이 됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-02-28",
+      "time_label": "11:06",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 비상-0에 따라 원자로 미임계 및 비상디젤발전기 기동을 확인하고, 진단 후 보조-1.1(SI종료)에 따라 1대의 고압안전주입펌프를 정지하고 안전주입 종결. 16분간 약 29톤의 붕산수 주입, 재장전수저장탱크 수위 96.2% → 94.8%",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-02-28",
+      "time_label": "13:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로냉각재계통의 붕소농도가 사건 발생 전 802ppm에서 1,053ppm(13:00분경)으로 상승",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-02-28",
+      "time_label": "13:41",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "운영기술지침서 3.5.4항(RWST)을 적용하고, 계통운전을 통해 재장전수저장탱크 재고량을 복구시켜 운전제한조건(2,000㎥이상 유지)을 만족하도록 회복조치 수행(13:41분경)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-03-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(점검 날짜는 보고서에 없고, 3월 4일 모의시험 전으로 보아 이 날짜에 묶음) M-G set 출력차단기 개방원인 현장점검. M-G set 출력차단기 제어회로와 ASTS 채널트립 출력회로 간 (-) 전원이 공통으로 연결되어, 우회/차단 스위치를 개방하더라도 가상의 지진신호를 인가하면 출력차단기가 개방되도록 회로가 잘못 설치되어 있었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-03-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "동일한 설비가 설치된 한빛 1호기에 대한 조치(시험 전 Trip Relay 전원 차단)를 한빛 2호기에서 모의시험하여 실행 가능성을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-03-07",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "(조사보고서 표지 날짜) 시험 이력, 설계변경 관리, 시험관리 및 절차, 패널화면과 주제어실 경보시스템을 점검. M-G set 출력차단기 개방 시 경보 발생 여부가 경보절차서와 경보논리도에서 서로 다름을 확인. ASTS 작동 시 안전주입 발생 가능성에 대한 설계 타당성 평가를 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-03-07",
+      "time_label": null,
+      "actor": "원전운영자·KINS",
+      "is_decision_point": false,
+      "description": "(조사보고서 표지 날짜) 시험회로 오류 수정, 주제어실 경보발생원 추가, 절차서 개정, 교육 등 단기대책 완료와 중장기대책 수립. KINS는 재발방지대책이 적절하고 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-04-24",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가안 상정. 기초등급 0 등급에 안전문화 결여를 추가 상향 요인으로 적용하여 1 등급으로 평가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "ASTS 기능시험 과정에서 M-G set 출력차단기 2대 모두가 부적절하게 개방되어 제어봉 구동전원이 상실되고 제어봉집합체가 낙하",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "터빈이 정지되지 않은 상태에서 증기가 계속 공급되어 증기발생기 압력이 감소하고, 보상함수로 계산된 압력이 설정치 미만이 되어 주증기관 저-압력 안전주입신호 발생(KINS도 타당하다고 평가)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전주입 및 원자로 자동정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "M-G set 출력차단기 제어회로와 ASTS 채널트립 출력회로 간 (-) 전원이 공통으로 연결되어, 우회/차단 스위치를 개방하더라도 가상의 지진신호 인가시 출력차단기가 개방되는 회로오류",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "당초의 설계오류가 공급사의 설계 시 확인되지 않았고, 시공중 타 원전에서 확인된 문제점과 설계변경사항이 한빛 1발전소에 반영되지 않음(공급사와 한수원의 설계확인 및 관리 미흡)",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "설계변경관리절차서에 설계변경서 승인 후 추가 개정내용에 대한 타 원전 전파 절차가 미비",
+      "cause_tags": [
+        "CAP"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "현장인수시험과 M-G set 연결 후 시험이 우회/차단 스위치를 Close한 상태로만 수행되거나 M-G set가 연결되지 않은 상태로 수행되어 회로 오류를 사전에 확인할 수 없었음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "ASTS 기능시험이 중요시험으로 분류되지 않았고, 작업전회의에서 시험 중 원자로정지 유발 가능성 등 중요 사항이 사전에 검토되지 않음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "채널별 기능시험 과정에서 M-G set 출력차단기 개방여부를 확인하는 단계가 절차에 반영되어 있지 않음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "패널화면의 “Ch 1 Trip” 표시가 곧바로 사라지고, 차단기가 개방상태임에도 주제어실 경보가 확인 및 Reset 과정에서 소멸되며, 경보절차서와 경보논리도의 내용이 달라 차단기 개방을 인지하기 어려웠음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 ASTS 시험회로 오류 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "기능시험 절차서의 주의 및 제한사항(시험도중 예기치 않은 경보 등이 발견되면 즉시 시험을 중단하고 발전팀장에게 알린다)이 지켜지지 않은 것으로 평가",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "ASTS 시험회로 오류 수정, 우회/차단 스위치 회로변경 후 기능시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "M-G set 출력차단기 개방시 주제어실 경보발생원 추가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "ASTS 시험관리 개선: 해당시험을 중요시험으로 분류하고 M-G set 출력차단기 닫힘상태 확인절차 추가 등 절차서를 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "설비 및 절차서 변경에 대한 운전원, 시험원 교육실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘14.6월",
+      "description": "한수원의 설계변경관리 절차서 및 구매관리 절차서 보완: 설비기술검증위원회에서 추가변경사항에 대한 재검증 및 최초대비 변경사항의 적절한 반영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘14.8월",
+      "description": "공급사 품질감사(~‘14.6월) 및 계약특수조건 개정(~‘14.8월)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~’14.8월",
+      "description": "ASTS 신호발생에 의한 안전주입 발생 가능성이 내재된 원전(WH형 등)에 대한 타당성 평가 및 관련 설비개선 추진(‘14.8~)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘14.12월",
+      "description": "ASTS 패널화면에 시험 과정 중 채널트립경보 발생시 확인 및 reset 기능 보완",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘14.3월",
+      "description": "한빛 1호기: 차기 계획예방정비 시까지 임시절차서를 작성하여 ASTS 채널트립 시험 전 M-G set 출력차단기 개방용 Trip Relay 전원을 차단하고, 시험 후 전원을 인가하여 주기시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.3월",
+      "description": "한빛 1호기: 차기 계획예방정비 시 회로를 변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "경보가 Reset으로 사라져도 설비 상태가 돌아온 것은 아니에요. 경보가 가리키는 차단기의 실제 상태를 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "grade",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "예상한 경보가 뜨지 않았다는 사실만으로 정상이라고 보지 않아요. 경보절차서와 경보논리도가 서로 다를 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "원인이 시험으로 짐작되더라도 안전주입이 들어오면 비상운전절차서로 안전기능을 확인하고, 진단을 거쳐 종료해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "설비 구성이 바뀐 뒤 처음 하는 시험은 늘 하던 시험과 달라요. 작업전회의에서 원자로정지 유발 가능성을 먼저 짚어요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "한 채널 시험이 끝나면 다음 채널로 가기 전에 M-G set 출력차단기가 닫혀 있는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "text": "작동해야 할 때 작동하는지뿐 아니라, 작동하지 않아야 할 때 작동하지 않는지도 시험 조건에 넣어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "한 호기에서 찾은 설계오류는 앞으로 시공할 호기뿐 아니라 이미 시공이 끝난 호기에도 알려요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    }
+  ]
+}
