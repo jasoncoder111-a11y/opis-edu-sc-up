@@ -1,0 +1,1155 @@
+{
+  "event_id": "2013-04-14_고리4호기",
+  "metadata": {
+    "event_id": "2013-04-14_고리4호기",
+    "title": "원자로냉각재계통 냉각감압중 증기관 저압력으로인한 안전주입",
+    "unit": "고리4호기",
+    "event_date": "2013-04-14",
+    "event_time": "11:34",
+    "reactor_type": "PWR(Westinghouse) 3 Loops",
+    "report_no": "2013-03/04호(130414KR4)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "81-3 (제2013-03차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.2.가 ‘비상노심계통의 작동’(안전주입), 별표 3.1 ‘원자로정지’(수동정지)",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "추가 요인 고려"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-09-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제20차 계획예방정비 2011.9.17~10.9 중, 정확한 작업일은 보고서에 없음) 증기발생기(SG) 습분분리기 교체작업에서 조명등 거치용으로 자석식 고정구를 SG 내벽에 부착하여 사용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2013-02-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제21차 계획예방정비 2013.1~4 중) SG ‘A’ 원격육안검사에서 환형공간부 최외곽열 세관 사이의 후크볼트를 발견, 회수. 유입원은 알 수 없었으며, 발견 위치 주변 세관 6개에 대한 와전류탐상검사를 수행하여 세관 건전성을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-04-04",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제21차 계획예방정비 후 출력상승 중 통합스위치야드 내 계기용 변류기의 결선 오류로 주변압기 보호계전기가 동작하여 터빈-발전기 및 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-04-09",
+      "time_label": "18:53",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "관련 점검을 완료한 후 원자로 임계 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-04-10",
+      "time_label": "04:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "발전기 출력계통 병입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-04-11",
+      "time_label": "15:49",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "출력상승 중 SG ‘A’ 2차계통측에 설치된 금속충격감시계통(LPMS) 경보 최초 발생. 비정상-75(금속충격감시계통 경보발생시 조치)의 조치와 함께 이물질 분석 및 안전성 검토를 수행한 결과 이물질은 약 180.4 g으로 추정. 세관 최대응력(15,264 psi)은 설계응력보다 작으나, 마모에 의한 세관 두께감소(40% 감소) 잔존수명은 1.4년으로 평가. 이후 누설률 감시 등의 안전활동 강화 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-04-13",
+      "time_label": "04:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "이물질 확인·제거를 위한 수동정지 출력감발 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-04-14",
+      "time_label": "09:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "터빈-발전기 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-04-14",
+      "time_label": "09:22",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 수동정지(정지 전 원자로 열출력 75%, 발전기 출력 760 MWe). 이후 SG 이물질 점검이 가능한 상온정지(운전모드 5) 형성을 위해 원자로냉각재계통(RCS)을 냉각할 예정. 냉각 착수 전까지 고온대기 상태에서 1·2차 계통 주요 운전변수는 안정적으로 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.2.2 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-04-14",
+      "time_label": "10:45",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로냉각재 냉각 사전조치 착수. 종합운전절차서-8(고온대기상태에서 고온정지 운전)은 붕소주입운전(6.6~6.10 단계)을 완료한 이후 복수기로의 증기방출을 통한 RCS 냉각운전(6.11.1 단계)을 시작하고, 가압기 냉각 및 감압운전(6.11.3 단계)을 수행하도록 되어 있음. 냉각률 기준은 종합운전절차서-8 주의사항 27.8 ℃/hr 이하, 운영기술지침서 제한치 55.6 ℃/hr 이하. 이때 주증기관 압력은 69 kg/㎠",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-04-14",
+      "time_label": "11:11",
+      "actor": "터빈운전원",
+      "is_decision_point": true,
+      "description": "증기덤프밸브 요구신호 2% 조절·개방을 통한 냉각 시작. 발전팀장이 냉각운전 시작을 지시하였고, 붕소주입운전은 완료되지 않은 상태",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-04-14",
+      "time_label": "11:11~11:14",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "11시 12분 터빈운전원이 증기덤프밸브 요구신호를 8%로 크게 증가. 11시 14분 붕소주입운전 완료. 원자로운전원은 이후 체적제어탱크 수위 감소의 복구조치를 연이어 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-04-14",
+      "time_label": "11:11~11:27",
+      "actor": "터빈운전원",
+      "is_decision_point": true,
+      "description": "RCS 냉각률이 과도한 것을 인지하고 11시 19분부터 증기덤프밸브 요구신호를 감소시켜 운전하다가 11시 27분에 0%로 조절하여 복수기로의 증기방출을 중단. 정기점검-발-1-2에 따라 측정, 평가된 RCS 냉각률은 약 46 ℃/hr 정도. 주증기관 압력은 42.8 kg/㎠까지 감소하였으나 별도 경보가 없어 인지되지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-04-14",
+      "time_label": "11:34:15",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "SG ‘C’ 주증기관 압력이 41.14 kg/㎠까지 감소하여 주증기관 저압력 신호 및 안전주입 작동신호 발생. 가압기 압력은 안전주입 신호 차단 허용압력(P-11, 137.9 ㎏/㎠)에 도달하기 전인 157.3 ㎏/㎠ 상태. 운전조는 신속히 비상운전절차(비상-0)를 착수. 비상디젤발전기 등 관련 기기는 설계된 바대로 작동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1.1 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-04-14",
+      "time_label": "11:37:07",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "가압기 압력방출탱크(PRT) 고압력 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-04-14",
+      "time_label": "11:38:29",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "안전주입 B 계열 작동신호 해제. 운전조가 가압기 만수위 도달을 우려하여 B 계열 신호를 Reset하고 고압안전주입펌프 B를 정지하여 안전주입 유량을 감소(82 ㎥/hr → 63 ㎥/hr)시킴. 수행 중인 비상-0에는 기술되어 있지 않은 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-04-14",
+      "time_label": "11:38:29~11:47:34",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "(전환 시각은 보고서에 없음) 안전주입종료 절차서(보조-1.1)로 전환. 전환 시 반드시 확인해야 하는 필수안전기능 점검절차를 수행하지 않았고, 신호 해제과정에서 A 계열 안전주입 및 보조급수 신호 해제를 누락",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-04-14",
+      "time_label": "11:47:34",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "PRT 파열판 파열(파열설정치 4.5 kg/c㎡). 안전주입종료 절차 전환 직후이며 원자로냉각재가 격납건물 내로 유출",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 가압기 압력방출탱크 파열판 파열 원인, 3.2.4"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-04-14",
+      "time_label": "11:50:26",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "안전주입 종료. 안전주입 A 계열 입/출구밸브(BH-HV022, BH-HV025)가 동작하지 않는 것을 확인하고 전단밸브(BH-HV015)를 차단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-04-14",
+      "time_label": "11:56:08",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "안전주입 A 계열 작동신호 해제. 운전조는 안전주입 종료 약 6분 후 A 계열 신호 해제가 완료되지 않은 것을 확인하고 해제",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2013-04-14",
+      "time_label": "12:50",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "격납건물 공기시료 채취: 입자 및 옥소는 검출되지 않고 불활성기체만 검출. 지역감시기의 비정상적인 방사선 증가나 경보 없음. 안전주입 발생 전·후 격납건물에 체류한 작업자 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.2.2 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.2.2 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2013-04-14",
+      "time_label": "13:10",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 수행 종료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2013-04-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "PRT 주변으로 방출된 원자로냉각재를 제염 수거한 후 표면오염도 측정(4월 15일, 4월 18일), 제한치 이내 유지 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.2.2 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2013-04-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고리 4호기 운전원 대상 기동·정지 및 비상운전절차 모의제어반 교육훈련 실시(4.19~4.23)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) SG ‘A’ 원격육안검사(FOSAR)로 환형공간부에서 단추형태 금속 이물질(무게 152.4 g)을 회수. 2011년도 습분분리기 교체작업의 조명등 거치용 자석식 고정구로 평가하였고 중앙부 나사홈이 제21차 계획예방정비 기간에 회수된 후크볼트(2013.2.13)와 정확하게 일치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜) 안전주입 원인과 PRT 파열판 파열 원인 분석. 유출수 배관 후단 방출밸브(BG-PSV5)와 원자로냉각재펌프 밀봉수 회수배관 후단 방출밸브(BG-PCV70)를 통해 PRT로 냉각재가 지속적으로 방출되어 PRT 수위가 97%까지 증가하고 압력도 파열설정치 이상으로 증가. 안전주입량 23.78 ㎥, 격납건물 내 냉각재 방출량 총 2.37 ㎥",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 가압기 압력방출탱크 파열판 파열 원인, 3.2.4"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) KINS는 원전운영자의 재발방지대책이 타당하고, 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2, 4. 보완요구사항, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2013-07-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2013-3차 위원회에 등급평가 결과(안) 상정. 기초등급 0에 안전문화 결여(+1)를 적용하여 1등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "RCS를 냉각하던 중 SG ‘C’ 주증기관 압력이 안전주입 신호 설정치(41.14 ㎏/㎠) 이하로 낮아져 주증기관 저압력에 의한 안전주입이 발생. 가압기 압력이 안전주입 신호 차단 허용압력(P-11, 137.9 ㎏/㎠)에 도달하기 전인 157.3 ㎏/㎠ 상태여서 신호가 차단되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1.1 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "증기덤프밸브 요구신호를 8%로 크게 증가시킨 과도한 증기방출로 RCS가 과도하게 냉각되고 주증기관 압력도 크게 감소. 증기방출을 중단한 이후에도 SG 취출수, 주증기모관 연속배수장치 및 증기 응축수 배수밸브 등을 통한 2차측 열제거로 압력 감소가 계속 진행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 주증기관 저압력 원인, 4.3 운전원 조치 미흡사항"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "과도한 증기방출 및 안전주입의 발생은 운전미숙과 함께 절차서의 단계 미준수 및 이행상태 확인 미흡 등의 인적오류 영향 때문인 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "종합운전절차서-8에 따라 붕소주입운전을 완료한 이후 RCS 냉각운전을 시작하여야 하나, 붕소주입이 완료되지 않은 11시 11분부터 냉각운전을 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 주증기관 저압력 원인, 4.3 운전원 조치 미흡사항"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "주증기관 압력 저하를 사전에 알려주는 별도 경보가 없고, RCS 냉각률 변화만 감시하여 주증기관 압력 감소를 인지하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "원자로운전원이 붕소주입운전과 체적제어탱크 수위 복구조치를 연이어 수행하여 냉각률 감시·조정을 하지 못하였고, 업무중복 영향으로 가압기 냉각 및 감압운전(6.11.3 단계)도 적절하게 수행하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "발전팀장이 냉각운전 시작을 지시한 이후 각종 작업 및 출입승인 등의 행정업무를 우선적으로 수행하게 되어 주요 운전변수 상태 및 절차서 각 단계의 이행상태에 대한 확인·감독이 미흡",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "description": "(안전주입 발생 후 조치) 비상운전절차서에 기술되어 있지 않은 안전주입 유량 감소 조치, 절차서 전환 시 필수안전기능 확인절차 누락, A 계열 안전주입 및 보조급수 신호 해제 누락",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 주증기관 저압력 원인, 4.3 운전원 조치 미흡사항"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(PRT 파열판 파열) 격납건물 격리신호로 격리밸브가 닫힌 뒤 유출수 배관 후단 방출밸브(BG-PSV5)와 원자로냉각재펌프 밀봉수 회수배관 후단 방출밸브(BG-PCV70)를 통해 PRT로 냉각재가 지속적으로 방출되어 수위와 압력이 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 가압기 압력방출탱크 파열판 파열 원인, 3.2.4"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "(수동정지 배경) 2011년도 SG 습분분리기 교체작업 시 낙하할 가능성이 있는 공구에 대한 안전장치 미설치, 작업 후 이물질 잔류여부 미확인 등 이물질유입방지절차서 미준수로 자석식 고정구가 SG 2차측에 잔존",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1.1 안전주입 발생원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "안전주입에 의한 온도-압력 변화, 열응력 및 피로 영향평가(RCS 구조건전성 영향평가) 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PRT 파열판(2개) 교체 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "4.19∼4.23",
+      "description": "고리 4호기 운전원 대상 기동·정지 및 비상운전절차 모의제어반 교육훈련 실시 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재기동전까지",
+      "description": "종합운전절차서-8 내 냉각 착수 전 RCS 압력 우선 감소 절차 반영·개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "이번재기동시부터",
+      "description": "계획된 기동·정지 시 근무 1시간 이전에 해당 절차서에 대한 사전 도상훈련 실시(전 원전)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재기동시부터",
+      "description": "기동·정지 시 안전운전지원팀 운영: 해당 원전 유경험자로 구성된 지원팀이 운전조작 시 동시확인, 변수감시 등의 보직별 멘토 시행(전 원전)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "SG ‘A’ 세관 건전성 점검 및 SG ‘A’, ‘B’, ‘C’ 이물질 추가검사 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2회/년",
+      "description": "절차서 검토·개선 워킹그룹 운영 및 실무자 회의: 동일 노형 발전소 간 기동 및 정지운전, 비상운전, 비정상운전 절차서 개정 정보교환 및 토의",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.8",
+      "description": "모의제어반 교육평가 강화: 운전원 간 의사소통 상태를 실습 평가항목으로 반영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014.9",
+      "description": "원자로/터빈 정지 및 공학적안전설비 작동계통의 예비경보 신설 설계변경 추진",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4.2, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.6",
+      "description": "공사계약서 내 외부물질 유입방지 이행요건 반영, 이물질 유입방지 관리책임자 지정·운영(증기발생기 등 중요지역 전담요원 배치 및 인원/물품 반출입 관리)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.12",
+      "description": "이물질 유입방지 절차서(표준정비-9022) 내 회수 이물질 유입경로 분석절차 추가 반영 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014.2",
+      "description": "공기구 반출입기록 전산화(바코드시스템) 도입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2015.12",
+      "description": "차기 계획예방정비 시 SG ‘A’ 검사 강화: 이물질 점검 육안검사 확대, 제22차·제23차 계획예방정비 중 세관 와전류탐상검사 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "냉각운전은 앞 단계를 마친 뒤 시작해요. 단계가 겹치면 냉각률을 볼 사람과 감압을 맡을 사람이 다른 일에 묶여요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "text": "증기를 방출해 냉각할 때는 냉각률과 주증기관 압력을 함께 봐요. 증기방출을 멈춰도 다른 2차측 경로로 압력이 계속 내려갈 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "text": "안전주입이 잘못 들어온 것처럼 보여도 비상운전절차서 순서대로 진단하고, 다른 절차서로 넘어갈 때는 필수안전기능을 먼저 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 안전주입 종료 및 가압기 고수위 제어"
+        }
+      ]
+    },
+    {
+      "text": "중요한 운전조작이 이어지는 동안에는 감독자가 행정업무에서 벗어나 운전변수와 단계 이행을 볼 수 있게 도와요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 안전주입 발생 후 비상운전절차서 운전조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "처음 해 보는 운전이 있으면 절차서 사전 도상훈련과 유경험자의 동시확인을 붙여요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1.2 주증기관 저압력 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "증기발생기 안에서 쓰는 물건은 떨어지지 않게 하고, 작업 뒤 남은 것이 없는지 반출입 기록으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1.1 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "회수한 이물질은 어디서 왔는지까지 추적해요. 유입원을 모르면 짝이 되는 부품이 남아 있을 수 있어요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "터진 파열판은 바꾸기 전에 무엇이 압력을 올렸는지 운전변수와 밸브 개방이력으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 가압기 압력방출탱크 파열판 파열 원인, 3.2.4"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.2 안전주입 관련 재발방지조치"
+        }
+      ]
+    }
+  ]
+}
