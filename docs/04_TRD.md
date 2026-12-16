@@ -190,7 +190,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 
 ```
 ① collect   : OPIS 목록 → 신규 eventSeqn 감지 → 상세 → PDF 2종 다운로드 (하나로 제외)
-              범위 기본 2021년~(--since). 특정 사건만 --only <eventSeqn,…> (2017~2020 인적오류 선별 8건, 12-16 KO 결정)
+              범위 기본 2021년~(--since). 특정 사건만 --only <eventSeqn,…> (2017~2020 인적오류 선별 8건, 12-16 KO 결정 ＋2017~2020 기계 결함 선별 5건, 12-16)
 ② parse     : PyMuPDF로 쪽별 텍스트·이미지 추출, 섹션 분할(1. 개요 / 2. 사건경위 / 3.x …)
 ③ chunk     : 섹션·쪽 단위 500~800자 청크, 임베딩 생성, tsvector 생성
 ④ structure : LLM(generate 프로필)으로 메타·타임라인·원인·조치·교훈 JSON 추출 (JSON 스키마 검증)

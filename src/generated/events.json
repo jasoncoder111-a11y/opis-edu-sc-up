@@ -1,5 +1,90 @@
 [
   {
+    "id": "2020-10-26_한빛5호기",
+    "opisEventSeqn": 967,
+    "eventDate": "2020-10-26",
+    "eventTime": "10:04",
+    "unit": "한빛5호기",
+    "title": "한빛 5호기 증기발생기 #2 고수위로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "107-1 (제2021-01차)",
+    "files": [
+      "2020-10-26_한빛5호기_조사보고서.pdf",
+      "2020-10-26_한빛5호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2018-08-31_한울4호기",
+    "opisEventSeqn": 940,
+    "eventDate": "2018-08-31",
+    "eventTime": "11:58",
+    "unit": "한울4호기",
+    "title": "한울 4호기 주급수펌프 출구유량 저하 원인 분석 및 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "101-4 (제2018-04차)",
+    "files": [
+      "2018-08-31_한울4호기_조사보고서.pdf",
+      "2018-08-31_한울4호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2018-07-12_한울2호기",
+    "opisEventSeqn": 936,
+    "eventDate": "2018-07-12",
+    "eventTime": "10:30",
+    "unit": "한울2호기",
+    "title": "한울 2호기 습분분리재열기 파열판 개방에 따른 터빈 수동정지 및 증기발생기 고수위에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "101-2 (제2018-04차)",
+    "files": [
+      "2018-07-12_한울2호기_조사보고서.pdf",
+      "2018-07-12_한울2호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2017-10-18_월성3호기",
+    "opisEventSeqn": 928,
+    "eventDate": "2017-10-18",
+    "eventTime": "10:00",
+    "unit": "월성3호기",
+    "title": "월성3호기 비상노심냉각계통 격리밸브 결빙관막음(freeze plug) 밀봉부를 통한 냉각재 누설정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "98-1 (제2018-01차)",
+    "files": [
+      "2017-10-18_월성3호기_조사보고서.pdf",
+      "2017-10-18_월성3호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2017-03-28_고리4호기",
+    "opisEventSeqn": 923,
+    "eventDate": "2017-03-28",
+    "eventTime": "05:11",
+    "unit": "고리4호기",
+    "title": "고리 4호기 증기발생기 'A' 수실 배수관의 배수밸브 용접부 누설부위 정비를 위한 원자로 수동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "97-1 (제2017-04차)",
+    "files": [
+      "2017-03-28_고리4호기_조사보고서.pdf",
+      "2017-03-28_고리4호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
     "id": "2018-03-06_한빛2호기",
     "opisEventSeqn": 932,
     "eventDate": "2018-03-06",
