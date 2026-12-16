@@ -1,7 +1,7 @@
 """OPIS 어댑터: 실제 사이트 마크업을 줄여 옮긴 작은 HTML로 해석·요청을 오프라인 검사 (실제 사이트 요청 없음).
 
-픽스처는 2026-12-15에 확인한 실제 쪽(1등급이상사건 목록, 사건 상세 팝업)에서 행 몇 개와 표 2개만 남긴 것이다.
-닫지 않은 첫 `<td>`, `&nbsp;`, `javaScript:` 링크, 링크 없는 연구로 행을 그대로 두었다.
+픽스처는 실제 쪽(사고·고장 검색 결과 2026-12-16, 사건 상세 팝업 2026-12-15)에서 행 몇 개와 표만 남긴 것이다.
+`onclick="f_goDetailPop('…'); return false;"` 링크, 등급 칸 뒤 공백("0 "), "(조사중)" 제목, 쪽 넘김 영역을 그대로 두었다.
 """
 from __future__ import annotations
 
@@ -11,53 +11,65 @@ from urllib.parse import parse_qs
 import httpx
 import pytest
 
-from pipeline.collect import DocLink, SourceError, index_row
+from pipeline.collect import DocLink, ListedEvent, SourceError, index_row
 from pipeline.opis import ATTEMPTS, DETAIL_URL, LIST_URL, OpisSource, parse_detail, parse_list
 
 
-def _list_row(unit: str, when: str, title: str, seqn: str | None) -> str:
-    link = f"""<a href="javaScript:f_goDetailPop('{seqn}')" title="팝업창 열림">
-															{title}
-														</a>""" if seqn else title
-    return f"""<tr>
-											<td>{unit}
-											<td> {when[:10]}&nbsp; {when[11:]}</td>
-											<td class="txt_l">
-														{link}
-											</td>
-										</tr>"""
+def _list_row(no: int, unit: str, when: str, title: str, seqn: str, cause: str, grade: str) -> str:
+    return f"""
+							<tr>
+								<td>{no}</td>
+								<td>{unit}</td>
+								<td>{when}</td>
+								<td>가동</td>
+								<td>
+									<a href="#none" onclick="f_goDetailPop('{seqn}'); return false;"  title="사건상세정보 새창열림">{title}</a>
+								</td>
+								<td>100 %</td>
+								<td>1048 MWe</td>
+								<td>2차</td>
+								<td onMouseMove="f_showBalloon2(f_returnCont('C'));" ONMOUSEOUT="f_hideBalloon();">{cause}</td>
+								<td>자동</td>
+								
+								<td>{grade} </td>
+							</tr>"""
 
 
-def _list_table(caption: str, rows: str) -> str:
-    return f"""<section><h3 class="sub_title_h3">{caption}</h3></section>
-<div class="board_contents3">
-<table id="tableDesign_v2" class="table_type01 table_type01_sm table_type_sm mar_b30">
-	<caption><strong>{caption}</strong><details><summary>해당호기, 발생일시, 사건제목으로 나누어 안내합니다.</summary></details></caption>
-	<colgroup><col><col><col></colgroup>
-	<thead><tr>
-		<th scope="col" style="width:15%">해당호기</th>
-		<th scope="col" style="width:15%">발생일시</th>
-		<th scope="col" style="width:70%">사건제목</th>
-	</tr></thead>
-	<tbody>{rows}</tbody>
-</table></div>"""
-
-
-LIST = f"""<html><head><script>
+def _search_page(rows: str, page: int = 1) -> str:
+    return f"""<html><head><script>
 function f_goDetailPop(eventSeqn){{ callPopup("/accident/AccidentFailPresentDetailPop.do", "pop", {{eventSeqn : eventSeqn}}); }}
-</script></head><body>
-<ul><li><a href="#" onclick="f_goPage('/classification/YearGradPresent.do');"><span>연도별 현황</span></a></li></ul>
-{_list_table("2등급 사건", _list_row("고리1호기", "2012-02-09 20:34",
-    "계획예방정비 중 소외전원상실 및 비상디젤발전기 기동실패에 의한 교류전원 완전상실", "832"))}
-<p>&nbsp;</p>
-{_list_table("1등급 사건 (연구로 포함)", "".join([
-    _list_row("하나로외시설", "2006-10-23 03:30", "하나로 조사재시험시설의 공기조화계통 필터뱅크 누설성능시험중 화재 발생", None),
-    _list_row("월성2호기", "2025-09-19 12:03", "월성2호기 감속재정화계통 필터 상부 덮개를 통한 중수누설", "1029"),
-    _list_row("하나로", "2026-03-12 09:32", "원자로보호계통 작동에 의한 하나로 원자로 자동정지", None),
-    _list_row("월성4호기", "2026-07-01 14:26", "월성4호기 냉각재정화계통 중수화계통 파열판을 통한 중수 누설", "1032"),
-    _list_row("새울3호기", "2026-08-11 20:56", "새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지", "1033"),
-]))}
-</body></html>"""
+</script></head><body><form name="fm" method=post action="">
+<input type="hidden" id="searchYN" name="searchYN" value="Y">
+<ul><li><a href="#" onclick="f_goPage('/accident/SearchAccidentFailPresent.do');" class="">사고·고장 검색</a></li></ul>
+<table class="scroll_table table_type01 table_type01_sm table_type02">
+	<caption>순번, 시설, 일자, 원전상태, 사건제목, 고장계통(1차, 2차, 기타), 고장원인(인적, 기계, 전기, 계측, 외부)로 구분하여 안내합니다.</caption>
+	<thead><tr>
+		<th scope="col">순번</th><th scope="col">시설</th><th scope="col">일자</th><th scope="col">원전상태</th>
+		<th scope="col">사건제목</th><th scope="col">원자로 출력</th><th scope="col">발전기 출력</th><th scope="col">계통</th>
+		<th scope="col">원인</th><th scope="col">정지유형</th><th scope="col">등급</th>
+	</tr></thead>
+	<tbody>{rows}
+	</tbody>
+</table>
+<div class="page">
+	<input type='hidden' name='currentPage' id='currentPage' value='{page}'>
+	<a href="#" class="on" title="현재 페이지">{page}</a>
+	<a href="javascript:f_pageMove('2');" title="2페이지로 이동 ">2</a>
+</div>
+</form></body></html>"""
+
+
+LIST = _search_page("".join([
+    _list_row(1, "한울1호기 외 3개 호기", "2026-11-16 13:18", "(조사중) 한울원전 취수구 삼중수소 검출", "1036", "조사중", "평가예정"),
+    _list_row(3, "한울4호기", "2026-08-19 08:50", "한울4호기 가압기 고압력에 의한 원자로 자동정지", "1034", "계측 결함", "0"),
+    _list_row(4, "새울3호기", "2026-08-11 20:56", "새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지", "1033", "인적 오류", "1"),
+    _list_row(8, "한빛5호기", "2025-05-09 22:38", "한빛5호기 공기압축기 외함 환기팬 케이블 일부 소손", "1027", "기타", "-"),
+]))
+LIST_PAGE2 = _search_page("".join([
+    _list_row(11, "신한울2호기", "2025-03-12 07:16", "신한울2호기 원자로냉각재펌프 소구경 밀봉수 주입배관 관통결함에 의한 원자로냉각재 누설", "1024", "기계 결함", "0"),
+    _list_row(12, "한울2호기", "2020-12-31 23:00", "가상 옛 사건", "960", "기타", "0"),
+]), page=2)
+EMPTY = _search_page("")
 
 DETAIL_1033 = """<html><head><script>var x = "<tr><th>시설</th><td>무시</td></tr>";</script></head>
 <body><form name="fm" method=post action="">
@@ -126,14 +138,13 @@ DETAIL_1033 = """<html><head><script>var x = "<tr><th>시설</th><td>무시</td>
 DETAIL_PAGE = DETAIL_URL.format(seqn="1033")
 
 
-def test_parse_list_reads_both_tables_and_keeps_linkless_rows() -> None:
+def test_parse_list_reads_search_rows_with_grade() -> None:
     items = parse_list(LIST)
-    assert [e.external_id for e in items] == ["832", "", "1029", "", "1032", "1033"]
-    last = items[-1]
-    assert (last.unit, last.occurred_on) == ("새울3호기", date(2026, 8, 11))  # 닫지 않은 <td>, &nbsp;
-    assert last.title == "새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지"
-    hanaro = items[3]
-    assert (hanaro.unit, hanaro.occurred_on, hanaro.title) == ("하나로", date(2026, 3, 12), "원자로보호계통 작동에 의한 하나로 원자로 자동정지")
+    assert [(e.external_id, e.grade) for e in items] == [("1036", "평가예정"), ("1034", "0"), ("1033", "1"), ("1027", "-")]
+    e = items[1]
+    assert (e.unit, e.occurred_on, e.title) == ("한울4호기", date(2026, 8, 19), "한울4호기 가압기 고압력에 의한 원자로 자동정지")
+    assert items[0].unit == "한울1호기 외 3개 호기"  # 쪽 넘김 영역·검색 폼 링크는 행이 아니다
+    assert parse_list(EMPTY) == []
 
 
 def test_parse_detail_gives_index_row_in_existing_format() -> None:
@@ -172,17 +183,30 @@ def _source(handler) -> tuple[OpisSource, list[float]]:
     return OpisSource(client=client, sleep=slept.append, clock=lambda: 0.0), slept
 
 
-def test_list_events_filters_by_row_date_before_any_detail_request() -> None:
-    seen: list[str] = []
+def test_list_events_posts_search_form_and_pages_until_no_new_rows() -> None:
+    forms: list[dict[str, list[str]]] = []
+    pages = {"1": LIST, "2": LIST_PAGE2, "3": LIST_PAGE2}  # 마지막 쪽 뒤는 같은 행이 다시 나와도 멈춘다
 
     def handler(req: httpx.Request) -> httpx.Response:
-        seen.append(str(req.url))
-        return httpx.Response(200, text=LIST)
+        assert (req.method, str(req.url)) == ("POST", LIST_URL)
+        form = parse_qs(req.content.decode())
+        forms.append(form)
+        return httpx.Response(200, text=pages[form["currentPage"][0]])
 
-    src, _ = _source(handler)
+    slept: list[float] = []
+    src = OpisSource(client=httpx.Client(transport=httpx.MockTransport(handler)), sleep=slept.append,
+                     clock=lambda: 0.0, today=lambda: date(2026, 12, 16))
     items = src.list_events(date(2021, 1, 1))
-    assert seen == [LIST_URL]  # 한 쪽, 쪽 나눔 없음
-    assert [e.external_id for e in items] == ["1029", "", "1032", "1033"]  # 2012·2006년 행은 빠진다
+    assert [f["currentPage"] for f in forms] == [["1"], ["2"], ["3"]]
+    assert {k: v for k, v in forms[0].items() if k != "currentPage"} == {
+        "searchYN": ["Y"], "searchStartEventDateFull": ["20210101"], "searchEndEventDateFull": ["20261216"]}
+    assert [e.external_id for e in items] == ["1036", "1034", "1033", "1027", "1024"]  # 2020년 행은 빠진다
+    assert len(slept) == 2  # 요청 간 간격
+
+
+def test_list_events_stops_on_empty_page() -> None:
+    src, _ = _source(lambda req: httpx.Response(200, text=LIST if b"currentPage=1" in req.content else EMPTY))
+    assert [e.external_id for e in src.list_events(date(2021, 1, 1))] == ["1036", "1034", "1033", "1027"]
 
 
 def test_list_without_event_rows_is_structure_error() -> None:
@@ -201,7 +225,7 @@ def test_detail_get_and_downloads_post_like_the_site_form() -> None:
         return httpx.Response(200, content=b"%PDF-1.7 ...")
 
     src, slept = _source(handler)
-    d = src.fetch_detail(parse_list(LIST)[-1])
+    d = src.fetch_detail(ListedEvent("1033"))
     assert [src.download(link) for link in d.documents] == [b"%PDF-1.7 ..."] * 2
     assert calls == [
         ("GET", "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=1033", {}),

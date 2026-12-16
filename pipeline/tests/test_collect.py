@@ -68,6 +68,8 @@ def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path)
         ListedEvent("", "원자로 자동정지 가상 사건", date(2026, 9, 1), "하나로"),  # 목록에 링크 없는 연구로 행 → 제외
         ListedEvent("2003", "가상 사건", None),  # 상세에서 하나로로 드러남
         ListedEvent("800", "옛 사건", date(2019, 1, 1)),  # 범위 밖
+        ListedEvent("2005", "(조사중) 가상 사건", date(2026, 11, 1), "고리2호기", "평가예정"),  # 등급평가 전
+        ListedEvent("2006", "가상 소손 사건", date(2026, 10, 2), "고리2호기", "-"),  # 등급 비대상
         *_existing(),
     ]
     src = FakeSource(listed, {
@@ -79,7 +81,10 @@ def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path)
     assert len(_existing()) >= 35 and res.known == len(_existing())
     assert src.fetched == ["2001", "2003"]  # 기존 사건은 상세도 안 읽음
     assert res.added == ["2026-10-01_한빛1호기"]
-    assert len(res.excluded) == 2 and not res.errors
+    assert res.excluded == [
+        ("2026-09-01 하나로", "하나로"), ("eventSeqn=2003", "하나로"), ("eventSeqn=800", "2021-01-01 이전"),
+        ("eventSeqn=2005", "등급 평가예정"), ("eventSeqn=2006", "등급 비대상"),
+    ] and not res.errors
 
     after = index.read_bytes()
     head = before.split(b"\r\n", 1)[0]
@@ -202,3 +207,22 @@ def test_module_run_catches_adapter_errors(monkeypatch: pytest.MonkeyPatch, inde
         with pytest.raises(SystemExit) as exit_info:
             runpy.run_module("pipeline.collect", run_name="__main__")
     assert exit_info.value.code == 4
+
+
+def test_cli_prints_excluded_count_by_reason(monkeypatch: pytest.MonkeyPatch, index: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    import pipeline.opis
+
+    class Listed:
+        def __init__(self, *a: object) -> None: ...
+
+        def list_events(self, since: date) -> list[ListedEvent]:
+            return [ListedEvent("2005", "(조사중) 가", date(2026, 11, 1), "고리2호기", "평가예정"),
+                    ListedEvent("2006", "나", date(2026, 10, 2), "고리2호기", "-"),
+                    ListedEvent("2007", "다", date(2026, 10, 3), "고리3호기", "-"),
+                    ListedEvent("2001", "라", date(2026, 10, 1), "고리4호기", "0")]
+
+    monkeypatch.setattr(pipeline.opis, "OpisSource", Listed)
+    assert main(["--index", str(index), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "기존 0건 · 제외 3건(등급 평가예정 1 · 등급 비대상 2) · 신규 1건" in out
+    assert "  제외: eventSeqn=2006 (등급 비대상)" in out and "  신규(dry-run): eventSeqn=2001" in out
