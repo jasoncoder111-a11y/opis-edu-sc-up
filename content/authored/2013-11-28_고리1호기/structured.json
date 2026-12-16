@@ -1,0 +1,745 @@
+{
+  "event_id": "2013-11-28_고리1호기",
+  "metadata": {
+    "event_id": "2013-11-28_고리1호기",
+    "title": "발전기 여자변압기 고압측 케이블 단자 접속부 손상에 의한 터빈-발전기 및 원자로 자동정지",
+    "unit": "고리1호기",
+    "event_date": "2013-11-28",
+    "event_time": "01:18",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "제2013-09호(131128K1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "83-2 (제2014-01차)",
+    "report_basis": "원자력안전위원회 고시 제2013-50호 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요·2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2005-04-01",
+      "time_label": null,
+      "actor": "시공 담당",
+      "is_decision_point": true,
+      "description": "여자변압기 A/B/CØ 고압측 케이블 시공(‘05.4월, 일자는 보고서에 없어 1일로 둠). 케이블 단자 접속부는 열수축형. 시공 후 절연저항, 내전압시험 등의 성능점검을 이행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-12-14",
+      "time_label": null,
+      "actor": "고리 3호기",
+      "is_decision_point": false,
+      "description": "100% 출력으로 운전 중이던 고리 3호기에서 여자변압기 CØ의 고압측 케이블 단말부 지락 발생에 의해 원자로가 자동정지됨. 조사결과 ‘08.5월 여자변압기 및 케이블 설치 과정 중 절연체에 발생한 흠집 때문인 것으로 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-02-01",
+      "time_label": null,
+      "actor": "고리 1호기 원전운영자",
+      "is_decision_point": true,
+      "description": "고리 3호기 사건의 재발방지대책으로 열화상 측정(2개월), 부분방전 시험수행, 전력케이블 단말부 시공지침 작성 등의 조치를 수행하고, 부분방전시험 결과에 따라 BØ 케이블을 ‘12.2월에 다시 교체함(일자는 보고서에 없어 1일로 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-04-12",
+      "time_label": null,
+      "actor": "정비부서",
+      "is_decision_point": true,
+      "description": "계획예방정비(‘13.4.12일~10.5일) 중 자동전압제어기 점검 절차서에 따라 여자변압기 고압측 케이블의 절연저항, 연결부 접촉상태, 볼트 조임상태 등을 점검한 결과 특이사항이 확인되지 않음(점검한 날은 보고서에 없어 정비 시작일로 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-09-29",
+      "time_label": "08:35",
+      "actor": "발전팀",
+      "is_decision_point": false,
+      "description": "계획예방정비 후 임계도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-10-05",
+      "time_label": "08:00",
+      "actor": "발전팀",
+      "is_decision_point": false,
+      "description": "발전기 계통병입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-11-28",
+      "time_label": null,
+      "actor": "발전팀",
+      "is_decision_point": false,
+      "description": "사건 발생 전 상태: 원자로출력 100%, 전기출력 608MWe, RCS 평균 압력, 온도 157.0kg/㎠, 301.2℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-11-28",
+      "time_label": "01:18",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "발전기 지락과전압계전기(359G) 작동으로 발전기 보호폐쇄계전기(386G)가 작동하여 발전기차단기 개방(01:18:34:419)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정·4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-11-28",
+      "time_label": "01:18",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "터빈-발전기 정지 및 원자로 정지신호 발생(01:18:34:459). 원자로출력 30% 이상에서 터빈-발전기 정지시 원자로 정지신호(P-8)에 의해 원자로가 자동정지 되도록 설계됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정·4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-11-28",
+      "time_label": "01:18",
+      "actor": "발전소 계통",
+      "is_decision_point": true,
+      "description": "원자로 자동정지(01:18:34:493)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정·4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-11-28",
+      "time_label": "01:18",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "원자로 정지 확인 후 비상운전절차서 비상-0(원자로 정지 또는 SI), 보조-0.1(원자로 정지시 조치)을 수행(수행 시각은 보고서에 없어 정지 시각에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-11-28",
+      "time_label": "01:18",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "이후 고온대기 안정화 유지(RCS 압력/온도: 154kg/㎠/286℃). 방사선 감시계통에서 비정상적인 방사선 증가 또는 경보의 발생은 없었음(도달 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주전력계통 점검: 발전기 고정자 권선 절연저항, 상분리모선, 중성점 변압기, 계기용 변압기 등이 모두 양호. 소내전력계통 고장기록계에서 발전기 중성점 전압의 비정상 발생 기록을 확인. AØ의 전압감소에 의한 상불평형 때문에 계전기 작동 설정값(1,016V)보다 8.2배 이상 큰 과전압이 중성점으로 유입됨(사건 뒤 점검 날짜는 보고서에 없어 조사보고서 작성일로 묶음. 아래 점검·교체도 같음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주요 설비 육안점검 중 터빈건물 70ft에 위치한 여자변압기의 AØ 고압측 케이블 단자 접속부에서 과열흔적(탄화흔적 및 접속부 표면의 온도테이프 색변화)을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 발전기 지락과전압계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "A/B/C 3개 상의 케이블 단자 접속부 절연진단(초저주파수 유전정접) 결과 AØ은 절연 손상상태, BØ 및 CØ은 정상범위를 약간 벗어남. 고전압인가시험에서 AØ은 9kV에서 절연이 파괴되었고, BØ 및 CØ은 상전압의 1.25배에서 절연이 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "‘05.4월에 함께 시공된 AØ 및 CØ 접속부를 절개한 후 육안점검. AØ은 열수축튜브-절연체 간 불균일한 접착면, 외부반도전층 부분용융 및 절연파괴공, 절연체 표면 흠집 확인. CØ은 유사한 불균일한 접착면과 마스틱 탄화흔적이 있으나 외부반도전층 및 절연체 표면상태는 양호. 여자변압기 및 케이블의 제품검사성적서, 시험기록 등에는 이상이 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기대책 완료: A/B/CØ 고압측 케이블을 모두 교체(여자변압기 측은 열수축형→조립형, 상분리모선 측은 설치공간의 제약으로 열수축형 유지). 교체 케이블 단자 접속부에 대한 건전성 평가 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-12-04",
+      "time_label": null,
+      "actor": "원전운영자·KINS",
+      "is_decision_point": false,
+      "description": "중장기대책 수립: 열화상 측정 주기단축(2개월→1개월), 전력케이블 단말부 시공지침 개정, 가동원전 여자변압기 접속부 건전성 재평가, 가동원전 특고압케이블 진단계획 수립. KINS는 대책이 타당하고 발전소 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성·5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-01-21",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 안전기능 완전충족, 추가 상향 요인 해당 없음으로 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "여자변압기 AØ 고압측 케이블 단자 접속부에서의 지락 발생으로 설정값 이상의 과전압이 발전기 중성점으로 유입되어 발전기 지락과전압계전기가 작동하였고, 터빈-발전기가 정지되어 원자로가 자동정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "‘05.4월 여자변압기 고압측 케이블 설치 작업시 시공불량으로 인해 열수축튜브-절연체 간 불균일한 접착과 절연체에 공극(흠집)이 발생함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 지락 발생 원인·4.4 유사사건 비교"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "장기간의 운전과정 중 공극 주변에 계속적으로 발생한 고전압에 의한 전기장 집중 때문에 절연체가 손상되어 지락이 발생함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 지락 발생 원인·4.4 유사사건 비교"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "케이블 시공 후의 내전압시험 등은 공극과 같은 미세결함 검출에는 한계가 있어 시공시 발생하였을 미세결함을 확인할 수 없었음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "계획예방정비 기간 동안 수행하는 절연저항, 접촉상태, 볼트 조임상태 등의 점검사항으로는 단자 접속부에 내재된 결함의 존재-성장 유무의 확인이 미흡함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "A/B/CØ 고압측 케이블 교체(여자변압기 측: 열수축형→조립형, 상분리모선 측: 설치공간의 제약으로 열수축형 유지)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "교체 케이블 단자 접속부에 대한 건전성 평가(시공상태 확인 및 내전압시험 등)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "여자변압기 연결선로 절연진단(운전중 열화상 및 부분방전 측정). 대상호기: 고리 1/2/3/4, 월성 2/3/4, 한울 1/2",
+      "due_text": "~‘13.12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "여자변압기 고압측 케이블 단자 접속부 점검강화(열화상 측정 주기단축: 2개월→1개월, 상분리모선측 육안점검: 매 계획예방정비)",
+      "due_text": "~‘13.12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전력케이블 단말부 시공지침 개정(시공시 관리감독 강화, 조립형 접속재 적용 및 설치 후 성능시험 개선사항 반영)",
+      "due_text": "~‘14.3월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "가동원전 여자변압기 접속부 건전성 재평가(초저주파 유전정접 절연진단시험의 케이블 정비절차서 반영 포함). 대상호기: 고리 2/3/4, 월성 2/3/4, 한울 1/2",
+      "due_text": "~‘15.6월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성·5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "가동원전 특고압케이블 진단계획 수립(한울 3 시범진단 및 분석평가, 전원전 확대 시행 내용 포함)",
+      "due_text": "~‘13.12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성·5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "전기 쪽 고장으로 터빈-발전기가 멈춰도 먼저 원자로 정지를 확인하고 비상운전절차서를 따라가요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "보호계전기가 작동하면 사건진행기록지와 작동기록을 모아 실제로 무엇이 일어났는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 운전조치 평가·3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "덮이면 보이지 않는 접속부는 튜브를 씌우기 전에 절연체 표면과 접착 상태를 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    },
+    {
+      "text": "점검 결과에 특이사항이 없을 때는 그 점검으로 볼 수 없는 곳이 어디인지도 함께 적어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.3 지락발생 원인"
+        }
+      ]
+    },
+    {
+      "text": "한 상에서 손상이 나오면 나머지 상도 같은 방법으로 진단해 교체 범위를 정해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.2 발전기 지락과전압계전기 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "text": "다른 호기에서 같은 유형의 사건이 있었다면, 그 사건과 우리 설비의 시공 시점을 견줘 앞선 대책이 닿은 범위를 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 지락 발생 원인·4.4 유사사건 비교"
+        }
+      ]
+    },
+    {
+      "text": "시공에서 비롯된 결함은 관리감독, 접속재, 설치 후 시험을 함께 고쳐요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.4 최근 유사사건과의 비교분석·3.3 재발방지대책의 적절성"
+        }
+      ]
+    }
+  ]
+}
