@@ -1,0 +1,646 @@
+{
+  "event_id": "2014-06-19_한울1호기",
+  "metadata": {
+    "event_id": "2014-06-19_한울1호기",
+    "title": "시료채취열교환기 내부누설에 따른 1차측기기냉각수계통 고방사능 경보 발생",
+    "unit": "한울1호기",
+    "event_date": "2014-06-19",
+    "event_time": "21:32",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "2014-9호(140619HU1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "85-4 (제2014-03차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.4.가 “누설에 의하여 방사선감시기의 고방사선경보가 작동”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "2. 등급평가 수행, 3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2014-06-09",
+      "time_label": "12:50",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제어봉제어계통 비정상으로 원자로를 수동정지. 이후 고온정지 상태를 유지(원자로 출력 0%, 원자로냉각재계통 압력 156.2 kg/㎠, 평균 온도 284.8 ℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2014-06-19",
+      "time_label": "21:32",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "고온정지 중 1차측기기냉각수계통 A계열의 방사능 수치가 증가하여 고방사능 경보 Step 1&2 발생(경보설정치 Step 1: 1.8E+5 Bq/㎥, Step 2: 3.7E+5 Bq/㎥, 정상운전 시에는 LLD 이하로 운전)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-06-19",
+      "time_label": "21:32~21:50",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "1차측기기냉각수계통 A계열 완충탱크 수위증가(1.54→1.66m)와 화학 및 체적제어계통 체적제어탱크 수위감소(1.22→1.12m)를 확인하여 원자로냉각재 시료가 A계열로 유입된 것으로 판단하고 비정상-3461C 절차서를 적용(수위를 확인한 시각은 원문에 없어 경보와 계열 차단 사이에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-06-19",
+      "time_label": "21:50",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "오염 확산 방지를 위해 A계열과 B계열의 완충탱크 연결밸브(640VN)를 차단하여 1차측기기냉각수계통 A, B계열 차단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-06-19",
+      "time_label": "22:25",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "원자로냉각재계통 Loop #2,3 시료채취계통 열교환기(REN 002/003RF) 누설점검 및 격리. Loop #3 시료채취계통 열교환기(REN 003RF)를 통한 원자로냉각재 유입을 확인. 약 53분 동안 원자로냉각재 634ℓ가 A계열로 누설",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-06-19",
+      "time_label": "22:40",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "1차측기기냉각수계통 수위 유지 확인. 격리 후 완충탱크 수위 및 계통의 방사능 수치가 일정하게 유지되어 고장부위가 적절히 격리되었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-06-20",
+      "time_label": "04:10",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "1차측기기냉각수계통 A계열 세정 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-06-20",
+      "time_label": "18:00",
+      "actor": "현장 작업자",
+      "is_decision_point": true,
+      "description": "사건발생 이후 이 시각까지 시설의 격리, 차폐체 설치 및 점검을 위해 총 22인의 작업자가 현장을 출입. 차폐체 설치 및 점검 작업은 예상 집적피폭선량을 평가해 방사선작업허가서를 적용하여 수행했고, 최대 개인 피폭방사선량은 0.17 mSv(차폐체 설치 작업자)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-06-21",
+      "time_label": null,
+      "actor": "정비 작업자",
+      "is_decision_point": true,
+      "description": "시료채취계통 열교환기 교체작업을 22일까지 2일간 수행. 손상된 열교환기를 재고 신품으로 교체하고 열교환기와 계통 배관 간 용접부 8개소를 용접. 작업자 29명의 최대 개인 피폭방사선량은 용접 및 절단 작업 수행자의 0.4 mSv",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-06-22",
+      "time_label": null,
+      "actor": "정비 작업자",
+      "is_decision_point": true,
+      "description": "교체 후 열교환기-계통 배관 간 용접부에 대해 비파괴검사(액체탐상침투시험)를 수행하여 양호함을 확인하고, 계통압력시험으로 용접부 및 기기접속부의 누설점검 결과 양호함을 확인(검사 날짜는 원문에 없어 교체작업 마지막 날에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-06-22",
+      "time_label": null,
+      "actor": "정비 작업자",
+      "is_decision_point": true,
+      "description": "취외된 손상 열교환기를 절개하여 점검한 결과 코일형 튜브 최상부 2번째 열에서 13 mm의 축방향 균열을 확인. 방사화된 기기를 점검할 수 있는 전문기관에 반출하여 정밀점검을 수행할 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-06-23",
+      "time_label": null,
+      "actor": "방사선안전·제염 작업자",
+      "is_decision_point": true,
+      "description": "1차측기기냉각수계통 A계열 펌프 실 일부지역을 임시 방사선관리구역으로 설정하고 임시 정화설비를 이용한 제염작업 착수(30일까지 운전)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-06-30",
+      "time_label": "19:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "1차측기기냉각수계통 A계열 방사능 준위를 기준치 이하로 유지(~1.53E+4 Bq/m3). Feed & Bleed 방식과 임시정화설비 2대(소형, 대형)를 활용해 제염했고 액체방사성폐기물 약 1,125㎥가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-07-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "손상된 열교환기와 동일한 운전환경 하에 있는 나머지 시료채취계통 열교환기 3대의 건전성을 방사능분석 시험 등으로 확인(날짜는 원문에 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-07-03",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "1차측기기냉각해수계통 시료채취 분석결과 해수로의 누설이 없었고, 환경방사선감시시스템의 방사선량률이 사건발생 전 수준을 유지하여 방사선에 의한 소외 영향은 없는 것으로 판단(날짜는 원문에 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-07-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "누설 최소화를 위해 비정상절차서(3461C) 긴급조치항목에 운전중인 1차측 시료채취계통 열교환기를 우선 격리하도록 개정(완료 날짜는 원문에 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-07-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "중장기대책 수립: 1차측기기냉각수계통 열교환기의 교체주기를 포함한 관리강화방안 수립, 손상된 열교환기를 전문분석기관에 의뢰하여 분석하고 손상원인에 따라 관리강화 방안을 보완 및 전파. KINS는 보완요구사항 없음으로 결론",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-07-24",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "한국원자력안전기술원이 제출한 등급평가 결과(안)를 상정. 고방사능 경보 발생 사건은 0 등급으로 평가됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "의결주문, 제안사유, 주요내용"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "시료채취계통 열교환기의 튜브손상에 의해 원자로냉각재 634ℓ가 1차측기기냉각수계통으로 유입되어 고방사능 경보가 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "손상된 열교환기의 코일형 튜브 최상부 2번째 열에서 13 mm의 축방향 균열 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "열교환기가 고온·고압의 가혹한 환경에 노출되고 발전소 기동·정지시 열충격으로 코일 튜브에 내재되었던 소재 결함이 성장한 것으로 추정",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "또는 온도변화에 의한 과도한 응력집중으로 코일 균열이 발생한 것으로 추정(정밀점검 전의 추정)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "손상 열교환기 제거 후 신품교체 및 누설검사를 통한 교체 열교환기 건전성 확인",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "유사 열교환기(동일한 운전환경의 시료채취계통 열교환기)에 대한 건전성 확인",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "1차측기기냉각수계통 정화작업",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "비정상절차서(3461C) 개정: 누설 최소화를 위해 긴급조치항목에 운전중인 1차측 시료채취계통 열교환기를 우선 격리하도록 개정",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "원자로냉각재계통 압력을 감당하는 1차측기기냉각수계통 열교환기의 교체주기를 포함한 관리강화방안 수립",
+      "due_text": "`14. 8",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "손상된 열교환기를 전문분석기관에 의뢰하여 분석하고, 손상원인에 따라 관리강화 방안을 보완 및 전파",
+      "due_text": "`15. 2",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "방사능 경보가 울리면 완충탱크와 체적제어탱크 수위를 함께 보고 냉각재가 어디로 가는지 판단해요.",
+      "cause_tags": [
+        "비상조치",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 제염 및 폐기물처리, 3.5 운전조치 평가, 3.6 재발방지대책"
+        }
+      ]
+    },
+    {
+      "text": "오염이 다른 계열로 퍼지지 않게 먼저 나누고, 누설 부위를 찾아 격리해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "격리한 뒤에는 수위와 방사능 수치가 일정하게 유지되는지로 격리가 잘 됐는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "교체한 열교환기는 용접부 비파괴검사와 계통압력시험을 모두 거쳐 건전성을 확인해요.",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "text": "한 대가 손상되면 같은 온도와 압력에서 쓰는 나머지 열교환기도 함께 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2 열교환기 교체 및 건전성 확인, 3.3 작업자 피폭방사선량 평가"
+        }
+      ]
+    },
+    {
+      "text": "대응이 끝난 뒤에는 누설을 더 줄일 순서를 절차서에 반영하고 교체주기까지 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.6 재발방지대책 적절성 평가, 5. 결론"
+        }
+      ]
+    }
+  ]
+}
