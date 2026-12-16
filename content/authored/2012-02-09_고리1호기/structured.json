@@ -1,0 +1,1074 @@
+{
+  "event_id": "2012-02-09_고리1호기",
+  "metadata": {
+    "event_id": "2012-02-09_고리1호기",
+    "title": "계획예방정비 중 소외전원상실 및 비상디젤발전기 기동실패에 의한 교류전원 완전상실",
+    "unit": "고리1호기",
+    "event_date": "2012-02-09",
+    "event_time": "20:34",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-04호(120209K1)",
+    "ines_grade": 2,
+    "safety_culture_upgrade": true,
+    "agenda_no": "76-8 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 1.3 “방사선비상계획서에 따른 방사선 비상을 발령한 때” 및 별표 3.2.마 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동기동되어 전력을 공급한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2.1 사건 발생 전 발전소 상태"
+      },
+      {
+        "document": "grade",
+        "page": 11,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2010-08-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "규제기관이 고리 3호기(‘08.5, ’09.1) 및 월성 2호기(‘09.9) 사건의 재발방지대책으로 계획예방정비 기간 중 작업·공정관리 미흡에 의한 LOV(전압상실) 사건의 재발방지대책 수립을 요구(’10.1, ’10.5)하였고, 원전운영자는 LOV 유발작업 및 시험항목을 도출하여 작업일정을 수립하겠다는 시정조치방안을 제시(‘10.8)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1 규제기관 시정조치 미반영 사례, 3.2"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-02-04",
+      "time_label": "10:23",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제29차 계획예방정비를 위해 원자로 미임계 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG A, SAT A 정비착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-02-08",
+      "time_label": null,
+      "actor": "시험담당부서",
+      "is_decision_point": true,
+      "description": "발전기 보호계전기 시험을 위한 작업전회의 수행. 시험담당부서는 이 시험을 최초 수행예정일인 2.11일에서 2.8일로 변경(변경된 일정 2.08 11:01부터). SAT A는 정비완료(차단기 개방상태)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-02-08",
+      "time_label": "20:21",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "SAT B 정비착수. LOV 방지를 위해서는 UAT B에서 SAT B로 소외전원을 절체한 후 발전기 보호계전기 시험에 착수하여야 하나, SAT B가 정비로 이용불가능하여 전원절체가 불가한 상태",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5. 사건발생 관련 부적절한 사항"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-02-09",
+      "time_label": "19:30",
+      "actor": "감독자·시험원",
+      "is_decision_point": true,
+      "description": "(19:30경) 감독자 1인과 시험원 3인이 주제어실에서 GCB 차단실패 계전기(350BF, 채널 A/B/C 3중화) 시험 착수. 한 채널 시험후 다음 채널 시험전 기존 시험채널을 복구하도록 절차서에 기술되어 있음. 당시 UAT B가 안전모선 B에 전력을 공급, 4.16kV 안전모선 A 휴전 중, SAT A 차단기 개방상태, SAT B 정비중, EDG A 정비중, EDG B 대기중. 원자로헤드는 개방된 상태로 원자로 공동은 냉각재가 충수된 상태, 원자로냉각재 온도 37℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 발생 전 발전소 상태"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-02-09",
+      "time_label": "19:30",
+      "actor": "감독자",
+      "is_decision_point": true,
+      "description": "(19:30경 착수한 시험 진행 중, 정확한 시각은 보고서에 없음) 계전기 채널 A의 동작 지연시간 적절성을 확인하던 중 동작 지연시간 측정값이 표시되지 않음에 따라 감독자가 시험중지를 지시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-02-09",
+      "time_label": "20:34:30",
+      "actor": "시험원",
+      "is_decision_point": false,
+      "description": "시험원이 시험프로그램 소프트웨어의 문제인지를 확인하기 위해 시험장비(노트북)를 조작하면서 채널 A를 정상복구(리셋) 시킨 것으로 오인하고 시험프로그램을 채널 B로 전환하여 시험신호를 입력. 계전기 동작조건(2/3 동시성)이 만족되어 345kV 송전선로 차단기(PCB 7100/7272) 자동개방, 소외전원상실 및 안전모선 저전압 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-02-09",
+      "time_label": "20:34:31",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "EDG B 자동기동 신호 발생, EDG B 기동실패를 주제어실 운전원이 확인. EDG 현장제어반 경보: Fail to Start, Engine Shutdown. 소내 교류전원 완전상실, 잔열제거계통 기능상실",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-02-09",
+      "time_label": "20:36",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "(20:36경) EDG B 수동기동 시도(기동실패). 방사선비상계획서의 백색비상 발령상황 7(모든 소·내외 교류전원 상실)에 따른 비상발령조건에 도달하였으나 비상발령은 수행하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.4 비상발령 및 보고 미이행"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-02-09",
+      "time_label": "20:40",
+      "actor": "발전팀장",
+      "is_decision_point": true,
+      "description": "(20:40경) 발전팀장은 SAT A를 이용한 소내 교류전원 회복조치 결정. 운전원은 AAC DG 기동보다는 정비완료된 SAT A를 사용하는 것이 더 신속할 것으로 판단하고, 정비부서의 권고를 받아들여 SAT A 가압상태를 현장확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 사건발생 후 전원복구 조치의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-02-09",
+      "time_label": "20:46:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비정상절차서에 따라 SAT A 인입차단기(52M-SA) 투입, 안전모선 전원공급 성공(11분 43초간 교류전원 완전상실)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 사건발생 후 전원복구 조치의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-02-09",
+      "time_label": "20:52:41",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "안전모선 480V A 인입차단기(52M-SA1) 투입으로 CCW 펌프 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-02-09",
+      "time_label": "20:52:53",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "EDG 기동가능상태 복구를 위한 Reset 조치 후 모선 저전압에 의한 EDG B 자동기동 신호발생(기동실패)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-02-09",
+      "time_label": "20:53~21:30",
+      "actor": "발전소 주요 간부",
+      "is_decision_point": true,
+      "description": "(20:53~21:30경) 발전소 주요간부회의, 사건 관련내용을 규제기관에 보고하지 않기로 결정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-02-09",
+      "time_label": "20:53:47",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "잔열제거계통 B 펌프기동. 잔열제거계통 기능이 상실된 약 19분 동안 원자로 고온관의 온도는 36.9℃에서 58.3℃까지 상승한 후 감소. 기기냉각해수펌프, 기기냉각수펌프, 잔열제거펌프 순서로 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4, 3.5 사건발생 후 발전소 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.5 안전모선 주요부하 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-02-09",
+      "time_label": "21:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(21:00분경) 기동실패한 EDG B의 기동용공기계통 솔레노이드밸브를 수동으로 작동하여 엔진의 회전 여부를 확인. 운전원 일지에는 사건 발생, EDG B 기동실패 및 복구 등에 대한 내용이 기록되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-02-10",
+      "time_label": "00:35",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(00:35분경) EDG B 제어반의 “Set Available” 상태등 점등 확인. 원전운영자는 이 시점에 EDG B를 운전가능 상태로 복구하였다고 자료로 제출하였으나, 사건조사팀은 원전운영자가 수행한 조치만으로 EDG B가 복구되었다고 판단할 수 없다고 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-02-10",
+      "time_label": "13:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "(13:00경) SAT B 정비완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-02-10",
+      "time_label": "18:47",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "핵연료 인출 착수. 운영기술지침서 3.8.2항(교류전원-정지중)은 EDG 2대 모두 운전불가능시 조치요구사항으로 노심변경을 중지하도록 규정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-02-11",
+      "time_label": "22:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "핵연료 인출 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-02-12",
+      "time_label": "18:45",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG A 성능시험완료(정상대기상태로 복귀). EDG B가 기동실패한 시점부터 약 70여시간 동안 EDG 2대 모두 운전 불가능 상태",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-02-13",
+      "time_label": "10:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG B 정비착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-02-22",
+      "time_label": "13:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG B 성능시험완료(정상대기상태로 복귀)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-02-26",
+      "time_label": "10:22",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(10:22경) 운전모드 5(상온정지)에서 소내전원 전환시험(UAT→SAT) 중 EDG B 기동실패. 통지 발행 후 솔레노이드 밸브 분해정비, 크리닝 수행, 회로 건전성 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2012-02-26",
+      "time_label": "17:03",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(17:03경) 소내전원 전환시험(UAT→SAT) 재수행, EDG B 기동성공. EDG 기동실패 사실은 운전원일지에 기록되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3, 3.4 사건발생 보고조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2012-03-10",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "교류전원 완전상실 관련 보고서 작성, 고리원전 본부장 보고. 3.11일 한수원㈜ 사장 보고",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2012-03-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자력안전위원회 보고. 원자력안전위원회는 고리1호기 조사를 위한 조치통보 행정공문을 발송하였고, 22:00 원자로 출력 감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2012-03-13",
+      "time_label": "22:35",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로정지. 같은 날 원자력안전위원회 및 KINS 사건조사 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "date": "2012-03-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건조사팀이 요구한 EDG B 운전가능성 시험에서 자동기동 신호입력시 기동용공기 솔레노이드 밸브가 작동되지 않아 기동실패. 분해점검 결과 솔레노이드 밸브 내부 가이드 튜브 손상(스크래치) 및 플런져 손상 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "date": "2012-03-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "EDG A, AAC DG 운전가능성 시험 수행, 절차서상의 판정기준 만족 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "date": "2012-04-09",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "조사보고서 발행. 사건발생의 근본원인은 LOV 방지대책 미이행, LOV 유발가능 작업일정 임의 변경 등 시정조치방안을 이행하지 않은 안전문화 결여에 기인한 것으로 판단. 사건 기간 중 원전 안전성은 유지되었고 소내·외 방사선 영향은 없었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1 규제기관 시정조치 미반영 사례, 3.2"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "description": "(소외전원상실) GCB 차단실패 계전기 시험 중 채널 A 시험신호가 제거되지 않은 상태에서 채널 B 시험신호가 입력되어 계전기 동작조건(2/3 동시성)이 만족되고 송전선로 차단기가 개방됨. 시험채널의 원상태 복구 여부에 대한 순간적 착각(인적오류)으로 발생하였고, 시험진행중 이상 발생시 시험을 중지하지 않아 시험절차를 준수하지 않은 것임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(EDG B 기동실패) 현장제어반 경보를 근거로 기동용 공기계통 솔레노이드밸브 고장에 의한 기동용 공기공급 실패로 추정. 사건당시 원인분석 및 후속조치가 수행되지 않아 기동실패 원인을 직접적으로 확인하기 어려움",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 EDG B 기동실패 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1, 4.2 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "description": "LOV 유발작업 및 시험항목을 도출하여 작업일정을 수립하겠다는 시정조치방안을 이행하지 않은 안전문화 결여. LOV 방지대책 미이행(LOV 작업허가 점검표와 상이한 작업수행)과 LOV 유발가능 작업일정 임의 변경(관련평가 미수행)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1 규제기관 시정조치 미반영 사례, 3.2"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5. 사건발생 관련 부적절한 사항"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "발전기 보호계전기 시험 일정을 2.11일에서 2.8일로 변경하여 SAT B 정비와 겹침에 따라 UAT B에서 SAT B로의 전원절체가 불가하였고 LOV 방지대책의 이행이 불가능한 상태에서 시험을 수행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5. 사건발생 관련 부적절한 사항"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "CAP"
+      ],
+      "description": "EDG 등 중요안전기기 운전신뢰도 저하. 일련의 EDG B 기동실패 사례(2.9/2.26/3.15일)로 볼 때 기동실패 상세원인 분석, 재발방지대책 수립 및 조치가 요구됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(안전문화 결여) 등급평가에서 추가 상향요인으로 안전문화 결여를 적용하여 기초등급 1등급에서 1등급 상향, 최종 2등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가요인 고려"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "EDG 운전가능성 신뢰도 증진: 기동실패 상세 및 근본원인 분석 후 기동용 공기계통 이중화를 포함한 EDG 계통 전반의 설계검토, 정비품질확보, 운전신뢰도 개선, 기동 및 시험실패 이력 기록관리 누락 방지 방안 등 재발방지대책 수립·이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "AAC DG 운전가능성 신뢰도 증진: 비상시 호기간 협업 체계, 관련 관리 절차 및 교육 포함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "계획예방정비 공정·작업관리 관행 및 절차 재검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "정비활동 시 원전운영자 감독 강화, 정비업체 전문성 등 정비품질의 실질적 향상 방안 마련",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "핵연료 장전 기간 중 교류전원 완전상실에 대비한 전원복구절차 보완",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "재가동전",
+      "description": "방사선비상발령 절차 개선: 방사선비상 조건 도달 시 초기대응조치(비상발령 및 보고, 발전소 안전조치 등)의 수행 가능성 및 임무분담의 적절성에 대한 분석과 실질적인 개선책",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "4. 개선필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "AAC DG 관련설비 개선: 호기간 차단기 투입 감시계통 등 설비 개선 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "소외전원의 안정적 확보를 위한 송전선로 추가 증설을 계획대로 이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "안전문화 향상을 위한 개선방안 마련: 보고 미이행을 방지할 수 있는 공익제보자 보호에 관한 내부규정 수립, 절차서 준수, 인적오류 예방 및 교육·훈련 질 향상 방안 마련 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "4. 개선필요사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "비상발령조건에 도달하면 전원 복구와 별도로 비상 분류와 발령을 먼저 해요. 발령조건이 곧 해소되더라도 도달한 사실은 보고해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.4 비상발령 및 보고 미이행"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4, 3.5 사건발생 후 발전소 안전성 평가"
+        }
+      ]
+    },
+    {
+      "text": "전원을 복구할 때는 가장 빨리 쓸 수 있는 전원을 고르되, 가압상태를 현장에서 확인하고 절차서에 따라 투입해요.",
+      "cause_tags": [
+        "비상조치",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 사건발생 후 전원복구 조치의 적절성"
+        }
+      ]
+    },
+    {
+      "text": "EDG가 기동에 실패했다면 원인을 확인하기 전에는 운전가능으로 보지 않고, 두 대 모두 운전 불가능하면 노심변경을 중지해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "시험 중 값이 표시되지 않는 등 이상이 생기면 시험을 멈추고, 시험채널이 복구되었는지 확인한 뒤에 다음 채널로 넘어가요.",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정, 2.3 사건 발생 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "전압상실을 일으킬 수 있는 시험은 전원절체 같은 방지대책을 이행한 뒤에 시작하고, 일정이 바뀌면 그 대책이 여전히 가능한지 다시 평가해요.",
+      "cause_tags": [
+        "절차 준수",
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1 규제기관 시정조치 미반영 사례, 3.2"
+        }
+      ]
+    },
+    {
+      "text": "기동실패는 재시험에 성공했더라도 기록하고, 앞선 실패 이력과 묶어 상세 원인을 분석해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 계획예방정비 중 LOV 유발작업 관리 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 EDG B 기동실패 후 조치의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3, 3.4 사건발생 보고조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "상황이 끝난 뒤에도 보고와 기록은 남아 있어요. 발생일시, 조치상황, 원인을 기록하고 규정에 따라 보고해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3, 3.4 사건발생 보고조치의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.4 비상발령 및 보고 미이행"
+        }
+      ]
+    }
+  ]
+}
