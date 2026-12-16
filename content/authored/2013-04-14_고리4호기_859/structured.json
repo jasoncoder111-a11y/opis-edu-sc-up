@@ -1,0 +1,862 @@
+{
+  "event_id": "2013-04-14_고리4호기_859",
+  "metadata": {
+    "event_id": "2013-04-14_고리4호기_859",
+    "title": "증기발생기 이물질 신호 점검을 위한 수동정지",
+    "unit": "고리4호기",
+    "event_date": "2013-04-14",
+    "event_time": "09:22",
+    "reactor_type": "PWR(Westinghouse) 3 Loops",
+    "report_no": "2013-03/04호(130414KR4)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "81-2 (제2013-03차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 ‘원자로정지’",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "추가 요인 고려, 3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-09-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제20차 계획예방정비 2011.9.17~10.9 중, 정확한 작업일은 보고서에 없음) 증기발생기(SG) 습분분리기 교체작업에서 자석식 고정구를 SG 내벽에 부착하여 조명등 거치용으로 사용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-10-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제20차 계획예방정비 종료일, 정확한 작업 종료 시점은 보고서에 없음) 습분분리기 교체작업 후 사용된 고정구가 회수되지 않았고, 이물질 잔류여부 미확인 상태에서 회수체크됨. 고정구는 이후 SG 2차측 관판 상부로 이동한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려, 3. 등급평가 결과"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-02-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제21차 계획예방정비 2013.1~4 중) SG ‘A’ 원격육안검사에서 환형공간부 최외곽열 세관 사이의 후크볼트를 발견, 회수. 유입원은 알 수 없었으며, 발견 위치 주변 세관 6개에 대한 와전류탐상검사를 수행하여 세관 건전성을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-04-04",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제21차 계획예방정비 후 출력상승 중 주변압기 보호계전기 동작에 의한 터빈-발전기 및 원자로 자동정지 발생(이번 사건과 다른 사건)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-04-09",
+      "time_label": "18:53",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "관련 점검을 완료한 후 원자로 임계 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-04-10",
+      "time_label": "04:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "발전기 출력계통 병입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-04-11",
+      "time_label": "15:49",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "출력상승 중 SG ‘A’ 관판 상부의 2차계통측 감지기에서 금속충격감시계통(LPMS) 경보 최초 발생. 감지기는 원자로용기와 SG A, B, C에 총 10개가 설치되어 있으며 0.11∼13.6 ㎏ 범위의 금속성 이물질을 감지할 수 있음. 이후 이물질 여부 분석 및 설비점검, 누설률 감시 등의 안전활동 강화 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-04-11",
+      "time_label": "15:49",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(경보 이후의 분석 결과, 완료 시각은 보고서에 없음) 비정상-75(금속충격감시계통 경보발생시 조치)의 조치와 함께 이물질 분석 및 안전성 검토를 수행. 이물질은 약 180.4 g으로 추정. 세관 최대응력(15,264 psi)은 설계응력보다 작으나, 마모에 의한 세관 두께감소(40% 감소) 잔존수명은 1.4년으로 평가되어 한 주기 운전 중 마모손상이 발생할 수도 있는 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-04-13",
+      "time_label": "04:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "이물질 확인·제거가 적절하다는 판단에 따라 수동정지를 위한 출력감발 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-04-14",
+      "time_label": "09:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "터빈-발전기 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-04-14",
+      "time_label": "09:22",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 수동정지(정지 전 원자로 열출력 75%, 발전기 출력 760 MWe). 종합운전절차서-6에 따라 출력을 감발하여 정지하였고, SG 이물질 점검이 가능한 상온정지(운전모드 5)를 위해 원자로냉각재계통을 냉각하기로 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.1 사건 전 발전소 운전상태"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.3.2.3 발전소 계통·기기 거동 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-04-14",
+      "time_label": "11:34:15",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(배경) 점검 조건을 만들기 위해 원자로냉각재계통을 냉각하던 중 SG ‘C’ 주증기관 저압력 신호로 안전주입 발생. 별도 사건으로 등급평가됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜, 실제 점검일은 보고서에 없음) SG ‘A’의 2차측 원격육안검사(FOSAR)에서 고온관 부근 환형공간부의 이물질을 발견하여 회수. 직경 40 ㎜ × 두께 21 ㎜, 무게 152.4 g의 단추형태 금속물질이며 중앙부에 나사홈이 있음. 그 외 부위에서 이물질이 추가로 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜) 나사홈이 제21차 계획예방정비 기간에 회수한 후크볼트와 정확하게 일치하여, 2011년 습분분리기 교체작업에 쓴 조명등 거치용 자석식 고정구로 평가. 고정구 내에 부착되어 있던 직경 30 ㎜ × 두께 5.5 ㎜, 무게 30.7 g 정도의 자석(네오디뮴 소재로 추정, 취성이 높은 재료)은 미회수로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜) SG ‘A’ 환형공간부 및 중앙통로부 최외곽열 세관의 와전류탐상검사(Bobbin 총 163개소, MRPC 283개소)에서 3개 세관에 마모 허용기준(공칭두께 40%) 이하인 15%의 마모지시가 나타남",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) 검사를 강화하여 주위 세관 32개소를 추가 검사한 결과 별도의 마모지시는 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) 미회수 자석을 찾기 위해 SG ‘A’ 2차측 상부공간과 관판 상부 세관 사이를 육안검사하였으나 추가 이물질은 없었음. 교체된 취출수계통 및 랜싱 필터의 슬러지에서 극미량의 네오디뮴 성분(취출수계통 A 4 ppm, B 15 ppm, 랜싱 3 ppm)이 확인되어 파쇄되어 슬러지화되었을 것으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.1.2 미회수된 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) 미회수 자석이 세관에 미치는 영향 평가: 충돌 및 진동에 의한 최대응력(각각 973.8 및 883.9 ㎏/㎠)은 허용응력(2,357.9 ㎏/㎠) 이내, 세관 두께가 40% 감육에 이르는 시간은 8.3년",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.1.2 미회수된 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜) 2011년도 교체작업 시 낙하할 가능성이 있는 공구에 대한 안전장치 미설치, 작업 후 이물질 잔류여부 미확인 등이 확인됨에 따라 검사지적사항을 발급. 유입경로에 존재하는 부품의 건전성 확인, SG ‘B’ 및 ‘C’의 동일사례 발생여부 점검 등을 수행하도록 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 이물질 유입 원인평가, 3.2.1.1 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 날짜) SG ‘A’ 세관 건전성 점검과 SG ‘A’, ‘B’, ‘C’ 이물질 추가검사를 완료하고, 공사계약서 이행요건 반영, 관리책임자 지정·운영, 절차서 개정, 공기구 반출입기록 전산화, 교육과정 신설, 차기 계획예방정비 시 SG ‘A’ 검사 강화 계획을 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1 이물질 관련 재발방지조치, 3.4.2"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(조사보고서 날짜) KINS는 재발방지대책이 타당하고, 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 19,
+          "section": "3.4 재발방지조치 적절성, 4. 보완요구사항, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 21,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2013-07-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2013-3차 위원회에 등급평가 결과(안) 상정. 기초등급 0에 안전문화 결여(+1)를 적용하여 1등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려, 3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "SG ‘A’ 관판 상부 환형공간부의 금속 이물질에 의해 금속충격감시계통 경보가 발생하였고, SG 세관 건전성에 영향을 줄 가능성이 있는 것으로 평가되어 이물질 확인·제거를 위해 원자로를 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "2011년도 제20차 계획예방정비의 SG 습분분리기 교체작업에서 조명등 거치용으로 사용한 자석식 고정구가 작업 후 회수되지 않고 SG 2차측 관판 상부로 이동하여 잔존",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 이물질 유입 원인평가, 3.2.1.1 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "작업 후 사용된 고정구의 미회수 및 이물질 잔류여부 미확인 상태에서 회수체크되는 인적오류가 누적되어 SG 내에 이물질이 잔류. 안전문화 결여에 해당",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려, 3. 등급평가 결과"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "2011년도 교체작업 시 SG 내부로 낙하할 가능성이 있는 공구에 대한 안전장치 미설치, 작업 후 이물질 잔류여부 미확인 등 이물질 유입방지 절차서를 준수하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 이물질 유입 원인평가, 3.2.1.1 안전주입 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "CAP"
+      ],
+      "description": "제21차 계획예방정비 시 회수된 후크볼트의 유입원을 알 수 없어, 고정구가 SG 내에 남아 있는 것이 확인되지 않은 채 기동(절차서에 회수 이물질 유입경로 분석절차를 추가하는 대책으로 이어짐)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "SG ‘A’ 세관 건전성 점검: 환형공간부 및 중앙통로부 최외곽열 세관 와전류탐상검사 수행 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "SG ‘A’ 이물질 추가검사 완료: 2차측 상부공간 육안검사, 7단 세관지지판 상부와 관판 상부 세관 사이(In-Bundle) 원격육안검사",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "SG ‘B’, ‘C’ 이물질 추가검사 완료: 2차측 상부공간 육안검사, 7단 세관지지판 상부와 관판 상부 환형공간부·중앙통로부 원격육안검사",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.6",
+      "description": "공사계약서 내 외부물질 유입방지 이행요건 반영: 중요지역 공사 착수 시 이물질 유입방지 계획서 및 교육결과 제출 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.6",
+      "description": "이물질 유입방지 관리책임자 지정·운영: 사용후연료저장조, 증기발생기, 원자로수조 등 중요지역 전담요원 배치 및 인원/물품 반출입 관리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013.12",
+      "description": "이물질 유입방지 절차서(표준정비-9022) 내 회수 이물질 유입경로 분석절차 추가 반영 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014.2",
+      "description": "공기구 반출입기록 전산화(바코드시스템) 도입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014년부터",
+      "description": "이물질 유입방지 교육과정 신설: 전담관리자, 작업감독자 등을 대상으로 계획서, 절차, 사례 및 역할 등 교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1 이물질 관련 재발방지조치, 3.4.2"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014.6",
+      "description": "차기 계획예방정비 시 SG ‘A’ 이물질 점검 육안검사 확대(2차측 상부공간, In-Bundle, 세관지지판 7단)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1 이물질 관련 재발방지조치, 3.4.2"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2015.12",
+      "description": "제22차(50%), 제23차(50%) 계획예방정비 중 SG ‘A’ 세관 Bobbin 및 MRPC 와전류탐상검사 100% 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "3.4.1 이물질 관련 재발방지조치, 3.4.2"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "회수 확인란은 실물을 하나씩 맞춰 보고, 남은 것이 없는지 본 다음에 체크해요.",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 이물질 유입 원인평가, 3.2.1.1 안전주입 발생원인"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려, 3. 등급평가 결과"
+        }
+      ]
+    },
+    {
+      "text": "회수한 이물질이 온전한 한 개인지 봐요. 나사홈이나 빠진 자리가 있으면 나머지 부품까지 찾아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 이물질 점검결과, 3.1.3 이물질 유입 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "text": "검사 결과가 허용기준 이하여도 새로 나타난 지시가 있으면 주위까지 범위를 넓혀 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 이물질 유입에 따른 증기발생기 안전성평가"
+        }
+      ]
+    },
+    {
+      "text": "금속충격 경보가 나면 절차서 조치와 이물질 분석을 함께 하고, 분석하는 동안 누설률 감시를 강화해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정, 3. 재가동 사전 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "응력 평가가 설계값 안이어도 마모까지 함께 보고 운전을 계속할지 판단해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "한 증기발생기에서 작업 물품이 나오면 같은 설비인 나머지 증기발생기도 함께 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 이물질 유입 원인평가, 3.2.1.1 안전주입 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "중요지역은 전담요원이 물품 반출입을 관리하고, 회수한 이물질은 유입경로까지 분석하도록 절차에 넣어요.",
+      "cause_tags": [
+        "CAP",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4.1 이물질 관련 재발방지조치"
+        }
+      ]
+    }
+  ]
+}
