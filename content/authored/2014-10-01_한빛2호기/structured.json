@@ -1,0 +1,832 @@
+{
+  "event_id": "2014-10-01_한빛2호기",
+  "metadata": {
+    "event_id": "2014-10-01_한빛2호기",
+    "title": "계획예방정비 중 교체 고압차단기반의 부적절한 작업관리에 기인한 한빛 1，2호기 안전모선 저전압 및 비상디젤발전기 기동",
+    "unit": "한빛2호기",
+    "event_date": "2014-10-01",
+    "event_time": "13:57",
+    "reactor_type": "PWR(WH) 3 Loops",
+    "report_no": "2014-14호(141001Y12)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "87-2 (제2015-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2013-50호) 별표 3.2.마 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동기동되어 전력을 공급한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "표지·사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 12,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2009-09-03",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "월성 2호기 LOV 사건(계획예방정비 중 LOV 유발 가능성이 있는 계전기 시험에 대한 영향평가가 미흡하여 발생). 재발방지대책으로 LOV 방지대책 소그룹 운영 등을 통해 O/H 기간 중 LOV 유발작업 관리방안, 공정, 작업관리 개선을 제시",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.4 최근 유사사건과의 비교분석"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-02-09",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "고리 1호기 사건(계획예방정비 중 LOV 유발 가능성이 있는 계전기 시험에 대한 영향평가가 미흡하여 발생). “원전 리스크 중첩 방지된 정비/시험 공정 수립” 항목이 안전성강화대책의 하나로 도출",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.4 최근 유사사건과의 비교분석"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-09-01",
+      "time_label": null,
+      "actor": "선행호기(고리 4호기)",
+      "is_decision_point": false,
+      "description": "선행호기(고리 4호기, ’14.9)에서 동일한 고압차단기반 개체시험 수행(날짜는 보고서에 없어 월 첫날로 표기). 1단계 개체시험을 LOV 유발 작업으로 분류하고 SUT #1 비가압 상태에서 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 고압차단기반 개체시험 작업관리 부적절"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-09-06",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "한빛 2호기 제21차 계획예방정비 착수(’14.09.06~). 이 기간에 13.8kV 비안전모선 고압차단기반 교체와 4단계 시험을 계획",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건발생 전 발전소 상태"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-09-19",
+      "time_label": null,
+      "actor": "원전운영자 작업부서",
+      "is_decision_point": true,
+      "description": "시험절차서(HB12E-임시-14-0007: 비안전 13.8kV 고압차단기반 철거 및 설치, 공급사 작성)를 운영자의 작업부서에서 검토, 승인. 고리 4호기에서 수행한 절차서와 동일하며 대형펌프 차단기반과 인입차단기반 구분없이 시험방식이 기술됨. 시험절차서 및 점검기록지에는 시험대상 단자대에 대한 정보가 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전모선 저전압 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-09-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(1단계 작업 전, 날짜는 보고서에 없음) 원전운영자는 1단계(고압차단기반 철거, 설치 및 기기 개체시험) 작업 전 SUT #1과 고압차단기반 사이를 전기적으로 분리하였기 때문에 LOV 발생 가능성은 없다고 판단하여 1단계 작업을 LOV 유발 방지를 위한 중점관리대상으로 분류하지 않음. 나머지 2~4단계 시험은 LOV 유발 작업으로 분류되어 있음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 고압차단기반 개체시험 작업관리 부적절"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-09-24",
+      "time_label": null,
+      "actor": "공급사 시험원",
+      "is_decision_point": false,
+      "description": "B계열 고압차단기반(NA-S03, S04) 시험 수행(9.24~30일 수행완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-10-01",
+      "time_label": "09:30",
+      "actor": "한수원(작업전회의 주관)",
+      "is_decision_point": true,
+      "description": "2호기 13.8kV 비안전모선 A계열 고압차단기반(NA-S01, S02) 개체시험을 위한 작업전회의 수행. 회의 시 보호계전기 작동 가능성 및 LOV 유발 관련 주의사항은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-10-01",
+      "time_label": "10:00",
+      "actor": "공급사 시험원",
+      "is_decision_point": true,
+      "description": "2호기 고압차단기반 개체시험 착수. 대형펌프 차단기반(NA-S02-7~4)부터 SUT/UAT 인입차단기반(NA-S02-3, 1) 순으로 개체시험이 진행됨. 모든 단자대를 분리하고 그 중 시험대상인 계기용 변류기 단자대에 시험전류를 인가하는 순으로 진행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-10-01",
+      "time_label": "13:57:48~13:57:51",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "SUT #1 인입차단기(NA-S02-3) 시험 중 보호용 변류기 단자대에 시험전류(1.25A)가 인가됨(설정치 1.03A 이상). 비율차동계전기(587A) 작동으로 스위치야드 차단기(7300/7371) 개방 및 소외전원상실. 1,2호기 4.16kV 안전모선 A계열 저전압 발생으로 비상디젤발전기 자동기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전모선 저전압 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 안전모선 저전압(LOV) 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-10-01",
+      "time_label": "13:58",
+      "actor": "1,2호기 운전원",
+      "is_decision_point": true,
+      "description": "1,2호기 안전모선 저전압에 따른 자동작동 기기 확인. 운영기술지침서 적용(1호기: 3.8.1항(교류전원-운전중), 2호기: 3.8.2항(교류전원-정지중)). 비정상절차서를 수행하여 비상디젤발전기의 자동기동과 안전모선 부하의 자동투입 상태를 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전원 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-10-01",
+      "time_label": "15:51",
+      "actor": "1호기 운전원",
+      "is_decision_point": false,
+      "description": "계통절차서에 따라 스위치야드 차단기 투입 및 1호기 안전모선 전원을 비상디젤발전기로부터 기동용변압기 측으로 전환하여 소내전력계통에 공급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전원 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-10-01",
+      "time_label": "16:02",
+      "actor": "2호기 운전원",
+      "is_decision_point": false,
+      "description": "2호기 안전모선 전원을 비상디젤발전기로부터 기동용변압기 측으로 전환하여 소내전력계통에 공급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전원 조치의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-10-01",
+      "time_label": "16:06",
+      "actor": "1,2호기 운전원",
+      "is_decision_point": false,
+      "description": "1,2호기 소외전원 복구 및 비상디젤발전기 정지 완료(15:51~16:06). 1,2호기 운영기술지침서 적용 해제. 제한시간(72시간) 내에 전력계통 복구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1 안전에 미치는 영향"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-10-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(재현은 사건 발생 후 당일 수행, 시각은 보고서에 없어 보고서 표지 날짜에 묶음) SUT #1 보호용 변류기 단자대에 설정치 이상의 전류를 인가하여 보호계전기 작동 및 스위치야드 차단기 개방을 재현. 보호계전기 작동 분석자료 및 차단기반 내부결선도 검토. 시험원은 시험대상을 도면으로 확인하였으나 착오에 의해 보호용 변류기 단자대에 시험장비를 연결하였다고 면담에서 진술",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 안전모선 저전압 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-10-29",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "(조사보고서 표지 날짜) 원전운영자의 시험감독자와 공급사 시험원을 개별면담하여 기여 요인을 평가. 유사한 변류기 단자대가 인접 설치, 별도의 LOV 식별표시 및 단자대 인식표 없음, 시험감독자는 중복된 타 업무수행으로 감독업무를 할 수 없었음, 작업환경이 보호계전기 작동에 미치는 영향에 대한 사전 작업검토 미흡",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-10-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 표지 날짜) 재발방지대책 수립. 단기조치(시험일정 조정 및 1호기 LOV 방지대책 수립, LOV 유발작업 재분류, 터미널 박스 인식표 부착, 시험 절차서 보완, 관리감독 강화, 특별 안전교육)는 완료, 중장기대책(설계변경 관리절차 개선, LOV 유발기기 작업관리 강화, 345kV 송수전 선로 분리 공사, 정비절차서 및 지침 개정)은 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2015-01-22",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과 1 등급(기초등급 0, 안전문화 결여 +1). 선행호기 LOV 및 SBO 사건 교훈이 적절히 반영되지 못하여 사건이 재발하여 안전문화 결여에 해당됨",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 12,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "고압차단기반 개체시험 과정에서 시험대상이 아닌 SUT #1 보호용 변류기 단자대에 부적절한 전류인가로 보호계전기가 작동한 것이 안전모선 LOV 발생의 직접원인",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 안전모선 저전압 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "부적절한 작업관리(개체시험 절차서 내용 미흡 및 해당 작업의 LOV 미분류)로 비율차동계전기(587A)가 작동한 것으로 평가",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 안전모선 저전압 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "1단계 개체시험은 LOV 유발 작업으로 분류하여 시험을 수행해야 했음에도 일반 작업으로 분류, 수행됨. 운영자의 LOV 발생가능 사전 작업검토 미흡이 사건 발생의 주요 기여원인",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "선행호기와 한빛 2호기 간의 상이한 작업조건(고리 4호기는 SUT #1 비가압 상태에서 해당 작업을 수행)이 SUT #1 보호계전기 작동에 미치는 영향에 대한 사전검토가 미흡",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 고압차단기반 개체시험에 대한 작업관리의 적절성"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "시험절차서 및 점검기록지에는 시험대상 단자대에 대한 정보가 없고 고압차단기반 간의 차이점을 반영하지 않았으나 원전운영자가 이를 검토, 승인하여 사용토록 함",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "유사한 변류기 단자대가 인접, 설치되어 선택착오의 가능성이 존재하였으나, 별도의 LOV 식별표시 및 단자대 인식표 부착 등의 물리적 방벽을 갖추지 못함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "보호계전기 작동가능성과 LOV에 대한 원전운영자의 주의사항 전달없이 시험이 수행되었고, 시험감독자는 중복된 타 업무수행으로 감독업무를 할 수 없었음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 시험당시 오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "안전모선 전원상실과 관련한 선행호기 LOV 및 SBO 사건 교훈이 적절히 반영되지 못하여 사건이 재발함(안전문화 결여)",
+      "cause_tags": [
+        "CAP",
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "2.3 심층방어 기능 저하"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "시험일정 조정 및 1호기 LOV 방지대책 수립: 해당계열 기동변압기 휴전시 해당 차단기반 시험, 2호기 수전선로 보호계전기 차단(2호기 주제어실 보호반)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "발전소 전기작업 LOV 유발작업 재분류: 13.8 kV 고압차단기반 교체 및 시험을 LOV 작업으로 분류, 관리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "차단기 내 중요 터미널 박스 인식표 부착, 관리: 발전정지나 LOV를 야기할 수 있는 단자를 구분, 색인, 분리후 시험",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "시험 절차서 보완: 시험 관련사 합동 절차서 검토회의를 통한 LOV 유발항목 재도출, 항목별 주의사항, 운전영향, 구체적 시험 절차 기술 등 절차서 전면 보완",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "관리감독 강화: 엔지니어링 지원센터 전문원 지원 및 퇴직인력 전환 배치활용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "특별 안전교육 실시: LOV 유발작업에 대한 전기팀 및 현장 공사업체 전직원 교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘14.12",
+      "description": "LOV 관련 설계변경 관리절차 개선: 설계사의 설계변경 검토 시 LOV 검토 항목 추가, 운영자의 설계변경 검토 시 현장 엔지니어링 부서에서 LOV 유발 가능성 여부 검토 강화토록 지침을 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘14.12",
+      "description": "LOV 유발기기 작업관리 강화: 작업오더 검토 시 제 3검토부서 추가 등(엔지니어링센터)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.03",
+      "description": "1,2 호기의 동시 LOV 방지대책 수립: 345kV 송수전 선로 분리 공사",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.03",
+      "description": "정비절차서 및 지침 개정: 휴전 작업시 보호계전기 신호선 분리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "안전모선 저전압이 오면 비정상절차서로 비상디젤발전기 자동기동과 안전모선 부하의 자동투입 상태부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "소외전력 공급회로를 공유하는 호기에서는 옆 호기 작업도 우리 호기의 전원에 영향을 줘요. 호기마다 운전모드에 맞는 운전제한조건을 적용해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "주회로를 전기적으로 분리했어도 변압기가 가압 상태면 보호용 변류기 회로를 통해 보호계전기가 작동할 수 있는지 따로 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "시험절차서에는 차단기반마다 시험대상 단자대와 주의사항을 구체적으로 적고, 적혀 있지 않으면 승인 전에 보완해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "비슷한 단자대가 나란히 있으면 인식표로 구분하고, 전류를 인가하기 전에 시험대상을 다시 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "선행호기의 절차서를 가져올 때는 작업 분류와 변압기 가압 여부 같은 작업조건까지 함께 비교해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "grade",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "앞선 사건의 재발방지대책이 이번 작업의 검토에 실제로 반영됐는지 확인해야 같은 사건의 재발을 막아요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7
+        },
+        {
+          "document": "grade",
+          "page": 11
+        }
+      ]
+    }
+  ]
+}
