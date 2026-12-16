@@ -19,7 +19,7 @@ function BrandMark({ size }: { size: number }) {
 }
 
 /**
- * 상단 바 (05_UXUI 5.0절): 왼쪽 "?! 나라면" 로고·부제 → 홈, 오른쪽 "?" → 사용법.
+ * 상단 바 (05_UXUI 5.0절): 왼쪽 "?! 나라면" 로고·부제 → 홈, 오른쪽 "사용법" 칩 → 사용법 화면.
  * 웅찌는 넣지 않는다(한 화면에 하나, 05_UXUI 6-1). 비공식 표기는 사용법·공유 미리보기에만 둔다.
  */
 export function TopBar() {
@@ -31,17 +31,9 @@ export function TopBar() {
         <span className="text-title font-bold text-ink">{SITE_NAME}</span>
       </Link>
       <p className="min-w-0 flex-1 text-caption leading-snug text-ink-sub">{SITE_SUBTITLE}</p>
-      <Link
-        href="/me/settings/guide"
-        aria-label="사용법"
-        className="flex size-12 shrink-0 items-center justify-center rounded-full text-ink-sub"
-      >
-        <span
-          aria-hidden
-          className="flex size-8 items-center justify-center rounded-full border-2 border-line text-body font-bold leading-none"
-        >
-          ?
-        </span>
+      {/* 로고 "?!"과 헷갈리지 않게 물음표 대신 글자 칩. 링크 이름 = 보이는 글자 "사용법" */}
+      <Link href="/me/settings/guide" className="flex min-h-12 min-w-12 shrink-0 items-center justify-center">
+        <span className="rounded-full border border-line px-3 py-1 text-caption font-semibold text-ink-sub">사용법</span>
       </Link>
     </header>
   );

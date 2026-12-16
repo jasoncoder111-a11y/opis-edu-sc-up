@@ -54,11 +54,12 @@ test("탭 제목에 보이는 이름 「나라면」을 쓴다", async ({ page }
 });
 
 test.describe("상단 바 (05_UXUI 5.0)", () => {
-  test("로고는 홈으로, ?는 사용법으로 간다", async ({ page }) => {
+  test("로고는 홈으로, 사용법 칩은 사용법 화면으로 간다", async ({ page }) => {
     await page.goto("/events");
     const bar = page.getByRole("banner");
     await expect(bar.getByText("그 순간, 나라면 어떻게 했을까")).toBeVisible();
-    const help = bar.getByRole("link", { name: "사용법" });
+    const help = bar.getByRole("link", { name: "사용법", exact: true });
+    await expect(help).toHaveText("사용법");
     const helpBox = await help.boundingBox();
     expect(helpBox!.width).toBeGreaterThanOrEqual(48);
     expect(helpBox!.height).toBeGreaterThanOrEqual(48);

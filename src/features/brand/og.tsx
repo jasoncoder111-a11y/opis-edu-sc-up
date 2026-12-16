@@ -25,7 +25,10 @@ export function ogFonts() {
   return fonts;
 }
 
-/** 로고 심볼 "?!" (12-16 결정). src/app/icon.svg·features/brand/BrandMark.tsx와 같은 도형 */
+/**
+ * 로고 심볼 "?!" (12-16 결정). 같은 도형이 세 곳에 있다: 여기(공유 그림), features/shell/TopBar.tsx(상단 바), src/app/icon.svg.
+ * 도형 값은 features/brand/mark.ts — 바꾸면 icon.svg(값을 직접 씀)도 함께 고치고 npm run gen:icons
+ */
 export function BrandMark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64">

@@ -168,7 +168,7 @@
 | T11.2 | [x] 아이콘 세트(`app/icon.svg`·`favicon.ico`·`apple-icon.png`·`public/icons/*`, `npm run gen:icons`)·`app/manifest.ts` | P2 | S | T11.1 | 단위 테스트 |
 | T11.3 | [x] 공유 미리보기: 기본·사건별 `opengraph-image`·`twitter-image`, `metadataBase`, 화면별 공유 문구(`features/brand/site.ts`) + E2E `e2e/branding.spec.ts` | P2 | S | T11.1 | E2E |
 | T11.4 | [~] ~~로고 시안·한글 부제 선택~~ ✔ 12-16 결정("?!"·「나라면」·부제). 남은 것: 사내 이름·로고 사용 확인, 운영 주소(`NEXT_PUBLIC_SITE_URL`) 결정, 로그인 메일 템플릿 이름 변경(Supabase 대시보드) (KO) | P2 | - | T11.1 | KO 확인 |
-| T11.5 | [x] 보이는 이름 「나라면」 적용: 로고 "?!"(`features/brand/mark.ts`·`app/icon.svg`, `gen:icons`로 PNG·ICO 재생성), 탭 제목 템플릿 `%s · 나라면`·매니페스트·공유 그림·문구, 학습자 공통 상단 바(`features/shell/TopBar.tsx`, 로고 → 홈·? → 사용법, 집중 모드·관리자 숨김, 05_UXUI 5.0), 사용법 화면 비공식 표기. 저장소·코드의 OPIS-EDU는 그대로 + E2E `e2e/branding.spec.ts` | P1 | S | T11.3 | E2E |
+| T11.5 | [x] 보이는 이름 「나라면」 적용: 로고 "?!"(`features/brand/mark.ts`·`app/icon.svg`, `gen:icons`로 PNG·ICO 재생성), 탭 제목 템플릿 `%s · 나라면`·매니페스트·공유 그림·문구, 학습자 공통 상단 바(`features/shell/TopBar.tsx`, 로고 → 홈·"사용법" 칩 → 사용법 화면, 집중 모드·관리자 숨김, 05_UXUI 5.0), 사용법 화면 비공식 표기. 저장소·코드의 OPIS-EDU는 그대로 + E2E `e2e/branding.spec.ts` | P1 | S | T11.3 | E2E |
 
 ## P2 이후 (마이크로러닝·튜터)
 - [ ] 3분 카드·오늘의 사건 랜덤 카드 (마이크로러닝, `content-types/microcard` 추가만으로 확장)
