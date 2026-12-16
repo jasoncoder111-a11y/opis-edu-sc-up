@@ -1,4 +1,6 @@
 /** 사건 원천 데이터 (TRD 4절 events). 순수 타입·규칙만 둔다. */
+import { resolveUnit, type ReactorKey } from "./plant";
+
 export type ContentStatus = "draft" | "review" | "published";
 
 export interface OpisEvent {
@@ -50,6 +52,10 @@ export interface EventFilter {
   grade1?: boolean;
   safetyCulture?: boolean;
   unit?: string;
+  /** 노형 5종 중 하나 (docs/13 4.3절). 호기가 기준표에 없는 사건은 빠진다 */
+  reactor?: ReactorKey;
+  /** 발전소 id (plant.ts PLANTS, 예: hanbit-2). 호기가 기준표에 없는 사건은 빠진다 */
+  plant?: string;
   query?: string;
 }
 
@@ -60,6 +66,8 @@ export function filterEvents(events: OpisEvent[], f: EventFilter): OpisEvent[] {
       (!f.grade1 || e.inesGrade >= 1) &&
       (!f.safetyCulture || e.safetyCultureUpgrade) &&
       (!f.unit || e.unit === f.unit) &&
+      (!f.reactor || resolveUnit(e.unit)?.unit.reactor === f.reactor) &&
+      (!f.plant || resolveUnit(e.unit)?.plant.id === f.plant) &&
       (!q || e.title.toLowerCase().includes(q) || e.unit.toLowerCase().includes(q)),
   );
 }
