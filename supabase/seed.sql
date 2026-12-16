@@ -1,5 +1,6 @@
 -- 자동 생성: npm run gen:seed (직접 수정하지 마세요)
 insert into public.events (opis_event_seqn, source_folder, event_date, event_time, unit, title, ines_grade, safety_culture_upgrade, agenda_no, status) values
+  (1034, '2026-08-19_한울4호기', '2026-08-19', '08:50', '한울4호기', '한울4호기 가압기 고압력에 의한 원자로 자동정지', 0, false, '126-3 (제2026-2차)', 'published'),
   (1033, '2026-08-11_새울3호기', '2026-08-11', '20:56', '새울3호기', '새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지', 1, true, '126-1 (제2026-2차)', 'published'),
   (1032, '2026-07-01_월성4호기', '2026-07-01', '14:26', '월성4호기', '월성4호기 냉각재정화계통 중수화계통 파열판을 통한 중수 누설', 1, true, '126-4 (제2026-2차)', 'published'),
   (1029, '2025-09-19_월성2호기', '2025-09-19', '12:03', '월성2호기', '월성2호기 감속재정화계통 필터 상부 덮개를 통한 중수누설', 1, true, '125-1 (제2026-1차)', 'published'),
@@ -41,6 +42,8 @@ on conflict (opis_event_seqn) do nothing;
 
 insert into public.documents (event_id, kind, storage_path)
 select e.id, d.kind, d.path from (values
+  (1034, 'investigation', 'reports/2026/2026-08-19_한울4호기/2026-08-19_한울4호기_조사보고서.pdf'),
+  (1034, 'grade', 'reports/2026/2026-08-19_한울4호기/2026-08-19_한울4호기_등급평가.pdf'),
   (1033, 'investigation', 'reports/2026/2026-08-11_새울3호기/2026-08-11_새울3호기_조사보고서.pdf'),
   (1033, 'grade', 'reports/2026/2026-08-11_새울3호기/2026-08-11_새울3호기_등급평가.pdf'),
   (1032, 'investigation', 'reports/2026/2026-07-01_월성4호기/2026-07-01_월성4호기_조사보고서.pdf'),

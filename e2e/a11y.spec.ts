@@ -7,6 +7,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const EVENT = "2025-09-19_월성2호기";
+/** 도감 카드 수 = 사건 수 (수집으로 늘어나므로 events.json에서 센다) */
+const TOTAL = (JSON.parse(readFileSync("src/generated/events.json", "utf8")) as unknown[]).length;
 const SAMPLE_SIM = "/sim/wolseong2-2025-maintenance-sample";
 const PICKS = ["덮개 볼트를 풀기 시작한다", "작업을 멈추고 보고한 뒤", "해빙까지 감시할 담당", "수위 감소를 근거로"];
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -124,7 +126,7 @@ for (const scheme of SCHEMES) {
       await expect(page.getByText(/18:10/)).toBeVisible();
       await expectNoAxeViolations(page, "나 (노트 있음)");
       await page.goto("/collection");
-      await expect(page.locator("svg[data-card-art]")).toHaveCount(37);
+      await expect(page.locator("svg[data-card-art]")).toHaveCount(TOTAL);
       await expectNoAxeViolations(page, "도감");
     });
   });

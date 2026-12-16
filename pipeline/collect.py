@@ -3,10 +3,11 @@
 CLI:
   python -m pipeline.collect [--dry-run]
 
-- 목록 = OPIS "1등급이상사건 목록"(기본 주소는 opis.py `LIST_URL`, `OPIS_LIST_URL`로 바꿀 수 있다). 0등급 사건은 이 목록에 없다.
+- 목록 = OPIS "사고·고장 검색"(기본 주소는 opis.py `LIST_URL`, `OPIS_LIST_URL`로 바꿀 수 있다). 0·1·2등급 사건이 모두 나온다(2026-12-16부터).
 - 신규 = index.csv `OPIS_eventSeqn`에 없는 eventSeqn. 기존 사건은 상세·PDF를 다시 받지 않는다(멱등).
-- 제외: 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전인 목록 행(상세 요청 전에 거른다),
-  하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO'. 목록에서 상세 링크가 없는 행).
+- 제외(사유별 건수를 출력): 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전인 목록 행(상세 요청 전에 거른다),
+  목록 등급이 '-'(등급 비대상, 조사보고서만 있음 — 차후 검토) 또는 '평가예정'(등급평가 전, 평가 뒤 다음 실행에서 받는다),
+  하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO').
 - 저장: `data/reports/YYYY/YYYY-MM-DD_호기/YYYY-MM-DD_호기_{조사보고서,등급평가}.pdf`, index.csv에는 기존 행을 그대로 두고
   새 행만 머리글 바로 아래(최신 먼저)에 넣는다. 두 PDF를 모두 받아야 그 사건을 기록한다(하나라도 실패하면 다음 실행에서 다시).
 - DB·Storage 적재는 하지 않는다(T2.2).
@@ -20,6 +21,7 @@ import csv
 import os
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -32,6 +34,8 @@ DEFAULT_SINCE = date(2021, 1, 1)
 HEADER = ["사건발생일", "시각", "호기", "사건명", "등급", "안전문화결여_등급상향", "안건번호", "OPIS_eventSeqn", "폴더", "파일"]
 DOC_SUFFIX: dict[DocKind, str] = {"investigation": "조사보고서", "grade": "등급평가"}
 EXCLUDE_WORDS = ("하나로", "hanaro")
+# 목록 등급 → 제외 사유. '-' = 등급 비대상(등급평가 PDF 없음), 평가예정 = 아직 등급평가 전
+EXCLUDE_GRADES = {"-": "등급 비대상", "평가예정": "등급 평가예정"}
 
 
 class SourceError(Exception):
@@ -44,6 +48,7 @@ class ListedEvent:
     title: str = ""
     occurred_on: date | None = None
     unit: str = ""
+    grade: str = ""  # 목록의 등급 칸 그대로("0"·"1"·"-"·"평가예정"). 모르면 ""
 
 
 @dataclass(frozen=True)
@@ -146,7 +151,7 @@ class CollectResult:
     added: list[str] = field(default_factory=list)  # 폴더명
     pending: list[str] = field(default_factory=list)  # dry-run: 받을 eventSeqn
     known: int = 0
-    excluded: list[str] = field(default_factory=list)
+    excluded: list[tuple[str, str]] = field(default_factory=list)  # (사건, 사유)
     errors: list[str] = field(default_factory=list)
 
 
@@ -167,14 +172,18 @@ def collect(
 
     try:
         for ref in source.list_events(since):
+            label = f"eventSeqn={ref.external_id}" if ref.external_id else f"{ref.occurred_on} {ref.unit}".strip()
             if ref.occurred_on is not None and ref.occurred_on < since:
+                res.excluded.append((label, f"{since.isoformat()} 이전"))
                 continue
             if ref.external_id in known:
                 res.known += 1
                 continue
-            label = f"eventSeqn={ref.external_id}" if ref.external_id else f"{ref.occurred_on} {ref.unit}".strip()
             if is_excluded(ref.unit, ref.title):
-                res.excluded.append(f"{label} (하나로)")
+                res.excluded.append((label, "하나로"))
+                continue
+            if ref.grade.strip() in EXCLUDE_GRADES:
+                res.excluded.append((label, EXCLUDE_GRADES[ref.grade.strip()]))
                 continue
             if not ref.external_id:
                 res.errors.append(f"{label}: 목록에 상세 링크가 없음 — OPIS에서 직접 확인")
@@ -185,9 +194,10 @@ def collect(
             try:
                 d = source.fetch_detail(ref)
                 if is_excluded(d.unit, d.title):
-                    res.excluded.append(f"eventSeqn={ref.external_id} (하나로)")
+                    res.excluded.append((label, "하나로"))
                     continue
                 if d.occurred_on < since:
+                    res.excluded.append((label, f"{since.isoformat()} 이전"))
                     continue
                 kinds = {link.kind: link for link in d.documents}
                 missing = [DOC_SUFFIX[k] for k in DOC_SUFFIX if k not in kinds]
@@ -223,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     from .opis import DETAIL_URL, LIST_URL, OpisSource  # 어댑터 조립은 여기 한 곳
 
     ap.add_argument("--list-url", default=os.environ.get("OPIS_LIST_URL") or LIST_URL,
-                    help="OPIS 1등급이상사건 목록 주소 (환경변수 OPIS_LIST_URL, 기본 %(default)s)")
+                    help="OPIS 사고·고장 검색 주소 (환경변수 OPIS_LIST_URL, 기본 %(default)s)")
     ap.add_argument("--detail-url", default=os.environ.get("OPIS_DETAIL_URL") or DETAIL_URL,
                     help="상세 주소, {seqn} 자리표시 (환경변수 OPIS_DETAIL_URL, 기본 %(default)s)")
     ap.add_argument("--since", type=date.fromisoformat, default=DEFAULT_SINCE, help="이 날짜 이후 발생 사건만 (기본 2021-01-01)")
@@ -240,13 +250,15 @@ def main(argv: list[str] | None = None) -> int:
     except SourceError as e:
         print(f"목록 수집 실패: {e}", file=sys.stderr)
         return 4
-    print(f"기존 {res.known}건 · 제외 {len(res.excluded)}건 · 신규 {len(res.added) if not args.dry_run else len(res.pending)}건")
+    reasons = Counter(reason for _, reason in res.excluded)
+    by_reason = f"({' · '.join(f'{r} {n}' for r, n in reasons.items())})" if reasons else ""
+    print(f"기존 {res.known}건 · 제외 {len(res.excluded)}건{by_reason} · 신규 {len(res.added) if not args.dry_run else len(res.pending)}건")
     for name in res.added:
         print(f"  추가: {name}")
     for seqn in res.pending:
         print(f"  신규(dry-run): eventSeqn={seqn}")
-    for x in res.excluded:
-        print(f"  제외: {x}")
+    for label, reason in res.excluded:
+        print(f"  제외: {label} ({reason})")
     for e in res.errors:
         print(f"  실패: {e}", file=sys.stderr)
     if res.added and any(r["안전문화결여_등급상향"] == "" for r in read_index(args.index) if r["폴더"] in res.added):

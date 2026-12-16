@@ -1,6 +1,6 @@
 name: collect (OPIS 신규 사건 수집)
 
-# 04_TRD 6-2 (T2.13): 주 1회 OPIS "1등급이상사건 목록"에서 신규 사건을 찾아 PDF·index.csv를 받는다 (pipeline/collect.py, T2.1).
+# 04_TRD 6-2 (T2.13): 주 1회 OPIS "사고·고장 검색"(0·1·2등급, 등급 비대상·평가예정 제외)에서 신규 사건을 찾아 PDF·index.csv를 받는다 (pipeline/collect.py, T2.1).
 # - 신규가 없으면 "신규 없음" 요약을 남기고 정상 종료한다.
 # - 신규가 있으면 collect/<YYYY-MM-DD>(KST) 브랜치에 PDF·data/index.csv·src/generated/events.json·supabase/seed.sql을
 #   커밋하고 main으로 PR을 연다. 병합은 사람이 한다(안전문화 결여 등급상향 열을 채운 뒤).
@@ -38,7 +38,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    # 목록 1번 + 신규 1건당 요청 3번(상세·PDF 2개), 요청 간 1.5초·최대 4회 재시도·제한 60초
+    # 목록 약 6쪽(2021년~, 쪽마다 요청 1번) + 신규 1건당 요청 3번(상세·PDF 2개), 요청 간 1.5초·최대 4회 재시도·제한 60초
     timeout-minutes: 20
     env:
       # 예약 실행에는 inputs가 없다 → false(실제 수집)
@@ -140,7 +140,7 @@ jobs:
           with open("data/index.csv", encoding="utf-8-sig", newline="") as f:
               rows = {r["폴더"]: r for r in csv.DictReader(f)}
           run = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-          print(f"주 1회 수집(`collect.yml`, [실행 기록]({run}))이 OPIS 1등급이상사건 목록에서 신규 사건 {len(added)}건을 받았습니다.\n")
+          print(f"주 1회 수집(`collect.yml`, [실행 기록]({run}))이 OPIS 사고·고장 검색 목록에서 신규 사건 {len(added)}건을 받았습니다.\n")
           print("| 발생일 | 호기 | 사건명 | 등급 | eventSeqn | 파일 (크기) |")
           print("|---|---|---|---|---|---|")
           for folder in added:

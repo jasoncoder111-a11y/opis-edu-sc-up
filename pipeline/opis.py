@@ -2,9 +2,11 @@
 
 - 요청: HTTP/1.1 고정(`--http1.1`과 같음), 요청 간 최소 1.5초, 실패 시 최대 4회 시도(지수 백오프). 서버 응답이 느려 제한 시간은 60초.
 - 해석: 표준 라이브러리 html.parser만 쓴다. 아래 구조는 2026-12-15 실제 사이트에서 확인했다(테스트 픽스처가 같은 모양).
-  - 목록 = "1등급이상사건 목록"(`LIST_URL`). 1978년부터의 1등급 이상 사건이 한 쪽에 모두 있다(쪽 나눔 없음, 오래된 것 먼저).
-    표 2개(2등급 / 1등급·연구로 포함), 행 = `<td>호기 <td>YYYY-MM-DD&nbsp; HH:MM</td><td><a href="javaScript:f_goDetailPop('1033')">제목</a></td>`
-    (첫 `<td>`는 닫히지 않는다). 연구로(하나로) 행에는 링크가 없다 → `external_id=""`로 돌려주고 collect가 제외한다.
+  - 목록 = "사고·고장 검색"(`LIST_URL`, 2026-12-16 확인). 0등급 사건도 나온다(옛 "1등급이상사건 목록"에는 없었다).
+    POST 폼 `searchYN=Y`·`searchStartEventDateFull`·`searchEndEventDateFull`(YYYYMMDD)·`currentPage`(1부터, 한 쪽 10건, 최신 먼저).
+    기간은 since~오늘, 새 eventSeqn이 없는 쪽이 나오면 멈춘다(마지막 쪽 뒤). 행 = td 11개
+    (순번·시설·일자 "YYYY-MM-DD HH:MM"·원전상태·사건제목 `<a onclick="f_goDetailPop('1034')">`·원자로출력·발전기출력·계통·원인·정지유형·등급).
+    등급은 "0"·"1"·"2"·"-"(등급 비대상)·"평가예정"이고, 평가예정 행은 제목 앞에 "(조사중)"이 붙는다 → 등급을 그대로 넘기고 collect가 거른다.
   - 상세 = `DETAIL_URL`(GET). 행마다 th→td 라벨(사건발생(발견)일자·사건제목·시설·관련문서 …), 그 아래 "사건 등급평가" 표
     (열 머리글 안건번호·개최일시·확정등급·안건파일). 안전문화 결여 등급상향 여부는 쪽에 없다(등급평가 PDF에만 있음).
   - 첨부 = 사이트 스크립트(f_fileDownload)와 같은 form POST.
@@ -26,7 +28,7 @@ import httpx
 
 from .collect import DocLink, EventDetail, ListedEvent, SourceError
 
-LIST_URL = "https://opis.kins.re.kr/classification/FirstGradMoreEvent.do"
+LIST_URL = "https://opis.kins.re.kr/accident/SearchAccidentFailPresent.do"
 DETAIL_URL = "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn={seqn}"
 EVENT_FILE_PATH = "/common/EventFileDownLoad.do"
 GRADE_FILE_PATH = "/common/GradeAgendaFileDownLoad.do"
@@ -36,6 +38,7 @@ MIN_INTERVAL = 1.5  # 초, 요청 간 간격 (TRD 6-2: 1~2초)
 ATTEMPTS = 4  # 첫 시도 + 재시도 3회 (TRD 6-2: 재시도 3~4회)
 BACKOFF = 2.0  # 2·4·8초
 TIMEOUT = 60.0
+MAX_PAGES = 100  # 2021년~ 약 6쪽, 10년치 10쪽(2026-12). 쪽 넘김이 끝나지 않을 때의 안전장치
 
 _DATE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
 _TIME = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
@@ -53,6 +56,7 @@ _ROUND = re.compile(r"제\s*(\d{4})\s*-\s*(\d+)\s*[회차]")
 class _Anchor:
     href: str
     title: str
+    onclick: str = ""
 
 
 @dataclass
@@ -62,7 +66,7 @@ class _Row:
 
 
 class _Parser(HTMLParser):
-    """표 행 → 칸 글자와 링크. 닫지 않은 `<td>`는 다음 칸·행이 시작될 때 닫는다(목록의 호기 칸)."""
+    """표 행 → 칸 글자와 링크. 닫지 않은 `<td>`는 다음 칸·행이 시작될 때 닫는다."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -88,7 +92,7 @@ class _Parser(HTMLParser):
             self._cell = (tag, [])
         elif tag == "a" and self._row is not None:
             a = {k: v or "" for k, v in attrs}
-            self._row.anchors.append(_Anchor(a.get("href", ""), a.get("title", "")))
+            self._row.anchors.append(_Anchor(a.get("href", ""), a.get("title", ""), a.get("onclick", "")))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style"):
@@ -126,22 +130,22 @@ def _date(text: str) -> date | None:
 
 
 def parse_list(html: str) -> list[ListedEvent]:
-    """목록 쪽 → 사건 행(쪽에 나온 순서, eventSeqn 중복 제거). 링크 없는 행(연구로)은 `external_id=""`."""
+    """검색 결과 한 쪽 → 사건 행(쪽에 나온 순서, eventSeqn 중복 제거). 상세 링크가 없는 행은 `external_id=""`."""
     out: list[ListedEvent] = []
     seen: set[str] = set()
     for row in _rows(html):
         tds = [text for tag, text in row.cells if tag == "td"]
-        if len(tds) != 3 or len(row.cells) != 3:
+        if len(tds) != 11 or len(row.cells) != 11:
             continue
-        day = _date(tds[1])
+        day = _date(tds[2])
         if day is None:
             continue
-        seqn = next((m.group(1) for a in row.anchors if (m := _GO_DETAIL.search(a.href))), "")
+        seqn = next((m.group(1) for a in row.anchors if (m := _GO_DETAIL.search(a.onclick or a.href))), "")
         if seqn:
             if seqn in seen:
                 continue
             seen.add(seqn)
-        out.append(ListedEvent(external_id=seqn, title=tds[2], occurred_on=day, unit=tds[0]))
+        out.append(ListedEvent(external_id=seqn, title=tds[4], occurred_on=day, unit=tds[1], grade=tds[10]))
     return out
 
 
@@ -225,7 +229,7 @@ def parse_detail(html: str, page_url: str, external_id: str) -> EventDetail:
 
 
 class OpisSource:
-    """EventSource 구현. `list_url`은 1등급이상사건 목록(한 쪽), `detail_url`은 `{seqn}` 자리표시가 든 상세 주소."""
+    """EventSource 구현. `list_url`은 사고·고장 검색(POST, 쪽 나눔), `detail_url`은 `{seqn}` 자리표시가 든 상세 주소."""
 
     id = "opis"
 
@@ -237,6 +241,7 @@ class OpisSource:
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
+        today: Callable[[], date] = date.today,
     ) -> None:
         if "{seqn}" not in detail_url:
             raise ValueError("상세 주소에 {seqn} 자리표시가 필요합니다")
@@ -247,6 +252,7 @@ class OpisSource:
         )
         self._sleep = sleep
         self._clock = clock
+        self._today = today
         self._last: float | None = None
 
     def _request(self, url: str, data: dict[str, str] | None = None) -> httpx.Response:
@@ -274,10 +280,26 @@ class OpisSource:
         raise SourceError(f"{url}: {ATTEMPTS}회 시도 실패 ({error})")
 
     def list_events(self, since: date) -> list[ListedEvent]:
-        """목록 한 쪽(1978년~)에서 발생일이 since 이후인 행만. 상세 요청 전에 걸러 옛 사건은 건드리지 않는다."""
-        items = parse_list(self._request(self.list_url).text)
-        if not items:
-            raise SourceError(f"{self.list_url}: 목록에서 사건 행을 찾지 못함 (사이트 구조 변경 의심)")
+        """since~오늘 기간으로 검색해 쪽을 넘기며 모은다. 새 eventSeqn이 없는 쪽에서 멈춘다(상한 MAX_PAGES).
+        상세 요청 전에 발생일로 한 번 더 걸러 옛 사건은 건드리지 않는다."""
+        form = {
+            "searchYN": "Y",
+            "searchStartEventDateFull": since.strftime("%Y%m%d"),
+            "searchEndEventDateFull": self._today().strftime("%Y%m%d"),
+        }
+        items: list[ListedEvent] = []
+        seen: set[str] = set()
+        for page in range(1, MAX_PAGES + 1):
+            rows = parse_list(self._request(self.list_url, {**form, "currentPage": str(page)}).text)
+            new = [e for e in rows if e.external_id and e.external_id not in seen]
+            if page == 1 and not rows:
+                raise SourceError(f"{self.list_url}: 목록에서 사건 행을 찾지 못함 (사이트 구조 변경 의심)")
+            if not new:
+                break
+            seen.update(e.external_id for e in new)
+            items.extend(e for e in rows if not e.external_id or e in new)
+        else:
+            raise SourceError(f"{self.list_url}: {MAX_PAGES}쪽을 넘어도 끝나지 않음 (쪽 넘김 구조 변경 의심)")
         return [e for e in items if e.occurred_on is None or e.occurred_on >= since]
 
     def fetch_detail(self, ref: ListedEvent) -> EventDetail:
