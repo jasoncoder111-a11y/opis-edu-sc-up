@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 
 const PICKS = ["덮개 볼트를 풀기 시작한다", "작업을 멈추고 보고한 뒤", "해빙까지 감시할 담당", "수위 감소를 근거로"];
-const firstRunCard = (page: import("@playwright/test").Page) => page.getByText(/처음이세요\?|3분 체험으로 쓰는 법을/);
+const firstRunCard = (page: import("@playwright/test").Page) => page.getByText(/처음이세요\?|3분 체험으로 쓰는 법을/).filter({ visible: true });
 
 test("새 사용자가 직무를 고르고 3분 체험을 끝낸 뒤 홈으로 간다", async ({ page }) => {
   await page.goto("/");
@@ -24,8 +24,8 @@ test("새 사용자가 직무를 고르고 3분 체험을 끝낸 뒤 홈으로 �
   // 체험 시나리오: 운전원 시나리오가 없으면 게시·예시 중 장면이 가장 적은 것
   await expect(page).toHaveURL(/\/onboarding\/trial$/);
   await expect(page.getByRole("heading", { level: 1, name: "3분 체험을 해 볼까요?" })).toBeVisible();
-  await expect(page.getByText("필터 덮개를 열기 전, 무엇을 확인할까")).toBeVisible();
-  await expect(page.getByText(/예시 · 미검수/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "필터 덮개를 열기 전, 무엇을 확인할까" })).toBeVisible();
+  await expect(page.getByText(/예시 · 미검수/).filter({ visible: true })).toBeVisible();
   const start = page.getByRole("button", { name: "체험 시작" });
   expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(48);
   await start.click();
@@ -37,8 +37,8 @@ test("새 사용자가 직무를 고르고 3분 체험을 끝낸 뒤 홈으로 �
     await expect(page.getByText("실제로는…")).toBeVisible();
     await page.getByRole("button", { name: /^(다음 →|결과 보기)$/ }).click();
   }
-  await expect(page.getByText("새 도감 카드!")).toBeVisible();
-  await expect(page.getByText("배지를 얻었어요")).toBeVisible();
+  await expect(page.getByText("새 도감 카드!").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("배지를 얻었어요").filter({ visible: true })).toBeVisible();
   await page.getByRole("link", { name: "홈", exact: true }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: /운전원님/ })).toBeVisible();
@@ -67,7 +67,7 @@ test("체험은 나중에 할 수 있고, 사용법 화면에서 처음 안내�
   await expect(page.getByRole("heading", { level: 1, name: "사용법" })).toBeVisible();
   // 자주 묻는 것: 펼치면 답이 보인다
   await page.getByText("로그인 메일이 안 와요").click();
-  await expect(page.getByText(/스팸함/)).toBeVisible();
+  await expect(page.getByText(/스팸함/).filter({ visible: true })).toBeVisible();
 
   await page.getByRole("button", { name: "처음 안내 다시 보기" }).click();
   await expect(page).toHaveURL(/\/onboarding$/);
