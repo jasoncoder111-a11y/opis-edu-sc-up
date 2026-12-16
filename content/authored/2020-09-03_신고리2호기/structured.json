@@ -1,0 +1,576 @@
+{
+  "event_id": "2020-09-03_신고리2호기",
+  "metadata": {
+    "event_id": "2020-09-03_신고리2호기",
+    "title": "태풍(마이삭) 영향으로 인한 신고리 2호기 원자로 자동정지 및 비상디젤발전기 자동기동",
+    "unit": "신고리2호기",
+    "event_date": "2020-09-03",
+    "event_time": "01:12",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "2020-03/04호(200903SK1/200903SK2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "106-2 (제2020-02차)",
+    "report_basis": "원자력안전위원회고시 제2020-03호 별표 3.1 “시설의 고장, 인적실수 또는 외부 전력계통의 파급 영향으로 원자로가 정지된 경우” 및 별표 3.2 마항 “해당 안전모선 저전압에 의해 비상디젤발전기(EDG)가 자동 기동되어 전력을 공급한 경우”(조사보고서는 신고리 1,2호기 공동, 등급평가는 신고리 1,2호기·고리 3,4호기 공통)",
+    "citations": [
+      {"document": "investigation", "page": 2, "section": "표지·사건 요약"},
+      {"document": "investigation", "page": 4, "section": "1. 개요"},
+      {"document": "grade", "page": 4, "section": "I. 사건개요"},
+      {"document": "grade", "page": 16, "section": "3. 등급평가 결과"}
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2020-09-02",
+      "time_label": "20:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "태풍 마이삭이 부산, 울산, 경상남도 지역에 접근함에 따라 부산, 울산, 경남지역에 태풍 경보(기상청, 제09-11호)가 발효됨. 신고리 2호기는 운전모드 1(출력운전) 상태로, 다음 날 00:55:00 기준 원자로 열출력은 100.1 %, 발전기 출력은 1034 MWe",
+      "citations": [
+        {"document": "investigation", "page": 2, "section": "표지·사건 요약"},
+        {"document": "investigation", "page": 5, "section": "2.1 사건 발생 전 발전소 상태"},
+        {"document": "investigation", "page": 6, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2020-09-03",
+      "time_label": "00:46",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 1호기(배경): 765kV 선로보호반 비율차동계전기(87) 동작으로 765kV 발전단선로 스위치야드 차단기 8400/8472가 개방되고 터빈/발전기가 정지됨",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 8, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2020-09-03",
+      "time_label": "00:58",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "신고리 2호기 765kV 발전단선로 스위치야드 차단기(PCB) 8100/8171이 개방됨(원자로출력 급감발). 신고리 2호기는 설계된 바에 따라 소내부하운전으로 전환되어 터빈발전기로부터 안전모선 및 비안전모선에 전원을 공급함",
+      "citations": [
+        {"document": "investigation", "page": 6, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 8, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2020-09-03",
+      "time_label": "00:59",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "신고리 1,2호기 154kV 선로보호반 비율차동계전기(487L) 동작으로 154kV 수전선로 스위치야드 차단기 6100/6171이 개방되어 신고리 2호기 대기보조변압기(SAT) 전원이 상실됨. 신고리 2호기는 소내부하운전으로 안전모선 및 비안전모선에 전원을 공급하고 있었음",
+      "citations": [
+        {"document": "investigation", "page": 6, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 30, "section": "붙임 2 신고리 2호기 사건전개 개략도"}
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2020-09-03",
+      "time_label": "01:12",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "765kV 선로보호반 비율차동계전기(87) 동작으로 터빈발전기가 정지됨(차단기 8100/8171은 기존 개방상태 유지, 발전기차단기(GCB) 추가 개방). 안전모선 저전압으로 비상디젤발전기(EDG) A/B계열 자동기동, 13.8kV 비안전모선 전원 상실로 원자로냉각재펌프(4대) 정지, 원자로보호신호(Lo-DNBR/Hi LPD)에 의해 원자로 자동정지. 원전운영자는 TS 3.8.1과 TS 3.4.5를 적용함. 태풍으로 인한 주변지역 저기압 형성으로 원자로건물 내 압력이 상대적으로 상승하고, 소외전원 상실 후 원자로건물 팬 냉각기 및 중앙냉동기 정지로 원자로건물 내 온도가 증가하여 TS 3.6.4를 적용함. 원자로격리밸브(451-V560/561, V505/506)를 수동 개방하여 TS 3.6.3을 적용함(TS 3.6.4·3.6.3 적용 시각은 보고서에 없음)",
+      "citations": [
+        {"document": "investigation", "page": 6, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 20, "section": "3.3.2 운전 대응 조치 적절성"},
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"},
+        {"document": "investigation", "page": 30, "section": "붙임 2 신고리 2호기 사건전개 개략도"}
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2020-09-03",
+      "time_label": "01:51",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "증기발생기 01 저수위(설정치: 광역수위< 23.1%)로 보조급수작동신호 발생. 안정화 조치 중 모든 RCP 정지로 가압기 주살수 이용이 불가하여 보조살수를 이용한 제어과정에서 가압기 수위가 27% 미만으로 감소해 TS 3.4.9를 적용하고, 충전펌프 기동을 통한 수위증가 조치를 제한시간인 1시간 이내로 수행함. 1차측기기냉각수펌프 01A 운전중 A계열 출구유량이 감소하고 출구압력이 증가함에 따라 저유량 경보가 발생하여 TS 3.7.8을 적용하고, 제한시간인 72시간 이내 대기 중인 열교환기 교체운전 조치로 정상유량을 복구함(가압기 수위 감소·저유량 경보 시각은 보고서에 없음)",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"}
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2020-09-03",
+      "time_label": "05:11",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "신고리 1,2호기 154kV 수전선로 스위치야드 차단기(PCB) 6172를 투입하여 대기보조변압기(SAT) 측 소외전원을 복구함(신고리 1호기 쪽은 6100을 투입). 이후 원자로냉각재펌프를 기동하여 TS 3.4.5 적용을 해제함(펌프 기동 시각은 보고서에 없음)",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"},
+        {"document": "investigation", "page": 30, "section": "붙임 2 신고리 2호기 사건전개 개략도"}
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2020-09-03",
+      "time_label": "09:56~10:26",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "4.16kV 안전모선 A계열 전원을 비상디젤발전기(EDG)에서 대기보조변압기(SAT)로 전환하고 비상디젤발전기 A계열을 정지(10:26)함",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2020-09-03",
+      "time_label": "10:00~10:39",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "4.16kV 안전모선 B계열 전원 공급을 대기보조변압기(SAT)측으로 전환하고 비상디젤발전기 B계열을 정지(10:39)함",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2020-09-04",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": false,
+      "description": "765kV 발전단선로 절연애자 물세정 1회차(2회 중 첫 번째, 9.4)",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2020-09-04",
+      "time_label": "09:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "운전모드 변경 : 3(고온대기) →4(고온정지, 177℃미만)",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"}
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2020-09-05",
+      "time_label": "10:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "운전모드 변경 : 4(고온정지) →5(상온정지, 99℃이하). 운전모드 5로 전환하는 과정에서 원자로격리밸브(451-V560/561, V505/506)를 수동으로 닫아 TS 3.6.3 적용을 해제함(닫은 시각은 보고서에 없음)",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"}
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2020-09-14",
+      "time_label": null,
+      "actor": "원전운영자(본사)",
+      "is_decision_point": false,
+      "description": "송수전 전력설비 고장예방 사내외 전문가 정밀진단: 사내외 전문가 구성(10명) 및 발전소별 현장 진단(‘20.9.14~9.23)",
+      "citations": [
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2020-09-18",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": false,
+      "description": "765kV 발전단선로 절연애자 물세정 2회차(9.18)",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": true,
+      "description": "00:58 차단기 8100/8171 개방 원인 분석(점검 날짜는 보고서에 없음, 조사보고서 날짜로 둠): 고장기록계 기록 점검 결과 차단기가 개방되기 3 cycle 이전에 주변압기 중성선으로 약 149A의 고장전류가 발생하였음을 확인함. 그 동안 폐쇄계전기 동작없이 선로보호반에 트립전송(TRT) 오신호가 총 4회(각 오신호 유지 시간 : 3~6ms) 발생되었고, 이 오신호에 의해 차단기가 개방되었음. 154 kV 선로 C상 지락 고장전류가 인근 전력설비에 영향을 준 것으로 파악됨",
+      "citations": [
+        {"document": "investigation", "page": 11, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 12, "section": "3.2.2 2호기 765kV 차단기 개방 원인"}
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": true,
+      "description": "01:12 비율차동계전기(87) 동작 원인 분석(점검 날짜는 보고서에 없음): 고장기록계에서 765kV 발전단선로 A상 지락고장의 고장전류값 2.24kA가 동작 설정치인 1.6kA를 초과하여 계전기가 정상적으로 동작하였음을 확인함. 현장점검 결과 갠트리타워와 철탑사이의 점퍼선 부위(2호기 A상)에 섬락(flash over)발생 흔적을 확인함",
+      "citations": [
+        {"document": "investigation", "page": 15, "section": "3.2.4 2호기 비율차동계전기(87) 동작 원인"}
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(계측제어)",
+      "is_decision_point": true,
+      "description": "디지털보호계전기 실증시험(시험 날짜는 보고서에 없음): 유사한 디지털보호계전기(G60, GE)의 디지털입력회로(DI)에 AC시험전압을 입력한 결과 Debounce Time 4ms 이하에서 DI 동작을 확인함. 5ms 이상에서는 DI가 부동작하였으나 지락시와 같이 높은 전압이 유기되면 5~8ms에서도 동작할 수 있을 것으로 판단됨",
+      "citations": [
+        {"document": "investigation", "page": 12, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 32, "section": "붙임 4 AC 유도전압의 디지털보호계전기 영향"}
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(계측제어)",
+      "is_decision_point": true,
+      "description": "디지털 입력회로에 신호가 10ms이상 지속되었을 때 동작신호를 발생하도록 선로보호반(PL31M/N, PL32M/N) 보호계전기 입력단에 시지연(10ms)을 추가하는 임시변경을 수행함(수행 날짜는 보고서에 없음). KINS는 오신호로 차단기가 개방되었다는 원인분석 결과가 적절한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 13, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 37, "section": "붙임 9 전력설비 점검 및 개선 조치"}
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": true,
+      "description": "154kV 차단기 6100/6171 개방 원인 분석(점검 날짜는 보고서에 없음): 비율차동계전기(487L) 동작기록과 현장점검 결과로 3번 철탑 C상 점퍼선 부위의 순간섬락에 의한 지락발생으로 평가함. KINS는 타당한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 13, "section": "3.2.3 154kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 14, "section": "3.2.3 154kV 차단기 개방 원인"}
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "765kV 섬락발생 원인 확인: 신고리2호기 A상은 갠트리타워 가장자리에 위치하며 점퍼선의 경사가 가장 심하여 갠트리타워와 가장 가까이 배열됨을 현장에서 확인함. 새울기상탑에서 9.3일 00~03시 최대 순간풍속 40.3m/s의 강풍이 관측되었고, 파도 포말의 염분으로 절연내력이 저하되고 점퍼선이 심하게 흔들릴 경우 섬락이 발생할 가능성이 높은 곳으로 평가됨",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.2.6 765kV 발전단선로 섬락발생 원인"}
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자(전기)",
+      "is_decision_point": true,
+      "description": "단기 조치 완료: 전력설비 점검 및 절연체 세정, 765kV 발전단선로 갠트리타워 점퍼선의 처짐량 조정(2호기 빔과의 간격 [m] A상 1.86→2.06, B상 1.86→2.40, C상 1.86→3.73), 154kV 수전선로 3번 철탑 C상 점퍼선 지지애자 추가. 점퍼선 길이 조정으로 최소 절연간격을 1.85m에서 2.06m이상으로 확보함",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자·KINS",
+      "is_decision_point": false,
+      "description": "중장기 조치 계획 제시: 765kV 발전단선로 갠트리타워 절연구조물 추가(‘22.11), 보호계전기를 3중화하는 보호회로 개선(‘24.5), 신고리1,2호기 154kV 수전선로 보강(‘23.11), 태풍 대비 발전소 안전운영 방안 수립(‘20.12) 등. KINS는 복구조치 및 재발방지대책을 적절한 것으로 판단하고 보완요구사항은 없음",
+      "citations": [
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 25, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "주변압기 중성선으로 고장전류가 유입되는 동안 765kV 선로보호반의 트립전송(transfer trip) 기능에 오신호가 발생하여 스위치야드 차단기 8100/8171이 개방되고 소내부하운전으로 전환됨. KINS 사건조사팀은 원인분석 결과가 적절한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 8, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 11, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 13, "section": "3.2.2 2호기 765kV 차단기 개방 원인"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "154kV 수전선로 3번 철탑 C상 점퍼선 부위에 순간섬락(flash over)에 의한 지락발생으로 비율차동계전기(487L)가 동작하여 스위치야드 차단기 6100/6171이 개방되고 대기보조변압기(SAT) 전원이 상실됨",
+      "citations": [
+        {"document": "investigation", "page": 14, "section": "3.2.3 154kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 30, "section": "붙임 2 신고리 2호기 사건전개 개략도"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "신고리 2호기 765kV 발전단선로 A상 점퍼선 부위의 섬락으로 발생된 고장전류로 선로보호반 비율차동계전기(87)가 동작하여 소내부하운전 중이던 터빈발전기가 정지됨",
+      "citations": [
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 15, "section": "3.2.4 2호기 비율차동계전기(87) 동작 원인"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "소외전원 상실로 13.8kV 모선의 전원이 상실되어 모든 원자로냉각재펌프가 정지하였고, 이에 따른 원자로보호신호(Lo-DNBR/Hi LPD)로 원자로가 자동정지됨. 안전모선 저전압으로 비상디젤발전기 A/B계열이 자동기동됨. 관련 설비가 당초 설계된 대로 작동한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 15, "section": "3.2.5 EDG 자동기동 및 원자로 자동정지 검토"},
+        {"document": "investigation", "page": 16, "section": "3.2.5 EDG 자동기동 및 원자로 자동정지 검토"}
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "갠트리타워와 첫 번째 철탑 사이의 점퍼선이 강풍에 의해 강하게 흔들리면서 가장 가까운 거리의 갠트리타워 구조물과 공기중 섬락이 발생함. 154kV 수전선로도 태풍이 동반한 비바람에 의한 점퍼선 흔들림으로 섬락이 일어남. KINS 사건조사팀은 타당한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 14, "section": "3.2.3 154kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 16, "section": "3.2.6 765kV 발전단선로 섬락발생 원인"}
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "디지털보호계전기의 디지털입력회로는 비교적 낮은 AC 전압과 짧은 신호에도 동작하여, 154 kV 선로지락 고장과 전력 외란에 의해 오신호를 발생시킬 수 있음을 실증시험으로 확인함",
+      "citations": [
+        {"document": "investigation", "page": 12, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 13, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 32, "section": "붙임 4 AC 유도전압의 디지털보호계전기 영향"}
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "신고리2호기 A상은 갠트리타워 가장자리에 위치하고 첫 번째 철탑 최상단에 위치하여 점퍼선의 경사가 가장 심하며, 갠트리타워와 가장 가까이 배열되어 있었음",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.2.6 765kV 발전단선로 섬락발생 원인"}
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "방파제의 높은 파도로 인한 포말이 갠트리타워까지 유입되고, 파도 포말의 염분으로 인해 공기중의 절연내력이 크게 저하된 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.2.6 765kV 발전단선로 섬락발생 원인"}
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "오신호에 의한 765kV 발전단선로 차단기 개방 방지를 위한 선로보호반(PL31M/N, PL32M/N) 보호계전기 입력단 시지연(10ms) 추가 임시변경(완료)",
+      "citations": [
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 37, "section": "붙임 9 전력설비 점검 및 개선 조치"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "765kV 발전단선로 갠트리타워 점퍼선의 처짐량 조정(완료): 점퍼선 길이 조정으로 최소 절연간격을 1.85m에서 2.06m이상으로 확보(신고리 1,2호기 전체). 2호기 빔과의 간격 [m]은 A상 1.86→2.06, B상 1.86→2.40, C상 1.86→3.73",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "전력설비 점검 및 절연체 세정(완료): 765kV 발전단선로 철탑, 애자, 케이블, 갠트리타워 상태 육안점검(설비손상 없음), 보호계전기 신호선/실드(Shield)선 접속상태 점검(이상 없음), 절연애자 물세정(2회, 9.4/9.18)",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 37, "section": "붙임 9 전력설비 점검 및 개선 조치"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "154kV 수전선로 3번 철탑 C상 점퍼선 지지애자 추가 및 A/B상 점퍼선 처짐량 조정(완료)",
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘24.5",
+      "description": "765kV 발전단선로 및 154kV 수전선로 보호회로 개선: 단일 보호계전기를 3중화하여 오동작에 의한 선로차단 방지",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘22.11, 7차 OH",
+      "description": "765kV 발전단선로 갠트리타워 절연구조물 추가: 절연구조물을 추가하여 765kV 발전단선로 갠트리타워 점퍼선 고정",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘24.5",
+      "description": "154kV 스위치야드 수전설비 개선: 신고리1,2호기 154kV 수전선로 보강(1개 →2개, ‘23.11), 신고리 345kV 스위치야드 가공선로 구간 GIB 설비로 개선 및 강압변압기 교체, 철탑선로를 고전압 절연 케이블로 개선",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘21.8",
+      "description": "태풍 경험을 반영한 송수전선로 신뢰성 평가 및 개선방안 도출: 철탑 및 갠트리타워 절연거리 증대(애자 수량) 필요성 검토, 신고리1,2호기 765kV 철탑 전단 스위치야드 신설 방안 검토 등",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘20.12",
+      "description": "태풍 대비 발전소 안전운영 방안 수립: 태풍 내습 24시간 전까지 조치준위 결정, 12시간 전까지 추이감시를 통한 조치준위 확인, 이 후 필요한 발전소 안정상태 전환 이행",
+      "citations": [
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘20.10",
+      "description": "송수전 전력설비 고장예방 사내외 전문가 정밀진단: 발전소별 현장 진단 및 이의 결과를 반영한 가동원전 송수전 전력설비 신뢰성 확보 방안 수립",
+      "citations": [
+        {"document": "investigation", "page": 23, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘20.12",
+      "description": "태풍 내습시 동일 설비 손상에 대비한 긴급 복구체계 구축: 긴급 복구를 위한 예비품 확보, 전문 인력(제작사, 정비업체) 투입방안 수립, 소요되는 장비 긴급 투입 및 운영방안 수립",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "’20.12",
+      "description": "가공선로의 송수전 전력설비 유지관리 기준 수립: 송수전 전력설비 정비 표준지침 개발(애자 및 애관 세정관련 주기 및 주의사항, 애관 실리콘 코팅 주기 단축, 한전 송전설비 관리 프로그램 반영)",
+      "citations": [
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 25, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "소내부하운전으로 모선 전압이 살아 있어도 선로가 모두 끊겼다면 남은 전원은 터빈발전기 하나예요. 지금 모선을 무엇이 떠받치는지 확인하고 다음 전원을 준비해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 9, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 30, "section": "붙임 2 신고리 2호기 사건전개 개략도"}
+      ]
+    },
+    {
+      "text": "한계를 넘은 변수는 원인이 바깥 날씨로 보여도 운전제한조건을 적용하고, 다른 원인이 겹치지 않았는지 함께 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"}
+      ]
+    },
+    {
+      "text": "유량만 보지 말고 압력이 어느 쪽으로 움직였는지 함께 보면 펌프와 열교환기 가운데 어디를 조치할지 좁힐 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 21, "section": "3.3.2 운전 대응 조치 적절성"}
+      ]
+    },
+    {
+      "text": "차단기가 열린 이유는 계전기 동작 여부, 전송 신호 기록, 고장전류를 시각에 맞춰 놓고 찾아요. 같은 날 일어난 개방이라도 건마다 원인을 따로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 11, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 15, "section": "3.2.4 2호기 비율차동계전기(87) 동작 원인"}
+      ]
+    },
+    {
+      "text": "짧은 오신호를 거르는 시지연은 시험에서 동작하지 않은 값에 맞추지 말고, 실제 고장에서 나올 수 있는 조건까지 여유를 둬요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 13, "section": "3.2.2 2호기 765kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 32, "section": "붙임 4 AC 유도전압의 디지털보호계전기 영향"}
+      ]
+    },
+    {
+      "text": "임시변경이나 기준을 조금 넘긴 조정으로 마무리하지 말고, 같은 일이 되풀이되지 않게 설비 구조와 보호회로를 고치는 조치로 이어 가요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 22, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 24, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    }
+  ]
+}
