@@ -1,0 +1,773 @@
+{
+  "event_id": "2014-01-29_한울5호기",
+  "metadata": {
+    "event_id": "2014-01-29_한울5호기",
+    "title": "제어봉집합체 다중 위치편차에 의한 원자로 자동정지",
+    "unit": "한울5호기",
+    "event_date": "2014-01-29",
+    "event_time": "04:17",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "제2014-02호(140129HU5)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "84-1 (제2014-02차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2.2 시간대별 사건전개 과정"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2010-09-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제어봉집합체 #62, #65용 광격리카드를 전력함에 설치(원문은 2010년 9월까지만 표기). 제작사의 품질기록은 적절한 것으로 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2013-04-23",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기 원자로 정지사건 발생: 인접한 2개 광격리카드의 패턴면이 섬락으로 손상되고 제어봉집합체 구동회로의 퓨즈가 용단되어 구동전원이 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-05-01",
+      "time_label": null,
+      "actor": "ICT 수행업체 A사",
+      "is_decision_point": true,
+      "description": "제7차 계획예방정비 기간(2013.4∼5월) 중 한울 5호기 광격리카드의 코팅을 제거하고 정밀점검(ICT)을 수행한 후, APL400H 코팅제를 사용하여 패턴면을 수동으로 다시 코팅. 수동작업 시 코팅 후 건조에 3~4 시간이 소요됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-01-29",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 운전상태: 원자로 열출력 100%, 발전기 출력 1,054MWe, 원자로냉각재계통 압력 158.2kg/cm2, 평균 온도 310.2℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-01-29",
+      "time_label": "04:17:12",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제어봉구동장치제어계통(CEDMCS) Abnormal/Trouble 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-01-29",
+      "time_label": "04:17:13",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "제어봉집합체 #62와 #65가 낙하하여 제어봉집합체연산기(CEAC) #1 및 #2 위치 편차 경보 발생. 핵비등이탈률-저(DNBR-Lo) 신호 발생으로 원자로가 자동정지되고 터빈-발전기도 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-01-29",
+      "time_label": "04:17:13",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "원자로 자동정지에 따라 비상운전절차서 우선-01(원자로트립 후 조치), 우선-02(사고진단) 및 비상-01(원자로트립)을 수행. 주요 운전변수는 고온대기 조건에서 안정적으로 유지됨(수행 시각은 보고서에 없어 정지 시각에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "전력함 #15를 인출하여 전원 공급회로를 점검: #62는 인입부 차단기 개방과 함께 A상, B상 및 C상 퓨즈 용단, #65는 A상, B상, C상 퓨즈 용단 확인(점검 날짜는 보고서에 없어 조사보고서 발행일에 묶음. 이하 같음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "구동회로의 건전성 점검 결과 #62는 광격리카드 패턴면이 심하게 소손되어 있고, #65는 광격리카드 패턴면 소손과 함께 Upper Gripper 구동코일 회로 중 C상 회로의 SCR이 손상된 것을 확인(게이트-음극 0.58Ω)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고장난 SCR을 유지한 상태에서 새로운 광격리카드를 설치하고 전원을 인가하는 재현시험에서 패턴면 손상이 발생하지 않음. SCR 손상이 아니라 광격리카드 패턴면의 소손이 먼저인 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "패턴면의 소손 형태와 손상 위치 등을 분석하여, #62 광격리카드의 한 곳에서 최초로 섬락이 발생하고 약 2.4 cm 간격으로 마주한 #65 광격리카드로 전파된 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "운전 환경, 외부 고전압 서지, SCR 고장, 도전성 이물질 등 외부 요인의 영향 가능성은 거의 없는 것으로 평가. 전력함 #15 내부에서 도전성 외부 이물질이 발견되지 않았고 이물질 재현시험에서도 패턴간 단락이 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "#62, 예비품 2개, 한울 제2발전소 보관품까지 총 4개 광격리카드를 주사전자현미경으로 정밀분석: 한울 5호기 카드 코팅의 금속성분 불순물 검출 비율이 약 3배 이상 높음. 한울 제2발전소용은 B사가 1B31 코팅제로 자동 코팅한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "코팅제는 기술기준에 적합하므로 금속성분 불순물은 코팅방법 차이에 영향 받았을 가능성이 더 높은 것으로 판단. ICT 수행업체 등록기준 및 수행절차 개선이 필요하다고 봄",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "신월성 1호기 사건과 비교: 고장 기기와 현상은 동일하나, 신월성 1호기는 기판자체 결함, 한울 5호기는 코팅 절연성 저하가 원인을 제공한 것으로 평가. 경보 차이는 차단기 개방 여부에 따른 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "A사가 ICT를 수행한 전자카드의 국내 사용 현황 검토: 고리 3,4호기는 모두 코팅을 하지 않는 카드이고, 한울 5호기는 코팅 대상 12종(418개) 중 광격리카드 외 11종의 사용전압이 낮음(최대 24Vdc)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고장 전력함(#15) 및 내부 전자카드를 신품으로 교체하고, 전력함 19대 전량의 내부 소자를 정밀점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "광격리카드 86매(예비품 13매 포함) ICT 점검 후 패턴면을 코팅제 1B31로 재코팅. 성능 정상범위 밖을 지시한 16매는 교체하고, 전력함 설치용 73매는 이물질 및 주석 단결정 확인 추가 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "전력함 내 광격리카드간 섬락 전파 방지용 격벽 총 37개 설치. 구동코일 292개 전량의 출력 파형 건전성을 확인하고, 격벽에 의한 광격리카드 설치 공간의 온도 영향이 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-02-05",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "운영자 조치사항의 적절성 및 원전 상태를 평가한 결과, 기술적 측면에서 한울 5호기 재가동에는 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "6. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-04-24",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "원전사건등급평가위원회에 등급평가 결과(안) 상정: 0 등급. 공통원인 고장, 부적절한 절차, 안전문화 결여에 따른 추가 상향 요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "부그룹 #15에 속한 제어봉집합체 #62와 #65가 낙하하여 같은 부그룹의 #56, #59와 다중 위치편차가 발생하고, 노심보호연산기에서 DNBR-Lo 신호가 발생하여 원자로가 자동정지",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "전력함 #15 내부의 3상 회로 퓨즈 용단 등으로 제어봉집합체 #62 및 #65 구동코일의 전원이 상실",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "#62 광격리카드 패턴면에서 최초로 발생한 섬락의 영향이 약 2.4 cm 간격으로 마주한 #65 광격리카드로 전파되어 두 구동회로의 퓨즈가 모두 용단",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "광격리카드 패턴면 코팅에 금속성분 불순물이 존재하게 되어 코팅 절연성이 상대적으로 저하되었고, 운전 과정 중 높은 전압이 인가되는 패턴 취약부에서 코팅 절연이 파괴되어 패턴 단락 및 섬락이 발생하였을 가능성이 높음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "제7차 계획예방정비 중 ICT 후 재코팅의 방법 차이: Air Shower 장비 부재, 코팅제를 흔들어 사용, 수동작업 시 장시간 건조로 공기중 부유물과 불순물이 남을 가능성이 높음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "코팅 후 두께 등 점검항목이 부재하여 코팅 절연성 저하에 영향을 줄 수 있는 것으로 판단. ICT 수행업체 등록기준 및 수행절차 개선이 필요",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "고장 전력함(#15) 및 내부 전자카드 신품 교체, 교체 전력함 내부소자(커패시터, 저항, 다이오드, SCR) 정밀점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "신품 전력함 #15를 포함한 전력함 19대 전량 정밀진단 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "광격리카드 86매 ICT 점검 후 패턴면 재코팅(코팅제 1B31), 성능 정상범위 밖 지시한 16매 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "ICT 및 재코팅 완료 후 전력함 설치용 광격리카드 73매에 대한 이물질 및 주석 단결정 확인 추가 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "전력함 내 광격리카드간 섬락 전파 방지용 폴리카보네이트 격벽 총 37개 설치, 격벽에 의한 온도 영향 없음 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "73개 제어봉집합체 구동코일 전량(292개 코일)의 출력 파형 건전성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014년 6월 예정",
+      "description": "ICT 수행절차 개선: ICT 수행업체 등록기준 보완 및 용역시방서, 작업절차서 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2014년 11월",
+      "description": "한울 5호기 제어봉구동장치 제어계통의 디지털 이중화 제어설비 전면개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2015년 9월 예정",
+      "description": "한울 6호기 제어봉구동장치 제어계통의 디지털 이중화 제어설비 전면개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "제어봉이 떨어져 원자로가 자동정지했을 때도, 제어봉을 되돌리는 일보다 비상운전절차서에 따른 트립 후 조치와 사고진단이 먼저예요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "함께 뜬 경보는 발생 조건이 서로 달라요. 어떤 경보가 함께 떴는지 남겨 두면 고장 위치를 좁히는 단서가 돼요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        }
+      ]
+    },
+    {
+      "text": "퓨즈가 끊어졌다면 퓨즈만 바꾸지 말고, 무엇이 퓨즈를 끊었는지 회로 전체에서 찾아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "손상된 부품이 둘이면 어느 쪽이 먼저인지 재현시험으로 가려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "점검하려고 벗긴 코팅을 다시 입히는 일도 정비예요. 코팅제 사용 조건과 작업환경을 지키고 코팅 두께까지 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        }
+      ]
+    },
+    {
+      "text": "자재가 기술기준에 맞아도 작업 방법에 따라 결과가 달라져요. 업체 등록기준과 시방서, 절차서에 작업 방법을 담아요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 광격리카드 손상 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "같은 기기에서 같은 현상이 생겼더라도 원인까지 같다고 보지 않고, 점검 결과와 운전이력을 견주어 판단해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.5 신월성 1호기 사건(2013.4.23) 비교"
+        }
+      ]
+    }
+  ]
+}
