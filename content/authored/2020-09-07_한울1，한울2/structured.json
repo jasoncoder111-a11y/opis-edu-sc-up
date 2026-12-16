@@ -1,0 +1,673 @@
+{
+  "event_id": "2020-09-07_한울1，한울2",
+  "metadata": {
+    "event_id": "2020-09-07_한울1，한울2",
+    "title": "한울 1발 액체폐기물 증발기용 보조증기 응축수 회수탱크 방사선감시기 동작",
+    "unit": "한울1，한울2",
+    "event_date": "2020-09-07",
+    "event_time": "17:39",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "2020-09호(200907U12)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "106-5 (제2020-02차)",
+    "report_basis": "원자력안전위원회고시 제2020-03호 별표 3.4 “가. 누설에 의하여 방사선감시기의 고방사선경보가 작동하였거나 작동되어야 했을 때”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "표지·사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 12,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2007-11-19",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(등급평가 유사사건 등급평가 사례) 한울1,2 액체폐기물 증발기 세관 누설에 따른 보조증기 회수용 응축수저장탱크의 방사선감시기 동작(0등급)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "7.1 액체폐기물처리계통 설비 손상으로 인한 방사선감시기 작동사례"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2020-03-16",
+      "time_label": "08:55",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "보조증기 응축수 방사선감시기 방사능 수치가 높았던 시기로 확인됨(방사능 농도 값은 보고서에서 가림). 이에 따라 액체폐기물처리계통 가열기 세관 관막음을 실시하게 됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 관막음 사유 및 시기"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2020-04-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "액체폐기물처리계통 가열기 관막음 실시(관막음 시기 2020.4.1., 관막음 개수 2개소). 최근 보조증기 응축수 방사선감시기 방사능 수치가 높았던 시기가 있어 관막음을 실시함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 관막음 사유 및 시기"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2020-06-24",
+      "time_label": "13:02",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "보조증기 응축수 방사선감시기 방사능 수치가 다시 높았던 시기로 확인됨(방사능 농도 값은 보고서에서 가림)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 관막음 사유 및 시기"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2020-07-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "액체폐기물처리계통 가열기 관막음 6개소 실시. 최근 보조증기 응축수 방사선감시기 방사능 수치가 높았던 시기가 있어 2회에 걸쳐 관막음을 실시함(금년도 관막음 8개소)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 관막음 사유 및 시기"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1 기존 관막음 부위 재정비"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2020-09-07",
+      "time_label": "17:19",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "한울 1호기와 한울 2호기의 공용설비인 액체폐기물처리계통 증발기 기동. 사건 발생 전 한울 1호기는 계획예방정비 중(연료인출상태, 원자로 열출력 0%), 한울 2호기는 출력운전 중(원자로 열출력 100%, 발전기 출력 1,005 MWe)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건 발생 전 발전소 상태, 2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정 확인 결과"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2020-09-07",
+      "time_label": "17:39",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "액체폐기물처리계통 증발기 운전 중 보조증기 응축수 방사선감시기 Step 1 및 Step 2(고방사능) 경보 발생. 사건 당시 응축수 이송펌프 정지 상태로 수집탱크 외부로의 유출 등은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2020-09-07",
+      "time_label": "17:42",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "액체폐기물처리계통 증발기 정지. 경보 발생 직후 원전운영자는 관련 절차에 따라 보조증기 응축수 이송펌프(SVA 001/002PO)가 정지되었는지 확인하였고, 응축수 이송펌프 출구 격리밸브를 격리함으로써 관리구역 외부로의 방사성물질 유출을 방지함. 증발기 정지에 따라 액체폐기물처리계통에 보조증기가 공급되지 않음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 방사선감시기 고방사능 경보 발생에 따른 대응조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 방사선감시기 고방사능 경보 발생에 따른 대응조치"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2020-09-07",
+      "time_label": "17:43",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "보조증기 응축수 저장탱크 격리 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2020-09-07",
+      "time_label": "18:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "시료채취(응축수 냉각기 후단, 9TEU 405VL) 및 분석. 원전운영자는 보조증기 응축수 저장탱크 전단에서 시료를 채취하여 방사능을 측정하고 기준치 초과 여부를 확인하였으며, 경보발생에 따른 소내방사선감시계통 경보발생 보고서를 작성함(분석값은 보고서에서 가림)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 대응조치, 3.2.3 시료분석"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2020-09-07",
+      "time_label": "19:15",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "액체폐기물처리계통 가열기 누설 점검을 위한 냉각 및 배수. 보조증기 응축수탱크 내 응축수는 액체폐기물저장탱크로, 가열기 및 증발기 등의 내부에 있던 농축액체폐기물은 고체폐기물처리계통으로 이송하였고, 누설부위 점검을 위해 각 설비에 주입된 세척수는 액체방사성폐기물 저장탱크로 이송하여 저장함(이송 날짜·시각은 보고서에 없음). 이는 정상운전 중인 2호기 운전에 영향을 미치지 않음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4 설비에서 발생한 오염수 처리"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2020-09-09",
+      "time_label": "09:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "액체폐기물처리계통 가열기 누설 점검 착수. 감시기 고방사능 경보는 가열기 세관 손상에 의해 발생할 수 있으므로, 가열기 내부 쉘 측으로 가압된 순수를 주입하는 방식으로 가열기 세관 누설 여부를 점검함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 누설부위 점검"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2020-09-11",
+      "time_label": "10:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "액체폐기물처리계통 가열기 누설부위 2개소 최종 확인(세관부위 1개소 및 관막음부위 1개소). 손상 부위를 통해 세관 내를 이동하던 액체폐액이 세관 외부로 유출되었고, 보조증기계통에서 가열기로 공급되는 증기와 유출된 폐액이 섞여 응축수 형태로 보조증기 응축수탱크로 유입됨에 따라 탱크 전단 방사선감시기에서 경보가 발생한 순서로 진행되었음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 누설부위 점검"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2020-09-14",
+      "time_label": "18:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "누설부위 정비(관막음 및 용접) 완료. 가열기는 비안전등급 설비로 Code 요건을 적용할 필요는 없으나 용접 및 비파괴검사 과정에 관련 Code 요건(KEPIC MI(2005년판, 2006～2009 추록))을 준용하고, 개선된 절차(초층용접 후 표면검사 수행 및 용접 횟수 증가)를 적용함. 손상 세관에 인접한 주변 세관 및 내부에 붕산수 침적에 의한 산화막 박리 현상이 관찰된 세관 15개소에 대해 예방 차원의 관막음, 금년도 관막음 8개소에 대한 재정비 실시(손상관막음 부위 1개소 포함)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 누설부위 등 보수"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1 누설부위 등 보수"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2020-10-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 작성일까지의 원인·영향 평가, 날짜는 보고서에 없음) 세관 손상 사유는 고농도의 붕산을 함유하고 있는 방사성 폐액과 접하는 내부식성의 스테인리스(SUS 304L) 합금 표면 산화피막의 부분적인 파괴에 의한 국부적인 부식 손상, 기존 관막음 부위 손상 사유는 용접시 용접면에 형성된 기공으로 인한 용입량 부족(용접 결함)으로 평가. 보조증기 응축수탱크로 누설된 액체폐기물 누설량은 약 93 ml(Co-60 기준)로 평가. 응축수 이송펌프는 정지상태를 유지하여 응축수탱크 후단으로의 누설은 없었고, 보조증기발생기 및 보조증기급수탱크 시료는 MDA 미만, 구역별 방사선량 기준 초과 없음, 타 계통(증기발생기 취출수 계통, 1차기기 냉각수 계통, 복수기 진공펌프 배기계통) 방사선감시기 누설 징후 없음, 증류수 저장탱크 배출 실적 없음, 한울부지 내부 및 주변 11곳 환경방사선감시기(ERMS) 지시치 변화 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 세관 및 관막음 부위 누설 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 시료분석"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설량 평가, 외부로의 배출 여부, 환경방사선감시기 기록 검토"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2020-10-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "재발방지대책 수립. 단기조치(완료): 가열기 세관 손상 및 관막음 부위 정비, 누설징후 감시 강화를 위한 운전절차 개선(증발설비 기동시마다 시료분석 실시, 누설징후 판단시 가열기 정비 수행). 중장기조치: 증발설비 운전방식 변경 검토, 유사한 가열기 설비를 사용하는 타 발전소 적용 계획 수립, 가열기 주기점검 계획 수립(18개월 주기 분해점검 및 세관 누설점검 절차 개정), 가열기 설비 개선(세관 교체 추진). KINS는 대책이 적절하게 수립된 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "액체폐기물처리계통의 가열기 내부 세관 1개소 및 관막음 부위 1개소에서 누설이 발생하여, 보조증기계통에서 가열기로 공급되는 증기와 유출된 폐액이 섞여 응축수 형태로 보조증기 응축수탱크로 유입됨으로써 탱크 전단에 위치한 방사선감시기에서 고방사능 경보가 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "5.1 경보 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "5.1 경보 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(세관 손상 사유) 고농도의 붕산을 함유하고 있는 방사성 폐액과 접하는 내부식성의 스테인리스(SUS 304L) 합금 표면에 형성된 내부식성 산화피막의 부분적인 파괴에 의하여 국부적인 부식 손상이 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 세관 및 관막음 부위 누설 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "5.1 손상 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(기존 관막음 부위 손상 사유) 관막음을 위한 용접시 용접면에 기공이 형성되어 이로 인한 용입량 부족으로 용접 결함이 발생함. 정비 시에는 개선된 절차(초층용접 후 표면검사 수행 및 용접 횟수 증가)를 적용함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 세관 및 관막음 부위 누설 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 누설부위 등 보수"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "5.1 손상 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(누설징후 감시) 사건 후 방사선감시기 경보 여부와 관계없이 매 증발설비 기동시 시료분석을 실시하고 누설징후가 있는 경우 가열기 점검 및 정비를 수행하도록 운전절차를 개선함 — 사건 당시에는 증발설비 기동 시 시료분석으로 누설징후를 확인하는 절차가 없었던 것으로 대책에서 읽음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 단기조치 2)"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.3 주요 시정조치 및 재발방지대책"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "CAP"
+      ],
+      "description": "(반복 누설 대응) 최근 보조증기 응축수 방사선감시기 방사능 수치가 높았던 시기(2020.3.16., 2020.6.24.)에 2회에 걸쳐 관막음(2020.4.1. 2개소, 2020.7.16. 6개소)으로 대응하였고, 가열기 분해점검 및 세관 누설점검 주기(18개월)는 사건 후 절차 개정으로 정함 — 대책에서 거꾸로 읽은 원인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 관막음 사유 및 시기"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 중장기조치 3)"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "가열기 세관 손상 및 관막음 부위 정비(완료): 관막음 — 세관 손상부위 1개소, 손상부위 주변 및 예방적 차원 15개소. 관막음 부위 재정비 8개소(손상된 관막음 부위 1개소 포함)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 단기조치 1)"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "누설징후 감시 강화를 위한 운전절차 개선(완료): 방사선감시기 경보 여부와 관계없이 증발설비 기동시마다 시료분석 실시, 시료분석 결과 누설징후 판단시 액체폐기물처리계통 가열기 정비 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 단기조치 2)"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.3 주요 시정조치 및 재발방지대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘20.10.",
+      "description": "액체폐기물처리계통 증발설비(가열기/증발기 등) 운전방식 변경 검토: 가열기 내 세관 손상 가능성 저감을 위한 증발설비 처리용량 감소 검토, 증발설비 성능평가를 통한 최적 운영방안 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 중장기조치 1)"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘20.10.",
+      "description": "유사한 가열기 설비를 사용하는 타 발전소에 대해 단기, 중장기 조치별 적용 계획 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 중장기조치 2)"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘21.04.",
+      "description": "액체폐기물처리계통 가열기 주기점검 계획 수립: 가열기 분해점검 및 세관 누설점검을(18개월 주기) 위한 절차 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 중장기조치 3)"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~’21.09.",
+      "description": "액체폐기물처리계통 가열기 설비 개선: 가열기 내 세관 교체 추진 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 중장기조치 4)"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "증발설비를 기동할 때는 경보를 기다리지 말고 시료분석으로 누설징후를 먼저 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12
+        },
+        {
+          "document": "grade",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "방사선감시기 고방사능 경보가 나면 관련 절차에 따라 이송펌프 정지와 출구 격리밸브 격리부터 확인해 관리구역 밖 유출을 막아요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        },
+        {
+          "document": "investigation",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "text": "같은 가열기에서 방사능 수치가 되풀이해 높아지면 새 누설 세관을 막는 데 그치지 말고 손상 원인과 주변 세관 상태를 함께 점검해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "비안전등급 설비라도 관막음 용접은 관련 Code 요건을 준용하고 초층용접 후 표면검사로 기공 같은 용접 결함을 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "방사능 누설 영향은 경보가 난 곳만이 아니라 후단 탱크 시료, 타 계통 방사선감시기, 소외 배출 실적, 환경방사선감시기까지 넓혀 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "같은 계통의 과거 사례(2007년 증발기 세관 누설)와 올해 반복된 수치 상승을 함께 보고 주기점검과 설비 개선 계획을 세워요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 12
+        }
+      ]
+    }
+  ]
+}
