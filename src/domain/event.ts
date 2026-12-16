@@ -54,9 +54,20 @@ export interface EventFilter {
   unit?: string;
   /** 노형 5종 중 하나 (docs/13 4.3절). 호기가 기준표에 없는 사건은 빠진다 */
   reactor?: ReactorKey;
-  /** 발전소 id (plant.ts PLANTS, 예: hanbit-2). 호기가 기준표에 없는 사건은 빠진다 */
+  /**
+   * 발전소 선택지 키 (plant.ts `plantChoices()`의 key, 예: hanbit-2 — 나눈 선택지면 `<발전소 id>:<호기 이름들>`).
+   * 호기가 기준표에 없는 사건은 빠진다
+   */
   plant?: string;
   query?: string;
+}
+
+/** 호기가 발전소 선택지에 드는지. 키가 `<발전소 id>:<호기 이름들>`이면 그 호기들만 */
+function inPlantChoice(unit: string, key: string): boolean {
+  const hit = resolveUnit(unit);
+  if (!hit) return false;
+  const [plantId, names] = key.split(":");
+  return hit.plant.id === plantId && (!names || names.split(",").includes(hit.unit.name));
 }
 
 export function filterEvents(events: OpisEvent[], f: EventFilter): OpisEvent[] {
@@ -67,7 +78,7 @@ export function filterEvents(events: OpisEvent[], f: EventFilter): OpisEvent[] {
       (!f.safetyCulture || e.safetyCultureUpgrade) &&
       (!f.unit || e.unit === f.unit) &&
       (!f.reactor || resolveUnit(e.unit)?.unit.reactor === f.reactor) &&
-      (!f.plant || resolveUnit(e.unit)?.plant.id === f.plant) &&
+      (!f.plant || inPlantChoice(e.unit, f.plant)) &&
       (!q || e.title.toLowerCase().includes(q) || e.unit.toLowerCase().includes(q)),
   );
 }
@@ -81,10 +92,15 @@ export function sortByDateDesc(events: OpisEvent[]): OpisEvent[] {
   );
 }
 
+/** 문자열 → 결정적 정수 (오늘의 사건·주 안의 날 고르기) */
+export function dateHash(s: string): number {
+  return [...s].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
+}
+
 /** 날짜 문자열을 근거로 결정적으로 고르는 "오늘의 사건" (무작위성 없이 테스트 가능) */
 export function eventOfTheDay(events: OpisEvent[], isoDate: string): OpisEvent | undefined {
   if (events.length === 0) return undefined;
-  const n = [...isoDate].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const n = dateHash(isoDate);
   return sortByDateDesc(events)[n % events.length];
 }
 

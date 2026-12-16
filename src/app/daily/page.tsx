@@ -10,7 +10,8 @@ export const metadata = socialMetadata("오늘의 3분 도전", "하루 3분, �
 async function Daily() {
   const [events, scenarios] = await Promise.all([learnerContent.listEvents(), learnerContent.listScenarios()]);
   const eventTitles = Object.fromEntries(events.map((e) => [e.id, e.title]));
-  return <DailyChallenge scenarios={scenarios} eventTitles={eventTitles} />;
+  const eventUnits = Object.fromEntries(events.map((e) => [e.id, e.unit]));
+  return <DailyChallenge scenarios={scenarios} eventTitles={eventTitles} eventUnits={eventUnits} />;
 }
 
 export default function DailyPage() {

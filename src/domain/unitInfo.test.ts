@@ -38,4 +38,18 @@ describe("이 호기 정보 (T3.19)", () => {
       "이 사건은 한빛2호기(웨스팅하우스형 · 3루프) 기준이에요. 내 호기와 설비·절차가 다를 수 있어요.",
     );
   });
+
+  it("학습자 선택에 따라 뒷문장이 바뀐다 (T3.18)", () => {
+    const head = "이 사건은 한빛3호기(OPR1000 (한국표준형) · 2루프) 기준이에요.";
+    expect(unitBasisNote("한빛3호기", null)).toBe(`${head} 내 호기와 설비·절차가 다를 수 있어요.`);
+    expect(unitBasisNote("한빛3호기", { kind: "reactor", key: "candu" })).toBe(`${head} 내 노형과 설비·절차가 다를 수 있어요.`);
+    expect(unitBasisNote("한빛3호기", { kind: "reactor", key: "opr1000" })).toBe(
+      `${head} 노형이 같아도 발전소·호기마다 설비가 다를 수 있어요.`,
+    );
+    expect(unitBasisNote("한빛3호기", { kind: "plant", key: "hanul-2" })).toBe(
+      `${head} 노형이 같아도 발전소·호기마다 설비가 다를 수 있어요.`,
+    );
+    // 내 발전소 사건이면 기본 문구
+    expect(unitBasisNote("한빛3호기", { kind: "plant", key: "hanbit-2" })).toBe(`${head} 내 호기와 설비·절차가 다를 수 있어요.`);
+  });
 });

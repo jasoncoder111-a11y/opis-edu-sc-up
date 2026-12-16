@@ -7,7 +7,9 @@ import { TeamHomeCard, TeamHomeCardSkeleton } from "@/features/team/TeamViews";
 
 /** 오늘의 3분 도전 재료: 저장소 예시 + 게시된 시나리오 (로그인 세션을 읽으므로 Suspense 안에서) */
 async function DailySlot() {
-  return <DailyHomeCard scenarios={await learnerContent.listScenarios()} />;
+  const [events, scenarios] = await Promise.all([learnerContent.listEvents(), learnerContent.listScenarios()]);
+  const eventUnits = Object.fromEntries(events.map((e) => [e.id, e.unit]));
+  return <DailyHomeCard scenarios={scenarios} eventUnits={eventUnits} />;
 }
 
 export default async function HomePage() {

@@ -138,3 +138,57 @@ test("온보딩에서 발전소를 고르고 설정에서 바꾸거나 지운다
   await page.reload();
   await expect(page.getByRole("heading", { name: "내 노형 · 발전소" }).locator("..")).toContainText("선택 안 함");
 });
+
+/** 로컬 모드 진도에 노형·발전소 선택만 넣어 둔다 (온보딩 흐름은 위 T3.16 테스트가 본다) */
+async function withPlantFocus(page: import("@playwright/test").Page, plantFocus: { kind: string; key: string }) {
+  await page.addInitScript((v) => {
+    localStorage.setItem("opis-edu:progress:v1", JSON.stringify({ jobMode: "operator", plantFocus: v }));
+  }, plantFocus);
+}
+
+test("라이브러리 '내 발전소'·'같은 노형' 칩과 발전소 드롭다운, 0건이면 [노형 전체 보기] (T3.18)", async ({ page }) => {
+  const events = JSON.parse(readFileSync("src/generated/events.json", "utf8")) as { unit: string }[];
+  const count = (re: RegExp) => events.filter((e) => re.test(e.unit)).length;
+  const hanbit2 = count(/^한빛[34]호기$/); // 한빛 2발전소
+  const hanbit1 = count(/^한빛[12]호기$/); // 한빛 1발전소
+  await withPlantFocus(page, { kind: "plant", key: "hanbit-2" });
+  await page.goto("/events");
+
+  const myPlant = page.getByRole("button", { name: "내 발전소" });
+  await expect(async () => {
+    await myPlant.click();
+    await expect(myPlant).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
+  await expect(page.getByText(`${hanbit2}건`, { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "같은 노형" })).toHaveAttribute("aria-pressed", "false");
+
+  // 발전소 드롭다운: 상태 라벨이 함께 보인다
+  await myPlant.click();
+  await page.getByRole("combobox", { name: "발전소" }).selectOption({ label: "한빛 1발전소 · 계속운전 대기" });
+  await expect(page.getByText(`${hanbit1}건`, { exact: true })).toBeVisible();
+
+  // 내 발전소 + 다른 발전소 → 0건 → [노형 전체 보기]로 풀린다
+  await myPlant.click();
+  await expect(page.getByText("0건", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "노형 전체 보기" }).click();
+  await expect(page.getByText(`${TOTAL}건`, { exact: true })).toBeVisible();
+  await expect(myPlant).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("combobox", { name: "발전소" })).toHaveValue("");
+});
+
+test("홈 오늘의 사건은 내 노형 사건을 우선하고, 없으면 준비 중 안내 · 시뮬레이션 시작 안내도 선택을 따른다 (T3.18)", async ({ page }) => {
+  // 저장소 예시 시나리오는 월성2호기(가압중수로) 하나 → APR1400을 고르면 내 노형 후보가 없다
+  await withPlantFocus(page, { kind: "reactor", key: "apr1400" });
+  await page.goto("/");
+  await expect(page.getByText("내 노형 시나리오는 준비 중이에요")).toBeVisible();
+  await page.goto("/sim/wolseong2-2025-maintenance-sample");
+  await expect(page.getByText("내 노형과 설비·절차가 다를 수 있어요")).toBeVisible();
+});
+
+test("가압중수로를 고르면 홈 오늘의 사건이 월성 사건이고 준비 중 안내가 없다 (T3.18)", async ({ page }) => {
+  await withPlantFocus(page, { kind: "reactor", key: "candu" });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /운전원님/ })).toBeVisible();
+  await expect(page.getByText(/· 월성\d호기$/).first()).toBeVisible();
+  await expect(page.getByText("내 노형 시나리오는 준비 중이에요")).toHaveCount(0);
+});

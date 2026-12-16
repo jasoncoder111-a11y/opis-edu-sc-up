@@ -84,6 +84,11 @@ describe("사건 규칙", () => {
       expect(new Set(r.map((e) => e.unit))).toEqual(new Set(["월성3호기", "월성4호기"]));
       expect(filterEvents(base, { plant: "hanbit-2" })).toHaveLength(2);
     });
+    it("나눈 발전소 선택지 키(`<발전소 id>:<호기들>`)면 그 호기만 (T3.18 발전소 드롭다운)", () => {
+      expect(filterEvents(base, { plant: "wolseong-2:월성3호기" }).every((e) => e.unit === "월성3호기")).toBe(true);
+      expect(filterEvents(base, { plant: "wolseong-2:월성3호기" }).length).toBeGreaterThan(0);
+      expect(filterEvents(base, { plant: "wolseong-1:월성3호기" })).toEqual([]);
+    });
     it("다른 조건과 함께 적용되고, 맞는 사건이 없으면 빈 목록", () => {
       const r = filterEvents(events, { reactor: "candu", query: "월성2" });
       expect(r.length).toBeGreaterThan(0);

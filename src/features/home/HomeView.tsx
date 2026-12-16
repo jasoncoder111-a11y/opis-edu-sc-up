@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { eventOfTheDay, type OpisEvent } from "@/domain/event";
+import type { OpisEvent } from "@/domain/event";
+import { pickTodaysEvent } from "@/domain/focusOrder";
 import { firstRunStep } from "@/domain/guide";
 import type { Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
@@ -33,10 +34,11 @@ export function HomeView({
   // 인사 웅찌: 기기 시간 기준 (밤 교대에는 앉아있기)
   const hour = useSyncExternalStore(noop, localHour, () => null);
 
-  // 오늘의 사건: 시나리오가 있는 사건을 우선 추천
+  // 오늘의 사건: 시나리오가 있는 사건을 우선 추천. 노형·발전소를 골랐으면 내 노형 먼저, 주 2일은 다른 노형 (T3.18)
   const withScenario = events.filter((e) => scenarios.some((s) => s.eventId === e.id));
   const pool = withScenario.length > 0 ? withScenario : events;
-  const todays = today ? eventOfTheDay(pool, today) : undefined;
+  const pick = today ? pickTodaysEvent(pool, today, progress.plantFocus) : undefined;
+  const todays = pick?.event;
   const todaysScenario = todays && scenarios.find((s) => s.eventId === todays.id);
   const notDone = scenarios.filter((s) => !progress.completedScenarios.includes(s.id));
   const collected = Object.keys(progress.collection).length;
@@ -78,7 +80,9 @@ export function HomeView({
       )}
 
       <Card>
-        <p className="text-caption text-ink-sub">오늘의 사건 · ⏱ 3분</p>
+        <p className="text-caption text-ink-sub">
+          오늘의 사건 · ⏱ 3분{pick?.kind === "other" && " · 다른 노형 사건"}
+        </p>
         {todays ? (
           <>
             <h2 className="mt-1 text-title">{todays.title}</h2>
@@ -88,6 +92,11 @@ export function HomeView({
             <div className="mt-2">
               <EventChips event={todays} />
             </div>
+            {pick?.focusEmpty && (
+              <p className="mt-2 text-caption text-ink-sub">
+                내 노형 시나리오는 준비 중이에요. 다른 노형 사건도 배울 점이 많아요
+              </p>
+            )}
             <div className="mt-4 flex justify-end">
               <ButtonLink href={todaysScenario ? `/sim/${todaysScenario.id}` : `/events/${todays.id}`}>
                 {todaysScenario ? "시작 →" : "살펴보기 →"}

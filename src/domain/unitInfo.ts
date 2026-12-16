@@ -3,7 +3,9 @@
  * 발전소 기준표(plant.ts)의 호기 고정 정보만 쓴다 — 사건 결과·교훈은 넣지 않는다(사후편향).
  * 순수 함수.
  */
+import { focusMatcher } from "./focusOrder";
 import { HQS, REACTORS, resolveUnit, unitStatusLabel, type UnitField, type UnitInfo } from "./plant";
+import type { PlantFocus } from "./plantFocus";
 
 export const UNCONFIRMED_TEXT = "확인 중";
 
@@ -48,9 +50,17 @@ export function unitInfoRows(rawUnit: string): UnitInfoRow[] | null {
   return rows;
 }
 
-/** 시뮬레이션 시작 화면 안내 한 줄 (05_UXUI 5.6). 기준표에 없는 호기면 null */
-export function unitBasisNote(rawUnit: string): string | null {
+/**
+ * 시뮬레이션 시작 화면 안내 한 줄 (05_UXUI 5.6, docs/13 5.3절). 기준표에 없는 호기면 null.
+ * 학습자 선택(T3.18)에 따라 뒷문장이 바뀐다: 선택 안 함·내 발전소 사건 → "내 호기와…",
+ * 다른 노형 → "내 노형과…", 같은 노형·다른 발전소 → "노형이 같아도 발전소·호기마다…"
+ */
+export function unitBasisNote(rawUnit: string, focus: PlantFocus = null): string | null {
   const hit = resolveUnit(rawUnit);
   if (!hit) return null;
-  return `이 사건은 ${hit.unit.name}(${reactorWithLoops(hit.unit)}) 기준이에요. 내 호기와 설비·절차가 다를 수 있어요.`;
+  const head = `이 사건은 ${hit.unit.name}(${reactorWithLoops(hit.unit)}) 기준이에요.`;
+  const tier = focusMatcher(focus)?.(rawUnit);
+  if (tier === 2) return `${head} 내 노형과 설비·절차가 다를 수 있어요.`;
+  if (tier === 1) return `${head} 노형이 같아도 발전소·호기마다 설비가 다를 수 있어요.`;
+  return `${head} 내 호기와 설비·절차가 다를 수 있어요.`;
 }
