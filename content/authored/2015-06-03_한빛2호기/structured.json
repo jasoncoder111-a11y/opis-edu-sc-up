@@ -1,0 +1,909 @@
+{
+  "event_id": "2015-06-03_한빛2호기",
+  "metadata": {
+    "event_id": "2015-06-03_한빛2호기",
+    "title": "한빛 2호기 스위치야드 차단기 비정상 개방으로 인한 원자로 자동정지",
+    "unit": "한빛2호기",
+    "event_date": "2015-06-03",
+    "event_time": "11:26",
+    "reactor_type": "PWR(WH) 3 Loops",
+    "report_no": "2015-3호(150603HB2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "89-3 (제2015-03차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2015-05-11",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": false,
+      "description": "신광주 변전소에서 신광주 #1 송전선로 휴전작업 실시(5.11~5.23). 작업 중 변전소 차단기 개방으로 변전소측 고장파급방지반에 차단기 개방신호(송전선로 정지신호)가 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 신광주-한빛1발 #1/2 TL 보호신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2015-05-24",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": false,
+      "description": "신광주 #2 송전선로 휴전작업 실시(5.24~5.30). 작업 중 변전소 차단기 개방으로 #2 송전선로 정지신호도 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 신광주-한빛1발 #1/2 TL 보호신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2015-05-31",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": true,
+      "description": "신광주 #1 송전선로에 대한 두 번째 휴전작업 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2015-05-31",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": false,
+      "description": "휴전작업 종료 후에도 고장파급방지반의 신호를 복구하지 않아, 실제 차단기가 개방되지 않았음에도 송전선로 정지신호가 지속유지됨(Lock-out Relay 작동 유지)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 신광주-한빛1발 #1/2 TL 보호신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2015-06-03",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": true,
+      "description": "신광주 변전소와 한빛 1발 스위치야드 간 디지털 계통보호 전송장치(PITR)의 통신회선을 임시회선에서 주회선으로 절체하는 작업(착수 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2015-06-03",
+      "time_label": "10:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "한빛 2호기에서 원자로보호계통 A계열 논리회로 기능시험 착수. 원자로출력 95.6%로 정상 출력 운전 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2015-06-03",
+      "time_label": "11:26:05",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "통신회선을 절체하는 순간 신광주 #1/2 송전선로 정지신호가 동시에 재송출(오신호)되고, 이를 수신한 한빛 1발전소 스위치야드 고장파급방지반이 작동하여 한빛 2호기 주변압기와 연결된 차단기 7400, 7471이 자동개방됨. 당시 한빛 2호기를 분리하도록 사전 선택되어 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2015-06-03",
+      "time_label": "11:26:06",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "터빈 과속보호제어기가 작동하여 터빈 제어밸브와 중간차단밸브가 급속닫힘. 주증기관과 증기발생기 압력이 급증하고 수축 현상으로 증기발생기 수위가 급속히 감소함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2015-06-03",
+      "time_label": "11:26:10~11:26:17",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "1차측 압력이 상승하여 가압기 압력방출밸브가 6회 개방됨(설정치 164.2kg/cm2)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 1, 2차 계통 압력제어 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2015-06-03",
+      "time_label": "11:26:14",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 ‘B’ 수위 저-저 신호 발생으로 원자로 자동정지. 수위는 설정치(17%)보다 낮은 13.1%까지 감소함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2015-06-03",
+      "time_label": "11:26:15",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "터빈 정지. 이후 발전기 정지 전까지 관성력에 의해 생산된 주발전기 전력이 비안전모선에 공급됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2015-06-03",
+      "time_label": "11:26:26",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "비안전모선 주파수가 보호설정치(57.5Hz) 이하로 감소하여 저주파수보호계전기 작동으로 원자로냉각재펌프 3대(A/B/C) 정지. 원전운영자는 11시 26분에 운전제한조건 3.4.5항 불만족 상태 4를 적용함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1 원자로 냉각재 펌프 정지 및 재기동"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2015-06-03",
+      "time_label": "11:29:27",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "과여자보호계전기 작동으로 발전기 정지. 비안전모선 전원이 잔류전압절체 방식으로 소내보조변압기에서 기동변압기로 자동절체됨. 4.16kV 비안전모선 1개(NB-S02)는 자동절체 약 10초전 운전원이 수동절체함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2015-06-03",
+      "time_label": "11:41:52",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로냉각재펌프 ‘A’ 수동기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1 원자로 냉각재 펌프 정지 및 재기동"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2015-06-03",
+      "time_label": "11:43:29",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 ‘B’ 수동기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1 원자로 냉각재 펌프 정지 및 재기동"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2015-06-03",
+      "time_label": "11:44:03",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 ‘C’ 수동기동. 11시 44분에 운전제한조건 3.4.5항 불만족 상태 4의 적용을 해제함(총 18분 적용)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정, 3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1 원자로 냉각재 펌프 정지 및 재기동"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2015-06-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "한빛 1발전소 스위치야드 제어건물의 고장파급방지반 경보 상태를 점검하여 신광주 #1, #2 T/L CB Open 경보가 발생한 것을 확인함(원자로 정지 발생 직후의 점검이며 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2015-06-04",
+      "time_label": null,
+      "actor": "원전운영자·한국전력",
+      "is_decision_point": false,
+      "description": "고장파급방지반과 PITR의 작동기록을 함께 점검하여, 신광주 변전소측 차단기가 실제 개방되지 않았음에도 개방 오신호가 전송된 것을 확인함(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2015-06-04",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": false,
+      "description": "고장조사반이 작업이력과 동작기록을 분석하여 휴전작업 후 정지신호 미복귀를 오신호 발생의 원인으로 평가함(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2015-06-04",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": true,
+      "description": "신광주변전소 고장파급방지반 오신호 해소 및 고장신호 순간 복구/발생 재현시험 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2015-06-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건전개기록지와 경보목록을 검토하여 과도기간 중 터빈우회 증기덤프밸브가 작동되지 않았음을 확인함. 2차측은 증기발생기 PORV와 주증기관안전밸브 개방으로 주증기관 압력이 84.6kg/cm2 이하로 유지됨(검토 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 1, 2차 계통 압력제어 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2015-06-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "증기덤프 제어계통을 점검하고 기판단위 입출력 기능시험(ROMP)을 실시하여, 1차측 평균온도 루프의 시지연 기능을 수행하는 전자기판(TY-408D)에서 요구되는 출력이 생성되지 않음을 확인함(시험 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 터빈우회 증기덤프밸브 미작동 원인 및 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2015-06-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "정밀점검(ICT)으로 고장기판의 다이오드 불량을 확인하고, 예비카드의 건전성을 ROMP 및 ICT로 점검한 후 설치(6.8). 설치 후 제어회로 루프점검 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 터빈우회 증기덤프밸브 미작동 원인 및 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2015-06-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "설계 검토, 과거 유사사례 및 시뮬레이터 분석결과를 검토하여 증기덤프밸브 미작동의 영향을 평가하고, 전부하 상실시 원자로는 정지되는 것으로 평가함(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 터빈우회 증기덤프밸브 미작동 원인 및 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2015-06-09",
+      "time_label": null,
+      "actor": "한국전력",
+      "is_decision_point": false,
+      "description": "절차서 개정 전까지 동일한 오신호 발생 방지를 위한 지침 공문 시행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2015-06-10",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서 작성. 사건 원인이 확인·조치되었고 재발방지대책이 적절하여 기술적 측면에서 재가동에 문제가 없는 것으로 판단함(표지 날짜)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2015-07-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 안건 상정. 안전기능 완전 충족, 추가 상향 요인 없음으로 0등급 평가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "스위치야드 차단기 7400, 7471 개방으로 외부전력망과의 연결이 차단되고, 터빈 제어밸브 급속닫힘에 따른 과도상태 중 증기발생기 ‘B’ 수위 저-저 신호가 발생하여 원자로가 자동정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "신광주 변전소측 차단기가 실제 개방되지 않았음에도 개방 오신호가 전송되어 한빛 1발전소 스위치야드 고장파급방지반이 사전 설정된 바대로 작동하고 차단기 2개를 개방함(KINS도 적절한 분석으로 봄)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "송전선로 휴전작업 종료 후에도 고장파급방지반의 송전선로 정지신호를 복구하지 않아 신호가 지속유지됨(한국전력 고장조사반 분석을 KINS가 적절하다고 판단)",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 신광주-한빛1발 #1/2 TL 보호신호 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "정지신호가 유지된 상태에서 PITR 통신회선을 임시회선에서 주회선으로 절체하는 순간 신광주 #1/2 송전선로 정지신호가 동시에 재송출됨(한국전력 고장조사반 분석을 KINS가 적절하다고 판단)",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 신광주-한빛1발 #1/2 TL 보호신호 발생 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": "6.4",
+      "description": "[한국전력] 신광주변전소 고장파급방지반 오신호 해소 및 고장신호 순간 복구/발생 재현시험 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "6.9",
+      "description": "[한국전력] 절차서 개정 전까지 동일한 오신호 발생 방지를 위한 지침 공문 시행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "6.8",
+      "description": "[원전운영자] 터빈우회 증기덤프밸브 제어카드 고장원인분석, 예비카드 점검(ROMP, ICT) 후 설치 및 제어회로 루프점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.6",
+      "description": "[한국전력] 휴전작업 운영기준, 변전소 운영업무 기준, 조작절차서 개정: 휴전 종료 후 장치반 정지신호 복구 시행, 일일점검시 장치반 동작상태 확인 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.6",
+      "description": "[한국전력] 통신회선 작업절차서 개정: 고장파급방지반 통신회선 작업시 정지신호 송출여부 확인절차 명시 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘15.6",
+      "description": "[한국전력] 정지신호 자동복구형 디지털식 장치반으로 교체 추진",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘15.10",
+      "description": "[원전운영자] 급속 전원절체 논리 개선 기술검토: PCB 개방 시 급속전원절체 가능하도록 절체조건 변경 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "[원전운영자] 고장카드(RCS Tavg 시지연회로) 예방정비주기 단축 운영: 카드 입출력 건전성 점검 추가(1회/월), ICT 주기를 3주기에서 2주기로 단축",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "작업을 마칠 때는 차단기만 보지 않아요. 작업 중에 발생한 보호신호가 장치반에서 복구됐는지까지 확인해요.",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "보호신호가 지나는 통신회선을 바꿀 때는, 바꾸기 전에 정지신호가 송출되고 있는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.3 신광주 변전소 차단기 개방 오신호 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "같은 시간대에 시험이 있었다고 바로 원인으로 정하지 않아요. 개방신호가 나올 수 있는 조건과 기록을 하나씩 대조해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 원자로 자동정지 원인, 3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "원자로냉각재펌프가 모두 멈추면 운전제한조건을 적용하고, 안정된 전원이 돌아온 뒤 순차적으로 기동해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1 원자로 냉각재 펌프 정지 및 재기동"
+        }
+      ]
+    },
+    {
+      "text": "압력이 다른 밸브로 유지됐더라도, 작동하지 않은 설비는 따로 이상으로 남겨 점검해요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 1, 2차 계통 압력제어 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.3 터빈우회 증기덤프밸브 미작동 원인 및 영향 평가"
+        }
+      ]
+    },
+    {
+      "text": "경보가 떴다는 사실과 설비가 실제로 그렇게 움직였다는 사실은 달라요. 설비 운영자와 기록을 함께 맞춰 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 스위치야드 PCB 비정상 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "절차서 개정에 시간이 걸리면, 그동안 같은 일이 생기지 않게 할 지침을 먼저 시행해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.2.4 기타 운전원조치 적절성 및 방사선영향, 3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
