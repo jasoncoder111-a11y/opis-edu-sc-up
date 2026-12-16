@@ -2,8 +2,10 @@
 
 CLI:
   python -m pipeline.collect [--dry-run]
+  python -m pipeline.collect --since 2017-01-01 --only 954,959   # 기본 범위 밖 특정 사건만 (12-16 KO 결정, 2017~2020 인적오류 선별)
 
 - 목록 = OPIS "사고·고장 검색"(기본 주소는 opis.py `LIST_URL`, `OPIS_LIST_URL`로 바꿀 수 있다). 0·1·2등급 사건이 모두 나온다(2026-12-16부터).
+- --only: 목록에서 이 eventSeqn만 본다(나머지 행은 세지도 않는다). 아래 신규·제외 규칙은 그대로이고, 목록에 없는 번호는 실패로 알린다.
 - 신규 = index.csv `OPIS_eventSeqn`에 없는 eventSeqn. 기존 사건은 상세·PDF를 다시 받지 않는다(멱등).
 - 제외(사유별 건수를 출력): 발생일이 --since(기본 2021-01-01, 기존 수집 범위) 이전인 목록 행(상세 요청 전에 거른다),
   목록 등급이 '-'(등급 비대상, 조사보고서만 있음 — 차후 검토) 또는 '평가예정'(등급평가 전, 평가 뒤 다음 실행에서 받는다),
@@ -162,6 +164,7 @@ def collect(
     *,
     since: date = DEFAULT_SINCE,
     dry_run: bool = False,
+    only: frozenset[str] | None = None,
 ) -> CollectResult:
     """신규 사건만 받아 저장한다. 목록 자체가 실패하면 SourceError."""
     existing = read_index(index_csv)
@@ -169,9 +172,14 @@ def collect(
     taken = {r["폴더"] for r in existing}
     res = CollectResult()
     rows: list[list[str]] = []
+    unseen = set(only or ())
 
     try:
         for ref in source.list_events(since):
+            if only is not None:
+                if ref.external_id not in only:
+                    continue
+                unseen.discard(ref.external_id)
             label = f"eventSeqn={ref.external_id}" if ref.external_id else f"{ref.occurred_on} {ref.unit}".strip()
             if ref.occurred_on is not None and ref.occurred_on < since:
                 res.excluded.append((label, f"{since.isoformat()} 이전"))
@@ -219,6 +227,7 @@ def collect(
             known.add(ref.external_id)
             rows.append(index_row(d, folder))
             res.added.append(folder)
+        res.errors += [f"eventSeqn={s}: --only로 지정했지만 목록({since.isoformat()}~)에 없음 — --since 확인" for s in sorted(unseen, key=int)]
     finally:
         # 중간에 멈춰도(예상 밖 오류·Ctrl-C) 이미 저장한 PDF의 행은 남긴다. 최신(발생일) 먼저
         insert_rows(index_csv, sorted(rows, key=lambda r: r[0], reverse=True))
@@ -226,6 +235,13 @@ def collect(
 
 
 # ---------------------------------------------------------------- CLI
+
+
+def _seqns(text: str) -> frozenset[str]:
+    items = [t.strip() for t in text.split(",") if t.strip()]
+    if not items or not all(t.isdigit() for t in items):
+        raise argparse.ArgumentTypeError("쉼표로 구분한 eventSeqn 숫자 목록이어야 합니다 (예 954,959)")
+    return frozenset(items)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -237,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--detail-url", default=os.environ.get("OPIS_DETAIL_URL") or DETAIL_URL,
                     help="상세 주소, {seqn} 자리표시 (환경변수 OPIS_DETAIL_URL, 기본 %(default)s)")
     ap.add_argument("--since", type=date.fromisoformat, default=DEFAULT_SINCE, help="이 날짜 이후 발생 사건만 (기본 2021-01-01)")
+    ap.add_argument("--only", type=_seqns, help="이 eventSeqn만 받는다(쉼표 구분, 예 954,959). 기본 범위 밖이면 --since도 넓힌다")
     ap.add_argument("--index", type=Path, default=INDEX_CSV)
     ap.add_argument("--reports", type=Path, default=REPORTS_DIR)
     ap.add_argument("--dry-run", action="store_true", help="목록만 읽어 신규 eventSeqn을 보여 준다 (상세·PDF·파일 쓰기 없음)")
@@ -246,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--detail-url(OPIS_DETAIL_URL)에 {seqn} 자리표시가 필요합니다")
     source = OpisSource(args.list_url, args.detail_url)
     try:
-        res = collect(source, args.index, args.reports, since=args.since, dry_run=args.dry_run)
+        res = collect(source, args.index, args.reports, since=args.since, dry_run=args.dry_run, only=args.only)
     except SourceError as e:
         print(f"목록 수집 실패: {e}", file=sys.stderr)
         return 4

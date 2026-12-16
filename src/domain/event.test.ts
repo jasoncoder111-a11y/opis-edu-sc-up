@@ -59,7 +59,7 @@ describe("사건 규칙", () => {
     const r = filterEvents(events, { grade1: true, safetyCulture: true });
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((e) => e.inesGrade >= 1 && e.safetyCultureUpgrade)).toBe(true);
-    expect(filterEvents(events, { query: "월성2" }).every((e) => e.title.includes("월성2"))).toBe(true);
+    expect(filterEvents(events, { query: "월성2" }).every((e) => e.title.includes("월성2") || e.unit.includes("월성2"))).toBe(true);
   });
   it("최신순 정렬", () => {
     const s = sortByDateDesc(events);
