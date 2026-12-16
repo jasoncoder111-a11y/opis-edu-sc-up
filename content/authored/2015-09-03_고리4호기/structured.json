@@ -1,0 +1,776 @@
+{
+  "event_id": "2015-09-03_고리4호기",
+  "metadata": {
+    "event_id": "2015-09-03_고리4호기",
+    "title": "고리 4호기 써지보호기 손상에 따른 원자로냉각재펌프 ‘B’정지로 인한 원자로 자동정지",
+    "unit": "고리4호기",
+    "event_date": "2015-09-03",
+    "event_time": "19:55",
+    "reactor_type": "PWR(Westinghouse) 3 Loops",
+    "report_no": "2015-05호(150903K4)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "90-2 (제2015-04차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 11,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2014-09-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(사건 이전. 원문은 주차단기측 설치를 ‘14.9’, 절연저항 측정을 ‘2014년’으로만 적어 함께 묶음) 고압차단기반 설비개선 시 4호기 주차단기측 써지보호기를 추가로 설치. 전동기측 써지보호기는 매 OH시 연속 2회 절연저항을 측정하고 2차 측정결과가 1차 측정결과의 50%이상인 경우 적합한 것으로 판정. 제작사 지침은 절연저항이 초기 측정값의 50%이하가 되면 교체하도록 권고. 이번에 지락이 발생된 써지보호기의 측정결과는 2006년 208,000㏁, 2014년 79,000㏁",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 전동기측 써지보호기 제거 적절성 검토"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2015-09-03",
+      "time_label": "19:55",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 발전소 운전상태: 원자로 열출력 100%, 발전기 출력 1,041 MWe, 원자로냉각재계통 압력 157.3 kg/cm2, 원자로냉각재계통 평균온도 307.5 ℃, 증기발생기 평균압력 65.8 kg/cm2",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2015-09-03",
+      "time_label": "19:55",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "RCP ‘B’ 전동기측 써지보호기(‘A’상) 지락 발생(원문 19:55:00:244). 지락 발생 시점에 A상 전류의 크기가 873A로 급증하여 173㎳ 동안 지속",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1~3.1.3 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2015-09-03",
+      "time_label": "19:55",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "지락계전기(250GS, 250G) 작동으로 RCP ‘B’ 전원공급 주차단기 및 후비차단기가 동시 개방되고 RCP ‘B’ 정지(원문 19:55:00:427)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1~3.1.3 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2015-09-03",
+      "time_label": "19:55",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "원자로냉각재 저유량 원자로보호신호 발생 및 원자로 자동정지(원문 19:55:01:952), 원자로 정지에 의한 터빈 정지(원문 19:55:02:022)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2015-09-03",
+      "time_label": "19:55",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "(정지 이후 ~ 20시 이전, 원문에 시각 없음) 운전원은 비상운전절차서 비상-0(원자로 트립 또는 안전주입) 및 보조-0.1(원자로 트립후 조치)을 수행. 보조-0.1 단계 1.0(RCS 온도점검) 수행 중 RCS가 정상운전 온도 291.7 ℃ 미만에서 계속 냉각되고 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2015-09-03",
+      "time_label": "20:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "단계 4.4의 충전유량 최대주입 수행. RCS가 계속 냉각되는 가운데 원자로냉각재 재고량 제어를 우선수행",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1, 6."
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2015-09-03",
+      "time_label": "20:05",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "단계 1.0의 SG B 보조급수 유량조절 수행. 급수유량 조절 단계가 지속되고 있는 것으로 판단하여 주증기격리밸브 차단조치는 수행하지 않음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1, 6."
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2015-09-03",
+      "time_label": "20:10",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "과도기간 중 원자로냉각재 온도가 273.5℃까지 감소. 금년 8.8일 발생한 한빛 2호기 유사사례에 비해 약 8℃ 낮은 수치. 노심냉각 등 안전기능은 확보되었고 비정상적인 방사선 증가 및 경보 발생은 없었음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1, 6."
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2015-09-04",
+      "time_label": "03:40",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로 및 터빈정지로 증기공급이 차단된 터빈구동 주급수펌프 ‘C’의 회전속도가 35RPM을 지시함을 확인. 증기누설 지점 확인을 위해 과도가 종료되어 안정된 시점에 밸브 전단의 응축수 배수밸브를 개방하였고, 이 과정에서 증기소모량 증가로 추가적인 과도가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2015-09-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(점검 날짜가 없어 조사보고서 작성일에 묶음) 손상 써지보호기 육안점검과 측정: ‘A’상은 다른 상에 비해 측면이 부풀어 오른 상태였고 절연저항 10㏀으로 기준값(100㏁)을 만족하지 못함. ‘B’상 36.0GΩ, ‘C’상 40.0GΩ. 정전용량은 A상 189㎌, B상 0.27㎌, C상 0.25㎌",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1~3.1.3 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2015-09-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 작성일에 묶음) 분해점검에서 커패시터의 극판을 형성하는 부분에서 단락으로 인한 탄화물질을 발견. 사건조사팀의 요청에 따른 경향분석과 정비절차서 검토에서 시험절차 및 판정기준의 오류를 확인. 제작사 점검기준으로 판정하면 손상된 써지보호기를 포함하여 다수 써지보호기를 교체할 필요가 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2015-09-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 작성일에 묶음) 전동기측 써지보호기 제거의 기술적 검토결과를 제시하고 13.8kV 비안전모선 부하 전동기측 써지보호기 총 39개(원자로냉각재펌프 9개, 복수펌프 12개, 순환수펌프 18개)를 제거. 주차단기측 써지보호기 점검결과 만족. 증기공급차단밸브 내부누설 확인 시 전단 수동차단밸브를 조작하도록 운전권고서 발행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 전동기측 써지보호기 제거 적절성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2015-09-14",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "원인분석과 재발방지 대책이 적절하게 수립된 것을 확인하여 기술적 측면에서 고리 4호기 재가동은 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2015-11-19",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": true,
+      "description": "등급평가 결과(안) 상정: 안전기능 완전 충족으로 기초등급 0 등급, 추가 요인 중 안전문화 결여에 해당하여 등급을 상향, 최종등급 1",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "RCP ‘B’ 전력공급 회로의 주차단기와 후비차단기가 동시 개방되어 RCP ‘B’가 정지하고, 원자로냉각재 저유량 원자로보호신호가 발생되어 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1~3.1.3 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "RCP ‘B’ 전동기측 써지보호기(‘A’상) 내부 단락으로 지락이 발생하여 지락계전기(250G, 250GS)가 작동함. 보호계전기 및 차단기 작동은 설계에서 의도한 대로 적합한 것으로 KINS가 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1~3.1.3 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "교체와 관련한 정비절차서 미흡(초기 측정값이 아닌 1차 측정결과와 비교하는 판정기준 오류)으로 써지보호기가 장기 사용되었고, 이로 인한 장기적 절연저하로 내부 단락이 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3, 5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "description": "제작사 권고사항의 절차서 반영과 시험 수행 등 과정에서 기술적 적절성에 대한 검토가 미흡하였고, 이로 인해 장기간 부적절한 시험이 수행되어 사건발생에 기여함(안전문화 결여 판단 근거)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "description": "(원자로 정지 이후 과냉각) RCS 온도감소 원인 해소 조치(보조급수 유량조절, 주증기격리밸브 격리)에 앞서 원자로냉각재 재고량 제어를 먼저 수행하는 등 대응 순서상 일부 절차가 부적절하게 수행되어 원자로냉각재 온도가 273.5℃까지 감소함. 원자로 정지의 원인은 아님",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.1, 6."
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(정지 이후 추가 과도) 주급수펌프 증기공급차단밸브 내부누설 확인 과정에서 밸브 전단의 응축수 배수밸브를 개방하여 증기소모량 증가로 추가적인 과도가 발생함. 원자로 정지의 원인은 아님",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "RCP ‘B’ 전동기 및 차단기 건전성 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "13.8kV 비안전모선 부하 전동기측 써지보호기 제거(총 39개: 원자로냉각재펌프 9개, 복수펌프 12개 및 순환수펌프 18개)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "13.8kV 비안전모선 부하 주차단기측 써지보호기 점검(누설전류시험 결과 만족)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "주급수펌프 증기공급차단밸브 내부누설 확인시 전단 수동차단밸브를 조작하도록 발전팀에 운전권고서 발행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "13.8kV 비안전모선 부하 주차단기 측 써지보호기 점검기준(PMT) 수립",
+      "due_text": "‘15.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전기설비 정비절차서 판정기준 적합성 재검토(13.8kV 차단기 점검 등 발전정지관련 절차서 61건)",
+      "due_text": "‘16.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "국내 원전 전력설비에 대한 써지 영향 평가 및 대책 수립(본사)",
+      "due_text": "‘17.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "제작사 기술정보 처리 프로세스 개선 및 적용(본사)",
+      "due_text": "15.11",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "단순 원자로 정지시 1차측 온도제어관련 운전원 교육․훈련 강화(보조급수 유량 조절 시점/방법, 증기소모량 감소를 위한 MSIV 차단 등)",
+      "due_text": "‘16.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "절연저항은 그 자리에서 잰 두 값끼리가 아니라 초기 측정값과 비교해 추세로 판정해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        }
+      ]
+    },
+    {
+      "text": "제작사 권고를 절차서에 옮길 때는 비교 기준이 무엇인지까지 기술적으로 검토해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        }
+      ]
+    },
+    {
+      "text": "원자로 정지 뒤 냉각재 온도가 계속 내려가면 재고량 제어보다 온도감소 원인을 먼저 해소해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5.1"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        }
+      ]
+    },
+    {
+      "text": "보조급수 유량을 조절해도 냉각이 이어지면 주증기격리밸브 차단 시점을 함께 판단해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "안정된 상태에서 하는 누설 확인도 증기소모를 늘리지 않는 방법으로 골라요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "손상된 부품 하나에서 멈추지 않고 같은 기준으로 관리해 온 설비와 절차서까지 범위를 넓혀요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전동기측 써지보호기(‘A’상) 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "안전기능이 모두 유지된 사건이라도 시험과 대응 과정에서 드러난 약점은 안전문화 관점에서 돌아봐요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        }
+      ]
+    }
+  ]
+}
