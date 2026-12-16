@@ -21,6 +21,7 @@ export function parseIndexCsv(text: string): OpisEvent[] {
     seqn: idx("OPIS_eventSeqn"),
     folder: idx("폴더"),
     files: idx("파일"),
+    failureCause: idx("고장원인"),
   };
   return rows.map((line) => {
     const v = line.split(",");
@@ -36,6 +37,7 @@ export function parseIndexCsv(text: string): OpisEvent[] {
       safetyCultureUpgrade: v[c.culture] === "1",
       agendaNo: v[c.agenda],
       files: v[c.files] ? v[c.files].split(";") : [],
+      failureCause: v[c.failureCause]?.trim() || null,
       status: "published",
     };
   });

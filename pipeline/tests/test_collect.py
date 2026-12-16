@@ -67,7 +67,7 @@ def _existing() -> list[ListedEvent]:
 def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path) -> None:
     before = index.read_bytes()
     listed = [
-        ListedEvent("2001", "한빛1호기 가상 사건", date(2026, 10, 1)),
+        ListedEvent("2001", "한빛1호기 가상 사건", date(2026, 10, 1), cause="인적 오류"),
         ListedEvent("", "원자로 자동정지 가상 사건", date(2026, 9, 1), "하나로"),  # 목록에 링크 없는 연구로 행 → 제외
         ListedEvent("2003", "가상 사건", None),  # 상세에서 하나로로 드러남
         ListedEvent("800", "옛 사건", date(2019, 1, 1)),  # 범위 밖
@@ -91,7 +91,7 @@ def test_existing_rows_untouched_and_only_new_added(index: Path, tmp_path: Path)
 
     after = index.read_bytes()
     head = before.split(b"\r\n", 1)[0]
-    new_line = "2026-10-01,09:05,한빛1호기,한빛1호기 가상， 사건,0 등급,0,130-1 (제2027-1차),2001,2026-10-01_한빛1호기,2026-10-01_한빛1호기_조사보고서.pdf;2026-10-01_한빛1호기_등급평가.pdf"
+    new_line = "2026-10-01,09:05,한빛1호기,한빛1호기 가상， 사건,0 등급,0,130-1 (제2027-1차),2001,2026-10-01_한빛1호기,2026-10-01_한빛1호기_조사보고서.pdf;2026-10-01_한빛1호기_등급평가.pdf,인적 오류"
     assert after == head + b"\r\n" + new_line.encode() + b"\r\n" + before.split(b"\r\n", 1)[1]
     folder = tmp_path / "reports" / "2026" / "2026-10-01_한빛1호기"
     assert sorted(p.name for p in folder.iterdir()) == [
@@ -185,9 +185,20 @@ def test_comma_in_unit_does_not_shift_columns(index: Path, tmp_path: Path) -> No
     src = FakeSource([ListedEvent("2001")], {"2001": _detail("2001", "2026-10-01", "고리 3,4호기", "가")})
     collect(src, index, tmp_path / "reports")
     line = index.read_bytes().split(b"\r\n")[1].decode()
-    assert line.count(",") == 9
+    assert line.count(",") == 10  # 마지막 열 고장원인(목록 원인 칸이 없으면 빈 칸)
     row = read_index(index)[0]
     assert row["OPIS_eventSeqn"] == "2001" and row["호기"] == "고리3，4호기" and row["폴더"] == "2026-10-01_고리3，4호기"
+    assert row["고장원인"] == ""
+
+
+def test_index_csv_has_failure_cause_for_every_row() -> None:
+    """index.csv 마지막 열 고장원인 = OPIS 목록 원인 칸 표기 그대로 (원인유형 태그 CAUSE_TAGS와 다른 값)."""
+    from pipeline.collect import HEADER
+
+    head = INDEX_CSV.read_bytes().split(b"\r\n", 1)[0].decode("utf-8-sig").split(",")
+    assert head == HEADER
+    allowed = {"인적 오류", "기계 결함", "전기 결함", "계측 결함", "외부 영향", "기타"}
+    assert all(r["고장원인"] in allowed for r in read_index(INDEX_CSV))
 
 
 def test_module_run_catches_adapter_errors(monkeypatch: pytest.MonkeyPatch, index: Path) -> None:

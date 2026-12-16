@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[id]">) {
   const event = await contentReader.getEvent(decodeURIComponent(id));
   if (!event) return {};
   const facts = [formatDate(event.eventDate), event.unit, `INES ${event.inesGrade}등급`];
+  if (event.failureCause) facts.push(event.failureCause); // 칩과 같은 순서: 등급 · 고장원인 · 안전문화 결여
   if (event.safetyCultureUpgrade) facts.push("안전문화 결여 상향");
   return socialMetadata(event.title, `${facts.join(" · ")} — ${DISCLAIMER}`, { ownImage: true });
 }

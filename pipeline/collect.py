@@ -11,7 +11,7 @@ CLI:
   목록 등급이 '-'(등급 비대상, 조사보고서만 있음 — 차후 검토) 또는 '평가예정'(등급평가 전, 평가 뒤 다음 실행에서 받는다),
   하나로(연구로) 사건(호기·사건명에 '하나로'/'HANARO').
 - 저장: `data/reports/YYYY/YYYY-MM-DD_호기/YYYY-MM-DD_호기_{조사보고서,등급평가}.pdf`, index.csv에는 기존 행을 그대로 두고
-  새 행만 머리글 바로 아래(최신 먼저)에 넣는다. 두 PDF를 모두 받아야 그 사건을 기록한다(하나라도 실패하면 다음 실행에서 다시).
+  새 행만 머리글 바로 아래(최신 먼저)에 넣는다. 마지막 열 `고장원인`은 목록 행의 원인 칸을 그대로 쓴다. 두 PDF를 모두 받아야 그 사건을 기록한다(하나라도 실패하면 다음 실행에서 다시).
 - DB·Storage 적재는 하지 않는다(T2.2).
 
 종료 코드: 0 완료(신규 없음 포함) · 2 인자 오류 · 4 목록 실패 또는 일부 사건 실패(성공한 사건은 저장됨)
@@ -33,7 +33,7 @@ from .config import INDEX_CSV, REPORTS_DIR
 from .schemas import DocKind
 
 DEFAULT_SINCE = date(2021, 1, 1)
-HEADER = ["사건발생일", "시각", "호기", "사건명", "등급", "안전문화결여_등급상향", "안건번호", "OPIS_eventSeqn", "폴더", "파일"]
+HEADER = ["사건발생일", "시각", "호기", "사건명", "등급", "안전문화결여_등급상향", "안건번호", "OPIS_eventSeqn", "폴더", "파일", "고장원인"]
 DOC_SUFFIX: dict[DocKind, str] = {"investigation": "조사보고서", "grade": "등급평가"}
 EXCLUDE_WORDS = ("하나로", "hanaro")
 # 목록 등급 → 제외 사유. '-' = 등급 비대상(등급평가 PDF 없음), 평가예정 = 아직 등급평가 전
@@ -51,6 +51,7 @@ class ListedEvent:
     occurred_on: date | None = None
     unit: str = ""
     grade: str = ""  # 목록의 등급 칸 그대로("0"·"1"·"-"·"평가예정"). 모르면 ""
+    cause: str = ""  # 목록의 원인 칸 = 고장원인("인적 오류"·"기계 결함" …, OPIS 표기 그대로). 원인유형 태그(CAUSE_TAGS)와 다르다
 
 
 @dataclass(frozen=True)
@@ -115,12 +116,13 @@ def folder_name(d: EventDetail, taken: set[str]) -> str:
     return base if base not in taken else f"{base}_{d.external_id}"
 
 
-def index_row(d: EventDetail, folder: str) -> list[str]:
+def index_row(d: EventDetail, folder: str, cause: str = "") -> list[str]:
+    """index.csv 한 행(HEADER 순서). cause = 목록의 고장원인(상세 쪽이 아니라 목록 행에서 온다)."""
     files = ";".join(f"{folder}_{DOC_SUFFIX[k]}.pdf" for k in ("investigation", "grade"))
     culture = "" if d.safety_culture_upgrade is None else str(int(d.safety_culture_upgrade))
     return [
         d.occurred_on.isoformat(), d.occurred_time or "", unit_name(d.unit), _field(d.title),
-        grade_text(d.grade), culture, _field(d.agenda_no), d.external_id, folder, files,
+        grade_text(d.grade), culture, _field(d.agenda_no), d.external_id, folder, files, _field(cause),
     ]
 
 
@@ -225,7 +227,7 @@ def collect(
                 tmp.replace(target / f"{folder}_{DOC_SUFFIX[k]}.pdf")
             taken.add(folder)
             known.add(ref.external_id)
-            rows.append(index_row(d, folder))
+            rows.append(index_row(d, folder, ref.cause))
             res.added.append(folder)
         res.errors += [f"eventSeqn={s}: --only로 지정했지만 목록({since.isoformat()}~)에 없음 — --since 확인" for s in sorted(unseen, key=int)]
     finally:

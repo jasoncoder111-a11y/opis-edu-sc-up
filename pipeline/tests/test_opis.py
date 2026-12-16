@@ -141,6 +141,7 @@ DETAIL_PAGE = DETAIL_URL.format(seqn="1033")
 def test_parse_list_reads_search_rows_with_grade() -> None:
     items = parse_list(LIST)
     assert [(e.external_id, e.grade) for e in items] == [("1036", "평가예정"), ("1034", "0"), ("1033", "1"), ("1027", "-")]
+    assert [e.cause for e in items] == ["조사중", "계측 결함", "인적 오류", "기타"]  # 원인 칸 = 고장원인(OPIS 표기 그대로)
     e = items[1]
     assert (e.unit, e.occurred_on, e.title) == ("한울4호기", date(2026, 8, 19), "한울4호기 가압기 고압력에 의한 원자로 자동정지")
     assert items[0].unit == "한울1호기 외 3개 호기"  # 쪽 넘김 영역·검색 폼 링크는 행이 아니다
@@ -156,10 +157,10 @@ def test_parse_detail_gives_index_row_in_existing_format() -> None:
                 (("agendaSeqn", "1"), ("seqn", "126"), ("langDivCd", "11"))),
     )
     # 등급 "1 " → "1 등급", 안건번호 "126-1" + 안건 파일 이름의 "제2026-2회" → 기존 표기 "126-1 (제2026-2차)". 안전문화 열은 빈 칸
-    assert index_row(d, "2026-08-11_새울3호기") == [
+    assert index_row(d, "2026-08-11_새울3호기", "인적 오류") == [
         "2026-08-11", "20:56", "새울3호기", "새울3호기 80% 부하탈락시험(시운전) 중 원자로 자동정지", "1 등급", "",
         "126-1 (제2026-2차)", "1033", "2026-08-11_새울3호기",
-        "2026-08-11_새울3호기_조사보고서.pdf;2026-08-11_새울3호기_등급평가.pdf",
+        "2026-08-11_새울3호기_조사보고서.pdf;2026-08-11_새울3호기_등급평가.pdf", "인적 오류",
     ]
 
 

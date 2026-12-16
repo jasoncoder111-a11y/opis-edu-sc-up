@@ -7,6 +7,7 @@
     기간은 since~오늘, 새 eventSeqn이 없는 쪽이 나오면 멈춘다(마지막 쪽 뒤). 행 = td 11개
     (순번·시설·일자 "YYYY-MM-DD HH:MM"·원전상태·사건제목 `<a onclick="f_goDetailPop('1034')">`·원자로출력·발전기출력·계통·원인·정지유형·등급).
     등급은 "0"·"1"·"2"·"-"(등급 비대상)·"평가예정"이고, 평가예정 행은 제목 앞에 "(조사중)"이 붙는다 → 등급을 그대로 넘기고 collect가 거른다.
+    원인(고장원인)은 "인적 오류"·"기계 결함"·"전기 결함"·"계측 결함"·"외부 영향"·"기타"(평가예정 행은 "조사중") → 그대로 넘겨 index.csv `고장원인`에 쓴다.
   - 상세 = `DETAIL_URL`(GET). 행마다 th→td 라벨(사건발생(발견)일자·사건제목·시설·관련문서 …), 그 아래 "사건 등급평가" 표
     (열 머리글 안건번호·개최일시·확정등급·안건파일). 안전문화 결여 등급상향 여부는 쪽에 없다(등급평가 PDF에만 있음).
   - 첨부 = 사이트 스크립트(f_fileDownload)와 같은 form POST.
@@ -145,7 +146,7 @@ def parse_list(html: str) -> list[ListedEvent]:
             if seqn in seen:
                 continue
             seen.add(seqn)
-        out.append(ListedEvent(external_id=seqn, title=tds[4], occurred_on=day, unit=tds[1], grade=tds[10]))
+        out.append(ListedEvent(external_id=seqn, title=tds[4], occurred_on=day, unit=tds[1], grade=tds[10], cause=tds[8]))
     return out
 
 

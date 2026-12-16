@@ -35,6 +35,12 @@ describe("index.csv", () => {
     expect(w.safetyCultureUpgrade).toBe(true);
     expect(w.files).toHaveLength(2);
   });
+  it("고장원인(마지막 열)은 OPIS 목록 원인 칸 표기 그대로다", () => {
+    const allowed = ["인적 오류", "기계 결함", "전기 결함", "계측 결함", "외부 영향", "기타"];
+    expect(events.every((e) => e.failureCause !== null && allowed.includes(e.failureCause))).toBe(true);
+    const [row] = parseIndexCsv("사건발생일,시각,호기,사건명,등급,안전문화결여_등급상향,안건번호,OPIS_eventSeqn,폴더,파일,고장원인\n2026-01-01,,A,T,0 등급,0,,1,F,,\n");
+    expect(row.failureCause).toBeNull();
+  });
 });
 
 describe("사건 규칙", () => {

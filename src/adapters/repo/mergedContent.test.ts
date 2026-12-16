@@ -5,7 +5,7 @@ import type { EventCorrectionSource, PublishedScenarioSource } from "@/ports/con
 import { createLocalContentReader } from "./localContent";
 import { withEventCorrections, withPublishedScenarios } from "./mergedContent";
 
-const event = { id: "E1", opisEventSeqn: 1, eventDate: "2025-01-01", eventTime: null, unit: "U", title: "T", inesGrade: 0, safetyCultureUpgrade: false, agendaNo: "", files: [], status: "published" } satisfies OpisEvent;
+const event = { id: "E1", opisEventSeqn: 1, eventDate: "2025-01-01", eventTime: null, unit: "U", title: "T", inesGrade: 0, safetyCultureUpgrade: false, agendaNo: "", files: [], failureCause: null, status: "published" } satisfies OpisEvent;
 const scenario = (id: string, eventId = "E1", isSample = false): Scenario => ({
   id, eventId, jobMode: "operator", title: id, summary: "", difficulty: 1, status: "published", qaStatus: "passed", isSample, causeChain: [], lessons: [], scenes: [],
 });
