@@ -1,0 +1,1060 @@
+{
+  "event_id": "2012-10-29_월성1호기",
+  "metadata": {
+    "event_id": "2012-10-29_월성1호기",
+    "title": "안전모선 저전압 및 발전기 정비를 위한 원자로 수동정지",
+    "unit": "월성1호기",
+    "event_date": "2012-10-29",
+    "event_time": "21:29",
+    "reactor_type": "PHWR 2 Loops",
+    "report_no": "2012-15호(121029W1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "79-4 (제2013-01차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.2.마 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동 기동되어 전력을 공급한 경우” 및 별표 3.1 “원자로수동정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "grade",
+        "page": 11,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "1999-03-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "계획예방정비기간에 Hinge Shaft 밀봉부 미량 누설로 고정자냉각수 유량스위치 2C를 신품으로 교체. 2A/2B는 교체이력 없음. 유량스위치는 고정자냉각수펌프 출구쪽에 직렬로 설치(2A/2B/2C)되어 있으며 2/3 logic에 의해 펌프기동 신호를 발생시킴",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 기여 원인, 3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-04-12",
+      "time_label": null,
+      "actor": "월성 2호기",
+      "is_decision_point": false,
+      "description": "월성 2호기에서 SDG 시험 중 자동 계통병입 실패와 관련한 유사사례 발생. 당시 후속조치로 계전기 설계변경과 함께 해당 시험 수행 시 '27X' 계전기의 여자/비여자 상태를 확인한다는 내용이 운전경험 보고서에 담김",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-07-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "발전기 고정자냉각계통 시험절차서(정기-발1-031)에 따라 저유량에 의한 유량스위치 응동상태를 확인(매 계획예방정비시 수행). 정상유량 30% 유량에서 고정자냉각수펌프 #1/#2 기동, 5초 유지시 고정자냉각수 비상펌프 기동을 확인하여 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-29",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": true,
+      "description": "사건 전 발전소 상태: 원자로출력 100%, 전기출력 690MWe, RCS 압력 98.8bar, 온도 262.0℃, 증기발생기 압력 45.0bar. 월성 1호기 운전원은 2012년 10월 기준 입사 2년 미만인 신입직원의 비율이 2008년에 비해 37%p 증가한 상태였으며, 최초 보직교육은 경수로와 중수로에 공히 적용되는 절차서(표준기행 교육-01)에 따라 4주간 받음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 기여 원인, 3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-10-29",
+      "time_label": null,
+      "actor": "오전 근무조",
+      "is_decision_point": false,
+      "description": "오전에 SDG #1 정기시험(정기-발1-150) 수행. 자동 계통병입이 되지 않아 수동으로 계통병입하였고, 같은 날 오후 재시험을 수행하여 자동 계통병입됨을 확인. 시각은 그림에만 있음(조사보고서 그림 1은 정기시험 09:58·재시험 13:26, 등급평가 표는 10:00·13:26)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 등급 3 모선 저전압 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-10-29",
+      "time_label": "16:40",
+      "actor": "발전팀장",
+      "is_decision_point": true,
+      "description": "오후 근무조 발전팀장이 오전 근무조로부터 월성 2호기 운전경험 보고서를 전달받고, SDG #1 자동 계통병입과 관련하여 계통병입차단기반의 저전압보조계전기(27X) 상태(여자/비여자)를 확인하도록 주제어실 터빈차장에게 지시. 터빈차장 및 현장운전원의 해당보직 경력은 각각 2개월, 4개월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-10-29",
+      "time_label": "17:00",
+      "actor": "터빈차장",
+      "is_decision_point": false,
+      "description": "터빈차장은 현장터빈운전원에게 월성 2호기의 해당 계전기 사진과 함께 발전팀장의 지시사항을 우선 전달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-10-29",
+      "time_label": "17:20",
+      "actor": "현장터빈운전원",
+      "is_decision_point": true,
+      "description": "현장운전원은 현장 운전변수 확인 업무를 위해 고압차단기실(터빈건물 3층)에 들어가 차단기반 위치를 확인. 전면에 'LOV 유발기기' 스티커와 '27A', '27C'의 명패가 붙어있는 차단기반 안에 사진에서 본 '27X' 계전기가 있을 것이라고 생각하여 터빈차장에게 보고. 확인한 차단기반은 계통병입 차단기반(BUE-18)이 아니라 등급 3 모선 인입차단기반(BUE-2)이었으며, 식별번호(BUE-18)를 터빈차장과 상호 확인하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-10-29",
+      "time_label": "17:45",
+      "actor": "터빈차장·전기팀 담당자",
+      "is_decision_point": true,
+      "description": "터빈차장은 '27X' 계전기의 기능, 위치 정보를 전기팀에 문의. 전기팀 담당자는 계통병입 차단기반을 열면 '27X' 계전기의 여자/비여자 상태를 확인할 수 있다고 알려주었으나, 터빈차장은 차단기반 개방 후 계전기함을 한 번 더 개방하면 계전기가 있다고 이해",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 인적오류 발생 원인, 4.3 발전기 보호계전기 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-10-29",
+      "time_label": "19:00",
+      "actor": "터빈차장",
+      "is_decision_point": true,
+      "description": "터빈차장은 현장운전원에게 계통병입차단기반 외함을 열고 계전기함을 한번 더 개방하여 '27X' 계전기의 상태를 사진촬영할 것을 지시. '계통병입차단기'라고만 지시하였고 차단기반 번호(BUE-18)에 대해 서로 확인하지는 않음. BUE-18 차단기반에는 '계통병입차단기'란 한글명패는 없었고 영문명패(5323-BUE/18 Supply From Standby Generator)가 부착되어 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-10-29",
+      "time_label": "21:20",
+      "actor": "현장터빈운전원",
+      "is_decision_point": false,
+      "description": "현장운전원은 계전기 상태확인을 위해 고압차단기실에 다시 들어감",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-10-29",
+      "time_label": "21:29",
+      "actor": "현장터빈운전원",
+      "is_decision_point": true,
+      "description": "현장운전원이 앞서 확인한 등급 3 모선 인입차단기반(BUE-2)을 개방. 차단기반 개방 후 계전기를 찾을 수 없었으며, 두 번 열어야 한다는 터빈차장의 설명을 기억하여 계기용 변성기(PT)를 또 다른 문으로 착각하여 인출",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-10-29",
+      "time_label": "21:29:52",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "등급 3(4.16kV) 모선(BUE) 저전압 발생. 해당 모선에 연결되었던 운전 중인 발전기 고정자냉각수펌프 #1 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 기여 원인, 3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-10-29",
+      "time_label": "21:29:55",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "예비디젤발전기(SDG) #1 자동기동, 해당 모선에 전력 공급. 고정자냉각수 저유량 경보 발생. 운전원은 등급 3 모선 저전압 확인 후 비정상운전절차서(AOP-53230)를 수행하여 원자로출력, 냉각재 압력 등을 확인. 대기중인 고정자냉각수펌프 #2는 즉시 동작되지 않았고, 기기냉각해수펌프(PM7753)는 자동기동되지 않았으며 등급 3 모선(BUF)의 대기중인 기기냉각해수펌프(PM7752)가 자동기동됨(펌프별 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 기여 원인, 3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-10-29",
+      "time_label": "21:34:34",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "저전압 발생 약 5분 경과 후 대기중인 발전기 고정자냉각수펌프 #2 자동기동. 발전기 고정자 냉각유로에 안정적인 유량형성 안됨. 고정자 냉각수 출구 고온도 경보(설정치 75℃)와 보충수 탱크 저수위 경보가 발생하였고 유량전송기의 유량측정값은 비정상적으로 계측됨(경보별 시각은 원문에 없음). 고정자냉각수의 온도는 150℃이상으로 상승",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-10-29",
+      "time_label": "21:39:30",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "고정자권선 절연손상에 따른 권선지락 발생으로 중성점 과전압보호계전기(359G)가 동작하여 발전기/터빈 정지, 원자로출력 감발(100%→60%). 이후 원자로는 60% 상태로 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-10-29",
+      "time_label": "21:40:59",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "발전기 고정자냉각수 비상펌프 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-10-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "발전기 고정자 절연저항 1차 측정(냉각수 충수 상태): A상 1.13㏁, B상 18.4㏀, C상 1.1㏁. 고정자냉각수 배수전 절연저항 기준값은 0.5㏁. 보호계전기 동작상태, 중성점 변압기 점검 및 절연저항 측정 결과는 정상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-10-30",
+      "time_label": "19:30",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "발전기 정비를 위한 원자로출력 감발(60%→30%). 종합운전절차서(발1-5-201, 부록 2. 발전소 정지절차)의 출력률 제한치(0.1%/s) 이내로 출력감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-10-30",
+      "time_label": "21:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "발전기 정비를 위하여 원자로 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 등급 3 모선 저전압 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "발전기 고정자 절연저항 2차 측정(냉각수 배수 상태): A상 331㏁, B상 31.7㏀, C상 131㏁. 배수후 절연저항 기준값은 750㏁ 이상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-10-31",
+      "time_label": "08:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 보증정지 조건 도달(원자로가 충분히 냉각/감압된 안전한 상태)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 등급 3 모선 저전압 발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-11-08",
+      "time_label": null,
+      "actor": "KINS 사건조사팀·원전운영자",
+      "is_decision_point": true,
+      "description": "KINS 사건조사팀이 2회('12.10.30~11.2, 11.7~8)에 걸쳐 발전팀장, 터빈차장, 현장터빈운전원, 전기팀 담당자 등 관계자를 면담. 원전운영자는 손상된 B상 권선 제거 및 고정자권선 건조 후 절연저항 3차 측정(A상 1,390㏁, B상 1,230㏁, C상 2,800㏁)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-12-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "LOV 유발가능 기기별 잠금장치 설치 및 특별관리. 앞서 운전원 현장점검시 동료점검 실시 및 조작지시의 문서화('12.11.5 이후 시행), 발전팀 2차측 현장 인력보강(팀당 9명에서 10명으로, '12.11.10)을 시행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-12-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "SDG 시험절차서(정기-발1-150,151) 개정: SDG 계통병입전 저전압보조계전기 상태점검 추가. LOV 유발가능 차단기에는 '정상운전 중 무단 조작금지' 표식 부착('12.12.30)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2013-02-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고정자권선 교체 및 성능시험 양호. 발전기 고정자 냉각수실은 전량점검하고 손상 냉각수실을 예비품으로 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지대책의 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2013-02-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "4.16kV 안전모선 전원상실시 조치절차(1,2호기 4종) 개정: 자동동작사항을 긴급조치사항으로 재분류 및 우선순위 조정. 정상운전 중 LOV에 의한 SDG 기동시 조치절차 신규작성(1호기·2호기)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2013-07-22",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서 발행. 유량스위치 분해점검 결과 구동부의 Hinge Shaft와 Bushing의 고착 및 마찰흔적이 확인되었고(분해점검 날짜는 원문에 없음), KINS는 원전운영자의 원인 평가를 타당하다고, 재발방지대책을 적절하다고 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지대책의 적절성, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(등급 3 모선 저전압) 예비디젤발전기 공급측 차단기의 계전기 상태확인을 지시받은 운전원이 확인대상이 아닌 가압되어 운전 중인 인입차단기반(BUE-2)의 계기용 변성기를 인출하여 등급 3 모선(BUE) 저전압이 발생하고 예비디젤발전기 #1이 자동기동됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 인적오류 발생 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 저전압 발생 원인, 4.2 인적오류 발생 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(발전기 정지) 고정자냉각수펌프 #1 정지 후 유량스위치 오동작에 의한 고정자냉각펌프 #2의 지연작동으로 고정자냉각계통 내 냉각기능이 저하되었고, 고정자권선 절연손상 및 권선지락으로 보호계전기(359G)가 동작함. KINS는 이 원인 평가를 타당하다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "4.3 발전기 보호계전기 동작 원인, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(유량스위치 구동부 걸림) 유량감소로 유량스위치 2C는 동작하였으나 2A/2B는 구동부 걸림현상으로 동작하지 않아 2/3 logic에 의한 저유량 신호가 발생하지 않음. 정상운전 중 플래퍼가 개방된 상태로 고정되고 장시간 위치고정으로 Hinge Shaft와 Bushing 틈새가 고착되어 마찰이 증가한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 발전기 보호계전기(359G) 동작 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 인적오류 발생 원인, 4.3 발전기 보호계전기 동작 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(작업 관련 교육훈련 미흡) 현장운전원의 경력은 최초 보직을 발령받아 4개월 정도 경과하였고 발전소 전기설비(LOV 유발기기, 계전기 27A, 27C)에 대한 충분한 교육훈련이 없었기 때문에 경험/지식이 부족하여 BUE-2와 BUE-18를 착각",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 인적오류 발생 원인, 4.3 발전기 보호계전기 동작 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(부적절한 감독/확인) 터빈차장 및 현장운전원의 해당보직 경력이 각각 2개월, 4개월임을 고려할 때 발전팀장이 사전에 운전원의 작업 적합성 여부를 명확히 확인하지 못함. 지시한 업무의 진행상황에 대한 지속적인 관리도 미흡",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 인적오류 발생 원인, 4.3 발전기 보호계전기 동작 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(부적절한 의사소통) 터빈차장과 전기팀 담당자 간의 차단기반 개방에 대한 의사소통이 부적절하여 실제 한번만 개방해야 하는 차단기반을 두 번 여는 것으로 전달됨. 터빈차장은 현장운전원에게 해당 차단기반 번호를 알려주지 않고 27X 계전기만 강조하여 알려줌",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 인적오류 발생 원인, 4.3 발전기 보호계전기 동작 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(인력·교육 체계) 인력감축으로 발전팀 운전원이 감소한 상황에서 월성 1호기의 현장 신입 운전원 비율이 크게 증가하였고, 중수로형 원전은 예정보직(TO1, TO2)이 구분되어 있지 않아 경수로형에 비해 2배의 업무를 4주간에 파악해야 함에도 이를 고려하지 않아 교육훈련이 미흡",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 인적오류 발생 원인, 3.1.3 기여 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 기여 원인, 3.1.4 발전기 보호계전기(359G) 동작 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "description": "(경보 조치 미흡) 발전기 고정자 냉각수 저유량에 따른 냉각수 출구 고온도 경보 발생 등 발전기의 비정상 상태가 지속되었으나 관련 절차에 따른 출력감발이 이루어지지 않아 발전소 과도상태에 대한 운전원의 조치가 미흡한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "(절차 부재) AOP-53230 절차서는 모선 전원상실 후 SDG의 기동실패시 적용하는 절차서로, 순차적 부하투입 등 자동동작사항이 이루어지지 않았을 경우 조치 또는 확인하는 절차가 부재한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": "‘12.12.27",
+      "description": "SDG 시험절차서(정기-발1-150,151) 개정: SDG 계통병입전 저전압보조계전기 상태점검 추가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘13.2.20",
+      "description": "4.16kV 안전모선 전원상실시 조치절차(1,2호기 4종) 개정: 자동동작사항을 긴급조치사항으로 재분류 및 우선순위 조정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘13.2.20",
+      "description": "정상운전 중 LOV에 의한 SDG 기동시 조치절차 신규작성(1호기·2호기)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘12.11.10",
+      "description": "발전팀 2차측 현장 인력보강으로 팀당 9명에서 10명으로 증원",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘12.11.5 이후",
+      "description": "운전원 현장점검시 동료점검 실시 및 조작지시의 문서화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘12.12.24",
+      "description": "LOV 유발가능 기기별 잠금장치 설치 및 특별관리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘12.12.30",
+      "description": "LOV 유발가능 차단기에 “정상운전 중 무단 조작금지” 표식 부착",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘13.4월",
+      "description": "운전원의 직무활동 독자수행 인증을 위한 운전원 직무수행 능력제도 시행(업무목록 및 직무분석 작성완료 후 인증시작)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "’13.1.2",
+      "description": "인적오류 예방 및 원자력안전문화를 훈련센터 발전실무특별반 교육과정에 반영하고 인적오류 예방기법 교육시간 확대(4→8시간)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "운전원 최초 보직자 대상으로 월성 1호기 설비 및 운전특성에 관한 교육 추가시행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘13.5월",
+      "description": "고정자냉각수 유량스위치 설계변경: 대기중 고정자냉각수펌프의 자동기동신호 개선(고정자냉각수 저압력 및 운전중 펌프정지 신호 추가) 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지대책의 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "‘13.2.14",
+      "description": "발전기 고정자 권선 정비: 고정자 냉각수실 전량점검 및 손상 냉각수실의 예비품 교체, 고정자권선 교체 및 성능시험(양호)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지대책의 적절성, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "현장에서 기기를 확인할 때는 이름이나 사진만으로 찾지 말고, 차단기반 식별번호를 지시한 사람과 서로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "설명과 현장이 다르면 손대기 전에 멈추고, 본 그대로를 알려 다시 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "펌프가 기동해도 냉각이 돌아온 것은 아니에요. 고온도 경보가 이어지면 경보절차대로 출력을 감발하고 계통상태를 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        },
+        {
+          "document": "investigation",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "전화로 설비를 설명할 때는 대상 번호와 여는 방법을 말하고, 상대가 이해한 내용을 되말하게 해 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "시험에서 양호했고 걸림이 재현되지 않아도, 오래 한 위치에 있던 구동부는 분해해 상태를 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "일을 맡기기 전에 맡은 사람이 그 설비의 위치와 구조를 아는지 확인하고, 진행상황을 계속 챙겨요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "grade",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "한 사람의 착각으로 끝내지 않고 교육훈련, 감독, 의사소통, 인력까지 함께 살펴 대책을 세워요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    }
+  ]
+}
