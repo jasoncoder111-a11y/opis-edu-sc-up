@@ -1,0 +1,1159 @@
+{
+  "event_id": "2014-08-25_고리2호기",
+  "metadata": {
+    "event_id": "2014-08-25_고리2호기",
+    "title": "국지성 폭우 중 순환수펌프실 침수에 의한 터빈 수동정지 및 원자로 자동정지",
+    "unit": "고리2호기",
+    "event_date": "2014-08-25",
+    "event_time": "15:54",
+    "reactor_type": "PWR(WH) 2 Loops",
+    "report_no": "2014-11호(140825K2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "86-1 (제2014-04차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요·2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "1981-12-28",
+      "time_label": null,
+      "actor": "설계·시공 주계약자",
+      "is_decision_point": false,
+      "description": "순환수펌프실로 연결되는 케이블 도관 설계도면 발행('81.12.28). 도면에서는 도관을 밀봉하도록 설계되었으나 시공 당시에 밀봉이 누락됨(누락은 사건 뒤 확인, 시공 날짜는 보고서에 없어 도면 발행일로 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2014-08-24",
+      "time_label": null,
+      "actor": "발전팀",
+      "is_decision_point": false,
+      "description": "순환수펌프 'C' 현장경보반 전원상실 확인(전일). 다음 날 전원공급기 교체작업으로 이어짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-08-25",
+      "time_label": "13:00",
+      "actor": "기상청·발전팀",
+      "is_decision_point": true,
+      "description": "원자로출력 100%로 정상 출력운전 중 기상청이 부산광역시에 호우경보 발령(제08-209호). 절차서(기행-2015X)에는 방사선안전팀장이 기상 특보를 발전팀장 등에게 통보하도록 규정되어 있으나, 발전팀은 주제어실 내부 인터넷을 통해 이를 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-08-25",
+      "time_label": "13:05",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "자연재해 예방점검(기행-2015X) 착수. 터빈건물, 취수구건물 등의 수방자재와 배수펌프, 출입문을 점검하고 보조건물, 연료건물, 터빈건물 및 중간건물 등의 누수점검을 수행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-08-25",
+      "time_label": "14:05~14:45",
+      "actor": "정비 담당, 안전차장·2차측 현장운전원(입회)",
+      "is_decision_point": false,
+      "description": "순환수펌프실에서 순환수펌프 'C' 현장경보반 전원공급기 교체작업",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요·2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-08-25",
+      "time_label": "14:10~14:20",
+      "actor": "안전차장, 2차측 현장운전원",
+      "is_decision_point": false,
+      "description": "순환수펌프실 천정 환풍구와 회전식거름망 세척펌프 출구배관 관통부를 통해 빗물이 일부 유입됨을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-08-25",
+      "time_label": "14:10~15:10",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "1시간 동안 134mm의 비가 내림(고리기상관측소). 관측 시작(1997년) 이후 이전까지의 시간당 최대 강우량 63.5mm('08.8.13)의 2배를 초과",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-08-25",
+      "time_label": "14:30~14:50",
+      "actor": "2차측 현장운전원",
+      "is_decision_point": true,
+      "description": "순환수펌프 'A'측 벽면 상부에 위치한 케이블 도관으로부터 빗물이 다량 유입(도관별 구분이 불가능한 정도)됨을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-08-25",
+      "time_label": "14:30~15:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "순환수펌프실 내 임시배수펌프 1대를 설치 운전하고 이후 순차적으로 3대를 추가설치하여 총 4대로 배수(전체 설치 시간은 조사보고서 5쪽 14:10~15:50분, 등급평가 14:30~15:50으로 다르게 적힘). 침수는 계속됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-08-25",
+      "time_label": "15:07",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고리원자력본부 본관건물 지하 1층 침수로 외부로부터 공급되던 전원이 상실됨. 이후 1층 통신실의 무정전전원장치(UPS)로 관련 설비에 전원 공급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4·3.2.5 본관건물 지하 침수에 따른 영향"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-08-25",
+      "time_label": "15:40:01",
+      "actor": "순환수펌프 'D'",
+      "is_decision_point": true,
+      "description": "순환수펌프 'D' 자동정지. 출구밸브 제어패널(XPN-794)의 밸브 닫힘 계전기(바닥에서 30cm)가 침수됨. 운전원은 순환수펌프가 차례로 정지됨에 따라 비정상절차서(비정상2-3551, 순환수 부분상실시 조치)를 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-08-25",
+      "time_label": "15:51:46",
+      "actor": "순환수펌프 'C', 주제어실 운전원",
+      "is_decision_point": true,
+      "description": "순환수펌프 'C' 자동정지(출구 압력스위치 패널 내부 단자대 침수). 4대 중 2대가 정지되어 복수기 진공이 저하(0.044kg/cm2→0.065kg/cm2)되고, 원자로출력 100%에서 출력감발에 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-08-25",
+      "time_label": "15:53:23",
+      "actor": "순환수펌프 'B'",
+      "is_decision_point": false,
+      "description": "순환수펌프 'B' 자동정지(출구 압력스위치 패널 내부 단자대 침수)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-08-25",
+      "time_label": "15:54",
+      "actor": "주제어실",
+      "is_decision_point": true,
+      "description": "복수기 진공 저 경보 발생(15시 54분 32.191초, 설정치 0.092kg/cm2). '복수기 저 진공'에 의한 터빈 정지(설정치 0.152kg/cm2)가 예상됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-08-25",
+      "time_label": "15:54:47",
+      "actor": "주제어실 운전원, 원자로보호계통",
+      "is_decision_point": false,
+      "description": "복수기 진공 유지가 불가능하여 터빈을 수동정지(원자로출력 79.8%, 발전기출력 447.5MWe). 터빈 정지에 따라 원자로 보호계통이 작동하여 원자로가 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-08-25",
+      "time_label": "15:57:56",
+      "actor": "순환수펌프 'A'",
+      "is_decision_point": false,
+      "description": "순환수펌프 'A' 자동정지(출구 압력스위치 패널 내부 단자대 침수). 순환수펌프 4대가 모두 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-08-25",
+      "time_label": "16:00",
+      "actor": "기상청",
+      "is_decision_point": false,
+      "description": "호우경보 해제(부산, 울산광역시, 제08-213호)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-08-25",
+      "time_label": "16:14",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로정지시 조치(보조-0.1) 절차 수행 종료. 증기발생기 총 급수 유량은 기준(72m3/hr 이상)을 만족(76m3/hr 이상이었음을 확인)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-08-25",
+      "time_label": "18:00",
+      "actor": "주제어실 터빈차장",
+      "is_decision_point": true,
+      "description": "고온대기 상태에서 터빈구동 보조급수펌프의 회전속도(2,300 rpm)가 정격속도(4,350 rpm)에 미달한 것을 확인. 증기공급밸브가 5~10% 열린 상태였음. 발견시점부터 운영기술지침서 운전제한조건 3.7.5항 불만족상태 2(제한시간 72시간)를 적용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-08-25",
+      "time_label": "19:18",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "당직실(1층) 비상전화 사용을 위한 전원 투입시 본관 통신실 UPS가 용량 초과로 정지되면서 자동동보장치(ACS) 서버와 비상방재용 방송장치(ESB) 서버의 전원이 상실됨. 국선전화 전송장치는 자체 배터리 전원(10시간 용량)으로 기능 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4·3.2.5 본관건물 지하 침수에 따른 영향"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-08-25",
+      "time_label": "21:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "순환수펌프실 배수 완료. 최종 침수심은 펌프실 바닥으로부터 약 70~75cm, 펌프실 내부의 현장제어실 바닥으로부터 약 50~55cm로 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2014-08-25",
+      "time_label": "23:45",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "본부 인근 소방대의 외부전원을 임시 연결하여 방재방송망서버 및 방재용 네트워크 설비에 전원을 투입하고 통신 기능을 복구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4·3.2.5 본관건물 지하 침수에 따른 영향"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2014-08-25",
+      "time_label": "23:59",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "정기시험 절차에 따른 터빈구동 보조급수펌프 성능시험으로 운전 가능성을 확인한 후 운전제한조건 불만족상태 2의 적용을 해제",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2014-08-26",
+      "time_label": "17:10",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로 냉각 개시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2014-08-27",
+      "time_label": "04:30",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로 냉각 완료(운전모드 4). 원자로냉각재계통 압력 27kg/㎠, 온도 150℃ 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2014-09-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "침수 원인 확인(날짜가 없어 조사보고서 발행일로 둠). 케이블 관로에 유입된 빗물이 밀봉되지 않은 케이블 도관(총 18개, 각각 내경 150㎜)을 통해 순환수펌프실로 유입됨. 설계도면과 달리 시공 당시 밀봉이 누락된 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2014-09-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "다른 설비 영향 확인(날짜는 조사보고서 발행일로 둠). 터빈건물 내부로 직접 연결된 5개 케이블 관로를 통해 빗물이 유입되어 복수펌프실 하부가 누수되었고, 차폐건물 환형공간 상부 우수배관의 5개 위치에서 부식 등에 의한 손상이 확인됨. 안전관련 구조물에는 침수가 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1·3.2.2 순환수펌프실 침수 영향"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3·3.2.4 터빈건물·차폐건물 누수 영향"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2014-09-18",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "복수기 전열관 관막음 상태 점검(날짜는 조사보고서 발행일로 둠). 총 플러그 708개(황동 재질 557개, 고무 재질 151개) 중 고무 재질 플러그 32개가 이탈된 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.6 복수기 전열관 관막음 상태 영향"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2014-09-18",
+      "time_label": null,
+      "actor": "원전운영자, 한국원자력안전기술원",
+      "is_decision_point": false,
+      "description": "단기대책 완료 확인, 조사보고서 발행. 케이블 도관 밀봉, 출구 압력스위치 단자대 상향(60㎝) 이동, 터빈건물 입구 측 케이블 관로(5개소) 차수벽, 고무플러그 151개 전량 황동플러그로 교체, 외곽건물 78개 관통부 밀봉상태 점검(71개소 적절), 예방점검 절차서 개정. 기술적 측면에서 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "date": "2014-11-07",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과 0등급. 공통원인 고장, 부적절한 절차, 안전문화 결여에 따른 추가 상향은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "1. 의결주문"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "순환수펌프 'D', 'C', 'B'가 차례로 정지하여 복수기 진공을 정상운전 범위로 유지할 수 없게 됨에 따라 터빈/발전기를 수동정지하였고, 원자로 출력 30% 이상에서 터빈 정지가 발생하여 원자로보호계통이 작동, 원자로가 자동정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "순환수펌프실 침수로 출구밸브 제어패널(XPN-794)의 순환수펌프 'D' 출구밸브 닫힘 계전기가 단락되고, 이어서 각 펌프 옆 출구 압력스위치 패널 내부의 단자대가 침수로 단락되면서 출구 고압력 정지회로가 작동하여 'C', 'B', 'A'가 순차적으로 정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "케이블 관로와 순환수펌프실을 연결하는 케이블 도관(총 18개)의 밀봉이 시공 당시에 누락됨. 설계도면에서는 밀봉하도록 되어 있었으나 터빈/발전기 계통의 설계·공급 주계약자가 밀봉 누락을 확인하지 못한 것으로 추정",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "관측 시작 이후 최대의 시간당 강우(134mm)로 지표 유출수가 케이블 관로로 다량 유입됨. 관로는 지표면 아래 콘크리트 관로에 콘크리트 덮개를 연속적으로 이어 덮은 구조라 강우 시 내부로 빗물이 유입될 수 있음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "기상 특보를 방사선안전팀장이 발전팀장 등에게 통보하도록 절차서에 규정되어 있으나 발전팀은 주제어실 내부 인터넷을 통해 확인함. 적절한 정보제공을 위한 절차의 실효성 검토와 통보 체계 규정 보완이 필요(원자로 정지의 원인으로 적힌 것은 아님)",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "터빈구동 보조급수펌프 회전속도 미달은 증기공급밸브가 완전개방 되지 않아(5~10% 개방) 발생함. 점검결과 증기공급밸브 구동부에 스크래치가 확인됨(원자로 정지 뒤 발견된 별도 사항으로 정지 원인은 아님)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "고무 재질 관막음 플러그는 황동 플러그에 비해 열화에 취약하고 압착력이 약해, 순환수 공급 중단으로 복수기 내 온도와 압력이 상승할 때 이탈된 것으로 추정(정지 뒤의 파생 영향으로 정지 원인은 아님)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.6 복수기 전열관 관막음 상태 영향"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "순환수펌프실 케이블 도관 밀봉: 케이블 관로 측 도관 부분에 고밀도 실리콘 밀폐재를 주입하고 누설시험으로 건전성 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1·3.2.2 순환수펌프실 침수 영향"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "순환수펌프실 회전식거름망 세척펌프 출구배관 관통부 밀봉",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "순환수펌프 출구 압력스위치 단자대(총 4개) 상향(60㎝) 이동 설치 및 단자함 밀봉",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "터빈건물 입구 측 케이블 관로(총 5개소) 내 고밀도 실리콘 밀폐재를 사용한 차수벽 설치",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3·3.2.4 터빈건물·차폐건물 누수 영향"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "차폐건물 상부 돔의 우수유입구 #3 밀봉 폐쇄 및 환형공간 내부의 우수배관 누설부 밀봉 보수",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4·3.2.5 본관건물 지하 침수에 따른 영향"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "침수설비 정비(순환수펌프실 회전식거름망 세척펌프, 펌프 제어반 등 전기설비 및 터빈건물 복수기 온수조 시료펌프 등)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "복수기 전열관 관막음 플러그 교체: 기존 고무플러그 151개 전량을 황동플러그로 교체",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.6 복수기 전열관 관막음 상태 영향"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "터빈구동 보조급수펌프 증기공급밸브 솔레노이드 밸브 2개 교체 및 성능시험",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "고리 2호기 외곽건물 관통부 밀봉상태 점검: 지하매설물 관리도면에 표기된 78개 관통부 중 71개소 적절성 확인, 순환수펌프건물 측(2개소)·터빈건물 입구측(5개소) 케이블 관로에 방수차단벽 설치",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "자연재해 예방점검(기행-2015X) 절차서 개정: 주제어실 통보자를 방사선안전팀장에서 안전팀장으로 변경, 강우 시 빗물 유입 점검지역에 환형공간·케이블 도관 밀봉부·케이블 관로 밀봉부 포함",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "본관건물 통신실 전용 비상용 휴대발전기(10 kW 용량) 설치 및 장비별 UPS 추가 설치",
+      "due_text": "‘14.9",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "본관건물 전력공급설비 이중화(2층에 추가 설치), 본관건물 주변 우수 배수로 및 지하 누수방지용 콘크리트벽 설치",
+      "due_text": "‘14.10",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "순환수펌프 제어실 출입문 방수조치, 순환수펌프실 환기구 위치 상향 이동, 복수기 전열관 전량 와전류탐상검사, 차폐건물 상부 돔 외곽 우수 배수유로 개선, 집중폭우 시 누수완화 방안 수립",
+      "due_text": "차기 27차 OH시, ‘15.3",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "본사 TFT 주관 발전소 부지 방수대책 수립(최대강수량에 대한 배수용량 평가 및 보완대책 수립/이행)",
+      "due_text": "‘15.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주요건물(순환수펌프실, 터빈건물, 보조보일러실, 복수탈염설비실) 배수조 수위 감시 설비 및 주제어실 경보 신설",
+      "due_text": "28차 OH, ‘16.8",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "순환수펌프가 한 대씩 멈출 때는 복수기 진공의 변화를 보며 출력감발과 터빈 수동정지를 자동정지 전에 판단해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 정지 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 순환수펌프 정지 원인 평가·3.1.3 순환수펌프실 침수 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "기기의 기능 이상을 발견하면 다른 계열로 유량이 충분해도 발견한 시점부터 운전제한조건을 적용해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "시험에서 정상 값이 나와도 왜 덜 열렸는지 구동부와 부품까지 확인한 뒤 복구를 마쳐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "text": "밀봉은 자재의 수밀성능, 누설시험, 이후 주기점검까지 묶어서 마무리해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.1·3.2.2 순환수펌프실 침수 영향"
+        }
+      ]
+    },
+    {
+      "text": "설계도면에 적힌 밀봉이 현장에 실제로 되어 있는지 확인해요. 비안전설비의 관통부도 발전정지로 이어졌어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "기록적인 폭우라는 설명에서 멈추지 말고 빗물이 들어온 길을 찾아, 같은 구조의 다른 관통부까지 점검해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 순환수펌프실 침수 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "비상 통보 설비의 전원은 용량과 연결된 설비를 미리 확인하고, 멈췄을 때 쓸 대체 수단을 함께 준비해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.4·3.2.5 본관건물 지하 침수에 따른 영향"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지대책 적절성 평가"
+        }
+      ]
+    }
+  ]
+}
