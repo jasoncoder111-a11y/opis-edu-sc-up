@@ -1,0 +1,759 @@
+{
+  "event_id": "2014-03-15_월성3호기",
+  "metadata": {
+    "event_id": "2014-03-15_월성3호기",
+    "title": "월성 3호기 액체영역제어계통 수위제어 비정상에 의한 원자로 자동정지",
+    "unit": "월성3호기",
+    "event_date": "2014-03-15",
+    "event_time": "06:47",
+    "reactor_type": "PHWR CANDU(AECL) 4 Loops",
+    "report_no": "2014-5호(140315WS3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "84-3 (제2014-02차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2014-03-15",
+      "time_label": "01:33",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로출력 97%(발전기 출력 720 MWe)로 정상운전 중, 액체영역제어계통(LZCS)에 120V 교류전원을 공급하는 인버터 01C 고장이 발생하여 정비를 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3 제어기 전면표시기 고장 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2014-03-15",
+      "time_label": "06:36:50",
+      "actor": "설비",
+      "is_decision_point": true,
+      "description": "액체영역제어계통 격실 #5 '수위지시 비정상(Irrational)' 경보 발생. 격실 수위가 수위측정기의 측정범위(-10∼140%)를 벗어나는 경우 발생하는 경보",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-03-15",
+      "time_label": "06:40:04",
+      "actor": "설비",
+      "is_decision_point": true,
+      "description": "액체영역제어계통 헬륨 균형모관(He Balance Header) 고차압 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-03-15",
+      "time_label": "06:44:02",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "원자로출력 수동감발(97→95%)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-03-15",
+      "time_label": "06:45:29",
+      "actor": "설비",
+      "is_decision_point": true,
+      "description": "액체영역제어계통 격실 #4 '수위지시 비정상' 경보 발생. 이후 4번 격실 수위는 원자로출력 오차 및 영역 출력편차 신호를 사용하여 제어됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-03-15",
+      "time_label": "06:47:16",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "제1정지계통 채널 'F' 국부 중성자속 고출력 원자로 정지신호 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-03-15",
+      "time_label": "06:47:19",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "제2정지계통 채널 'G' 국부 중성자속 고출력 원자로 정지신호 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-03-15",
+      "time_label": "06:47:55",
+      "actor": "설비",
+      "is_decision_point": false,
+      "description": "제2정지계통 채널 'H'와 제1정지계통 채널 'D'에서 국부 중성자속 고출력 원자로 정지신호가 발생하여 2/3 작동논리를 만족, 제2정지계통과 제1정지계통이 작동하고 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-03-15",
+      "time_label": "07:01",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "터빈수동정지. 원자로 자동정지에 따라 운전원은 비상-001(출력감발시 우선조치)과 비정상-24114A(터빈발전기 불시정지시 조치)를 수행. 주요 운전변수는 고온대기 조건에서 안정적으로 유지됨. 제2정지계통 작동에 따라 운영기술지침서는 8시간 이내 보증정지 조건 진입을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 원자로 정지 이전 자동출력감발 미발생 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-03-15",
+      "time_label": "12:56",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "1차측 냉각/감압 완료(5.1 kg/cm2, 54℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-03-15",
+      "time_label": "13:22",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "원자로 보증정지 상태로 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "LZCS 점검결과, 5번 격실 수위제어기(HC-47)의 전면표시창이 고장 소등되어 있고 수위제어밸브(LCV-47)는 완전 개방, 5번 격실은 만수위 상태인 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "재현시험: 고장 소등된 전면표시창을 제거하면 수위제어기 출력전류는 수위제어밸브 50% 개방요구에 해당하는 12.7mA, 다시 연결하면 완전 개방요구에 해당하는 3.55mA가 발생하는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "전면표시창 회로기판을 고배율 현미경 등으로 정밀점검하여 커패시터 단락손상을 확인. 정상 커패시터 저항은 약 55 kΩ, 고장난 것은 0Ω. 정상 기판의 동일 커패시터를 임의로 단락한 비교시험에서도 수위제어기 전원공급기 출력전압이 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3 제어기 전면표시기 고장 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "커패시터 단락손상 원인을 제작결함으로 추정하고, 상세 원인은 제작사(ABB사)에 고장난 제어기를 송부하여 분석할 예정. 수위제어기 HC-47은 인버터 01C와 전기적으로 독립된 인버터 01A로부터 전원을 공급받아, 인버터 01C의 고장은 원인이 아닌 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3 제어기 전면표시기 고장 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "5번 격실의 경수가 헬륨 복귀관을 거쳐 헬륨 균형모관과 3번 및 4번 격실 수위측정기 저압부 연결관까지 유입된 것으로 평가. 3번 격실은 수위를 실제보다 높게 잘못 지시하였으나 140%를 초과하지 않아 경보가 발생하지 않았고, 수위가 급속히 감소되어 3번 영역의 출력이 빠르게 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "자동출력감발(연속·단계출력감발) 미발생 원인 검토: 관련 계측기들의 지시치가 설정치 미만이었음. 정지신호 쪽은 국부 출력에 페널티(12%)를 부과하여 운전여유도가 최초 설계보다 상대적으로 감소한 조건이었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 원자로 정지 이전 자동출력감발 미발생 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "운전원은 절차에 따라 적절히 대응한 것으로 판단. 전면표시창 고장에 의한 격실 수위 과도는 이전까지 예상하지 못했던 현상으로 당시 운전원이 적용할 수 있는 조치방안이 없었던바, 대응절차의 수립이 필요하다고 봄",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기 조치 완료: 고장 수위제어기(HC-47) 신품 교체, 동일 모델 수위제어기 17대 정밀점검 및 기능시험, 비정상절차서(비정상-23481A) 신규작성 및 운전원 교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "장기 조치 계획 수립: 전면표시창 근본원인 분석, 수위제어루프 설계 개선, 비정상 출력 증가 시 정지신호 또는 자동출력감발신호 우선발생 조건 상세분석 및 대응방안 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-03-21",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2014-04-24",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 0 등급(안전기능 완전 충족, 안전문화 결여 등 추가 요인 해당 없음)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "원자로심 3번 영역의 출력이 급증하여 제2정지계통 및 제1정지계통에서 국부 중성자속 고출력 정지신호가 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "5번 격실 수위제어기(HC-47) 전면표시창 고장으로 수위제어밸브(LCV-47)가 완전 개방되어 5번 격실의 만수위가 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "5번 격실에서 유입된 경수가 헬륨 복귀관 공동 연결부를 거쳐 3번 격실 수위측정기 저압부까지 유입되어, 수위를 실제보다 높게 잘못 지시하고 밸브 개도요구치가 크게 감소하여 격실 수위가 부적절하게 감소",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 원자로심 3번 영역 출력 증가 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "수위제어기 전면표시창 회로기판의 커패시터 단락손상으로 수위제어기 기능이 상실됨. 단락손상 원인은 제작결함으로 추정하며 상세 원인은 제작사 분석 예정",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3 제어기 전면표시기 고장 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 수위제어기 전면표시기 고장 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "전면표시창 고장에 의한 격실 수위 과도는 이전까지 예상하지 못했던 현상으로, 당시 운전원이 적용할 수 있는 조치방안이 없었음",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "3번 영역에서만 출력이 증가하여 자동출력감발 조건은 설정치에 미달하였고, 국부 출력 페널티(12%) 부과로 정지신호 설정치까지의 운전여유도는 상대적으로 감소해 있어, 감발 없이 정지신호가 먼저 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.4 원자로 정지 이전 자동출력감발 미발생 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "액체영역제어계통 고장 수위제어기(HC-47) 신품 교체 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동일 모델 수위제어기 17대 정밀점검 및 기능시험 완료: 전면표시창 회로기판 건전성 점검, 수위제어기·수위제어루프 기능시험, 수위제어밸브 작동시험",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "격실 수위 비정상, 수위제어기 전면표시창 고장 발생 대비 원자로 출력 긴급감발 조치 등을 포함한 비정상절차서(비정상-23481A) 신규 작성 및 운전원 교육 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "고장 수위제어기 전면표시창을 제작사(ABB사)에 반출하여 근본원인 분석",
+      "due_text": "2014년 6월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "액체영역제어계통 수위제어루프 설계 개선: 정상시에는 전산기 제어신호로 수위제어밸브를 직접 제어하고 비상시에만 수위제어기로 수동 제어",
+      "due_text": "2015년 12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "비정상 출력 증가 시 정지신호 또는 자동출력감발신호 우선발생 조건 상세분석 및 대응방안 검토",
+      "due_text": "2016년 12월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "한 격실의 수위지시 비정상 뒤에 다른 경보가 이어지면, 경보가 없는 격실의 수위와 영역별 출력까지 넓혀 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "격실 수위 비정상에는 출력 긴급감발 조치를 미리 절차로 정하고 교육해 두어요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "제어기 전면표시창처럼 표시만 하는 듯한 부품도 고장 나면 제어 출력을 바꿀 수 있어요. 떼고 붙이는 재현시험으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "고장 난 제어기 한 대로 끝내지 않고, 동일 모델의 회로기판부터 제어루프와 밸브 작동까지 시험해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "같은 시간에 일어난 다른 설비의 고장은 도면, 부하목록, 현장 결선으로 관련 여부를 확인하고 판단해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "자동출력감발이 설정치 미만이라 나오지 않은 경우에도, 정지신호와 감발신호 중 무엇이 먼저 나오는지 조건을 다시 분석해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "근본원인이 추정 단계면 추정이라고 남기고, 제작사 분석과 설계 개선의 기한을 정해 끝까지 확인해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    }
+  ]
+}
