@@ -17,6 +17,8 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
   // 2단계 내 노형·발전소는 건너뛸 수 있다 (T3.16)
   await expect(page.getByRole("heading", { name: "어디에서 일하시나요?" })).toBeFocused();
   await page.getByRole("button", { name: "나중에 고를게요" }).click();
+  // 첫 실행의 3분 체험은 건너뛸 수 있다 (T9.3, 체험 흐름은 first-run.spec)
+  await page.getByRole("button", { name: "나중에 하기" }).click();
   await expect(page.getByRole("heading", { name: /정비원님/ })).toBeVisible();
 
   await page.goto("/sim/wolseong2-2025-maintenance-sample");
@@ -108,12 +110,15 @@ test("온보딩에서 발전소를 고르고 설정에서 바꾸거나 지운다
   }).toPass();
   await page.getByRole("button", { name: "다음" }).click();
 
-  const start = page.getByRole("button", { name: "시작하기" });
+  // 처음이면 2단계 버튼도 "다음"(3분 체험 안내로 이어짐, T9.3)
+  const start = page.getByRole("button", { name: "다음", exact: true });
   await expect(start).toBeDisabled();
   await page.getByRole("button", { name: "발전소로" }).click();
   await page.getByLabel("본부").selectOption({ label: "한빛원자력본부" });
   await page.getByRole("radio", { name: /한빛 2발전소/ }).check();
   await start.click();
+  // 처음이라 3분 체험 안내가 나온다 (T9.3) — 이 테스트는 건너뛴다
+  await page.getByRole("button", { name: "나중에 하기" }).click();
   await expect(page.getByRole("heading", { name: /운전원님/ })).toBeVisible();
 
   await page.goto("/me/settings");

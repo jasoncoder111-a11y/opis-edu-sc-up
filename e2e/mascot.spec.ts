@@ -78,9 +78,11 @@ test.describe("웅찌 배치", () => {
     const cases: [string, RegExp][] = [
       ["/", /^po_0[13]$/], // 손흔들며 인사 또는 밤 교대 앉아있기
       ["/onboarding", /^po_20$/], // 참여를 유도하는 자세
+      ["/onboarding/trial", /^po_15$/], // 체험 시나리오 시작 전: 고개숙여 인사 (T9.3)
       ["/collection", /^po_16$/], // 빈 도감: 빼꼼
       ["/me", /^po_14$/], // 노트 없음: 엄지 척
       ["/me/settings", /^po_18$/], // 정보 머리: 경청하는 자세
+      ["/me/settings/guide", /^po_18$/], // 사용법 머리: 경청하는 자세 (T9.6)
       ["/no-such-page", /^po_16$/], // 404: 빼꼼
     ];
     for (const [path, pose] of cases) {

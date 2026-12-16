@@ -30,6 +30,7 @@ export const POSE = {
   board: "po_09", // 폼보드
   hug: "po_11", // 허그
   thumbsUp: "po_14", // 엄지 척
+  bow: "po_15", // 고개숙여 인사
   peek: "po_16", // 빼꼼
   heart: "po_17", // 하트
   listen: "po_18", // 경청하는 자세
@@ -53,7 +54,7 @@ export interface MascotPlacement {
 
 export type MascotSituation =
   | { screen: "home"; hour: number }
-  | { screen: "onboarding" }
+  | { screen: "onboarding"; step?: "trial" }
   | { screen: "library"; resultCount: number }
   | { screen: "eventSummary" }
   | { screen: "collection"; owned: number }
@@ -77,7 +78,8 @@ export function mascotFor(s: MascotSituation): MascotPlacement | null {
     case "home":
       return { pose: isNightShift(s.hour) ? POSE.sit : POSE.wave, size: "S" };
     case "onboarding":
-      return { pose: POSE.invite, size: "M" };
+      // 체험 시나리오 시작 전(09 G1)은 고개숙여 인사, 직무·노형 고르기는 참여를 유도하는 자세
+      return { pose: s.step === "trial" ? POSE.bow : POSE.invite, size: "M" };
     case "library":
       // 결과가 있으면 목록에 집중 (빈 결과에서만)
       return s.resultCount === 0 ? { pose: POSE.observe, size: "M" } : null;

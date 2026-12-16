@@ -1,16 +1,21 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { firstRunStep } from "@/domain/guide";
 import { useProgress } from "@/features/progress/useProgress";
 import { JobModePicker } from "./JobModePicker";
 import { PlantFocusPicker } from "./PlantFocusPicker";
 
-/** 온보딩 2단계: 직무(5.1) → 내 노형·발전소(5.1-2, 건너뛸 수 있음) → 홈 */
+/**
+ * 온보딩 2단계: 직무(5.1) → 내 노형·발전소(5.1-2, 건너뛸 수 있음) → 첫 실행이면 3분 체험 안내(5.1-3, T9.3), 아니면 홈
+ */
 export function OnboardingFlow({ mascot, withEvents }: { mascot: ReactNode; withEvents: readonly string[] }) {
   const [step, setStep] = useState<"job" | "plant">("job");
   const [progress, save] = useProgress();
   const router = useRouter();
   const heading = useRef<HTMLHeadingElement>(null);
+  // 첫 실행이면 체험 안내로, 설정에서 다시 고른 것이면 홈으로
+  const next = () => router.push(firstRunStep(progress) === "done" ? "/" : "/onboarding/trial");
   // 단계가 바뀌면 화면낭독기·키보드 사용자가 새 제목부터 읽도록 초점을 옮긴다
   useEffect(() => {
     if (step === "plant") heading.current?.focus();
@@ -40,15 +45,16 @@ export function OnboardingFlow({ mascot, withEvents }: { mascot: ReactNode; with
           <PlantFocusPicker
             initial={progress.plantFocus}
             withEvents={withEvents}
-            submitLabel="시작하기"
+            // 첫 실행이면 체험 안내로 이어지므로 "다음", 설정에서 다시 고를 때는 기존대로 "시작하기"(홈으로)
+            submitLabel={firstRunStep(progress) === "done" ? "시작하기" : "다음"}
             onSubmit={(plantFocus) => {
               save({ ...progress, plantFocus });
-              router.push("/");
+              next();
             }}
           />
           <button
             type="button"
-            onClick={() => router.push("/")}
+            onClick={next}
             className="min-h-12 w-full rounded-button border border-line bg-surface font-semibold"
           >
             나중에 고를게요

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { eventOfTheDay, type OpisEvent } from "@/domain/event";
+import { firstRunStep } from "@/domain/guide";
 import type { Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
 import { LevelChip } from "@/features/gamification/Level";
@@ -39,6 +40,7 @@ export function HomeView({
   const todaysScenario = todays && scenarios.find((s) => s.eventId === todays.id);
   const notDone = scenarios.filter((s) => !progress.completedScenarios.includes(s.id));
   const collected = Object.keys(progress.collection).length;
+  const firstRun = firstRunStep(progress);
 
   return (
     <div className="space-y-5">
@@ -58,11 +60,21 @@ export function HomeView({
         </div>
       </header>
 
-      {!progress.jobMode && (
+      {/* 첫 실행 흐름 안내 (09 G1): 직무 고르기 → 3분 체험. 끝내거나 "나중에 하기"를 고르면 사라진다 */}
+      {firstRun !== "done" ? (
         <Card className="flex items-center justify-between gap-3">
-          <p>직무를 고르면 맞춤 시나리오를 준비해요</p>
-          <ButtonLink href="/onboarding">고르기</ButtonLink>
+          <p>{firstRun === "job" ? "처음이세요? 직무를 고르고 3분 체험부터 해 봐요" : "3분 체험으로 쓰는 법을 익혀 봐요"}</p>
+          <ButtonLink href={firstRun === "job" ? "/onboarding" : "/onboarding/trial"}>
+            {firstRun === "job" ? "시작하기" : "체험하기"}
+          </ButtonLink>
         </Card>
+      ) : (
+        !progress.jobMode && (
+          <Card className="flex items-center justify-between gap-3">
+            <p>직무를 고르면 맞춤 시나리오를 준비해요</p>
+            <ButtonLink href="/onboarding">고르기</ButtonLink>
+          </Card>
+        )
       )}
 
       <Card>
