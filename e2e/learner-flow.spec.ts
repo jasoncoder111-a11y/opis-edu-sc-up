@@ -149,7 +149,7 @@ async function withPlantFocus(page: import("@playwright/test").Page, plantFocus:
 test("라이브러리 '내 발전소'·'같은 노형' 칩과 발전소 드롭다운, 0건이면 [노형 전체 보기] (T3.18)", async ({ page }) => {
   const events = JSON.parse(readFileSync("src/generated/events.json", "utf8")) as { unit: string }[];
   const count = (re: RegExp) => events.filter((e) => re.test(e.unit)).length;
-  const hanbit2 = count(/^한빛[34]호기$/); // 한빛 2발전소
+  const hanbit2 = count(/^한빛[34](호기$|，)/); // 한빛 2발전소 (공동 사건 "한빛3，한빛4"는 첫 호기로 해석)
   const hanbit1 = count(/^한빛[12]호기$/); // 한빛 1발전소
   await withPlantFocus(page, { kind: "plant", key: "hanbit-2" });
   await page.goto("/events");

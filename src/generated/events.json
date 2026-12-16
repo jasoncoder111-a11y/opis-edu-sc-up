@@ -1,5 +1,90 @@
 [
   {
+    "id": "2020-09-07_한울1，한울2",
+    "opisEventSeqn": 966,
+    "eventDate": "2020-09-07",
+    "eventTime": "17:39",
+    "unit": "한울1，한울2",
+    "title": "한울 1발 액체폐기물 증발기용 보조증기 응축수 회수탱크 방사선감시기 동작",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-5 (제2020-02차)",
+    "files": [
+      "2020-09-07_한울1，한울2_조사보고서.pdf",
+      "2020-09-07_한울1，한울2_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2020-09-03_고리4호기",
+    "opisEventSeqn": 963,
+    "eventDate": "2020-09-03",
+    "eventTime": "03:01",
+    "unit": "고리4호기",
+    "title": "태풍(마이삭) 영향으로 인한 고리 4호기 원자로 자동정지 및 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-2 (제2020-02차)",
+    "files": [
+      "2020-09-03_고리4호기_조사보고서.pdf",
+      "2020-09-03_고리4호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2019-07-11_한빛3，한빛4",
+    "opisEventSeqn": 955,
+    "eventDate": "2019-07-11",
+    "eventTime": "15:59",
+    "unit": "한빛3，한빛4",
+    "title": "한빛 2발전소 방사성폐기물건물 내 제염지 건조 작업 중 건조기 내부 화재",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "104-3 (제2019-03차)",
+    "files": [
+      "2019-07-11_한빛3，한빛4_조사보고서.pdf",
+      "2019-07-11_한빛3，한빛4_등급평가.pdf"
+    ],
+    "failureCause": "기타",
+    "status": "published"
+  },
+  {
+    "id": "2018-10-06_한울1，한울2",
+    "opisEventSeqn": 943,
+    "eventDate": "2018-10-06",
+    "eventTime": "13:42",
+    "unit": "한울1，한울2",
+    "title": "태풍(콩레이) 통과 중 강풍으로 인한 방사선 백색비상 발령",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "102-3 (제2019-01차)",
+    "files": [
+      "2018-10-06_한울1，한울2_조사보고서.pdf",
+      "2018-10-06_한울1，한울2_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2017-05-28_월성1호기",
+    "opisEventSeqn": 925,
+    "eventDate": "2017-05-28",
+    "eventTime": "15:20",
+    "unit": "월성1호기",
+    "title": "월성 1호기 계획예방정비를 위한 출력감발 중 전원절체 실패로 인한 예비디젤발전기 기동 및 원자로냉각재펌프 정지에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "96-2 (제2017-03차)",
+    "files": [
+      "2017-05-28_월성1호기_조사보고서.pdf",
+      "2017-05-28_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
     "id": "2019-01-21_월성3호기",
     "opisEventSeqn": 948,
     "eventDate": "2019-01-21",
