@@ -45,7 +45,8 @@ export function OnboardingFlow({ mascot, withEvents }: { mascot: ReactNode; with
           <PlantFocusPicker
             initial={progress.plantFocus}
             withEvents={withEvents}
-            submitLabel="시작하기"
+            // 첫 실행이면 체험 안내로 이어지므로 "다음", 설정에서 다시 고를 때는 기존대로 "시작하기"(홈으로)
+            submitLabel={firstRunStep(progress) === "done" ? "시작하기" : "다음"}
             onSubmit={(plantFocus) => {
               save({ ...progress, plantFocus });
               next();

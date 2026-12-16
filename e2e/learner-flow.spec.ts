@@ -110,7 +110,8 @@ test("온보딩에서 발전소를 고르고 설정에서 바꾸거나 지운다
   }).toPass();
   await page.getByRole("button", { name: "다음" }).click();
 
-  const start = page.getByRole("button", { name: "시작하기" });
+  // 처음이면 2단계 버튼도 "다음"(3분 체험 안내로 이어짐, T9.3)
+  const start = page.getByRole("button", { name: "다음", exact: true });
   await expect(start).toBeDisabled();
   await page.getByRole("button", { name: "발전소로" }).click();
   await page.getByLabel("본부").selectOption({ label: "한빛원자력본부" });

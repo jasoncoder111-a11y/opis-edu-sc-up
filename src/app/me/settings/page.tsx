@@ -23,14 +23,14 @@ export default function SettingsPage() {
       <PageTitle>설정 · 정보</PageTitle>
       <Card>
         <h2 className="mb-2 font-semibold">직무 모드</h2>
-        <Link href="/onboarding" className="text-primary">
+        <Link href="/onboarding" className="inline-flex min-h-12 items-center text-primary">
           직무 다시 고르기 →
         </Link>
       </Card>
       <PlantFocusCard withEvents={withEvents} />
       <Card>
         <h2 className="mb-2 font-semibold">사용법</h2>
-        <Link href="/me/settings/guide" className="text-primary">
+        <Link href="/me/settings/guide" className="inline-flex min-h-12 items-center text-primary">
           사용법 · 자주 묻는 것 보기 →
         </Link>
       </Card>

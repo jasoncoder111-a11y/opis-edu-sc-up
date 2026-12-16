@@ -27,7 +27,9 @@ export default function TrialPage() {
     <Suspense
       fallback={
         <Card>
-          <p className="text-ink-sub">체험 시나리오를 준비하는 중…</p>
+          <p role="status" className="text-ink-sub">
+            체험 시나리오를 준비하는 중…
+          </p>
         </Card>
       }
     >

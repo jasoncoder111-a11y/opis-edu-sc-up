@@ -34,7 +34,7 @@ export function TrialStep({ options }: { options: TrialOption[] }) {
       {trial ? (
         <>
           <Card>
-            <p className="text-caption text-ink-sub">체험 시나리오 · 장면 {trial.sceneCount}개 · ⏱ 3분</p>
+            <p className="text-caption text-ink-sub">체험 시나리오 · 장면 {trial.sceneCount}개 · 약 3분</p>
             <h2 className="mt-1 text-title">{trial.title}</h2>
             <ol className="mt-3 list-decimal space-y-1 pl-5 text-ink-sub">
               <li>그 시점에 알 수 있는 정보만 보여요</li>

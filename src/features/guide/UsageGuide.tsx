@@ -58,8 +58,14 @@ export function UsageGuide() {
         <h2 className="mb-2 font-semibold">자주 묻는 것</h2>
         <div className="divide-y divide-line">
           {FAQ.map((f) => (
-            <details key={f.q} className="py-1">
-              <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{f.q}</summary>
+            <details key={f.q} className="group py-1">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                {/* flex라 기본 펼침 삼각형이 사라져 직접 둔다. 모션 줄이기면 전환 없음 */}
+                <span aria-hidden className="shrink-0 text-ink-sub transition-transform group-open:rotate-180 motion-reduce:transition-none">
+                  ▾
+                </span>
+              </summary>
               <p className="pb-3 text-ink-sub">{f.a}</p>
             </details>
           ))}
