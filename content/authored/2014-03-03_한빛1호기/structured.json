@@ -1,0 +1,920 @@
+{
+  "event_id": "2014-03-03_한빛1호기",
+  "metadata": {
+    "event_id": "2014-03-03_한빛1호기",
+    "title": "한빛 1호기 정상운전 중 전동기구동 보조급수펌프(P018)의 부적절한 자동기동",
+    "unit": "한빛1호기",
+    "event_date": "2014-03-03",
+    "event_time": "22:35",
+    "reactor_type": "PWR(W) 3 Loops",
+    "report_no": "2014-04호(140303Y1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "87-1 (제2015-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2013-50호) 별표 3.2의 “라. 보조급수계통 또는 비상급수계통이 작동한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "2.3 심층방어 기능 저하"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2014-03-03",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 22:35 이전) 정상 출력운전 중. 원자로 열출력 95.6%, 증기발생기 수위(A/B/C) 51.8% / 49.8% / 51.4%로 정상운전범위(45%~55%)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건 발생 전 발전소 상태"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3.1 발전소 계통․기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2014-03-03",
+      "time_label": "22:35:06",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "보조급수펌프 ‘B’가 기동신호(AFS-MD) 없이 자동 기동되고 출구 유량조절밸브 3개(HV113, 114, 115)가 자동 개방되어 증기발생기로 보조급수가 공급됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2014-03-03",
+      "time_label": "22:36:49",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "핸드스위치(AL-HS-206)를 조작하여 보조급수펌프 ‘B’의 수동정지를 시도하였으나 정지되지 않음(비정상 자동기동신호가 계속 유지된 것으로 추정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-03-03",
+      "time_label": "22:39:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "보조급수펌프 출구 유량조절밸브를 수동차단하여 보조급수 주입 차단(주입 3분 54초). 증기발생기 수위의 변화량은 3% 이내로 정상운전범위 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3.1 발전소 계통․기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-03-03",
+      "time_label": "22:59:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "보조급수펌프 ‘B’ 비정상 자동기동신호 자동리셋",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-03-03",
+      "time_label": "23:00:02",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "보조급수펌프 ‘B’ 수동정지, 정상운전 상태로 복구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-03-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 1차 기동 이후) 전동기구동 보조급수펌프 차단기를 구동하는 반도체식 논리회로(SSILS)의 오작동을 원인으로 추정하고 관련 제어카드 3매(CBM, ULM, FBM 각 1매)를 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-03-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 카드 교체 이후) 보조급수계통 펌프 및 밸브 가동중시험(정기-3542A)으로 펌프의 운전가능성과 기동회로 건전성을 확인. 교체카드는 육안점검과 기능시험 및 회로기판 정밀점검(ICT)을 실시하였으나 특이사항을 발견하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-03-19",
+      "time_label": "09:04:53",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "첫 번째 기동과 동일한 현상으로 보조급수펌프 ‘B’가 자동 기동되고 출구 유량조절밸브 3개가 자동 개방되어 증기발생기로 보조급수가 공급됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-03-19",
+      "time_label": "09:05:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "보조급수펌프 ‘B’ 수동정지를 시도하였으나 정지되지 않음(비정상 자동기동신호가 계속 유지된 것으로 추정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-03-19",
+      "time_label": "09:06:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "보조급수펌프 출구 유량조절밸브를 수동차단하여 보조급수 주입 차단(주입 1분 7초)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3.1 발전소 계통․기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-03-19",
+      "time_label": "09:06:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(확인 시각은 보고서에 없고 펌프 작동 중) 해당 제어계통의 기동요구신호 상태등이 점등되지 않은 상태에서 보조급수펌프가 작동 중인 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 개 요"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-03-19",
+      "time_label": "09:09:35",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "보조급수펌프 ‘B’ 비정상 자동기동신호 자동리셋",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-03-19",
+      "time_label": "09:10:28",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "보조급수펌프 ‘B’ 수동정지, 정상운전 상태로 복구. 2회 기동 시 모두 특이작업이 없었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 2차 기동 이후) 펌프 기동과 관련된 제어카드 6매를 전량(CBM 1장, ACBM 1장, ULM 3장, FBM 1장) 교체. 첫 번째 기동시 교체한 카드 3장도 재교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-03-20",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 2차 기동 이후) 원전운영자에게 보조급수계통의 운전가능성을 평가할 것을 요구. 운영기술지침서 3.7.5항은 운전모드 1,2,3에서 3개 계열이 운전가능할 것을 요구함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3.2 보조급수계통 운전가능성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 2차 기동 이후) 가동중시험(정기-3542A)과 공학적안전설비 부계전기시험(정기-3712)을 추가로 실시하여 자동 및 수동신호에 의해 계통이 작동됨을 확인. 점검요구사항을 모두 충족하는 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.2 보조급수계통 운전가능성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 2차 기동 이후) 교체된 카드 총 9매를 40배율 현미경을 이용한 기판/소자 정밀점검, 기능시험, 회로기판 정밀점검(ICT)으로 점검한 결과 모두 양호. 캐비닛 후면 패널은 원자로정지를 유발할 수 있는 관련제어카드가 동일캐비닛 내에 있어 운전 중 상세점검이 불가능",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-03-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 2차 기동 이후) 캐비닛 후면 패널 단자대 등 8개소에 펌프 기동회로 입출력값 감시를 위한 연속기록계를 설치, 운영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2014-04-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 단기대책 완료 시기인 ‘14.4월의 첫날로 표기) 비정상-3542(보조급수계통 이상)에 기동불능시 조치 등을 추가 개정하고 수립절차에 대한 운전원 교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2014-04-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "전자회로 모의시험장치에 교체 인출된 카드 6매를 설치하여 장기 기능시험 시작(‘14.4.2~15.3.10). 수행결과 특이사항은 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2014-09-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(‘14.9월 말까지) 보조급수펌프 ‘B’에 대한 부계전기시험을 당초 3개월에서 1개월로 단축하여 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.2 보조급수계통 운전가능성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2015-01-22",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "0등급으로 상정. 안전계통의 거짓 신호에 의한 작동 후 시설의 안전에 영향을 미치지 않고 정상 운전상태로 복귀된 경우에 해당",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2015-03-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제22차 계획예방정비 개시. 개시 전까지 약 12개월간 수행한 연속기록계 점검과정에서 비정상신호가 발생되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2015-04-22",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "운전 중 점검이 불가능하였던 캐비닛 후면 패널 단자대에 대한 집중점검(이물질여부, 단자조임상태, 카드슬롯 상태 등)을 실시하였으나 특이사항이 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2015-10-19",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 원전운영자의 원인 및 영향파악과 재발방지대책이 적절한 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "두 번째 기동 이후 교체한 시지연 제어용 ULM 시지연 카드(Slot-28, 29)에서 일시적인 오신호가 발생한 것으로 추정. 제어카드에서 명확한 결함이 확인되지는 않았음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 점검 결과"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "SSILS 캐비닛 또는 교체된 SSILS 전자카드 비정상을 고장원인으로 본 원전운영자의 평가는 적절한 것으로 판단. 작동요구신호(AFS-MD)를 발생시킬 조건이 아니었고, 기동요구신호 상태등이 점등되지 않았으며, 카드 교체 후 재기동이 재발하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "비정상 자동기동신호가 계속 유지된 것으로 추정되어, 핸드스위치로 수동정지를 시도하여도 펌프가 정지되지 않고 보조급수 주입이 이어짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "첫 번째 기동 후에는 관련 카드 3매만 교체하였고, ACBM 1매와 시지연 ULM 2매는 두 번째 기동 후에 추가교체함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "보조급수계통 펌프 및 밸브 가동중시험, 공학적안전설비 부계전기 시험 등을 추가 실시하여 운전가능성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "기동회로 내 전자카드 6매(ULM 3매, CBM·ACBM 2매, FBM 1매) 전량 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "프로그램 패널 후면 단자 및 슬롯 점검(단자대 조임 및 이물질 상태)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "교체 제어카드 정밀 점검: Tin Whisker 발생여부 점검, SSILS카드 점검기 기능시험 및 회로기판 정밀점검(ICT)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "캐비닛 내부 이물질 성분 분석(한국화학융합연구원): 전자회로기판에 영향 가능성은 낮은 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "펌프 기동회로 입/출력과 관련된 8개 지점에 연속감시 기록계 설치·운영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "부적절한 자동기동 관련 비정상대응 절차(비정상-3542) 수립 및 수립절차에 대한 운전원 교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘15.5",
+      "description": "(중기대책, 완료) 인출된 카드 6매의 오신호 발생유무 확인을 위한 장기 기능시험 수행, 전자제어카드 상태등 주 1회 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘15.5",
+      "description": "(중기대책, 완료) 22차 OH중 제어캐비닛(61A) 내부 결선 상태 등 상세점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘15.5",
+      "description": "(중기대책, 완료) 보조급수계통 제어카드 관리등급을 ‘B’에서 ‘A-2’로 상향, 회로기판 정밀점검(ICT) 주기 단축(매 3~4주기→매2주기)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "1호기: ~18.3, 2호기: ~‘17.9",
+      "description": "보조급수펌프 시지연회로 개선 설계변경 추진: 시지연회로와 출구밸브회로를 물리적 분리하는 별도 카드 설치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "안전계통 펌프가 저절로 기동하면 증기발생기 수위 등 실제 기동요구 조건이 있는지부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "펌프가 수동으로 정지되지 않으면 출구 유량조절밸브로 급수를 먼저 차단해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "text": "현상이 남아 있는 동안 상태등처럼 곧 사라질 단서를 확인해 두면 원인을 좁히는 근거가 돼요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "부품을 바꾼 뒤 같은 현상이 다시 나타나면 관련 회로의 카드 전체로 점검·교체 범위를 넓혀요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "운전 중에 열어 볼 수 없는 곳은 기록계로 감시하고 계획예방정비 때 상세점검해요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "결함이 눈에 보이지 않았다면 원인을 추정으로 적고, 근거와 이어지는 감시 조치를 함께 남겨요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "text": "한 번 겪은 이상은 비정상 절차서와 교육에 담아 다음 근무조도 같은 방법으로 대응하게 해요.",
+      "cause_tags": [
+        "CAP",
+        "비상조치"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.2 보조급수계통 운전가능성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 유사사건의 재발방지대책 평가"
+        }
+      ]
+    }
+  ]
+}
