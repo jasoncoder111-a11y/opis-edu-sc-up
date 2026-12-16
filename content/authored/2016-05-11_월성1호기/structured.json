@@ -1,0 +1,916 @@
+{
+  "event_id": "2016-05-11_월성1호기",
+  "metadata": {
+    "event_id": "2016-05-11_월성1호기",
+    "title": "월성 1호기 액체방출밸브(LRV PV3) 개방에 따른 가압기 저수위에 의한 원자로 자동정지",
+    "unit": "월성1호기",
+    "event_date": "2016-05-11",
+    "event_time": "22:06",
+    "reactor_type": "PHWR 2 Loops",
+    "report_no": "2016-08호(160511W1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "92-5 (제2016-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "액체방출밸브 구동기 다이아프램 납품. 이후 자재창고에 보관 환경에 적합하게 분류되어 보관됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-02-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제24차 계획예방정비(2016.2.29~4.14) 시작. 액체방출밸브(LRV) 다이아프램은 예방정비기준에 따라 매 3주기마다 전량 교체하며 이번 정비에서 교체 대상임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3.2 다이아프램 설치 적합성 검토, 3.2.3.3 윤활재 도포가 다이아프램 손상에 끼친 영향 검토"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 다이아프램 손상 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-03-11",
+      "time_label": null,
+      "actor": "정비 작업자",
+      "is_decision_point": true,
+      "description": "액체방출밸브 4대의 구동기 다이아프램 교체작업(2016.3.11~3.18) 시작. 다이아프램 볼트 홀을 정렬하며 상부 케이싱(약 45kg)을 조립하는 작업으로, 정비절차서 조립단계에는 내부 이물질 유입을 확인하는 단계만 기술되어 있고 윤활유 사용제한은 기재되어 있지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-03-18",
+      "time_label": null,
+      "actor": "정비 작업자",
+      "is_decision_point": false,
+      "description": "다이아프램 교체작업 종료. 작업자는 다이아프램 손상 방지 및 볼트 구멍의 원활한 정렬을 위해 다이아프램과 케이싱 접촉면 상/하부와 설치플레이트 상부에 윤활제를 도포함. 정비기록지에는 윤활유 도포와 관련된 특이사항이 기록되지 않음(도포 사실은 사건 후 작업자 면담과 분해점검에서 확인됨)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-04-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제24차 계획예방정비 완료. 이후 중요작업 항목에 대해 OH 완료 후 60일 까지 설비점검(OH+60 점검)을 수행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-05-04",
+      "time_label": "10:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "OH 완료 후 20일째 OH+60 설비점검 중 액체방출밸브 PV3 구동기 다이아프램에서 미세한 공기 누설을 확인하고 통지를 발행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-05-04",
+      "time_label": "10:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "발견 당일 다이아프램 체결 볼트 조임을 통해 누설량을 최소화하고 버블테스트로 일정한 누설량 유지를 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-05-04",
+      "time_label": "10:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "순시점검을 강화(매 2시간 주기점검)하여 기포 확인 등 누설량의 급격한 변동을 점검하고, 누설량 증가 시 운전원 대응 방안(관련 비정상/비상운전절차서 숙지, 냉각재 유출량 최소화를 위한 기계적 개깅(고정) 방법 숙지)을 마련함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-05-11",
+      "time_label": "22:04:00",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "사건 전 발전소 운전상태: 원자로 열출력 100 %, 발전기 출력 691 MWe, 원자로냉각재계통 압력 93.9 bar(g), 출구모관 평균 온도 309.9 ℃, 증기발생기 평균압력 45.9 bar(g)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-05-11",
+      "time_label": "22:04:29",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로냉각재계통 액체방출밸브(PV3) 개방 경보 발생. 운전원은 비정상 1-2332A(냉각재액체방출밸브 고장 열림)를 수행함. 냉각재가 해당 유로를 통해 탈기응축기로 유출됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-05-11",
+      "time_label": "22:05:51",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 수동 연속출력감발(Setback) 수행 (0.5%/sec 감발율)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-05-11",
+      "time_label": "22:05:57",
+      "actor": "원자로 제어계통",
+      "is_decision_point": false,
+      "description": "원자로 자동 Setback 발생 (0.1%/sec 감발율). 등급평가 개략도는 탈기응축기 고압력에 의한 것으로 표시함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-05-11",
+      "time_label": "22:06:20",
+      "actor": "계통",
+      "is_decision_point": false,
+      "description": "탈기응축기 후단 중수공급탱크로 연결된 냉각재 온도증가로(76℃초과) 배출유로 자동격리(PV16, LCV8/15 닫힘)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-05-11",
+      "time_label": "22:06:53",
+      "actor": "원자로보호계통",
+      "is_decision_point": false,
+      "description": "가압기 저수위(설정치 4m, 원자로출력 69%)로 제2정지계통(독물질 주입) 원자로 정지신호 발생 및 작동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-05-11",
+      "time_label": "22:06:54",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "가압기 저수위로 제1정지계통(정지봉 삽입) 원자로 정지신호 발생 및 작동. 정지봉 28개가 모두 삽입되고 독물질 주입탱크 6개도 모두 주입됨. 운전원은 비상-001(출력감발 시 우선 조치)을 수행하고, 단계 3.4항에서 가압기 저수위(7.26m이하) 전환 조건에 해당하여 비상-004(냉각재 소량상실사고)로 전환함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가, 3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가, 3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-05-11",
+      "time_label": "22:11:24",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "과도기간 중 냉각재계통 압력감소로 액체방출밸브 PV3 재닫힘 발생, 열림경보 소멸",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-05-11",
+      "time_label": "22:11:24",
+      "actor": "현장운전원",
+      "is_decision_point": false,
+      "description": "PV3 재닫힘 시 현장운전원이 기계적 개깅(고정)을 수행하여 냉각재 추가 유출을 방지함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-05-11",
+      "time_label": "22:11:45",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "터빈 수동 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-05-11",
+      "time_label": "22:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "증기발생기를 이용한 원자로 냉각 개시",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-05-11",
+      "time_label": "22:52",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "정지냉각펌프 기동 및 정지냉각계통 운전 개시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-05-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "PV3 구동기를 분해점검하여 다이아프램 볼트 체결을 위한 홀 4개소에서 홀 간 및 외경방향으로 손상(찢어짐)되었음을 확인함. 사건조사팀이 입회함(분해점검 시각은 보고서에 없어 이날 첫 항목에 두었으며, 보증정지 도달과의 실제 순서는 알 수 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-05-12",
+      "time_label": "02:11",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로 보증정지 도달(냉각재 온도 54.6℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "다이아프램의 설계/제작/보관 적합성 확인: 품질요건에 적합하게 제작되었고 자재창고 보관 기간도 제작자가 제시한 보관 기간(12년 이내)을 만족하며, 성분분석 결과 2010년 및 2016년에 인출된 것과 손상된 다이아프램이 모두 동일한 재질임을 확인함(확인한 날짜는 보고서에 없어 조사보고서 발행일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "작업자 면담으로 다이아프램 설치 때 윤활제를 도포한 것을 파악하고, 모든 액체방출밸브를 분해하여 윤활제가 도포되어 있고 다이아프램의 볼트 홀 일부가 타원형으로 변형되었음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3.2 다이아프램 설치 적합성 검토, 3.2.3.3 윤활재 도포가 다이아프램 손상에 끼친 영향 검토"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "윤활제 도포 유무 대조시험: 구동 공기를 가압하여 약 12시간 경과 시점에서 다이아프램 접합 볼트(총 36개)의 체결력이 윤활유를 도포한 경우 약 10.4 lbs.ft, 도포하지 않은 경우 약 1.8 lbs.ft 감소함을 확인함. 미국전력연구원 지침과 제작사 최신 매뉴얼에는 윤활유 사용에 따른 영향이 제시되어 있으나 정비절차서에는 반영되지 않았음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3.2 다이아프램 설치 적합성 검토, 3.2.3.3 윤활재 도포가 다이아프램 손상에 끼친 영향 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "윤활제 도포 금지 주의사항과 볼트 체결 방법 개선사항을 반영한 신규 절차서를 작성하고, 액체방출밸브 4대 전체를 신품 다이아프램으로 교체함. 교체후 누설점검 및 성능시험에서 판정기준(개방시간 1초, 닫힘시간 3초)을 만족함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가, 3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "유사밸브 확대 점검: 다이아프램을 교체한 급수 및 복수계통 밸브 3대를 표본으로 분해 점검하여 윤활유 도포흔적이 없음을 확인하고, 액체방출밸브를 제외한 37개 밸브의 외부 윤활제 흔적, 공기누설, 볼트 체결력(토크)을 점검하여 모두 이상이 없음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가, 3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2016-05-24",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "원전운영자의 단기·장기 재발방지대책을 검토하여 적절한 것으로 판단하고, 기술적 측면에서 월성 1호기 재가동은 문제가 없는 것으로 판단함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성 평가, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2016-07-13",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2016-2차 원전사건등급평가위원회 상정. 예상된 사건, 안전기능 완전충족으로 기초등급 0, 추가 상향 요인 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "(원자로 자동정지) 액체방출밸브 PV3이 개방되어 원자로냉각재계통 냉각재가 탈기응축기로 유출되었고, 재고량 감소에 따라 가압기 저수위 신호가 발생하여 원자로가 자동정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 원자로 자동정지 원인, 4.2 액체방출밸브(LRV PV3) 개방 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "(PV3 개방) 다이아프램 볼트 체결 홀 4개소가 손상되어 구동공기가 누설됨. 액체방출밸브는 구동공기압으로 닫힘 상태를 유지하며 구동공기압을 상실하면 스프링 탄성에 의하여 열림 방향으로 작동하는 고장개방형 밸브임",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "(다이아프램 손상) 정비 후 조립과정에서 다이아프램 접촉면에 윤활제를 사용하여 볼트 체결력이 약화된 상태에서, 구동공기 압력에 의해 다이아프램 중심방향으로 작용하는 힘 때문에 볼트 홀 부위 손상이 발생함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3.2 다이아프램 설치 적합성 검토, 3.2.3.3 윤활재 도포가 다이아프램 손상에 끼친 영향 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "다이아프램 조립 시 윤활제를 사용하지 않도록 제시한 해외 기술정보(미국전력연구원 지침, 제작사 최신 매뉴얼)가 정비절차서에 반영되지 않음. 관련 정비절차서에는 윤활유 사용제한이 기재되어 있지 않았음",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "월성1발전소를 포함하여 한수원(주) 전사 공기구동밸브 정비절차서 및 예방정비기준에도 윤활제 관련 언급사항이 없는 것으로 파악됨",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "다이아프램 교체 정비절차서(WS01M-33320-VV-D-002A-Q) 신규 작성: 기존 액체방출밸브 정비절차서에서 별도 분리하여 윤활제 도포 금지 주의사항 추가 및 볼트 체결 방법 개선(최종 토크가 50 lbs.ft가 될 때까지 반복 조임)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가, 3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "액체방출밸브 4대 전수 분해점검 및 다이아프램 전량 신품 교체, 교체 후 성능시험 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가, 3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동종 또는 유사 밸브 확대 점검: 지난 OH중 정비가 수행된 다이아프램 설치 밸브(37개) 체결력 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가, 3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가, 3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "전 원전 유사사례 확인 및 점검: 전 원전 공기구동밸브 다이아프램 정비절차서 등 점검, 운전 중 점검 가능한 밸브의 다이아프램 수축/변형 여부 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가, 3.5 재발방지 조치 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "협력사 정비절차서 검토 및 개선: 제작사 매뉴얼 개정 및 확보현황 점검, 정비경험사례/해외기술정보 등을 검토하여 협력사 정비절차서(1,130건)에 반영",
+      "due_text": "~‘17.11",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "계획예방정비 시 정비품질 확인조직 신설 운영: 절차서 중요 단계 입회 확인 등",
+      "due_text": "차기 OH~",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전사 공기구동밸브 관련 절차서를 검토하여 윤활유 관련 주의사항을 개정할 계획",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "누설이 작고 일정해도 고장개방형 밸브라면 갑자기 열리는 경우까지 대응 절차와 고정 방법을 미리 익혀 둬요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        }
+      ]
+    },
+    {
+      "text": "밸브 개방 경보가 뜨면 직전 계통 압력과 견줘 고장 열림인지 가리고, 해당 비정상절차서로 들어가요.",
+      "cause_tags": [
+        "비상조치",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 밸브가 다시 닫혔다면 그 틈에 기계적으로 고정해 추가 유출을 막아요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "절차서에 없는 재료를 쓰고 싶어지면 바르기 전에 제작사 매뉴얼과 기술지침부터 확인하고 기록해요.",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "교체한 지 얼마 안 된 부품에서 이상이 보이면 제품 자체와 설치 과정을 나눠 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인, 3.2.2 액체방출밸브 PV3 비정상 개방 원인, 3.2.3.1 다이아프램 설계/제작/보관 적합성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3.1 다이아프램 설계/제작/보관 적합성 확인, 3.2.3.2 다이아프램 설치 적합성 검토"
+        }
+      ]
+    },
+    {
+      "text": "해외 기술정보와 제작사 최신 매뉴얼이 정비절차서에 들어가 있는지 주기적으로 대조해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3.4 다이아프램 손상 원인 종합, 3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성 평가, 5. 결론"
+        }
+      ]
+    },
+    {
+      "text": "면담으로 알게 된 사실은 표본 분해점검 같은 다른 방법으로 한 번 더 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 고장 부품 정비 및 유사부위 점검의 적절성 평가, 3.4 발전소 계통․기기 거동 및 소내외 방사선영향 평가"
+        }
+      ]
+    }
+  ]
+}
