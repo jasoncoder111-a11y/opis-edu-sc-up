@@ -8,13 +8,13 @@ import {
 const events = parseIndexCsv(readFileSync("data/index.csv", "utf8"));
 
 describe("발전소 기준표", () => {
-  it("index.csv의 모든 호기(66건)가 기준표 호기로 해석되고, 선택지가 아닌 호기는 영구정지 월성1호기뿐", () => {
-    expect(events).toHaveLength(66);
+  it("index.csv의 모든 호기(71건)가 기준표 호기로 해석되고, 선택지가 아닌 호기는 영구정지 월성1·고리1호기뿐", () => {
+    expect(events).toHaveLength(71);
     const units = [...new Set(events.map((e) => e.unit))];
     expect(units.filter((u) => !resolveUnit(u))).toEqual([]);
     const notSelectable = units.filter((u) => !isSelectableStatus(resolveUnit(u)!.unit.status));
-    expect(notSelectable).toEqual(["월성1호기"]);
-    expect(new Set(units.map((u) => resolveUnit(u)!.unit.name)).size).toBe(26);
+    expect([...notSelectable].sort()).toEqual(["고리1호기", "월성1호기"]);
+    expect(new Set(units.map((u) => resolveUnit(u)!.unit.name)).size).toBe(27);
   });
 
   it("여러 호기 공동 사건(수집기가 쉼표를 전각으로 바꾼 이름)은 첫 호기로 해석한다", () => {

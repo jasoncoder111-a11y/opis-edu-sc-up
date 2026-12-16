@@ -1,5 +1,90 @@
 [
   {
+    "id": "2015-05-14_월성4호기",
+    "opisEventSeqn": 892,
+    "eventDate": "2015-05-14",
+    "eventTime": "17:06",
+    "unit": "월성4호기",
+    "title": "월성 4호기 사용후핵연료 저장조내 핵연료다발 수중 취급 중 연료봉 이탈 및 낙하",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "89-2 (제2015-03차)",
+    "files": [
+      "2015-05-14_월성4호기_조사보고서.pdf",
+      "2015-05-14_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2014-10-01_한빛2호기",
+    "opisEventSeqn": 884,
+    "eventDate": "2014-10-01",
+    "eventTime": "13:57",
+    "unit": "한빛2호기",
+    "title": "계획예방정비 중 교체 고압차단기반의 부적절한 작업관리에 기인한 한빛 1，2호기 안전모선 저전압 및 비상디젤발전기 기동",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "87-2 (제2015-01차)",
+    "files": [
+      "2014-10-01_한빛2호기_조사보고서.pdf",
+      "2014-10-01_한빛2호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2013-04-14_고리4호기",
+    "opisEventSeqn": 860,
+    "eventDate": "2013-04-14",
+    "eventTime": "11:34",
+    "unit": "고리4호기",
+    "title": "원자로냉각재계통 냉각감압중 증기관 저압력으로인한 안전주입",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "81-3 (제2013-03차)",
+    "files": [
+      "2013-04-14_고리4호기_조사보고서.pdf",
+      "2013-04-14_고리4호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2012-11-26_한울6호기",
+    "opisEventSeqn": 855,
+    "eventDate": "2012-11-26",
+    "eventTime": "01:03",
+    "unit": "한울6호기",
+    "title": "계획예방정비 중 부적절한 안전주입",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "79-6 (제2013-01차)",
+    "files": [
+      "2012-11-26_한울6호기_조사보고서.pdf",
+      "2012-11-26_한울6호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2012-02-09_고리1호기",
+    "opisEventSeqn": 832,
+    "eventDate": "2012-02-09",
+    "eventTime": "20:34",
+    "unit": "고리1호기",
+    "title": "계획예방정비 중 소외전원상실 및 비상디젤발전기 기동실패에 의한 교류전원 완전상실",
+    "inesGrade": 2,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "76-8 (제2012-01차)",
+    "files": [
+      "2012-02-09_고리1호기_조사보고서.pdf",
+      "2012-02-09_고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
     "id": "2020-09-03_고리2호기",
     "opisEventSeqn": 965,
     "eventDate": "2020-09-03",
