@@ -4,7 +4,7 @@ import { isHumanReviewed } from "@/domain/scenario";
 import { TrialStep } from "@/features/guide/TrialStep";
 import { Card } from "@/features/ui";
 
-export const metadata = { title: "3분 체험 · OPIS-EDU" };
+export const metadata = { title: "3분 체험" };
 
 /** 체험 후보: 저장소 예시 + 사람이 게시한 시나리오 (로그인 세션으로 읽으므로 Suspense 안에서) */
 async function Trial() {

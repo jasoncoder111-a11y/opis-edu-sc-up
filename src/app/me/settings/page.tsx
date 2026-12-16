@@ -11,7 +11,7 @@ import { PlantFocusCard } from "@/features/settings/PlantFocusCard";
 import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "설정 · OPIS-EDU" };
+export const metadata = { title: "설정" };
 
 export default function SettingsPage() {
   const withEvents = [...choicesWithEvents(repoEvents.map((e) => e.unit))];

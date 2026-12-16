@@ -63,7 +63,8 @@ test("체험은 나중에 할 수 있고, 사용법 화면에서 처음 안내�
   await expect(firstRunCard(page)).toHaveCount(0);
 
   await page.goto("/me/settings");
-  await page.getByRole("link", { name: /사용법/ }).click();
+  // 상단 바에도 "사용법"(?) 링크가 있으므로 본문의 설정 카드를 누른다
+  await page.getByRole("main").getByRole("link", { name: /사용법/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "사용법" })).toBeVisible();
   // 자주 묻는 것: 펼치면 답이 보인다
   await page.getByText("로그인 메일이 안 와요").click();

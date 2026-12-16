@@ -4,7 +4,7 @@ import { choicesWithEvents } from "@/domain/plantFocus";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { OnboardingFlow } from "@/features/onboarding/OnboardingFlow";
 
-export const metadata = { title: "직무 선택 · OPIS-EDU" };
+export const metadata = { title: "직무 선택" };
 
 export default function OnboardingPage() {
   const withEvents = [...choicesWithEvents(repoEvents.map((e) => e.unit))];

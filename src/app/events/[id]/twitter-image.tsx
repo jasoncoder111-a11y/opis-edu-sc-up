@@ -3,7 +3,7 @@ import { contentReader } from "@/composition";
 import { EventOgImage, ogFonts, SiteOgImage } from "@/features/brand/og";
 
 // 사건별 트위터(X) 카드 그림. opengraph-image와 같은 그림
-export const alt = "OPIS-EDU 사건 카드 — 제목·날짜·호기·INES 등급";
+export const alt = "나라면 사건 카드 — 제목·날짜·호기·INES 등급";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

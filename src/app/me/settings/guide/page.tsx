@@ -2,9 +2,10 @@ import Link from "next/link";
 import { mascotFor } from "@/domain/mascot";
 import { UsageGuide } from "@/features/guide/UsageGuide";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
+import { SITE_NAME } from "@/features/brand/site";
 import { PageTitle } from "@/features/ui";
 
-export const metadata = { title: "사용법 · OPIS-EDU" };
+export const metadata = { title: "사용법" };
 
 export default function UsageGuidePage() {
   return (
@@ -18,6 +19,10 @@ export default function UsageGuidePage() {
         <MascotSlot placement={mascotFor({ screen: "settings" })} />
       </div>
       <UsageGuide />
+      {/* 비공식 표기는 상단 바에 두지 않고 여기와 공유 미리보기에만 (12_브랜딩 2-1절) */}
+      <p className="text-caption text-ink-sub">
+        {SITE_NAME}은 KINS OPIS 공개 보고서로 만든 비공식 교육용 앱이에요. KINS 공식 앱이 아니에요.
+      </p>
     </div>
   );
 }

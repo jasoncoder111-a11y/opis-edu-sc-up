@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { UserRoleView } from "@/features/admin/UserRoleView";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "사용자 역할 · OPIS-EDU" };
+export const metadata = { title: "사용자 역할" };
 
 export default function UsersPage() {
   return (

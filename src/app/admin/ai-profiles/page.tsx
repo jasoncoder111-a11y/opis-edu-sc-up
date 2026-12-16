@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { AiProfileView } from "@/features/admin/AiProfileView";
 import { Card, PageTitle } from "@/features/ui";
 
-export const metadata = { title: "AI 프로필 · OPIS-EDU" };
+export const metadata = { title: "AI 프로필" };
 
 export default function AiProfilesPage() {
   return (

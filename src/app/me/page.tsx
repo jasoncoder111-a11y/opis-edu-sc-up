@@ -5,7 +5,7 @@ import { AccountCard } from "@/features/auth/AccountCard";
 import { MeView } from "@/features/me/MeView";
 import { PageTitle } from "@/features/ui";
 
-export const metadata = { title: "나 · OPIS-EDU" };
+export const metadata = { title: "나" };
 
 export default async function MePage() {
   const scenarios = toTaggedScenarios(await contentReader.listScenarios());
