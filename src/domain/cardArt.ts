@@ -4,6 +4,7 @@
  * 부지 키(site)만 돌려준다 → 실제 색은 app/globals.css `.card-art` 팔레트 한 곳에서 정한다.
  */
 import { cardRarity, type OpisEvent } from "./event";
+import { parseUnitName } from "./plant";
 
 /** 부지(권역)별 팔레트 키. 같은 권역의 신규 부지는 같은 색을 쓴다 */
 export type ArtSite = "kori" | "hanbit" | "hanul" | "wolseong" | "other";
@@ -34,27 +35,13 @@ export interface CardArtSpec {
   foil: boolean;
 }
 
-const SITES: readonly { prefix: string; site: ArtSite; newSite: boolean }[] = [
-  // 긴 이름을 먼저 본다 (신고리 ⊃ 고리)
-  { prefix: "신고리", site: "kori", newSite: true },
-  { prefix: "새울", site: "kori", newSite: true },
-  { prefix: "고리", site: "kori", newSite: false },
-  { prefix: "한빛", site: "hanbit", newSite: false },
-  { prefix: "신한울", site: "hanul", newSite: true },
-  { prefix: "한울", site: "hanul", newSite: false },
-  { prefix: "신월성", site: "wolseong", newSite: true },
-  { prefix: "월성", site: "wolseong", newSite: false },
-];
-
+/** 호기 이름 해석은 발전소 기준표(plant.ts)에 맡긴다. 새울 본부는 고리 권역 색을 함께 쓴다 */
 export function parseUnit(unit: string): { site: ArtSite; newSite: boolean; unitNo: number | null; reactor: ArtReactor } {
-  const name = unit.trim();
-  const hit = SITES.find((s) => name.startsWith(s.prefix));
-  const m = /(\d+)\s*호기/.exec(name);
-  const unitNo = m ? Number(m[1]) : null;
-  const site = hit?.site ?? "other";
-  const newSite = hit?.newSite ?? false;
-  const reactor: ArtReactor = site === "wolseong" && !newSite ? "phwr" : "pwr";
-  return { site, newSite, unitNo, reactor };
+  const { hq, newSite, unitNo, reactor: plantReactor } = parseUnitName(unit);
+  const site: ArtSite = hq === null ? "other" : hq === "saeul" ? "kori" : hq;
+  // 기준표에 없는 호기는 접두어로 본다 (월성 1~4 계열만 가압중수로)
+  const phwr = plantReactor !== null ? plantReactor === "candu" : site === "wolseong" && !newSite;
+  return { site, newSite, unitNo, reactor: phwr ? "phwr" : "pwr" };
 }
 
 /** FNV-1a 32비트 */
