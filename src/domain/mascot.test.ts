@@ -44,6 +44,10 @@ describe("배치 규칙 (10_캐릭터_웅찌_적용계획 4절)", () => {
     expect(mascotFor({ screen: "team", state: "error" })?.pose).toBe("po_03");
     expect(mascotFor({ screen: "team", state: "signedOut" })).toBeNull();
   });
+  it("직무 선택은 참여를 유도하는 자세, 체험 시나리오 시작 전(첫 실행)은 고개숙여 인사", () => {
+    expect(mascotFor({ screen: "onboarding" })).toEqual({ pose: "po_20", size: "M" });
+    expect(mascotFor({ screen: "onboarding", step: "trial" })).toEqual({ pose: "po_15", size: "M" });
+  });
   it("AI 조사관 하루 한도 안내에는 에너지 충전 테마", () => {
     expect(mascotFor({ screen: "rag", view: "limit" })).toEqual({ pose: "ds_05", size: "M" });
   });
@@ -75,6 +79,7 @@ describe("넣지 않는 곳 (4.5)", () => {
     const all: MascotSituation[] = [
       ...Array.from({ length: 24 }, (_, hour) => ({ screen: "home", hour }) as const),
       { screen: "onboarding" },
+      { screen: "onboarding", step: "trial" },
       { screen: "library", resultCount: 0 },
       { screen: "eventSummary" },
       { screen: "collection", owned: 0 },

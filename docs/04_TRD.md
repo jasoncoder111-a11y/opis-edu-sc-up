@@ -1,6 +1,6 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
+- 버전: v0.12 (2026-12-16, 첫 실행 흐름 `/onboarding/trial`·사용법 `/me/settings/guide`, 진도 스냅샷 `guide`) · v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
 - 근거: 03_PRD.md v0.6
 - 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
@@ -381,7 +381,8 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | 경로 | 화면 |
 |---|---|
 | `/login` | 매직링크 로그인 |
-| `/onboarding` | 직무 모드 선택 |
+| `/onboarding` | 직무 모드 선택. 첫 실행(`domain/guide.ts` `firstRunStep`이 `done`이 아님)이면 다음은 `/onboarding/trial`, 설정에서 다시 고른 것이면 홈 |
+| `/onboarding/trial` | 첫 실행 3분 체험 시나리오 안내(09 G1, T9.3). 후보는 저장소 예시 + 게시 시나리오(`learnerContent`, 세션을 읽으므로 Suspense 안), 고르기는 `pickTrialScenario`. [체험 시작]·[나중에 하기]가 진도 스냅샷 `guide.firstRunDone = true`를 저장한다(새 표 없음, `learner_progress` jsonb·로컬은 localStorage) |
 | `/` | 홈: 오늘의 사건, 이어하기, 연속일·시즌(P2) |
 | `/events`, `/events/[id]` | 사건 라이브러리·상세(요약, 타임라인, 원인, 그림, 원문) |
 | `/events/[id]/report/[doc]?page=N` | 앱 안 원문 보고서 보기. `doc`은 `investigation`(사건조사보고서)·`grade`(등급평가), 그 사건에 없는 종류·없는 사건은 404. 사건 상세 원문 탭·AI 조사관 출처 칩·ⓘ 근거 쪽이 모두 여기로 연다(`reportViewerHref`). pdf.js(`pdfjs-dist` legacy 빌드, 이 화면에서만 동적 import)로 모든 쪽을 화면 너비 캔버스로 위→아래 이어 그리고, 화면 가까운 쪽만 그린다(멀어지면 비움, 화면 배율 최대 2배). `page`로 바로 이동, "N / 총 M쪽", 2배 보기 토글, 브라우저 확대 허용. 작업자·wasm 디코더는 `scripts/copy-pdfjs.mjs`가 빌드 전에 `public/pdfjs/`로 복사(커밋 안 함). **원본 주소는 `reportSourceUrl()` 한 곳**: 지금은 공개 저장소 `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(CORS `*`), 5절 권한표의 계획(documents Storage, 게시된 사건만 서명 URL)으로 옮기면 이 함수만 바꾼다. 텍스트 선택 층은 없다 |
@@ -389,6 +390,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
+| `/me/settings/guide` | 사용법(09 G4, T9.6 일부): 학습 순서·처음 안내 다시 보기(`guide.firstRunDone = false`)·자주 묻는 것 |
 | `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필: 카드 목록·추가·고치기·켜기/끄기·연결 테스트, 관리자만 (T6.4, 8절) |

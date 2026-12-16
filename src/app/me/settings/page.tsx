@@ -29,6 +29,12 @@ export default function SettingsPage() {
       </Card>
       <PlantFocusCard withEvents={withEvents} />
       <Card>
+        <h2 className="mb-2 font-semibold">사용법</h2>
+        <Link href="/me/settings/guide" className="text-primary">
+          사용법 · 자주 묻는 것 보기 →
+        </Link>
+      </Card>
+      <Card>
         <h2 className="mb-2 font-semibold">화면</h2>
         <FontSizePicker />
         <div className="mt-4">

@@ -48,6 +48,8 @@ for (const scheme of SCHEMES) {
       const screens: { path: string; ready: () => Promise<void> }[] = [
         { path: "/", ready: () => expect(page.getByRole("heading", { level: 1, name: /안녕하세요/ })).toBeVisible() },
         { path: "/onboarding", ready: () => expect(page.getByRole("button", { name: /운전원/ })).toBeVisible() },
+        { path: "/onboarding/trial", ready: () => expect(page.getByRole("button", { name: "체험 시작" })).toBeVisible() },
+        { path: "/me/settings/guide", ready: () => expect(page.getByRole("button", { name: "처음 안내 다시 보기" })).toBeVisible() },
         { path: "/events", ready: () => expect(page.getByRole("link", { name: /중수누설/ }).first()).toBeVisible() },
         { path: "/me", ready: () => expect(page.getByRole("heading", { level: 1, name: /^나$/ })).toBeVisible() },
         { path: "/me/settings", ready: () => expect(page.getByRole("group", { name: "글자 크기" })).toBeVisible() },

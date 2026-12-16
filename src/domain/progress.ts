@@ -2,6 +2,7 @@
 import { cardRarity, type CardRarity, type OpisEvent } from "./event";
 import type { JobMode } from "./scenario";
 import { normalizePlantFocus, type PlantFocus } from "./plantFocus";
+import { emptyGuide, normalizeGuide, type GuideState } from "./guide";
 import { xpForCompletion, xpForDailyCard } from "./gamification/xp";
 import {
   answerDaily,
@@ -38,6 +39,8 @@ export interface Progress {
   notes: Note[];
   /** 하루 3분 도전·주간 테마·기억 카드 복습 상태 (gamification/daily) */
   challenge: ChallengeState;
+  /** 첫 사용 가이드 진행 (09 6절, 파일럿 전에는 첫 실행 흐름만) */
+  guide: GuideState;
 }
 
 const JOB_MODES: readonly unknown[] = ["operator", "maintenance", "other"] satisfies JobMode[];
@@ -52,6 +55,7 @@ export const emptyProgress: Progress = {
   collection: {},
   notes: [],
   challenge: emptyChallenge,
+  guide: emptyGuide,
 };
 
 export interface CompletionEvent {
@@ -141,12 +145,14 @@ export function normalizeProgress(raw: unknown): Progress {
   if (!raw || typeof raw !== "object") return emptyProgress;
   const r = raw as Partial<Progress>;
   const notes = Array.isArray(r.notes) ? r.notes : [];
+  const jobMode = JOB_MODES.includes(r.jobMode as JobMode) ? (r.jobMode as JobMode) : null;
+  const completedScenarios = Array.isArray(r.completedScenarios) ? r.completedScenarios : [];
   return {
-    jobMode: JOB_MODES.includes(r.jobMode as JobMode) ? (r.jobMode as JobMode) : null,
+    jobMode,
     plantFocus: normalizePlantFocus(r.plantFocus),
     xp: typeof r.xp === "number" ? r.xp : 0,
     streak: { ...emptyStreak, ...(r.streak ?? {}) },
-    completedScenarios: Array.isArray(r.completedScenarios) ? r.completedScenarios : [],
+    completedScenarios,
     // 이 필드가 생기기 전 기록은 오답 노트로 추정한다
     missedScenes: Array.isArray(r.missedScenes)
       ? r.missedScenes.filter((k): k is string => typeof k === "string")
@@ -154,6 +160,7 @@ export function normalizeProgress(raw: unknown): Progress {
     collection: r.collection && typeof r.collection === "object" ? r.collection : {},
     notes,
     challenge: normalizeChallenge(r.challenge),
+    guide: normalizeGuide(r.guide, { jobMode, completedCount: completedScenarios.length }),
   };
 }
 
@@ -165,6 +172,7 @@ export function isEmptyProgress(p: Progress): boolean {
     p.xp === 0 &&
     p.completedScenarios.length === 0 &&
     Object.keys(p.collection).length === 0 &&
-    p.notes.length === 0
+    p.notes.length === 0 &&
+    !p.guide.firstRunDone
   );
 }
