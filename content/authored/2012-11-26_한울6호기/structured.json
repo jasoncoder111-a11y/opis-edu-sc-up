@@ -1,0 +1,898 @@
+{
+  "event_id": "2012-11-26_한울6호기",
+  "metadata": {
+    "event_id": "2012-11-26_한울6호기",
+    "title": "계획예방정비 중 부적절한 안전주입",
+    "unit": "한울6호기",
+    "event_date": "2012-11-26",
+    "event_time": "01:03",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-17호(121126U6)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "79-6 (제2013-01차)",
+    "report_basis": "원자력안전위원회 고시 제2012-85호 별표 3.2. “비상노심냉각계통 작동”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "표지·사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건 개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-10-26",
+      "time_label": null,
+      "actor": "계측제어팀 정비원",
+      "is_decision_point": true,
+      "description": "제6차 계획예방정비기간 중 정기시험(정기-6711C, 발전소보호계통 교정) 시작. 교정시험은 전압공급계를 연결해 가압기 저압력에 의한 안전주입 설정치를 111㎏/㎠로 고정한 상태에서 수행됨. 시험을 맡은 정비원은 지난 울진5호기 계획예방정비 시 같은 작업에 교육 목적으로 참여해 절차서 일부분만 수행한 경험이 있고(“11.1 계통복귀” 수행 단계에는 참여하지 않음), 금번 작업과 관련된 교육은 받지 않은 것으로 진술함. 이 정비원은 계획예방정비기간 중 총 20개의 여러 작업(직접정비와 감독업무)을 짧은 시간 간격을 두고 진행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-11-24",
+      "time_label": "22:00~23:30",
+      "actor": "계측제어팀 정비원",
+      "is_decision_point": true,
+      "description": "발전소재기동 계획에 따른 시간 압박으로 야간 시간대에 작업을 수행하여 정기-6711C의 모든 교정 및 기능시험을 완료함. 해당 절차서에 명기된 계통복귀 절차(111㎏/㎠→7㎏/㎠)는 누락됨. 정비원은 “11.1 계통복귀”의 의미를 채널(A, B, C, D)별 압력 지시값의 유효숫자를 일치시키는 것으로 이해하고 있었음. 이로 인해 가압기 압력이 안전주입 우회신호가 자동으로 해제되는 압력(35㎏/㎠)에 도달할 경우 안전주입이 발생할 수 있는 조건이 됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-11-25",
+      "time_label": "05:00",
+      "actor": "운전조 5팀",
+      "is_decision_point": true,
+      "description": "원자로 운전모드를 변경하기 위한 종합-3001(상온정지 상태로부터 고온대기 상태운전) 절차 착수. 초기조건 단계 4.1.7(RPS 및 ESFAS가 운전가능 상태 확인)에서 운전원은 Trip/Pre-trip 우회지시 상태 등과 ESFAS 신호 관련 경보창 점등 상태를 확인하였으나, 해당 정비원으로부터 관련 정비현황을 보고받지 못하였고 이를 별도로 확인하는 조치를 수행하지 않음. 주의 및 제한사항 단계 3.4.5(안전주입 설정치 확인)도 확인되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-11-25",
+      "time_label": "12:39",
+      "actor": "운전조 4팀",
+      "is_decision_point": false,
+      "description": "RCP 02A 기동 및 가열 착수(28㎏/㎠, 30℃). 당일 운전조 4팀(Day 조)도 종합-3001의 단계 3.4.5(안전주입 설정치 확인)를 확인하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-11-25",
+      "time_label": "19:43",
+      "actor": "운전조 6팀",
+      "is_decision_point": true,
+      "description": "운전모드 4(고온정지) 도달(RCS 28㎏/㎠, 99℃). 운전조 6팀(After 조)도 단계 3.4.5(안전주입 설정치 확인)를 확인하지 못함. 운전모드 4 도달 전 종합-3010(모드변경 점검) 확인이 있었고, 모드변경 관련 정·주기 시험 결과는 시험부서의 종결 서명으로 확인하는 방식이었음. 가압기 압력이 35㎏/㎠ 이하에서는 안전주입신호가 우회됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-11-26",
+      "time_label": "00:30",
+      "actor": "운전조 3팀",
+      "is_decision_point": true,
+      "description": "운전모드 변경을 위해 RCS 승압 및 승온 시작. 종합-3001 절차서에는 단계 5.36 수행 전에 부적절한 SI 발생방지를 위한 가압기 저압력 설정치 재확인 단계가 “주의사항”으로 명시되어 있으나 이에 대한 확인이 누락되고 RCS를 계속 승압함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-11-26",
+      "time_label": "01:03",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "RCS 압력이 안전주입신호 우회 해제 압력 35㎏/㎠에 도달한 순간(RCS 35㎏/㎠, 171℃) 안전주입 발생. SIAS/CIAS TRN 'A/B' 동작. 비상디젤발전기 A, B 계열 자동기동. 안전주입 발생 직후 가압기 수위와 압력이 증가되었고 격납용기 압력의 변동은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "표지·사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-11-26",
+      "time_label": "01:04",
+      "actor": "운전조 3팀",
+      "is_decision_point": true,
+      "description": "운전원은 가압기 수위 및 압력, 격납건물 압력 및 방사능경보 등의 확인을 통해 SIAS 오동작으로 판단하여 비정상-3712B(SIAS 오동작) 절차 수행. 비정상절차서에 따르면 SI 오신호 재확인 후 HPSI A/B 펌프, LPSI A/B 펌프를 순차적으로 정지하여야 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-11-26",
+      "time_label": "01:06",
+      "actor": "운전조 3팀",
+      "is_decision_point": true,
+      "description": "LPSI Pp 01A/B 정지. 운전조 면담 결과, 유량 형성이 되지 않은 LPSI 펌프를 우선 정지하고 발전소 상태 확인 후 HPSI 펌프를 정지하였다고 진술함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-11-26",
+      "time_label": "01:17",
+      "actor": "운전조 3팀",
+      "is_decision_point": true,
+      "description": "HPSI Pp 02A/B 정지. SIAS 수동 Reset 시도 및 발전소 안정화 조치. HPSI A/B 펌프 수동정지를 절차 순서대로 수행하지 않아 가압기의 수위가 예상보다 많이 증가함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-11-26",
+      "time_label": "01:46",
+      "actor": "발전팀장",
+      "is_decision_point": true,
+      "description": "격납건물 격리밸브 차단상태에서 가압기 압력 및 수위 제어를 적절하게 수행하기 위해 CVCS 유출수 차단밸브(CV-V515/516/523) 수동 Open. 유출유로 복구 및 LCO 3.6.3.1(격납건물 격리밸브) 적용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-11-26",
+      "time_label": "01:53",
+      "actor": "운전조 3팀",
+      "is_decision_point": false,
+      "description": "SIAS 가변설정치 변경(111→7㎏/㎠) 및 Reset. CVCS 유출수 차단밸브 정상 복구. 발전소 안정상태 확인(RCS 28.1㎏/㎠, 168℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-11-26",
+      "time_label": "02:10",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "LCO 3.6.3.1(격납건물 격리밸브) 해제",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-11-26",
+      "time_label": "02:12",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "EDG 01A 정지. 비상디젤발전기는 SIAS에 따라 자동기동하여 기준치(10초) 이내 도달하였고 이후 무부하 운전상태로 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-11-26",
+      "time_label": "02:20",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "EDG 01B 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-12-03",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "안전성 평가: 안전주입은 약 30톤이 주입되었으며 냉각재 평균온도 변화는 171℃→156.7℃, 냉각재 압력 변화는 34.7→72.5 ㎏/㎠로 운영기술지침서에 제시된 운전영역 이내임. 냉각률은 최대 9.76℉/hr로 기준(100 ℉/hr 이하)을 만족함. 안전주입노즐의 추가적인 열응력평가와 피로평가는 필요하지 않은 것으로 판단. 방사성 물질의 환경방출은 없었음(날짜는 조사보고서 표지 기준)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-12-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "단기조치(원자로 재가동 전) 완료: 정비가 수행된 SPV, LOV 및 SI 기기에 대해 계통복귀 상태 전량 재점검, 종합절차서(종합-3001~3003) 개선 및 중요단계 절차에 Hold Point 시범 설정, 울진3발 종사자 대상 안전문화 특별교육 시행. 장기조치는 안전운전원 보직 신설, 종합절차서 전면개선, 계통복귀 절차에 설정치 확인 추가 등으로 계획을 수립함(날짜는 조사보고서 표지 기준)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가: 기초등급에 추가 상향 요인인 안전문화 결여(인적오류 누적)를 적용하여 등급 상향. 안전기능의 운영가능성은 완전 충족, 방사선 영향 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "5. 안전 및 방사선 영향 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2. 등급평가 수행"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "가압기 저압력 설정치가 111㎏/㎠로 부적절하게 설정된 상태에서 RCS를 승압하여, 안전주입 우회신호가 해제되는 가압기 압력 35㎏/㎠에 도달하는 즉시 가압기 저압력 신호로 부적절한 안전주입이 발생",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "표지·사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정, 3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "발전소보호계통 교정 및 기능시험 완료 후 계통복귀 절차 누락. 계통복귀 조치의 의미를 채널별 압력 지시값의 유효숫자를 일치시키는 것으로 이해하여 계통복귀를 생략해도 된다고 판단됨",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "표지·사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 가압기 저압력 설정치의 오설정 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "교정 절차서의 계통복귀 단계가 불완전하게 기술됨. PM 모듈 간 설정치 오류에 대한 설명만 기술되고 시험을 위한 설정값을 초기화하는 의미가 기술되어 있지 않음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 가압기 저압력 설정치의 오설정 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "정비 대상 기기에 대한 이해 부족(작업 관련 교육을 받지 못하였고 경험이 부족한 상태), 다수 작업 동시 진행에 따른 집중력 저하, 발전소 재기동 계획에 따른 시간 압박으로 야간 시간대 작업 수행",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "종합-3001 초기조건 단계 4.1.7(RPS 및 ESFAS 운전가능 상태) 확인 미흡. 정비원으로부터 관련 정비현황을 보고받지 못하였고 이를 별도로 확인하는 조치가 수행되지 않음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "운전조 5, 4, 6팀은 단계 3.4.5(안전주입 설정치 확인)를 해당 단계를 수행하는 운전조에서 확인할 것이라고 생각하여, 연속된 운전조에서 설정치 확인이 이루어지지 않음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 가압기 저압력 설정치의 오설정 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "단계 5.36 수행 전 “주의사항”(가압기 저압력 설정치 재확인) 확인 누락. 선행 운전조에서 확인하였을 것이라고 생각하고 재확인하지 않음(Self-Checking 미흡)",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 가압기 저압력 설정치의 오설정 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "정비작업 후 계통복귀 누락, 운전모드 변경 시 초기조건 확인 미흡, 승압 단계 “주의사항” 미확인 등 인적오류의 누적. 등급평가에서 안전문화 결여로 보아 등급 상향",
+      "cause_tags": [
+        "절차 준수",
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "5. 안전 및 방사선 영향 평가"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "정비가 수행된 SPV, LOV 및 SI 기기에 대해 계통복귀 상태 전량 재점검 수행(SPV 유발기기 기계 20건·전기 240건·계측 426건, LOV 유발기기 전기 20건(1건 추후점검)·계측 6건, SI 유발기기 계측 7건)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "종합절차서(종합-3001~3003) 개선: ‘주의 및 제한사항’ 및 절차항목의 ‘주의사항’에 인적오류 예방기법 추가 적용, 설정치 확인 등 중요단계 절차에 Hold Point 시범 설정 운영",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "울진3발 종사자 대상 절차준수 및 인적오류 예방기법 등 안전문화 특별교육 시행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "울진5,6호기 고유설비(디지털 발전소보호계통, SPV/LOV/SI 관련 설비 등)에 대한 전문성 향상을 위한 교육 시행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "운전원 직무수행능력제도(JQC) 시행: 해당 직무활동을 독자적으로 수행할 수 있음을 인증하여 경험과 지식 부족에 의한 인적오류를 예방",
+      "due_text": "’13년 상반기",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "발전팀 인적자원 보강을 위한 ‘안전운전원’ 보직 신설",
+      "due_text": "’13년 상반기",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "종합절차서(종합-3001~3009) 전면개선: ‘주의 및 제한사항’, ‘초기조건’ 중 절차 수행과 연관된 항목을 재배치하여 절차화, 중요단계 절차에 Hold Point 선정 및 절차화, 절차서 진입에서 종결 전까지 ‘주의 및 제한사항’을 반복 확인하도록 반영",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "“인수인계점” 스탬프 활용을 통한 발전팀 인수·인계 명확화",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "계측제어팀 18개월 정·주기 시험 절차서 전면 검토 및 개정: 발전소보호계통 교정 절차서 포함 모든 절차서의 ‘계통복귀’ 절차에 설정치 확인 추가 등 각 절차 내용 상세 기술",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "비상운전절차서 개정 필요성 검토: 표준형 원전 비상운전절차서 비교 검토를 통한 개선안 도출",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "운전모드 변경 관련 정·주기 시험 오더 별도 관리방안 수립: 시험부서의 종결 서명으로 확인하던 것을 향후 서명 및 오더 행정처리 종결 후 모드변경 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "발전소 안전증진을 위한 업무환경 개선: 직무교육 강화, 운영절차서 검토 및 지속 개정으로 인적오류 유발요소 제거",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "시험을 위해 바꾼 설정치는 계통복귀 단계에서 원래 값으로 돌아왔는지 값으로 확인하고, 단계의 뜻이 분명하지 않으면 생략하지 말고 물어봐요.",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "text": "경험하지 않은 단계가 있는 시험은 착수 전에 교육을 받고 절차서 전체를 확인해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소보호계통 교정작업 후 계통복귀 누락"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        }
+      ]
+    },
+    {
+      "text": "운전모드를 바꾸기 전 초기조건은 경보창만이 아니라 정비현황과 설정치까지 직접 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 계통복귀 누락, 3.1.2 운전모드 변경 절차"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "text": "앞 운전조가 확인했을 것, 뒤 운전조가 확인할 것이라고 여기지 말고 ‘주의사항’은 내 근무에서 다시 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 운전모드 변경 절차, 3.2.1 계통·기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "text": "오동작으로 판단한 뒤에도 비정상절차서 조치는 적힌 순서대로 수행해요.",
+      "cause_tags": [
+        "절차 준수",
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 사건발생 후 운전조치 평가, 3.3.1 구조 건전성 평가"
+        }
+      ]
+    },
+    {
+      "text": "모드변경 점검은 시험부서 서명에 더해 오더 종결까지 확인한 뒤 진행해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4.2 장기조치, 5. 결론"
+        }
+      ]
+    },
+    {
+      "text": "꼭 지켜야 하는 확인은 주의 문구로만 두지 말고 절차 단계와 Hold Point로 만들어요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지대책의 적절성"
+        }
+      ]
+    }
+  ]
+}
