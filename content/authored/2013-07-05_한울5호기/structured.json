@@ -1,0 +1,866 @@
+{
+  "event_id": "2013-07-05_한울5호기",
+  "metadata": {
+    "event_id": "2013-07-05_한울5호기",
+    "title": "증기발생기 고수위에 의한 원자로 정지",
+    "unit": "한울5호기",
+    "event_date": "2013-07-05",
+    "event_time": "15:49",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "제2013-06호(130705HU5)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "82-1 (제2013-04차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요·2.1 사건 전 발전소 운전상태"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2013-05-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(제7차 계획예방정비 ’13.5∼6월 중, 정확한 날짜는 보고서에 없음) 증기발생기 #1·#2의 Downcomer 급수제어밸브 위치제어기와 증기발생기 #2 Economizer 급수제어밸브 위치제어기 1대를 신품으로 교체(총 3대). 교체 후 성능시험(정비-6541B)에서 정상적으로 작동한 것을 확인. 시험은 인가전류를 단계별로 올리며 공기압 변화를 보는 5-point 정적(static)점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2013-07-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(통지 검토 날짜는 보고서에 없음) 고유량 취출수탱크 유량조절밸브 V-018의 내부누설 정비를 요청한 통지를 정상운전 중 수행하는 작업으로 결정. 연속 취출 운전에 대한 영향 등은 적절히 검토되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-07-05",
+      "time_label": null,
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없음) 작업허가조작서에 따라 유량조절밸브 V-018 격리에 필요한 주변 밸브들의 배열을 변경. 복수기 배기밸브(V-1209), 차단밸브(V-2746, V-2745), 고유량 취출수펌프 전단밸브(V-1201)를 열림에서 닫힘으로 바꾸고, 대기 배기밸브(V-1210)는 닫힘 그대로 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-07-05",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없음) 정비 착수 직전, V-018의 계측선 분리 시 증기발생기 연속 취출수 유로 차단신호가 발생하여 연속 취출 운전이 중단되는 것으로 확인됨. 누설 정비를 차기 계획예방정비 기간에 수행하기로 결정하고 당일의 정비작업을 취소",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-07-05",
+      "time_label": null,
+      "actor": "현장운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없음) 격리를 위해 조작했던 밸브들의 배열을 복구하던 중, 닫힘 상태를 유지해야 하는 고유량 취출수탱크 대기 배기밸브 V-1210이 개방됨. 대기 공기가 탱크 배기유로를 통해 복수기로 유입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈 정지 원인·3.1.2 복수기 진공상실 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-07-05",
+      "time_label": "15:35:59",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "복수기 고 압력 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-07-05",
+      "time_label": "15:36:39",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "복수기 A 진공 상실 신호 및 터빈 정지 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-07-05",
+      "time_label": "15:36:40",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "원자로출력급감발계통이 동작하여 원자로 출력이 100%에서 38%로 감발. 이후 제어봉집합체 삽입으로 출력이 계속 감소. 증기우회제어계통은 복수기 진공 상실로 대기로만 증기를 방출(대기방출밸브 2대 개방), 증기발생기 압력 급증으로 주증기안전밸브 6개 개방, 진공펌프 3대 작동(각 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-07-05",
+      "time_label": "15:39:10",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로 출력 18% 도달 및 주급수 유로 자동전환(Economizer → Downcomer)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-07-05",
+      "time_label": "15:45:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 #2 협역수위 85% 도달 및 고수위우선(HLO) 신호 발생(1차). Downcomer 급수제어밸브가 바로 닫혀 급수가 차단되고 수위가 감소",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-07-05",
+      "time_label": "15:46:20",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 #2 협역수위 80% 도달 및 고수위우선 신호 해제. Downcomer 급수제어밸브가 열려 급수 공급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-07-05",
+      "time_label": "15:48:44",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "증기발생기 #2 협역수위가 다시 85%에 도달하여 고수위우선 신호 발생(2차). Downcomer 급수제어밸브의 완전 닫힘 요구신호 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-07-05",
+      "time_label": "15:49:47",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 #2 협역수위가 고-수위 설정치 92.5%에 도달하여 원자로 자동정지. 2차 신호 때 Downcomer 급수제어밸브는 약 45초 후에 닫혔고 그동안 급수가 계속 공급된 것으로 사후 기록 점검에서 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-07-05",
+      "time_label": "15:49:47",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 원자로 자동정지 이후) 비상운전절차서 우선-01, 우선-02, 비상-01을 수행하고 고온대기 조건에서 안정 유지. 방사선 감시계통에서 비정상적인 증가 및 경보 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-07-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "급수제어밸브 닫힘 지연 확인을 위한 재현시험(날짜는 등급평가 그림 I-2의 기록 화면 기준). 증기발생기 #2 Downcomer 급수제어밸브만 90% 및 80% 개방 상태에서 완전 닫힘 신호를 주면 각각 40초 및 20초 정도 지연된 후 닫힘. 100% 및 70% 이하 개방 상태에서는 바로 닫힘",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 증기발생기 고수위 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-07-11",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없어 조사보고서 표지 날짜 기준) 위치제어기 동작 점검에서 전류/압력 변환기(I/P Converter)의 출력압력 변화가 지연되는 것을 확인해 위치제어기를 고장 상태로 판단. 근본원인은 제조사(미국 ABB사)로 반출하여 정밀점검할 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-07-11",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 표지 날짜 기준) 단기 조치 완료: 고장 위치제어기 신품 교체 및 동작 건전성 점검, 나머지 급수제어밸브 위치제어기 동작 건전성 확인 점검, 발전팀 대상 인적오류 예방 교육 및 전 직원 대상 특별 안전교육",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-07-11",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(조사보고서 표지 날짜 기준) 장기 조치 계획 수립: 인적오류방지시스템 유효성 평가, 작업관리 프로세스 개선, 운전원 업무수행 기본수칙 제정, 정비절차서 개정, 복수기 진공 상실 유발 밸브 Chain Lock 시행, 개선형 위치제어기 교체 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-07-11",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "재가동에는 문제가 없는 것으로 판단. 현행 인적오류방지 관련 시스템에 대한 유효성 평가는 규제차원의 추적관리가 필요하여 주기적인 보고를 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 보완요구사항·5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-10-29",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 0 등급, 추가 상향 요인 해당 없음. 제작사 점검 결과 위치제어기 내 Servo Assembly의 고장(느린 반응)으로 확인",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 증기발생기 고수위 원인"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "증기발생기 #2 Downcomer 급수제어밸브가 2차 고수위우선 신호의 완전 닫힘 요구 후 약 45초 늦게 닫혀, 급수가 계속 공급되면서 수위가 고-수위 정지설정치(92.5%)까지 증가",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "증기발생기 #2 Downcomer 급수제어밸브 위치제어기 고장. 급속 닫힘 입력신호를 인가해도 전류/압력 변환기의 출력압력 변화가 지연됨(KINS도 원전운영자의 평가결과를 적절하다고 판단). 이후 제작사 점검에서 Servo Assembly의 느린 반응으로 확인",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 증기발생기 고수위 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "터빈 정지 원인: 밸브 배열 복구 중 닫힘을 유지해야 하는 대기 배기밸브 V-1210이 개방되어 대기 공기가 고유량 취출수탱크 배기유로를 통해 복수기에 유입, 복수기 진공 상실",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈 정지 원인·3.1.2 복수기 진공상실 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "통지 사전검토 미흡. 연속 취출 운전에 대한 영향 등이 적절히 검토되지 않아 정상운전 중 수행하는 것이 부적절한 작업통지가 발행되었고, 불필요한 밸브배열 변경과 복구로 이어짐",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "복수기 진공 상실 때문에 증기우회제어계통이 대기로만 증기를 방출하여 1차 측 잉여 열을 충분히 제거할 수 없었고, 원자로 출력이 매우 낮은 조건에서 증기발생기 수위를 제어하게 됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "계획예방정비 때의 위치제어기 성능시험이 5-point 정적점검으로 구성되어 동적특성 시험을 추가할 필요가 있음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "발전팀 대상 인적오류 예방 교육 및 전 직원 대상 특별 안전교육 시행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "증기발생기 #2 Downcomer 급수제어밸브 고장 위치제어기 신품 교체 및 동작 건전성 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "증기발생기 #1 Economizer, Downcomer 및 증기발생기 #2 Economizer 급수제어밸브 위치제어기 동작 건전성 확인 점검",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 발전소 계통·기기 거동 및 운전조치 평가·3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "한울5호기 사례에 대한 운전경험 전파(즉시) 및 교육시행",
+      "due_text": "2013.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "CAP 및 K-HPES 간의 유기적 활용방안 도출 등 인적오류방지 시스템 유효성 평가. 발전소 전직원 대상 설문조사 및 인적행위 향상방안 수립은 2013.9",
+      "due_text": "2014.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "작업관리 프로세스 개선: 밸브 Tag 양식 및 작업허가 조작서 양식 개선",
+      "due_text": "2013.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주요기기 및 밸브 조작 시 2인1조 조작 원칙의 상시 시행(즉시), 운전업무 전반에 대한 기본수칙 제정·시행",
+      "due_text": "2014.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "위치제어기 고장 근본원인 제작사(ABB사) 분석 의뢰",
+      "due_text": "2013.9",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주급수제어밸브 정비절차서(정비-6541B) 개정: 매 계획예방정비 시 위치제어기의 동적특성을 점검",
+      "due_text": "2013.9",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "오조작시 과도상태 유발가능 밸브 운영관리 강화: 복수기 진공 상실 유발 밸브 Chain Lock 1차 시행(5호기 대상, 2013.12) 및 확대적용",
+      "due_text": "2014.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "개선형 위치제어기(전류/압력변환기 외장형) 교체. 5호기/6호기 차기/차차기 계획예방정비 시 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "급수제어계통 사례경험 분석 및 운전대응 조치계획 수립",
+      "due_text": "2015.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "급수제어계통 설계특성 운전원 교육",
+      "due_text": "2013.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "배열을 복구할 때는 모두 여는 것이 아니라, 밸브마다 정상운전 배열이 무엇인지 확인하며 되돌려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "text": "자동신호가 나왔다는 것과 밸브가 움직였다는 것은 달라요. 요구신호와 실제 개도를 함께 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        }
+      ]
+    },
+    {
+      "text": "작업이 취소됐을 때의 복구 조작도 본 작업만큼 확인하며 해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "text": "단계별 정적점검을 통과해도 급속 동작은 다를 때가 있어요. 실제로 쓰이는 동작으로 시험해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 증기발생기 #2 고-수위 원인·3.2.3 닫힘 지연 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 다운커머 주급수제어밸브 닫힘 지연 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "text": "계측선을 분리하기 전에 그 신호가 다른 계통 운전을 멈추게 하는지 먼저 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "작업 통지를 받으면 계통 영향, 작업조건, 작업일정을 검토해 지금 할 작업인지부터 정해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 고유량 취출수탱크 대기 배기밸브 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "교육에 더해 꼬리표와 조작서 양식, 2인1조 조작, 밸브 잠금처럼 조건을 바꾸는 대책을 함께 세우고 효과를 평가해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.4 재발방지 조치 적절성·4. 보완요구사항"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 보완요구사항·5. 결론"
+        }
+      ]
+    }
+  ]
+}
