@@ -1,0 +1,538 @@
+{
+  "event_id": "2020-09-03_고리1호기",
+  "metadata": {
+    "event_id": "2020-09-03_고리1호기",
+    "title": "태풍(마이삭) 영향으로 인한 고리 1호기 비상디젤발전기 자동기동",
+    "unit": "고리1호기",
+    "event_date": "2020-09-03",
+    "event_time": "02:23",
+    "reactor_type": "PWR(WH) 2 Loops",
+    "report_no": "2020-05/07호(200903K1/200903K2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "106-3 (제2020-02차)",
+    "report_basis": "원자력안전위원회고시 제2020-03호 별표 3.2의 마항 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동 기동되어 전력을 공급한 경우”(조사보고서는 고리 1,2호기 공동)",
+    "citations": [
+      {"document": "investigation", "page": 2, "section": "사건 요약"},
+      {"document": "investigation", "page": 4, "section": "1. 개요·2.1 사건 발생 전 발전소 상태"},
+      {"document": "grade", "page": 3, "section": "I. 사건개요"},
+      {"document": "grade", "page": 10, "section": "3. 등급평가 결과"}
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2019-11-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "‘19.11.6.일 이후 주제어실 경보처리 무정전전원장치(UPS) A/B 배터리 과충전 현상이 발생되어 이를 우회하여 운전함. 배터리 구매 요청이 진행 중이었음",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2020-09-02",
+      "time_label": "20:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "태풍 마이삭이 접근함에 따라 부산, 울산, 경남 지역에 태풍 경보(기상청, 특보 제09-11호)가 발효됨",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 6, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2020-09-03",
+      "time_label": "00:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "고리 1호기는 영구정지 상태로, 원자로의 핵연료는 모두 제거되어 사용후연료저장조에 보관 중임. 사용후연료저장조 온도 31.3℃",
+      "citations": [
+        {"document": "investigation", "page": 4, "section": "1. 개요·2.1 사건 발생 전 발전소 상태"},
+        {"document": "grade", "page": 3, "section": "I. 사건개요"}
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2020-09-03",
+      "time_label": "01:07",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "수전 중이던 345 kV 소외송전선로 고장으로 스위치야드 차단기 PCB 7200/7272가 개방되고, 안전모선 A, B 계열을 포함한 소내 부하가 대기 중이던 154 kV 소외송전선로로 자동절체됨. 운전 중이던 사용후연료저장조 냉각펌프 B가 정지되어 운전원이 수동 재기동함",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 6, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2020-09-03",
+      "time_label": "02:23",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "대기보조변압기(SAT) B에 전원을 공급하는 154 kV 소외송전선로(정관-고리)가 정전되어 안전모선 B계열에 저전압이 발생하고, 비상디젤발전기 B가 자동기동되어 해당 모선에 전력을 공급함. 사용후연료저장조 냉각펌프 B는 부하 순차투입대상기기에 속하지 않아 운전원이 수동으로 재기동함",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 6, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2020-09-03",
+      "time_label": "02:28",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "SAT A에 전원을 공급하는 154 kV 소외송전선로(명례-고리)가 정전되어 안전모선 A계열에 저전압이 발생하고, 비상디젤발전기 A가 자동기동되어 전원을 공급함. 480 V 비안전모선 전원 상실로 주제어실 경보처리 전원이 상실되었으나 사용후연료저장조 수위 및 온도는 정상적으로 지시됨. 전담직원을 지정하여 수위, 온도 등 안전변수를 감시하고, 안전모선에 공급되는 소외전원이 상실되어 TS LCO 3.8.2(교류전원)를 적용함",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"},
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2020-09-03",
+      "time_label": "02:47",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "154 kV 정관-고리 선로가 한전에 의해 수동투입됨. 고리 1호기는 비상디젤발전기가 안전모선 A, B에 전원을 공급 중이었으며 154 kV 소외전원 인입차단기는 개방상태를 유지함",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2020-09-03",
+      "time_label": "02:50",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "정관변전소 차단기 자동개방에 따라 정관-고리 선로가 다시 정전됨",
+      "citations": [
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2020-09-03",
+      "time_label": "03:29",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "154 kV 소외송전선로(정관-고리)가 복구됨에 따라 안전모선 B 계열 전원을 소외전원으로 복구함. 소외전원이 회복되어 TS LCO 3.8.2(교류전원) 적용을 마침",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2020-09-03",
+      "time_label": "03:35",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "비상디젤발전기 B를 정지함. 안전모선 A계열은 비상디젤발전기 A가 계속 전원을 공급함",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2020-09-03",
+      "time_label": "03:55",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주제어실 경보기능이 복구됨",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2020-09-03",
+      "time_label": "08:04",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "154 kV 소외송전선로(명례-고리)가 복구됨에 따라 안전모선 A계열의 전원을 소외전원으로 복구함",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2020-09-03",
+      "time_label": "08:11",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "비상디젤발전기 A를 정지하여 대기상태로 유지함. 사용후연료저장조의 냉각기능은 정상적으로 유지되었음",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2020-09-03",
+      "time_label": "09:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "태풍경보 해제(기상청, 특보 제09-13호)",
+      "citations": [
+        {"document": "investigation", "page": 5, "section": "2.2 사건 전개과정"}
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2020-09-06",
+      "time_label": "20:05",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "임시변경을 통해 소내전산기 UPS B측 배터리를 이용하여 경보처리계통의 대체 전원을 확보함",
+      "citations": [
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2020-09-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "발전소 내 다수 지역의 염분 및 전도도를 분석함. 다수 지역에서 오손등급 D(0.5 mg/cm2)을 초과하는 염분농도가 측정됨",
+      "citations": [
+        {"document": "investigation", "page": 14, "section": "3.2.5.1 섬락 발생 원인 분석"}
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "전기 정비원",
+      "is_decision_point": true,
+      "description": "고장점 확인을 위한 관련 선로 및 설비 점검(점검 날짜는 보고서에 없어 조사보고서 날짜에 둠): 발전소 종합차동보호계전기(587GT) 고장기록에서 선로 B상 과전류(13.4 pu, 설정값 0.29 pu)를, 현장에서 주변압기 B상 MOF CT의 섬락 흔적을 확인함. 154 kV 스위치야드에서는 1호기 SAT B의 C상 모선 지지애자와 SAT A 측 단로기(DS 6185) 후단 C상 모선 지지애자에서 섬락 흔적을 확인함",
+      "citations": [
+        {"document": "investigation", "page": 9, "section": "3.2.1 1호기 345 kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 10, "section": "3.2.2 154 kV 소외송전선로(정관-고리) 정전 원인"},
+        {"document": "investigation", "page": 11, "section": "3.2.3 154 kV 소외송전선로(명례-고리) 정전 원인"}
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "전기 정비원",
+      "is_decision_point": true,
+      "description": "영향 받은 기기 정비(날짜는 보고서에 없음): 계기용변성기(CT, B상)는 애자 고압수 세정 후 권선절연 및 권선저항 측정결과 정상 확인, 154 kV 섬락 지지애자는 교체(차단기 6283 SAT측 C상, 단로기 6185 C상), 부싱 및 애자는 고압수 분무 세척으로 염분 제거",
+      "citations": [
+        {"document": "investigation", "page": 27, "section": "붙임 4 전력설비 영향 기기"},
+        {"document": "investigation", "page": 35, "section": "붙임 10 전력설비 점검 및 조치"}
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자·KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "섬락 원인 분석: 태풍으로 인한 높은 파도의 포말이 강풍에 의해 발전소 측으로 유입되었고, 염분이 CT 부싱과 지지애자 표면에 침착되어 절연성능을 크게 저하시킨 것으로 분석함. 사건조사팀은 섬락발생 원인이 타당한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 13, "section": "3.2.5.1 섬락 발생 원인 분석"},
+        {"document": "investigation", "page": 14, "section": "3.2.5.1 섬락 발생 원인 분석"}
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "기동 전/후 냉각기능 유지를 확인함. 사용후연료저장조 수위(-0.37 m) 및 온도(31.1℃~31.3℃)는 안정적으로 유지됨. 경보창 기능이 상실되었으나 안전변수 지시기능이 유지되고 전담직원을 지정해 감시하였으므로 감시 활동은 적절하였고, 운영기술지침서 적용/해제도 적절히 수행된 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"},
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2020-09-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "재발방지대책 수립: 1호기 불필요한 전력거래용 345 kV MOF 제거 검토 및 조치, 1호기 비안전모선 주요 설비 UPS 개선, 태풍 대비 발전소 안전운영 방안, 긴급 복구체계 구축, 유지관리 기준 수립 등. 사건조사팀은 복구조치 및 재발방지대책이 적절한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 19, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"},
+        {"document": "investigation", "page": 21, "section": "3.4·5. 결론"}
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2020-11-25",
+      "time_label": null,
+      "actor": "한국원자력안전기술원",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 기초등급 0 등급(예상된 사건, 안전기능 이용가능도 완전 충족), 추가 상향 요인 해당 없음",
+      "citations": [
+        {"document": "grade", "page": 2, "section": "의결주문·주요내용"},
+        {"document": "grade", "page": 9, "section": "2. 등급평가 수행"},
+        {"document": "grade", "page": 10, "section": "3. 등급평가 결과"}
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "소외 송전선로의 고장으로 안전모선 저전압이 발생하여 비상디젤발전기가 자동기동됨. 345 kV 선로 고장으로 대기 중이던 154 kV 선로로 자동절체된 뒤, 정관-고리와 명례-고리 선로가 차례로 정전되어 안전모선 B, A계열의 전원이 상실됨",
+      "citations": [
+        {"document": "grade", "page": 5, "section": "5. 사건 원인분석"},
+        {"document": "investigation", "page": 6, "section": "3.1 사건 전개과정 확인 결과"},
+        {"document": "investigation", "page": 7, "section": "3.1 사건 전개과정 확인 결과"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "345 kV: 주변압기 B상 계기용변류기(MOF CT)에서의 섬락에 의한 지락으로 발전소 종합차동보호계전기(587GT)가 동작하여 PCB 7200/7272가 개방됨. 사건조사팀은 계전기와 차단기가 정상적으로 작동한 것으로 확인함",
+      "citations": [
+        {"document": "investigation", "page": 2, "section": "사건 요약"},
+        {"document": "investigation", "page": 9, "section": "3.2.1 1호기 345 kV 차단기 개방 원인"},
+        {"document": "investigation", "page": 10, "section": "3.2.2 154 kV 소외송전선로(정관-고리) 정전 원인"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "154 kV(정관-고리): 1호기 SAT B의 C상 모선 지지애자와 2호기 SAT 측 단로기 전단 A상 모선 지지애자의 섬락으로 정관변전소 측 선로차단기(CB 657)가 개방됨",
+      "citations": [
+        {"document": "investigation", "page": 10, "section": "3.2.2 154 kV 소외송전선로(정관-고리) 정전 원인"},
+        {"document": "investigation", "page": 11, "section": "3.2.3 154 kV 소외송전선로(명례-고리) 정전 원인"},
+        {"document": "investigation", "page": 21, "section": "3.4·5. 결론"}
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "154 kV(명례-고리): 1호기 SAT A 측 단로기(DS 6185) 후단 C상 모선 지지애자의 섬락으로 명례변전소 측 선로차단기(CB 637)가 개방됨",
+      "citations": [
+        {"document": "investigation", "page": 11, "section": "3.2.3 154 kV 소외송전선로(명례-고리) 정전 원인"},
+        {"document": "investigation", "page": 12, "section": "3.2.3 154 kV 소외송전선로(명례-고리) 정전 원인"}
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "태풍으로 인한 높은 파도의 포말이 강풍에 의해 발전소 측으로 유입되어 염분이 CT 부싱과 지지애자 표면에 침착되고 절연성능을 크게 저하시킨 동시염해. 사건조사팀은 이 섬락발생 원인이 타당한 것으로 판단함",
+      "citations": [
+        {"document": "investigation", "page": 13, "section": "3.2.5.1 섬락 발생 원인 분석"},
+        {"document": "investigation", "page": 14, "section": "3.2.5.1 섬락 발생 원인 분석"}
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(경보기능 상실) 경보처리 무정전전원장치(UPS) A/B 배터리를 과충전 현상으로 우회하여 운전 중이던 때에 480 V 비안전모선 전원이 상실되어 주제어실 경보처리 전원이 상실됨",
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "345 kV 부싱 및 애자 청소: 주변압기 고압부싱, 중성점부싱, 피뢰기, MOF CT/PT를 알코올을 이용한 부싱 Cleaning 및 고압수 분무 세척",
+      "citations": [
+        {"document": "investigation", "page": 35, "section": "붙임 10 전력설비 점검 및 조치"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "계기용변성기(CT, B상) 애자 고압수 세정, 권선절연 및 권선저항 측정결과 정상 확인",
+      "citations": [
+        {"document": "investigation", "page": 27, "section": "붙임 4 전력설비 영향 기기"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "154 kV 섬락 지지애자 교체(차단기 6283 SAT측 C상, 단로기 6185 C상), 154 kV 스위치야드 부싱 및 애자 청소(고압수 분무세척으로 염분 제거)",
+      "citations": [
+        {"document": "investigation", "page": 35, "section": "붙임 10 전력설비 점검 및 조치"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "345 kV 송전철탑 및 겐트리타워 현수애자 고압수 분무 세척으로 염분 제거",
+      "citations": [
+        {"document": "investigation", "page": 35, "section": "붙임 10 전력설비 점검 및 조치"}
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "임시변경을 통해 소내전산기 UPS B측 배터리를 이용하여 경보처리계통의 대체 전원을 확보(9.6, 20:05)",
+      "citations": [
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘21.7",
+      "description": "1호기 불필요한 전력거래용 345 kV MOF 제거 검토 및 조치",
+      "citations": [
+        {"document": "investigation", "page": 19, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘20.12",
+      "description": "1호기 주제어실 경보용 UPS A/B 배터리 교체",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘21.2",
+      "description": "1호기 소내전산기용 UPS A/B 배터리 신품 교체, 소내전산기용 UPS B 커패시터 신품 구매 및 설치",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~20.12",
+      "description": "태풍 대비 발전소 안전운영 방안 수립: 태풍 내습 24시간 전까지 조치준위 결정, 12시간 전까지 추이감시를 통한 조치준위 확인",
+      "citations": [
+        {"document": "investigation", "page": 19, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘20.10",
+      "description": "송수전 전력설비 전문가 정밀진단 및 신뢰성 확보 방안 수립: PT, CT, 피뢰기, 고압부싱 등 발전소 구내 송수전 설비 현장 진단",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘21.8",
+      "description": "태풍 경험을 반영한 송수전선로 신뢰성 평가 및 개선방안 도출: 우선전력계통 설계 적절성 및 개선방안 검토",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~‘20.12",
+      "description": "태풍 내습 시 동일 설비 손상에 대비한 긴급 복구체계 구축: 예비품 확보, 전문 인력 투입방안 수립, 소요장비 긴급 투입 및 운영방안 수립",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~’20.12",
+      "description": "가공선로의 송수전 전력설비 유지관리 기준 수립: 송수전 전력설비 정비 표준지침 개발",
+      "citations": [
+        {"document": "investigation", "page": 20, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "영구정지 호기에서도 사용후연료저장조 냉각은 이어져야 해요. 비상디젤발전기가 기동해도 순차투입 대상이 아닌 냉각펌프는 운전원이 다시 돌려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "text": "주제어실 경보가 꺼지면 지시계를 보는 전담직원을 정해 수위와 온도를 계속 감시해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"},
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "text": "비상디젤발전기가 모두 돌고 있어도 소외전원 회로가 없으면 운영기술지침서를 적용하고 복구조치를 시작해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "text": "우회해 둔 무정전전원장치는 정전 때 빈자리가 돼요. 배터리를 교체하기 전까지 쓸 대체 전원을 임시변경으로 마련해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 16, "section": "3.3 발전소 계통·기기 거동"},
+        {"document": "investigation", "page": 17, "section": "3.3 발전소 계통·기기 거동"}
+      ]
+    },
+    {
+      "text": "섬락 흔적이 있는 변류기는 세정한 뒤 권선절연과 권선저항을 측정해 상태를 판단하고, 영구정지로 필요 없어진 설비는 제거를 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {"document": "investigation", "page": 27, "section": "붙임 4 전력설비 영향 기기"},
+        {"document": "investigation", "page": 19, "section": "3.4 재발방지대책 적절성 평가"}
+      ]
+    }
+  ]
+}
