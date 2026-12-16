@@ -45,9 +45,9 @@ test("로컬 모드의 안전문화 칩·필터는 저장소 사건 값을 따�
 
   const plain = events.find((e) => !e.safetyCultureUpgrade);
   await page.goto(`/events/${encodeURIComponent(culture[0].id)}`);
-  await expect(page.locator("header").getByText("안전문화", { exact: true })).toBeVisible();
+  await expect(page.locator("header").getByText("안전문화 결여", { exact: true })).toBeVisible();
   if (plain) {
     await page.goto(`/events/${encodeURIComponent(plain.id)}`);
-    await expect(page.locator("header").getByText("안전문화", { exact: true })).toHaveCount(0);
+    await expect(page.locator("header").getByText("안전문화 결여", { exact: true })).toHaveCount(0);
   }
 });

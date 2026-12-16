@@ -26,12 +26,25 @@ export function Chip({ children, tone = "neutral" }: { children: ReactNode; tone
   );
 }
 
-/** 등급·안전문화 칩 (색만으로 의미 전달 금지 → 텍스트 병기) */
-export function EventChips({ event }: { event: Pick<OpisEvent, "inesGrade" | "safetyCultureUpgrade"> }) {
+/**
+ * 사건 칩: 등급 · 고장원인(OPIS 목록 원인 칸 표기 그대로) · 안전문화 결여 (05_UXUI 3절, 색만으로 의미 전달 금지 → 텍스트 병기).
+ * 고장원인은 저장소 사건(index.csv)에만 있다 → 관리자 화면(DB 사건)처럼 값이 없으면 칩을 빼고 그린다.
+ */
+export function EventChips({
+  event,
+}: {
+  event: Pick<OpisEvent, "inesGrade" | "safetyCultureUpgrade"> & { failureCause?: string | null };
+}) {
   return (
     <span className="flex flex-wrap gap-1.5">
       <Chip tone={event.inesGrade >= 1 ? "grade" : "neutral"}>{event.inesGrade}등급</Chip>
-      {event.safetyCultureUpgrade && <Chip tone="culture">안전문화</Chip>}
+      {event.failureCause && (
+        <Chip>
+          <span className="sr-only">고장원인 </span>
+          {event.failureCause}
+        </Chip>
+      )}
+      {event.safetyCultureUpgrade && <Chip tone="culture">안전문화 결여</Chip>}
     </span>
   );
 }

@@ -12,6 +12,11 @@ export interface OpisEvent {
   safetyCultureUpgrade: boolean;
   agendaNo: string;
   files: string[];
+  /**
+   * 고장원인: OPIS 「사고·고장 검색」 목록의 원인 칸 그대로("인적 오류"·"기계 결함"·"전기 결함"·"계측 결함"·"외부 영향"·"기타").
+   * 사건 하나에 값 하나. 구조화 원인마다 붙는 원인유형 태그(CAUSE_TAGS)와는 다른 개념이다. index.csv에 값이 없으면 null
+   */
+  failureCause: string | null;
   status: ContentStatus;
 }
 
