@@ -1,0 +1,351 @@
+{
+  "title": "0.4㎜를 재 본 사람",
+  "summary": "발전기를 멈춘 역전력계전기를 들여오고, 고장을 확인하고, 절차서를 고치는 과정을 계전기 정비원 관점으로 판단해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "765kV 스위치야드 차단기가 조작 없이 열리고 닫힘",
+    "외부전력망과 끊겨 소내부하 운전으로 진입",
+    "역전력이 사라졌는데도 역전력계전기가 작동해 발전기 정지",
+    "전원이 지연 절체되며 원자로냉각재펌프 4대 정지, 원자로 자동정지"
+  ],
+  "lessons": [
+    "인수검사 때 제작사 지침서의 기계적 점검 항목도 챙겨요.",
+    "재현되지 않은 고장은 치수 비교와 고장사례로 좁혀 가요.",
+    "찾은 원인은 정비절차서의 점검항목으로 남겨요."
+  ],
+  "scenes": [
+    {
+      "id": "m1",
+      "seq": 1,
+      "asOfSeq": 3,
+      "clockLabel": "계전기 설치 전, 인수검사",
+      "narrative": "역전력계전기 332MB가 제작사에서 도착했어요. 발전기를 보호하는 계전기라 설치하기 전에 인수검사를 해요.",
+      "visibleInfo": [
+        "준비한 시험: 전기적 작동시험",
+        "제작사 사용지침서: GEK-34117G",
+        "지침서의 인수검사 항목: 구동회전축 상단 End Play 간격 0.4㎜ 유지 확인"
+      ],
+      "question": "인수검사를 어디까지 할까요?",
+      "choices": [
+        {
+          "id": "m1a",
+          "label": "전기적 작동시험을 통과하면 바로 설치해요",
+          "isBest": false,
+          "outcomeText": "실제로 인수검사 및 설치검사에서 전기적 작동시험만 수행되었고, End Play 간격 점검은 수행되지 않은 것이 나중에 확인됐어요.",
+          "whyPlausible": "계전기가 신호에 맞게 움직이면 제 기능을 한다고 볼 수 있었어요.",
+          "missedCues": "제작사 사용지침서에는 인수검사 시 End Play 간격을 점검하도록 제시돼 있었어요.",
+          "correctAction": "전기적 작동시험과 함께 End Play 간격이 0.4㎜로 유지되고 있는지 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            }
+          ],
+          "evidence": [
+            "DIR 구동회전축 상단의 End Play 간격이 0.4㎜로 유지되고 있는지 점검하"
+          ]
+        },
+        {
+          "id": "m1b",
+          "label": "작동시험만 하고, 간격은 첫 계획예방정비 때 재기로 해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 인수검사에서 간격 점검은 수행되지 않았고, 이후 정비절차서에도 End Play 간격 점검 절차가 반영돼 있지 않았어요.",
+          "whyPlausible": "정비 때마다 시험을 하니 그때 함께 재면 될 것 같았어요.",
+          "missedCues": "지침서는 인수검사 시에 End Play 간격을 점검하도록 제시하고 있었어요.",
+          "correctAction": "인수검사 때 End Play 간격을 점검해 설치 전 상태를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            }
+          ],
+          "evidence": [
+            "End Play 간격에 대한 점검 절차가 반영되어 있지 않음"
+          ]
+        },
+        {
+          "id": "m1c",
+          "label": "작동시험에 더해 지침서대로 End Play 간격도 재요",
+          "isBest": true,
+          "outcomeText": "보고서에는 이 점검을 했다는 기록이 없고, 실제로는 전기적 작동시험만 수행된 뒤 계전기가 설치됐어요.",
+          "whyPlausible": "전기 시험으로는 축 위쪽 틈이 좁은지 알기 어려우니 지침서 항목으로 직접 재 봐요.",
+          "missedCues": "제작사가 제공한 사용지침서에 인수검사 시 점검할 간격이 0.4㎜로 적혀 있었어요.",
+          "correctAction": "사용지침서에 따라 DIR 구동회전축 상단의 End Play 간격이 0.4㎜로 유지되고 있는지 점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            }
+          ],
+          "evidence": [
+            "제작사가 제공한 사용지침서(GEK-34117G)에는 역전력계전기의 인수검사 시"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "seq": 2,
+      "asOfSeq": 18,
+      "clockLabel": "사건 후, 계전기 점검 시작",
+      "narrative": "332MB가 작동해 발전기가 멈췄어요. 그런데 기록을 보면 역전력은 0.8초 만에 사라졌어요. 계전기를 점검할 차례예요.",
+      "visibleInfo": [
+        "332MB 작동 조건: 역전력 발생 후 30초 유지",
+        "기록상 역전력: 차단기 투입 후 0.8초 만에 소멸",
+        "332MB 작동: 차단기가 다시 열린 38초 후",
+        "사용하지 않은 같은 계전기 예비품 있음"
+      ],
+      "question": "점검을 어떻게 진행할까요?",
+      "choices": [
+        {
+          "id": "m2a",
+          "label": "332MB의 작동 설정 시간을 30초보다 길게 바꾸고 다시 써요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 설정치는 정상적인 것으로 확인됐고, 내부부품을 점검한 뒤 신품으로 교체했어요.",
+          "whyPlausible": "시간을 늘리면 짧은 역전력에는 작동하지 않을 것 같았어요.",
+          "missedCues": "역전력은 0.8초 만에 소멸돼 30초 이상 유지라는 작동 조건이 애초에 생기지 않았어요.",
+          "correctAction": "설정치는 그대로 두고 작동회로와 내부부품을 점검해 오작동 원인을 찾아요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 16
+            },
+            {
+              "document": "investigation",
+              "page": 21
+            }
+          ],
+          "evidence": [
+            "시간 특성 등은 모두 정상적인 것으로 확인되었다."
+          ]
+        },
+        {
+          "id": "m2b",
+          "label": "입력 회로와 설정치를 확인하고, 내부 간격을 예비품과 비교해요",
+          "isBest": true,
+          "outcomeText": "실제로 회로와 설정치는 모두 정상이었고, 구동회전축과 상부고정체 사이 간격이 예비품보다 상대적으로 작은 것을 확인했어요.",
+          "whyPlausible": "바깥 신호와 안쪽 부품을 나눠 보면 어디서 잘못됐는지 좁힐 수 있어요.",
+          "missedCues": "작동 조건이 생기지 않았는데 계전기가 작동했고, 비교할 수 있는 예비품이 있었어요.",
+          "correctAction": "변성기 회로, 설정치, 작동시간 특성을 확인하고 내부부품의 간격을 예비품과 비교해 측정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 16
+            },
+            {
+              "document": "investigation",
+              "page": 17
+            }
+          ],
+          "evidence": [
+            "예비품의 간격보다 상대적으로 작은 것이 확인되었으며"
+          ]
+        },
+        {
+          "id": "m2c",
+          "label": "바로 새 계전기로 바꾸고 점검은 마쳐요",
+          "isBest": false,
+          "outcomeText": "실제로는 간격을 측정해 원인을 평가했고, 신품으로 교체한 뒤에도 해당 계전기를 제작사로 보내 정밀점검할 예정이라고 했어요.",
+          "whyPlausible": "새것으로 바꾸면 고장 난 부품이 없어지니 끝난 일처럼 보였어요.",
+          "missedCues": "작동 조건이 없었는데 작동한 이유가 아직 확인되지 않았어요.",
+          "correctAction": "교체와 별개로 작동회로와 내부부품을 점검해 오작동 원인을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 16
+            },
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 21
+            }
+          ],
+          "evidence": [
+            "해당 역전력계전기를 반출하여 정밀점검을 수행할 예정이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "seq": 3,
+      "asOfSeq": 23,
+      "clockLabel": "사건 후, 간격 측정과 모의시험 뒤",
+      "narrative": "모의신호를 넣어 시험했지만 접점이 붙는 현상은 다시 나타나지 않았어요. 측정표에는 현장품과 예비품의 차이가 있어요.",
+      "visibleInfo": [
+        "현장품 End Play: 0.17㎜(전면부), 0.07㎜(후면부)",
+        "예비품 End Play: 0.44㎜, 0.38㎜",
+        "유지해야 할 간격: 0.4㎜ 정도",
+        "모의신호 시험: 접점 고착 재현 안 됨"
+      ],
+      "question": "이 계전기를 어떻게 판단할까요?",
+      "choices": [
+        {
+          "id": "m3a",
+          "label": "좁아진 간격과 같은 유형의 고장사례를 함께 보고 오작동을 평가해요",
+          "isBest": true,
+          "outcomeText": "실제로 마찰력 증가로 DIR 접점의 Close 상태가 계속된 것으로 평가했고, 미국 Arkansas 2 원전에서도 같은 유형의 원인이 규명된 것을 확인했어요. KINS도 평가가 적절하다고 봤어요.",
+          "whyPlausible": "한 번의 시험보다 치수 차이와 다른 곳의 경험을 겹쳐 보면 판단 근거가 두터워져요.",
+          "missedCues": "현장품의 구동회전축-상부고정체간 간격은 0.4㎜ 정도를 유지해야 하는데, 예비품보다 상대적으로 작았어요.",
+          "correctAction": "End Play 감소 영향을 검토하고 국내·외 동일 유형 역전력계전기의 고장사례를 조사해 평가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 17
+            },
+            {
+              "document": "investigation",
+              "page": 18
+            },
+            {
+              "document": "investigation",
+              "page": 19
+            }
+          ],
+          "evidence": [
+            "국내·외 동일 유형 역전력계전기의 고장사례를 조사·검토한 결과",
+            "이로 인한 회전부 마찰"
+          ]
+        },
+        {
+          "id": "m3b",
+          "label": "고착이 재현되지 않았으니 정상으로 보고 다시 설치해요",
+          "isBest": false,
+          "outcomeText": "실제로는 고착이 재현되지 않았지만 간격 축소에 의한 마찰력 증가로 오작동한 것으로 평가했고, 신품으로 교체했어요.",
+          "whyPlausible": "모의신호 시험에서 접점이 정상으로 작동하면 고장으로 판단하기 어려웠어요.",
+          "missedCues": "현장품 간격은 0.17㎜와 0.07㎜로, 유지해야 할 0.4㎜ 정도에 미치지 못했어요.",
+          "correctAction": "재현 여부와 별개로 간격 차이를 근거로 오작동 가능성을 평가하고 신품으로 교체해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 17
+            },
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 21
+            }
+          ],
+          "evidence": [
+            "해당 역전력계전기에 모의신호를 주입하는 시험에서 DIR 접점의 고착이 재"
+          ]
+        },
+        {
+          "id": "m3c",
+          "label": "좁아진 간격을 현장에서 벌려 맞춘 뒤 그대로 써요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 신품으로 교체했고, 간격이 축소된 원인은 제작사에서 정밀점검하기로 했어요.",
+          "whyPlausible": "간격이 문제라면 간격만 맞추면 될 것 같았어요.",
+          "missedCues": "간격이 왜 축소됐는지는 측정값만으로 알 수 없었어요.",
+          "correctAction": "신품으로 교체하고, 간격 축소의 상세원인 파악을 위해 제작사 정밀점검을 맡겨요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 21
+            }
+          ],
+          "evidence": [
+            "이러한 간격 축소의 상세원인 파악을 위해 제작사로"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "seq": 4,
+      "asOfSeq": 24,
+      "clockLabel": "사건 후, 정비절차서 검토",
+      "narrative": "이 계전기는 계획예방정비 때마다 정비와 성능시험을 해 왔어요. 절차서 정비-5702D를 다시 펼쳐 봤어요.",
+      "visibleInfo": [
+        "정비 주기: 매 계획예방정비",
+        "절차서에 있는 일: 역전력계전기 정비와 성능시험",
+        "절차서에 없는 일: End Play 간격 점검",
+        "오작동 평가: 접점이 Close에서 Open으로 돌아오지 못함"
+      ],
+      "question": "정비절차서를 어떻게 고칠까요?",
+      "choices": [
+        {
+          "id": "m4a",
+          "label": "지금 성능시험의 반복 횟수를 늘려요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 End Play 간격과 접점 복원력 점검을 절차서에 추가했어요.",
+          "whyPlausible": "여러 번 시험하면 드물게 나타나는 고착도 잡힐 것 같았어요.",
+          "missedCues": "모의신호를 넣는 시험에서는 DIR 접점의 고착이 재현되지 않았어요.",
+          "correctAction": "정비절차서에 End Play 간격 및 Close→Open 복원력 점검을 추가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 22
+            }
+          ],
+          "evidence": [
+            "현되지는 않았으나"
+          ]
+        },
+        {
+          "id": "m4b",
+          "label": "절차서는 두고, 이번에 바꾼 새 계전기의 간격만 재 둬요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 신품으로 교체하고 정비절차서도 함께 개정했어요.",
+          "whyPlausible": "새 계전기가 정상이면 당분간 걱정이 없어 보였어요.",
+          "missedCues": "정비는 매 계획예방정비 때마다 하는데 절차서에는 간격 점검이 반영되어 있지 않았어요.",
+          "correctAction": "다음 정비에서도 점검할 수 있게 정비절차서의 점검항목으로 추가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 21
+            },
+            {
+              "document": "investigation",
+              "page": 22
+            }
+          ],
+          "evidence": [
+            "역전력계전기 정비절차서(정비-5702D) 점검항목 추가 개정"
+          ]
+        },
+        {
+          "id": "m4c",
+          "label": "End Play 간격과 접점이 열리는 복원력 점검을 절차서에 넣어요",
+          "isBest": true,
+          "outcomeText": "실제로 정비절차서(정비-5702D)에 DIR 접점 구동회전축 End Play 간격 및 Close→Open 복원력 점검을 추가했어요.",
+          "whyPlausible": "틈과 되돌아오는 힘을 함께 보면 전기 시험만으로 놓치는 변화를 잡을 수 있어요.",
+          "missedCues": "성능시험은 매번 했지만 End Play 간격에 대한 점검 절차는 없었어요.",
+          "correctAction": "역전력계전기 정비절차서에 End Play 간격 및 Close→Open 복원력 점검을 추가해 개정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 19
+            },
+            {
+              "document": "investigation",
+              "page": 22
+            }
+          ],
+          "evidence": [
+            "DIR 접점 구동회전축 End Play 간격 및",
+            "역전력계전기 정비절차서(정비-5702D) 점검항목 추가 개정"
+          ]
+        }
+      ]
+    }
+  ]
+}
