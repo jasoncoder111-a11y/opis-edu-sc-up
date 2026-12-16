@@ -1,0 +1,919 @@
+{
+  "event_id": "2016-01-19_한울1호기",
+  "metadata": {
+    "event_id": "2016-01-19_한울1호기",
+    "title": "한울 1호기 비상정지논리회로 기능시험 중 주증기격리밸브 비정상 닫힘에 의한 안전주입신호 발생 및 원자로 자동정지",
+    "unit": "한울1호기",
+    "event_date": "2016-01-19",
+    "event_time": "11:39",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "2016-01호(160119HU1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "91-1 (제2016-01차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로정지”, 별표 3.2 “공학적안전설비 작동”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-01-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "사건 전 릴레이 관리 상태: 주증기격리밸브 MSIV-001 논리회로의 전원공급 감시용 릴레이(RPA119UR-200Ry)는 2008년도에 구매되어 2010년도에 원자로보호계통에 설치됨. 설치 당시 릴레이 시험기로 코일저항, 여자 접점저항, 비여자 접점저항, 동작전압 등을 점검하여 성능이 정상임을 확인. 2중화된 설비여서 II 등급으로 분류되었고, 릴레이 관리지침에 따라 매 2주기 마다 성능을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 동일시기에 제작된 릴레이에 대한 건전성 점검결과"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-01-19",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 발전소 운전상태(원문 기준 시각 11:39:42): 원자로 열출력 100%, 발전기 출력 1,011 MWe, 원자로냉각재계통 압력 156.52 kg/cm2, 평균온도 303.59 ℃, 증기발생기 평균압력 59.32 kg/cm2",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-01-19",
+      "time_label": "10:44",
+      "actor": "시험원",
+      "is_decision_point": true,
+      "description": "비상정지논리회로 A계열 기능시험(정기-6711B) 착수. 가압기 저압력 등 총 31개의 변수를 대상으로 격월로 수행하는 시험으로, 수행 전 중요작업전회의를 통하여 주의사항 등을 논의함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-01-19",
+      "time_label": "11:39",
+      "actor": "시험원",
+      "is_decision_point": false,
+      "description": "기능시험의 16번째인 급수계통 저유량시험 착수. 변수선택스위치(553CC)를 P3 위치로, 조합선택스위치(550CC)를 P1 위치로 설정하고 시험전원 공급버튼(550TO)을 누름. 급수계통 저유량시험은 원자로정지 신호는 발생하지 않고 보조급수펌프 작동신호만 발생하게 되어 항상 불일치경보가 발생하는 시험임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 MSIV-001 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-01-19",
+      "time_label": "11:39",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "SG #1 저유량경보 발생(원문 11:39:38:863, 기능시험에 따른 정상 신호). 이어 MSIV-001 고속닫힘 A계열과 관련된 171VA 열림 및 170VA 닫힘 신호가 부적절하게 발생(원문 11:39:39:345)하고, RPA Relaying Discrepancy 경보 발생(원문 11:39:41:856, 기능시험에 따른 정상 신호)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-01-19",
+      "time_label": "11:39:42",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "MSIV-001이 닫혔다는 신호 발생(원문 11:39:42:770). SG 1번 증기유량이 0으로 급감하고 이를 보상하기 위해 SG 2 및 SG 3번의 증기유량이 증가하면서 주증기관 압력이 58.1bar에서 54.6bar로 순간 감소",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-01-19",
+      "time_label": "11:39:45",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "SG 2번/3번 증기배관 고 증기유량 및 저압력으로 주증기격리신호, 원자로건물 격리신호, 안전주입신호가 잇따라 발생하고 원자로가 자동정지(원문 11:39:45:277~11:39:45:317). 11:39경 비상운전절차서 비상-01(안전주입에 따른 확인 및 원인분석)을 활용한 운전원조치 착수. 고압안전주입펌프 자동 기동",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 자동정지원인"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 공학적안전설비 작동신호에 따른 계통․기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-01-19",
+      "time_label": "11:39:48~11:40:38",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주증기격리신호로 모든 MSIV가 닫혀 주증기관 압력이 상승하였고 주증기관 대기방출밸브가 자동개방됨. 주증기안전밸브는 개방되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-01-19",
+      "time_label": "11:45",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상-01에 따라 부적절한 안전주입을 진단하고 비상운전절차서 정지-3-01(부적절한 안전주입)을 활용한 운전원조치 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-01-19",
+      "time_label": "11:48:16",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "안전주입신호 Reset 조치 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-01-19",
+      "time_label": "11:48:30",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로건물 격리신호 Reset 조치 수행. 정지-3-01의 “정상살수 밸브 닫힘상태 확인 단계”에는 가압기 정상살수밸브를 통해 살수되고 있을 경우 해당밸브 닫음 조치가 있고, 운전원이 이 조치를 수행함(밸브를 닫은 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-01-19",
+      "time_label": "11:49:13~11:59:15",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "가압기 안전밸브 개방(6회). 가압기 압력이 안전밸브 개방설정치까지 상승하여 열림․닫힘이 반복됨. 개방으로 증기상태의 냉각재 일부가 압력방출탱크(PRT)로 유입되었으나 PRT 압력은 파열판 파열압력에 미치지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.3 1차 및 2차측 압력과도 발생 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.3 1차 및 2차측 압력과도 발생 평가, 3.3.4 운전원 조치사항에 대한 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-01-19",
+      "time_label": "12:05",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "안전주입종결. 재장전수저장탱크 수위 변화 기준으로 18.6톤의 냉각수가 주입됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 공학적안전설비 작동신호에 따른 계통․기기 거동 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-01-19",
+      "time_label": "13:20",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "정지냉각을 통한 발전소 안정상태 유지. 운전원은 MSIV가 닫혀진 상태에서 증기발생기 대기덤프밸브를 수동으로 조작하여 냉각기능을 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.3 1차 및 2차측 압력과도 발생 평가, 3.3.4 운전원 조치사항에 대한 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(사건 후 조사 중, 날짜 없음: 보고서 발행일에 묶음) 고장릴레이 점검에서 Common 접점과 Discrepancy 경보용 Common 접점간 절연저항 측정값이 약 37 kΩ으로 확인됨(정상은 무한대). MSIV-002와 MSIV-003의 릴레이는 무한대로 측정됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음) MSIV-001 신속닫힘 고장 재현시험, 비상정지논리회로 기능시험의 연관관계 점검, 릴레이 엑스레이 검사 등을 수행. 실제 논리회로에 연결된 상태와 기능시험조건에서 MSIV-001 신속닫힘 현상이 재현됨. 외부 미분리 상태의 엑스레이 촬영에서는 정상제품과 비교 결과 특이사항이 확인되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜 없음) 2008년도 28차주에 생산된 동일 릴레이 205개와 신품으로 교체한 4개 릴레이를 기존의 점검방법 이외에 서로 다른 접점 간의 절연저항을 추가로 점검하고, 원자로보호계통의 다른 릴레이 54개도 점검하여 모두 정상임을 확인. MSIV-001 논리회로에 설치된 전원감시용 릴레이 4개는 신품으로 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 동일시기에 제작된 릴레이에 대한 건전성 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음) KINS 조사팀의 요청으로 릴레이 고장영향분석을 통한 원자로보호계통 안전성 검토를 수행. 해당 계열의 신호가 발생하지 않더라도 정상적인 다른 계열을 통해 보호신호가 발생되어 원전 안전성을 저해하지는 않을 것으로 평가. 금번 고장모드는 제작결함에 의한 단일기기 고장유형이라고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.5 원전 운영자의 고장원인 분석 적절성 확인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.5 [원인분석의 적절성]"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음) 급수계통 저유량시험과 관련된 불일치경보회로를 물리적으로 분리시키는 방안을 원전운영자가 단기대책으로 제시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 MSIV-001 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": false,
+      "description": "(날짜 없음) KINS 사건조사팀은 원자로보호계통의 설계변경이 원자로 안전에 부정적인 영향을 줄 가능성이 있으므로 경보회로 개선방안은 장기계획을 통한 심층검토가 필요하다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 MSIV-001 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": true,
+      "description": "(날짜 없음) 가압기 안전밸브 개방원인과 관련하여 비상운전절차(정지-3-1)의 해당 절차 및 주요 운전변수 추이기록을 검토. 운전원이 절차의 정상살수밸브 닫음 조치를 수행함으로써 가압기 압력 증가를 유발하여 안전밸브가 개방되었음을 확인. 이 절차는 2006년 한울 2호기 가압기 살수밸브 고장개방 후속조치로 2010년에 개정된 사항임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": true,
+      "description": "(날짜 없음) 비상운전절차서 기술배경, 과거 유사사례, 시뮬레이터 재현시험결과 등을 검토하여 해당 단계가 기술배경에 적합하게 기술되어 있지 않아 가압기 압력 증가를 유발시킬 수 있는 개연성이 있음을 확인. 원전운영자는 비상운전절차서 개선계획을 제시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-01-29",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "릴레이 전수검사 및 교체, 점검절차 보완 등 단기조치를 완료하고 장기 대책을 수립. KINS는 재발방지를 위한 대책이 적절하게 수립된 것을 확인하고 기술적 측면에서 한울 1호기 재가동은 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2016-04-29",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 실제 개시사건(원자로 정지)이 발생했으나 안전기능은 완전 충족되어 기초등급 0 등급이며, 공통원인 고장, 부적절한 절차, 안전문화 결여는 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "MSIV-001의 비정상 닫힘으로 SG 1번 증기유량은 급감하고 SG 2번/3번 증기유량은 급증하면서 압력이 감소하여, 안전주입신호 발생조건인 증기고유량 & 증기관저압(고-감소율) 조건이 형성됨. 안전주입신호가 발생하였기 때문에 원자로가 자동 정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 자동정지원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "원자로보호계통 48VDC 감시용 릴레이(RPA119UR-200Ry) 내부 접점 혼촉. 이로 인해 비상정지논리회로 기능시험 중 불일치경보 발생 시 경보용 전압(48V)이 혼촉경로를 통해 전달되어 주증기격리밸브 닫힘 연동 릴레이가 여자됨. 접점간 절연저항 저하 원인은 제작결함에 의한 단일기기 고장으로 추정(KINS도 타당하다고 판단)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 MSIV-001 비정상 닫힘 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.5 [원인분석의 적절성]"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 SG #1 주증기격리밸브 비정상닫힘 발생 원인, 4.3 전원공급 감시 릴레이 접점 간 혼촉 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "현행 릴레이 건전성 점검항목에 릴레이 내부접점 간 절연저항 확인항목 및 점검기준의 부재. 서로 다른 접점 간 절연저항을 확인하지 않는 것은 국내 전 원전 모두 동일한 상황",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 동일시기에 제작된 릴레이에 대한 건전성 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.5 [원인분석의 적절성]"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "릴레이 관리등급 분류기준에 금번과 같은 릴레이 결함형태에 대한 고려가 없음. 2중화된 설비여서 II 등급으로 분류되었고, II 등급 릴레이는 문제점이 확인될 경우에 교체하는 것으로 관리됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 동일시기에 제작된 릴레이에 대한 건전성 점검결과"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.5 [원인분석의 적절성]"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "고장릴레이와 동일한 생산주차의 릴레이 전수검사: 동일 릴레이 205개와 일부 추가 릴레이 54개에 대하여 서로 다른 접점간 절연저항을 추가하여 건전성 점검, 모두 이상 없음을 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "MSIV-001 논리회로에 설치된 전원감시용 릴레이 4개 신품교체(추가시험방법으로 건전성이 확인된 릴레이)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "릴레이 점검절차 보완: 서로 다른 접점간 절연저항 측정항목 등을 추가하여 정비절차서(정비-6711H) 및 전원 유니트 및 릴레이 관리지침 개정",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "릴레이 불일치경보회로 개선 사전검토: 비상정지논리회로 기능시험 중 발생하는 불일치경보 회로에 대한 분리 타당성 검토 포함",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "엑스레이 검사를 통한 고장릴레이 내부상태 점검(정상제품과 비교 결과 특이사항은 확인되지 않음)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "공학적안전설비 내 설치된 회로 또는 릴레이의 고장경로 식별 및 파급영향 검토: 전 원전에서 유사사례 발생 가능성에 대한 검토",
+      "due_text": "‘16.12월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "불일치경보 회로 설계변경 검토(한울 1발)",
+      "due_text": "‘16.12월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "개정된 점검절차에 따라 릴레이 정밀점검, 서로 다른 접점간 절연저항 측정을 포함(한울 1호기, 한울 2호기)",
+      "due_text": "한울 1호기: ‘16.11월, 한울 2호기: ’16.5월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "릴레이 시험장비 개선: 접점 간 절연저항 자동시험방법 추가 등 릴레이 시험장비 제작 구매(한울 1발)",
+      "due_text": "‘16.12월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "고장릴레이 근본원인분석: 제작사 또는 중앙연구원의 고장릴레이 자체 고장모드 분석(한울 1발)",
+      "due_text": "‘16.12월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "비상운전절차 및 기술배경에 대한 개선필요성 검토: 가압기 살수밸브 운전방법 심층분석 포함(한울 1발)",
+      "due_text": "‘16.7월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "릴레이 관리등급 적절성 재검토: 자체 관리등급 상향 검토(Ⅱ등급 → Ⅰ등급)를 포함한 관리지침 개정 검토",
+      "due_text": "‘16.5월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "안전주입신호가 나오면 원인이 짐작되더라도 비상운전절차서로 정지 상태와 원인을 먼저 진단해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.3 1차 및 2차측 압력과도 발생 평가, 3.3.4 운전원 조치사항에 대한 평가"
+        }
+      ]
+    },
+    {
+      "text": "절차에 따라 밸브를 닫은 뒤에도 그 조작이 압력에 주는 영향을 끝까지 지켜봐요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.3 1차 및 2차측 압력과도 발생 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "시험 중 정상적으로 나오는 경보와 나오면 안 되는 신호를 시작 전에 나눠 둬요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "text": "점검항목이 모두 정상이어도, 그 항목이 어떤 고장을 볼 수 있고 무엇은 볼 수 없는지 함께 따져요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.4 동일시기에 제작된 릴레이에 대한 건전성 점검결과"
+        }
+      ]
+    },
+    {
+      "text": "비정상을 찾으면 실제 연결상태와 시험조건에서 같은 현상이 다시 나오는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.3 전원공급 감시 릴레이(RPA119UR-200Ry) 접점간 혼촉원인"
+        }
+      ]
+    },
+    {
+      "text": "보호계통 회로를 고치는 대책은 효과와 함께 안전에 주는 부정적 영향도 검토해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 MSIV-001 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "text": "비상운전절차서의 조작 단계는 기술배경의 목적과 맞는지 되짚어요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.3.4 운전원 조치사항에 대한 평가, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
