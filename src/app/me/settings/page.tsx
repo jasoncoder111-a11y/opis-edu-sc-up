@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { repoEvents } from "@/composition";
+import { choicesWithEvents } from "@/domain/plantFocus";
 import { SoundToggle } from "@/features/reward/SoundToggle";
 import { mascotFor } from "@/domain/mascot";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { FontSizePicker } from "@/features/settings/FontSizePicker";
 import { MascotToggle } from "@/features/settings/MascotToggle";
+import { PlantFocusCard } from "@/features/settings/PlantFocusCard";
 import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
 
 export const metadata = { title: "설정 · OPIS-EDU" };
 
 export default function SettingsPage() {
+  const withEvents = [...choicesWithEvents(repoEvents.map((e) => e.unit))];
   return (
     <div className="space-y-4">
       <Link href="/me" className="text-caption text-ink-sub">
@@ -23,6 +27,7 @@ export default function SettingsPage() {
           직무 다시 고르기 →
         </Link>
       </Card>
+      <PlantFocusCard withEvents={withEvents} />
       <Card>
         <h2 className="mb-2 font-semibold">화면</h2>
         <FontSizePicker />

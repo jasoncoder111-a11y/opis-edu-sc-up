@@ -31,8 +31,17 @@ export const supabaseProgressStore: ProgressStore = {
       .from("learner_progress")
       .upsert({ user_id: s.userId, data: clean, updated_at: new Date().toISOString() });
     if (error) return false;
-    if (clean.jobMode) {
-      await s.supabase.from("profiles").update({ job_mode: clean.jobMode }).eq("id", s.userId);
+    // profiles 사본(job_mode·plant_focus_*). 진도 저장은 이미 끝났으므로 사본 실패로 저장을 실패 처리하지 않는다
+    const focus = {
+      plant_focus_kind: clean.plantFocus?.kind ?? null,
+      plant_focus_key: clean.plantFocus?.key ?? null,
+    };
+    const job = clean.jobMode ? { job_mode: clean.jobMode } : {};
+    const copy = await s.supabase.from("profiles").update({ ...job, ...focus }).eq("id", s.userId);
+    if (copy.error) {
+      // 마이그레이션 025 적용 전이면 plant_focus_* 열이 없다 → 기록을 남기고 job_mode만 쓴다 (선택은 진도에 저장돼 동작은 그대로)
+      console.error(`[progress] profiles 노형·발전소 사본 저장 실패 code=${copy.error.code} ${copy.error.message}`);
+      if (clean.jobMode) await s.supabase.from("profiles").update(job).eq("id", s.userId);
     }
     return true;
   },
