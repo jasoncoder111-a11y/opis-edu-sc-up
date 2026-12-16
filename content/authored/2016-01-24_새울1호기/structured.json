@@ -1,0 +1,1090 @@
+{
+  "event_id": "2016-01-24_새울1호기",
+  "metadata": {
+    "event_id": "2016-01-24_새울1호기",
+    "title": "신고리 3호기 가압기 안전방출밸브 정비를 위한 원자로 수동정지",
+    "unit": "새울1호기",
+    "event_date": "2016-01-24",
+    "event_time": "19:43",
+    "reactor_type": "PWR(APR1400) 2 Loops",
+    "report_no": "제2016-02호(160124SK3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "91-2 (제2016-01차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-01-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "가압기 파이롯트구동 안전방출밸브(POSRV)를 최초로 가압기에 설치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-11-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "핵연료장전 전 고온기능시험 중 POSRV 시험 착수. 시험 중 스프링구동 파이롯트밸브(SLPV) 재닫힘 압력 및 압력설정치 허용기준 불만족, 주 밸브 개방시간 초과 등이 발생하여 정비 및 재시험을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-01-22",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 후단에 지시되는 온도(95 ℃~110 ℃)를 누설이 없는 상태의 정상온도로 판단하고, 시험변경서(TCN)를 발행해 설계사에 고온경보설정에 대한 검토를 의뢰. 설계사 기술문서의 기준은 '65.5 ℃ 또는 측정온도+14 ℃ 중 큰 값'임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 누설원인 분석 및 조치, 3.2.3 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-01-22",
+      "time_label": null,
+      "actor": "설계사(한국전력기술)",
+      "is_decision_point": true,
+      "description": "불필요한 경보방지를 위해 현장에서 측정된 최대 온도 110 ℃에 여유도 +14 ℃를 더한 124 ℃로 고온경보값을 설정하는 것이 적절하다는 의견을 통보",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-01-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "시험변경서(TCN)를 종결하고 POSRV 후단 고온경보값을 124 ℃로 설정 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-03-11",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "POSRV 시험 종료. 정비 및 재시험으로 판정기준을 모두 만족하였고, 고온경보설정치를 기준으로 누설이 없는 것으로 판정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-05-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "핵연료장전 전 고온기능시험 종료. 이후 장기간 정지 시, 시운전시험의 유효성 유지를 위해 제작사 매뉴얼 상의 정비권고(18개월 주기 완전 분해점검)를 수행하지 않음(미수행 시점은 보고서에 없어 고온기능시험 종료일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2015-10-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "신고리 3호기 운영허가. 이후 핵연료 장전(11.3.~10.)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2015-11-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "핵연료장전 후 고온기능시험 기간 중 POSRV 성능시험(11.27~29). 시험 후 V202의 주밸브 후단 온도가 고온경보설정치(124 ℃)를 초과",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2015-12-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "발전소 냉각 후 V202 밸브의 정비 수행(12.8.~13.)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2015-12-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "정비후 시험(12.15~17). 압력설정치 및 개방시간이 허용기준을 만족하고, 4대 밸브의 후단온도가 모두 고온경보설정치(124 ℃) 이하를 지시하여 판정기준을 만족",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2015-12-17",
+      "time_label": "18:00",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "고온기능시험 완료단계(18:00경)에서 POSRV 후단에서 원자로배수탱크(RDT)로 연결되는 유로의 밸브를 조작하여 RDT 수위 변화를 관찰",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2015-12-29",
+      "time_label": "07:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "최초 임계 도달. 이후 저출력노물리시험, 출력 5% 도달, 시험 계통병입 등의 시운전을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-01-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "72시간 주기 원자로냉각재계통 누설량 점검 실시. 임계 이후 노심내 붕소농도가 증가하여 부반응도가 주입되는 경향과 IRWST의 붕소농도가 감소되는 경향 등을 통해 POSRV 누설을 인지(경향을 확인한 날짜는 보고서에 없어 누설량 점검 시작일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-01-21",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "미확인누설률이 0.9 gpm으로 측정되어 운영기술지침서 제한치(1 gpm)에 근접. POSRV 누설을 확인·정비할 것을 결정(1.3.~1.21. 측정 범위는 0.55~0.9 gpm)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-01-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "고압터빈 제어밸브 후단 도압관의 증기누설 확인(1.22~23). 출력 20%에서 누설배관 주변의 진동을 측정한 결과 참고 기술기준으로 계산한 허용값을 초과",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 도압관 누설 원인 평가 및 조치, 3.4 안전성 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-01-24",
+      "time_label": "08:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "고압터빈 제어밸브 후단 도압관의 증기누설 정비를 위하여 터빈/발전기를 수동정지. 원자로출력은 20% 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-01-24",
+      "time_label": "18:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "POSRV 누설 정비를 위한 원자로 출력감발 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-01-24",
+      "time_label": "19:43",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로 수동정지(운전모드 3 진입, 미임계 도달)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-01-24",
+      "time_label": "22:35",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "발전소 냉각착수(20 ℃/hr)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-01-25",
+      "time_label": "07:35",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "운전모드 5(상온정지) 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-01-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 완전 분해점검 착수. 스프링구동 파이롯트밸브(SLPV)의 디스크/시트 손상을 확인하였고, 주 밸브와 모터구동 파이롯트밸브(MOPV) 등 다른 구성품에서는 물리적 손상이 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-02-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 정비 및 재설치 완료. SLPV 조립체 전량과 전동기구동 및 수동 격리밸브를 신품으로 교체하고, 주 밸브 및 MOPV 디스크/시트의 래핑 정비를 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 누설원인 분석 및 조치, 3.2.3 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2016-02-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "발전소 재가열 시 정상운전 온도/압력 조건에서 POSRV 후단온도를 측정(2.20.~22.). 측정값 최대치는 V201 주 밸브 후단 47.2 ℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2016-02-22",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 후단 고온경보값을 124 ℃에서 65.5 ℃로 재설정. 측정값 최대치에 14 ℃를 더한 61.2 ℃와 65.5 ℃ 중 큰 값을 적용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2016-03-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 정비후 성능시험(2.22.~3.1.) 실시. 주 밸브 V200/V201/V203 및 SLPV V300 후단 온도감시기가 고온경보 설정치를 초과",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2016-03-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "POSRV 추가 정비 및 재설치(3.3.~3.16.)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2016-03-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "POSRV 재정비 후 성능시험 착수(3.17.~3.19.)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2016-03-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "모든 밸브가 성능요건 및 시험 후 누설 기준을 만족. 성능시험 종료 후 정상운전 온도/압력 조건에서 8시간 동안 후단온도가 경보발생 없이 최대 52 ℃ 이하로 유지되어 누설이 없음을 최종 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3. 안전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "date": "2016-03-22",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "장기 조치로 제작사 18개월 주기 분해정비 권고사항을 업무관리시스템(SAP) 예방정비주기에 반영하고, 운전 중 고온경보 발생 시 RCS 누설률 점검주기를 1회/3일에서 1회/1일로 단축하는 계획을 제시(제시 날짜는 보고서에 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.5 재발방지 조치 적절성, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "date": "2016-03-22",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "사건발생의 직접적인 원인 및 기여원인이 확인, 조치되었으므로 기술적 측면에서 신고리 3호기 재가동은 문제가 없는 것으로 판단. 보완요구사항 없음(조사보고서 날짜)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.5 재발방지 조치 적절성, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "date": "2016-04-29",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "등급평가: 원자로는 설계된 바대로 수동 정지되어 안전하게 유지되었고 안전 및 방사선 영향은 없음. 추가 상향 요인 없이 0 등급으로 평가(안건 날짜)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석, 5. 안전 및 방사선 영향 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "원자로냉각재계통 미확인누설률(0.9 gpm)이 운영기술지침서 제한치(1 gpm)에 근접함에 따라 가압기 POSRV 정비를 위하여 원자로를 수동정지함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "스프링구동 파이롯트밸브(SLPV) 디스크/시트 접촉면이 손상되어 접촉면을 통해 원자로냉각재가 누설됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "누설이 있는 상태에서 지시되는 후단 온도를 누설이 없는 상태의 정상온도로 판단하여 고온경보값을 124 ℃로 부적절하게 설정함. 이로 인해 누설이 감지되지 못하고 누설정비가 적시에 실시되지 못함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 누설원인 분석 및 조치, 3.2.3 누설의 조기감지 미흡 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "고온경보값 설정 과정에서 원전운영자와 설계사가 측정온도에 대한 적절한 기술적 검토를 하지 않음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "운반 및 설치 시의 취급 과정과 압력설정치 확인을 위한 반복적 시험수행으로 접촉면 손상이 발생하고, 초기누설 이후 침식 및 부식으로 손상이 진전됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "장기간 정지 시 시운전시험의 유효성 유지를 위해 제작사 매뉴얼 상의 정비권고(18개월 주기 완전 분해점검)를 수행하지 않음. 분해정비는 코드 요건은 아님",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "SLPV 및 MOPV 후단 방출배관의 온도계측기가 보온재로 단열되어 초기누설의 감지에 영향을 줄 수 있었음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "고압터빈 제어밸브 후단 도압관은 소켓용접부의 용접결함과 배관 고진동 등에 의한 요인으로 누설됨(원자로 정지 원인이 아니라 같은 날 먼저 있었던 터빈/발전기 수동정지의 원인)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 도압관 누설 원인 평가 및 조치, 3.4 안전성 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "POSRV 분해점검, 누설부품 교체 및 정비: 주밸브 및 MOPV 전량 래핑, SLPV 집합체 전량, MOPV 전동기 전량, SLPV 격리용 전동기구동밸브 및 수동밸브 전량 신품 교체",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "SLPV 디스크/시트 재료 및 손상원인 정밀점검 실시(한국원자력연구원)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "POSRV 후단 온도 경보설정치 재설정(124 ℃→65.5 ℃) 및 경보절차서 설정치 변경",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "POSRV 취급, 정비 및 시험 절차 개선: 이동 시 무진동 차량 및 대차를 이용한 충격방지, 정비 전/후 질소 누설시험 실시를 분해점검절차서에 반영하여 개정",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "SLPV 및 MOPV 후단 방출배관의 온도계측기 부위 보온재 제거",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "제작사 18개월 주기 분해정비 권고사항을 업무관리시스템(SAP) 예방정비주기에 반영하여 매 OH시 분해정비 수행",
+      "due_text": "매 OH시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "운전 중 고온경보 발생 시 RCS 누설률 점검주기 단축 운영: 1회/3일 → 1회/1일",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.5 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "고압터빈 제어밸브 전체(4개소)의 후단 압력전송기 및 압력지시계 차단밸브를 기존 지지대 후단으로 이설",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 도압관 누설 원인 평가 및 조치, 3.4 안전성 영향 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "유사부위 소구경배관 용접부(583개소) 보강: 226개소 완료, 나머지 357개소는 간이정비 기간 중 보강 예정",
+      "due_text": "2016.5월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 도압관 누설 원인 평가 및 조치, 3.4 안전성 영향 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "출력상승시험시 소구경배관 진동평가를 포함한 배관건전성시험(PVT)을 수행하여 지지대 보강 등 후속조치 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 도압관 누설 원인 평가 및 조치, 3.4 안전성 영향 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "온도경보가 울리지 않아도 탱크 수위, 붕소농도, 누설률처럼 다른 지표로 누설을 함께 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "누설률이 제한치에 가까워지면 제한치를 넘기 전에 확인과 정비를 결정해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "경보 기준으로 삼는 측정값은 정말 누설이 없는 상태에서 잰 값인지 먼저 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 누설원인 분석 및 조치, 3.2.3 누설의 조기감지 미흡 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 POSRV 누설의 조기감지 미흡 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "text": "정비권고가 코드 요건이 아니더라도 미룰 때의 영향을 검토하고 예방정비 주기로 관리해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "누설 경로가 여럿인 밸브는 완전 분해점검으로 경로와 원인을 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        }
+      ]
+    },
+    {
+      "text": "금속 접촉면으로 막는 밸브는 옮길 때의 충격과 반복된 시험도 손상으로 이어질 수 있으니, 정비 전후에 누설을 확인해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.2 가압기 POSRV 누설원인 분석 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.5 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "정비한 밸브는 성능시험이 끝난 뒤에도 후단온도가 안정되는지 지켜보고 누설 여부를 판정해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3 누설의 조기감지 미흡 원인 및 조치, 3.3 도압관 누설 원인 평가 및 조치"
+        }
+      ]
+    }
+  ]
+}

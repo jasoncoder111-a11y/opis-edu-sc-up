@@ -1,0 +1,417 @@
+{
+  "title": "울리지 않은 경보",
+  "summary": "온도경보가 조용한 가운데 다른 지표로 누설을 찾고, 정지와 냉각, 재확인까지 이어지는 판단을 운전원 관점으로 해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "POSRV 파이롯트밸브 접촉면에서 누설이 시작됨",
+    "후단 온도가 높게 설정된 경보값 아래라 경보가 울리지 않음",
+    "미확인누설률이 운영기술지침서 제한치에 근접함",
+    "POSRV 정비를 위해 원자로 수동정지"
+  ],
+  "lessons": [
+    "경보가 없어도 수위, 붕소농도, 누설률을 함께 봐요.",
+    "제한치를 넘기 전에 정지와 정비를 결정해요.",
+    "정비 뒤에는 온도가 안정될 때까지 지켜보고 판정해요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 11,
+      "clockLabel": "2015년 12월 17일, 고온기능시험 마무리 단계",
+      "narrative": "시운전 중인 신고리 3호기(현 새울1호기)예요. 가압기 안전방출밸브(POSRV)의 정비후 시험이 끝나 가고, 누설이 정말 없는지 한 번 더 살펴보려고 해요.",
+      "visibleInfo": [
+        "POSRV 4대 후단온도: 모두 고온경보설정치 124 ℃ 이하",
+        "V202: 11월 시험 뒤 후단온도가 설정치를 넘어 정비함",
+        "압력설정치와 개방시간: 허용기준 만족",
+        "POSRV 후단에는 원자로배수탱크(RDT)로 연결되는 유로와 밸브가 있음"
+      ],
+      "question": "누설 여부를 어떻게 확인할까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "후단온도가 설정치 아래니 누설 없음으로 보고 마쳐요",
+          "isBest": false,
+          "outcomeText": "실제로 시험 판정은 만족으로 처리됐지만, 운전원은 RDT로 연결되는 유로의 밸브를 조작해 수위 변화를 관찰했고, 이를 통해 원전운영자가 POSRV 누설을 인지했어요.",
+          "whyPlausible": "4대 모두 판정기준을 만족했으니 더 볼 것이 없어 보였어요.",
+          "missedCues": "V202는 앞선 시험 후 정비한 밸브였고, 후단에서 RDT로 연결되는 유로로도 변화를 볼 수 있었어요.",
+          "correctAction": "온도 판정과 별도로 RDT 수위 변화를 관찰해 누설 여부를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "유로의 밸",
+            "도가 고온경보설정치(124 ℃) 이하를 지시하여 판정기준을 만족하였음"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "RDT로 연결되는 유로의 밸브를 조작하고 RDT 수위 변화를 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 12월 17일 18:00경 운전원이 이 유로의 밸브를 조작해 RDT 수위 변화를 관찰했어요. 조사에서는 이 관찰과 이후의 붕소농도 경향 등을 통해 원전운영자가 누설을 인지한 것으로 확인했어요.",
+          "whyPlausible": "온도가 아닌 다른 지표로 보면 경보값에 기대지 않고 누설을 확인할 수 있어요.",
+          "missedCues": "POSRV 후단은 RDT로 연결되어 있어, 누설이 있으면 수위 변화로 나타나는 구조였어요.",
+          "correctAction": "POSRV 후단에서 RDT로 연결되는 유로의 밸브를 조작하여 수위 변화를 관찰해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "grade",
+              "page": 4
+            }
+          ],
+          "evidence": [
+            "밸브를 조작하여 RDT 수위 변화를 관찰하였고",
+            "로 연결된 유로의 밸브를 조작하여 수위변화 관찰"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "V202만 한 번 더 분해 정비를 요청해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 분해에 앞서 RDT로 연결되는 유로의 밸브를 조작해 수위 변화를 관찰했어요.",
+          "whyPlausible": "얼마 전 설정치를 넘었던 밸브라서 먼저 의심하기 쉬웠어요.",
+          "missedCues": "V202는 이미 정비를 수행했고, 정비후 시험에서 4대 밸브의 후단온도가 모두 고온경보설정치 이하를 지시했어요.",
+          "correctAction": "정비 대상을 정하기 전에 RDT 수위 변화를 관찰해 누설이 있는지부터 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "정비후 시험을 실시하여 압력설정치 및"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 14,
+      "clockLabel": "2016년 1월 초, 임계 이후 시운전 중",
+      "narrative": "원자로가 임계에 도달한 뒤 시운전이 이어지고 있어요. 붕소농도 추이에서 두 가지 변화가 눈에 띄어요.",
+      "visibleInfo": [
+        "노심내 붕소농도: 증가하는 경향, 부반응도가 주입됨",
+        "IRWST(방출배관이 이어지는 탱크) 붕소농도: 감소하는 경향",
+        "POSRV 방출배관은 RDT와 IRWST로 이어짐",
+        "RCS 누설량 점검: 72시간 주기",
+        "POSRV 후단 고온경보: 없음"
+      ],
+      "question": "이 변화를 어떻게 볼까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "노심 붕소농도만 조절하고 IRWST는 따로 관리해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 두 경향 등을 통해 원전운영자가 POSRV 누설을 인지했고, 72시간 주기로 누설량도 점검했어요.",
+          "whyPlausible": "노심내 붕소농도와 IRWST 농도는 따로 관리하는 값으로 보기 쉬웠어요.",
+          "missedCues": "노심내 붕소농도는 증가하고 IRWST의 붕소농도는 감소하는 경향이 함께 나타났어요.",
+          "correctAction": "노심내 붕소농도와 IRWST의 붕소농도 경향을 함께 보고 POSRV 누설인지 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "노심내 붕소농도가 증가하여 부반응도가 주입되는 경향과"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "고온경보가 없으니 측정 오차로 보고 다음 값을 기다려요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 붕소농도 경향 등을 통해 POSRV 누설을 인지했고, 조사에서 IRWST로 유입된 누설률은 약 0.78 gpm으로 평가됐어요.",
+          "whyPlausible": "POSRV 누설이라면 후단 온도경보가 먼저 울릴 것이라고 생각하기 쉬웠어요.",
+          "missedCues": "노심내 붕소농도가 증가하는 경향과 IRWST의 붕소농도가 감소되는 경향이 함께 나타났어요.",
+          "correctAction": "붕소농도 경향을 POSRV 누설 징후로 보고 원자로냉각재계통 누설량 점검 결과와 함께 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "농도가 감소되는 경향 등을 통해 원전운영자가 POSRV 누설을 인지하였음을"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "두 변화를 묶어 POSRV 누설 징후로 보고 누설량 점검과 견줘요",
+          "isBest": true,
+          "outcomeText": "실제로 원전운영자는 이런 경향 등을 통해 POSRV 누설을 인지했고, 72시간 주기로 원자로냉각재계통 누설량을 점검했어요.",
+          "whyPlausible": "냉각재가 IRWST로 들어가면 IRWST 붕소농도가 변하니, 누설이라는 한 가지 이유로 이어 볼 수 있어요.",
+          "missedCues": "누설된 원자로냉각재는 방출배관을 통해 IRWST로 들어가는 구조였고, IRWST의 붕소농도는 감소하는 경향이었어요.",
+          "correctAction": "붕소농도 경향을 POSRV 누설 징후로 보고, 72시간 주기 누설량 점검 결과와 함께 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "농도가 감소되는 경향 등을 통해",
+            "수위를 증가시킬 수 있음을 확인함"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 15,
+      "clockLabel": "2016년 1월 21일, 누설량 점검 결과 확인",
+      "narrative": "72시간 주기 원자로냉각재계통 누설량 점검 결과가 나왔어요. 미확인누설률이 제한치에 가까워졌어요.",
+      "visibleInfo": [
+        "미확인누설률: 0.9 gpm",
+        "1월 3일부터의 측정 범위: 0.55~0.9 gpm",
+        "운영기술지침서 제한치: 1 gpm",
+        "붕소농도 경향 등으로 POSRV 누설을 인지한 상태",
+        "원자로는 시운전 중"
+      ],
+      "question": "무엇을 결정할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "제한치를 넘기 전에 원자로를 정지하고 POSRV를 확인·정비하기로 해요",
+          "isBest": true,
+          "outcomeText": "실제로 원전운영자는 1월 21일 미확인누설률 등을 고려해 POSRV 누설을 확인·정비하기로 결정했고, 1월 24일 원자로를 수동정지했어요.",
+          "whyPlausible": "제한치까지 남은 폭이 작고 의심되는 곳도 있어, 계획해서 정지할 수 있는 때였어요.",
+          "missedCues": "미확인누설률 0.9 gpm은 제한치 1 gpm에 근접한 값이었고, 이미 POSRV 누설을 인지한 상태였어요.",
+          "correctAction": "POSRV 누설을 확인/정비할 것을 결정하고 원자로를 수동정지해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "grade",
+              "page": 4
+            }
+          ],
+          "evidence": [
+            "미확인누설률(0.9 gpm) 등을 고려하여 POSRV 누설을",
+            "에 근접함에 따라 원자로를 수동정지"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "아직 1 gpm 아래니 다음 72시간 점검까지 그대로 운전해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 1월 21일에 POSRV 누설을 확인·정비하기로 결정하고 원자로를 수동정지했어요.",
+          "whyPlausible": "제한치를 넘지 않았으니 운전을 계속해도 된다고 보기 쉬웠어요.",
+          "missedCues": "측정값은 0.55~0.9 gpm 범위였고, 이날 값은 운영기술지침서 제한치 1 gpm에 근접했어요.",
+          "correctAction": "제한치에 근접한 누설률을 보고 POSRV 정비를 위한 수동정지를 결정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "0.9 gpm)이 운영기술지침서 제한치(1 gpm)에 근접함에 따라"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "누설률 점검 주기만 줄이고 운전을 이어 가요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 점검을 더 하며 기다리지 않고 POSRV 정비를 위하여 원자로를 수동정지했어요. 점검주기 단축은 뒤에 고온경보 발생 시의 조치로 마련됐어요.",
+          "whyPlausible": "더 자주 재면 제한치를 넘는 순간을 놓치지 않을 것 같았어요.",
+          "missedCues": "미확인누설률은 이미 제한치에 근접했고, 붕소농도 경향으로 POSRV 누설도 인지한 상태였어요.",
+          "correctAction": "측정만 늘리지 않고 POSRV 누설을 확인하고 정비하기로 결정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 12
+            },
+            {
+              "document": "investigation",
+              "page": 13
+            }
+          ],
+          "evidence": [
+            "누설률 점검주기 단축 운영",
+            "정비를 위하여 원자로를 수동정지하였다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 19,
+      "clockLabel": "2016년 1월 24일 저녁, 원자로 정지 직후",
+      "narrative": "원자로가 미임계에 도달했고 운전모드 3이에요. POSRV는 원자로냉각재계통에 붙어 있는 밸브예요.",
+      "visibleInfo": [
+        "운전모드: 3, 미임계",
+        "정지 목적: POSRV 누설 확인과 정비",
+        "POSRV 위치: 가압기 상부에 4대",
+        "터빈/발전기: 아침에 먼저 정지함"
+      ],
+      "question": "다음 발전소 상태를 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "고온 상태를 유지하며 누설률을 다시 재요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 22:35에 발전소 냉각에 착수해 다음 날 운전모드 5(상온정지)에 도달했어요.",
+          "whyPlausible": "고온 상태라면 정비 뒤에 빨리 다시 기동할 수 있을 것 같았어요.",
+          "missedCues": "정지한 목적은 가압기 상부에 설치된 POSRV의 누설 정비였어요.",
+          "correctAction": "발전소 냉각에 착수해 POSRV를 분해점검할 수 있는 상온정지로 가요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 4
+            }
+          ],
+          "evidence": [
+            "운전모드 5(상온정지) 도달"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "고온 상태에서 POSRV를 여닫아 누설이 멎는지 봐요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 발전소를 냉각한 뒤 POSRV를 분해점검했고, SLPV 디스크/시트 손상을 확인했어요.",
+          "whyPlausible": "여닫으면 접촉면이 다시 잘 맞을 수도 있다고 기대하기 쉬웠어요.",
+          "missedCues": "POSRV의 디스크/시트 접촉면은 모두 금속이고, 여러 번 작동하면 접촉면의 미세한 손상으로 누설이 발생할 수 있는 밸브였어요.",
+          "correctAction": "더 작동시키지 않고 발전소를 냉각해 분해점검을 준비해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "완벽하게 건전한 상태이어야 하며"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "발전소를 냉각해 상온정지로 가서 분해점검을 준비해요",
+          "isBest": true,
+          "outcomeText": "실제로 22:35에 20 ℃/hr로 냉각에 착수해 1월 25일 07:35 운전모드 5에 도달했고, 1월 26일부터 POSRV를 분해점검했어요.",
+          "whyPlausible": "밸브를 열어 봐야 누설 경로와 원인을 알 수 있어서, 분해할 수 있는 상태가 필요했어요.",
+          "missedCues": "원자로는 운전모드 3의 고온 상태였고, 정지한 목적은 POSRV 누설 정비였어요.",
+          "correctAction": "발전소를 냉각해 운전모드 5(상온정지)에 도달한 뒤 POSRV 분해점검에 들어가요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 4
+            }
+          ],
+          "evidence": [
+            "발전소 냉각착수(20 ℃/hr)",
+            "분해점검, 정비 및 재설치"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "seq": 5,
+      "asOfSeq": 28,
+      "clockLabel": "2016년 3월, 재정비 후 성능시험 종료 직후",
+      "narrative": "POSRV를 다시 정비하고 성능시험을 마쳤어요. 발전소는 정상운전 온도와 압력이에요. 시험 뒤 누설이 없는지 판정할 차례예요.",
+      "visibleInfo": [
+        "경보설정치: 65.5 ℃로 낮춰 둠",
+        "앞선 정비후 시험에서는 4곳의 후단온도가 설정치를 초과함",
+        "성능시험: 방금 종료",
+        "POSRV 후단온도: 시험 뒤 안정되는 중"
+      ],
+      "question": "누설이 없다고 언제 판정할까요?",
+      "choices": [
+        {
+          "id": "s5a",
+          "label": "시험이 끝난 지금 경보가 없으면 바로 판정해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 성능시험 종료 후 8시간 동안 후단온도를 확인한 뒤 누설이 없음을 최종 확인했어요.",
+          "whyPlausible": "경보설정치를 낮춰 뒀으니 경보만 없으면 충분해 보였어요.",
+          "missedCues": "성능시험 직후라 POSRV 후단온도가 안정화되는 중이었고, 앞선 시험에서는 설정치를 초과한 곳이 있었어요.",
+          "correctAction": "POSRV 후단온도의 안정화를 확인한 뒤 시험 후 누설이 없는지 판정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 10
+            }
+          ],
+          "evidence": [
+            "후단온도의 안정화를 확인하여 시험 후 누설이 없음을 확인하였다"
+          ]
+        },
+        {
+          "id": "s5b",
+          "label": "정상운전 온도·압력에서 후단온도가 안정되는지 이어서 지켜봐요",
+          "isBest": true,
+          "outcomeText": "실제로 정상운전 온도/압력 조건에서 8시간 동안 후단온도가 경보발생 없이 최대 52 ℃ 이하로 유지됐고, 누설이 없음을 최종 확인했어요.",
+          "whyPlausible": "시험 때 데워진 배관은 시간이 지나야 식으니, 안정된 온도로 봐야 누설과 구분돼요.",
+          "missedCues": "성능시험이 방금 종료되어 후단온도가 아직 안정화되는 중이었어요.",
+          "correctAction": "성능시험 종료 후 정상운전 온도/압력 조건에서 POSRV 후단온도의 안정화를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 10
+            }
+          ],
+          "evidence": [
+            "POSRV 후단온도의 안정화를 확인하여",
+            "동안 POSRV 후단온도가 경보발생 없이"
+          ]
+        },
+        {
+          "id": "s5c",
+          "label": "재가동한 뒤 정기 누설량 점검에서 확인해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 재가동 전에 정상운전 온도/압력 조건에서 후단온도를 확인해 시험 후 누설이 없음을 판단했어요.",
+          "whyPlausible": "누설량 점검은 어차피 주기적으로 하니 거기서 드러날 것 같았어요.",
+          "missedCues": "지금도 정상운전 온도/압력 조건이라 POSRV 후단온도로 누설을 확인할 수 있었어요.",
+          "correctAction": "재가동 전에 POSRV 후단온도의 안정화를 확인하여 누설이 없음을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 10
+            }
+          ],
+          "evidence": [
+            "시험 종료 후, NOT/NOP 조건에서 8시간"
+          ]
+        }
+      ]
+    }
+  ]
+}
