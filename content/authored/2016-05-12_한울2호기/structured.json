@@ -1,0 +1,740 @@
+{
+  "event_id": "2016-05-12_한울2호기",
+  "metadata": {
+    "event_id": "2016-05-12_한울2호기",
+    "title": "한울 2호기 계획예방정비 중 소내전원 절체실패에 의한 비상디젤발전기 전원공급",
+    "unit": "한울2호기",
+    "event_date": "2016-05-12",
+    "event_time": "11:10",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "제2016-09호(160512HU2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "92-4 (제2016-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.2.마 “해당 안전모선 저전압에 의해 비상디젤발전기가 자동기동되어 전력을 공급한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-05-11",
+      "time_label": "13:30~17:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "6.6kV 비안전모선 LGB, LGC의 대기보조변압기(SAT)측 인입차단기(LGB002JA, LGC002JA) 일반점검 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-05-12",
+      "time_label": "10:20",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "비안전등급 소내전원 절체시험(주기-5821) 착수. 계획예방정비 중으로 원자로 열출력 0%, 미임계, 원자로냉각재계통 평균온도 31℃, 압력 2.3bar.a",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-05-12",
+      "time_label": "10:45",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "비안전모선(LGA, LGB) 및 안전모선 A계열(LHA) 전원절체 완료. A계열 주요 안전계통 기기들이 운전 중이며 노심 잔열제거는 A계열을 통해 이루어지고 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-05-12",
+      "time_label": "11:10:42",
+      "actor": "시험원",
+      "is_decision_point": false,
+      "description": "비안전모선(LGC) 저전압 시험신호 인가(11:10:42.904). 소내보조변압기(UAT)측 인입차단기(LGC001JA) 자동개방(11:10:42.990)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-05-12",
+      "time_label": "11:10:44",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "안전모선 B계열 저전압계전기 작동(11:10:44.089) 후 B계열 비상디젤발전기(LHQ) 자동기동(11:10:44.996). 기동은 소내전원 절체시험 중 발생하는 정상 작동신호로 전원 공급대기상태 유지. 대기보조변압기측 인입차단기(LGC002JA) 미투입으로 전원절체 실패",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-05-12",
+      "time_label": "11:10:51",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "안전모선 B계열 정상전원측 인입차단기(LHB001JA) 자동개방(11:10:51.248), 부하탈락 신호발생(11:10:51.281), 비상디젤발전기측 인입차단기(LHB002JA) 자동투입(11:10:52.891)으로 비상디젤발전기가 안전모선에 전원공급. 안전부하는 설계된 순서에 따라 재기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-05-12",
+      "time_label": "11:11:10",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "소내보조변압기측 인입차단기(LGC001JA) 수동 투입(11:11:10.828)으로 비안전모선(LGC) 전원 복구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-05-12",
+      "time_label": "11:11:10~11:19:50",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "안전모선 B계열 전원절체(비상디젤발전기 → 소내보조변압기, 원문 11:19:50:114). 비상디젤발전기는 안전모선에 전원을 약 8분 58초 동안 공급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-05-12",
+      "time_label": "11:11:10~11:33:21",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "B계열 비상디젤발전기(LHQ) 수동정지(원문 11:33:21:670). 같은 날 전원절체시험 실패 후 정비원이 차단기 Trolley Interlock Lever 위치기록을 확보하였고 레버는 비정상 위치(약 7시 방향)로 고정되어 있었음(확보 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "차단기 논리회로 점검, 차단기 동작상태 점검, 멀티핀 및 회로 건전성 점검 수행. 닫힘신호가 제어회로에 정상적으로 입력되었음에도 실제 차단기가 투입되지 않은 것으로 확인 (실시 날짜는 보고서에 없어 보고서 표지 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "차단기 본체를 완전히 인출한 후 모의 투입신호 입력 시 Trolley Interlock Lever 비정상 위치(7시 방향)에서 투입실패가 재현되고 정상위치(8시 방향)에서 정상투입 확인. KINS 사건조사팀이 재현시험을 현장 확인 (실시 날짜는 보고서에 없어 보고서 표지 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "레버를 정상위치에 고정한 후 주기-5821 10.3항(6.6kV LGC 모선 저전압에 의한 자동 전원절체 시험)을 재수행하여 대기보조변압기측 인입차단기가 허용기준(2초) 이내에 투입되어 만족 (실시 날짜는 보고서에 없어 보고서 표지 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "레버가 정상위치에 도달하지 않아도 경보(Fault Lamp)와 주제어실의 관련경보가 소멸되는 점을 확인하고 정상위치 감시용 스위치 간극조정을 검토. 차단기 트립 메커니즘에 영향을 줄 수 있어 간극의 임의조정은 어려운 것으로 확인 (실시 날짜는 보고서에 없어 보고서 표지 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기 조치 완료: Trolley Interlock Lever 정상위치 표식 부착, 절체시험(주기-5821) 절차서 보완, 2호기 6.6kV 비안전등급 차단기 일부교체(SAT 인입차단기 2대를 제외한 16대) (실시 날짜는 보고서에 없어 보고서 표지 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-06-14",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "원전운영자의 원인분석과 재발방지대책이 적절하고 기술적 측면에서 발전소 안전성에는 문제가 없는 것으로 판단 (보고서 표지 날짜)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-07-13",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 대기 전력계통이 가용한 상태에서 전력망으로부터의 부분적인 전력공급 상실에 해당하여 0등급으로 평가. 추가 상향 요인 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "의결주문·주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "비안전모선(LGC)의 대기보조변압기측 인입차단기(LGC002JA)가 투입되지 않아 전원절체에 실패. 하부 안전모선 B계열(LHB)의 전압상실이 유지되어 비상디젤발전기가 안전모선에 전원을 공급함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "차단기 Trolley Interlock Lever가 불완전한 위치(약 7시 방향)에 있어 투입코일은 여자되었으나 차단기의 기계적인 투입 메커니즘이 동작하지 않음. 사건전일 일반점검 후 정상복구 과정에서 비정상 상태로 위치한 것으로 추정",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "Trolley Interlock Lever 정상위치에 대한 표식 부재로 차단기 조작자가 정상위치를 확인하기 어려움",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "운영허가 이후 교체이력이 없는 차단기의 장기간 사용에 따라 차단기 본체와 외함이 변형되어 레버가 정상위치까지 원활하게 동작하지 못하고 불완전한 위치에 놓일 수 있음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "레버가 정상위치에 도달하지 않은 경우에도 차단기 제어반의 경보(Fault Lamp)와 주제어실의 관련경보가 소멸되어, 차단기 비정상 투입을 식별할 수 있는 판단기준(경보)이 부재함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "2호기 6.6kV 고압모선 차단기 Trolley Interlock Lever 정상위치 표식 부착(안전 및 비안전등급 차단기 6대)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "비안전등급 소내전원 절체시험(주기-5821) 절차서 보완: Trolley Interlock Lever가 정상위치에 놓여 있는지 확인(경보 및 Fault Lamp 소멸)한 후 시험 착수",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "절체시험 절차서 보완: SAT측 인입차단기(LGB002JA, LGC002JA) 투입 실패 시 UAT측 인입차단기(LGB001JA, LGC001JA) 수동 재투입 시기 명확화",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "Trolley Interlock Lever에 고정장치가 설치된 고압차단기로 교체(2호기: SAT 인입차단기 2대를 제외한 16대 교체완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "대기보조변압기측 인입차단기 Trolley Interlock Lever 정상위치 감시용 스위치 간극조정 검토(검토결과 간극의 임의조정은 어려운 것으로 확인)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "6.6kV 비안전모선 차단기(LGA/B/C/D) 20대 전량교체(1호기 18대, 2호기 2대)",
+      "due_text": "‘17.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "6.6kV 고압모선 차단기 조작 관련 운전절차 보완: 비운전상태(Rack-out)에서 운전상태(Rack-in)로 전환 시 Trolley Interlock Lever를 정상위치(표식 위치)까지 조작하는 절차 추가",
+      "due_text": "’16.12",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "전원절체 시험 전에 절체가 안 될 때 어느 차단기를 언제 다시 투입할지 정해 둬요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "비상디젤발전기가 시험 중 기동하는 것과 안전모선에 전원을 공급하는 것을 구분해서 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "안전모선의 정상전원을 먼저 되돌린 다음 비상디젤발전기를 정지해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과"
+        }
+      ]
+    },
+    {
+      "text": "차단기를 복구할 때는 경보 소멸에 더해 Trolley Interlock Lever가 정상위치까지 갔는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "설비가 동작하지 않으면 손대기 전에 그때의 위치를 기록하고, 재현시험으로 원인을 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "위치를 확인하기 어려운 설비는 표식, 절차, 고정장치로 누구나 알아볼 수 있게 바꿔요.",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
