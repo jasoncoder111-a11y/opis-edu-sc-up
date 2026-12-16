@@ -1,5 +1,974 @@
 [
   {
+    "id": "2020-09-03_고리1호기",
+    "opisEventSeqn": 964,
+    "eventDate": "2020-09-03",
+    "eventTime": "02:23",
+    "unit": "고리1호기",
+    "title": "태풍(마이삭) 영향으로 인한 고리 1호기 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-3 (제2020-02차)",
+    "files": [
+      "2020-09-03_고리1호기_조사보고서.pdf",
+      "2020-09-03_고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2020-09-03_신고리2호기",
+    "opisEventSeqn": 961,
+    "eventDate": "2020-09-03",
+    "eventTime": "01:12",
+    "unit": "신고리2호기",
+    "title": "태풍(마이삭) 영향으로 인한 신고리 2호기 원자로 자동정지 및 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "106-2 (제2020-02차)",
+    "files": [
+      "2020-09-03_신고리2호기_조사보고서.pdf",
+      "2020-09-03_신고리2호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-09-12_월성4호기",
+    "opisEventSeqn": 917,
+    "eventDate": "2016-09-12",
+    "eventTime": "19:44",
+    "unit": "월성4호기",
+    "title": "경주 인근 지역 지진 발생에 따른 월성 4호기 지진감시기 작동 및 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "94-2 (제2017-01차)",
+    "files": [
+      "2016-09-12_월성4호기_조사보고서.pdf",
+      "2016-09-12_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-09-12_월성3호기",
+    "opisEventSeqn": 916,
+    "eventDate": "2016-09-12",
+    "eventTime": "19:44",
+    "unit": "월성3호기",
+    "title": "경주 인근 지역 지진 발생에 따른 월성 3호기 지진감시기 작동 및 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "94-2 (제2017-01차)",
+    "files": [
+      "2016-09-12_월성3호기_조사보고서.pdf",
+      "2016-09-12_월성3호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-09-12_월성2호기",
+    "opisEventSeqn": 915,
+    "eventDate": "2016-09-12",
+    "eventTime": "19:44",
+    "unit": "월성2호기",
+    "title": "경주 인근 지역 지진 발생에 따른 월성 2호기 지진감시기 작동 및 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "94-2 (제2017-01차)",
+    "files": [
+      "2016-09-12_월성2호기_조사보고서.pdf",
+      "2016-09-12_월성2호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-09-12_월성1호기",
+    "opisEventSeqn": 914,
+    "eventDate": "2016-09-12",
+    "eventTime": "19:44",
+    "unit": "월성1호기",
+    "title": "경주 인근 지역 지진 발생에 따른 월성 1호기 지진감시기 작동 및 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "94-2 (제2017-01차)",
+    "files": [
+      "2016-09-12_월성1호기_조사보고서.pdf",
+      "2016-09-12_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2016-08-20_새울1호기",
+    "opisEventSeqn": 913,
+    "eventDate": "2016-08-20",
+    "eventTime": "20:30",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 원자로-터빈발전기 출력편차 교정을 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "94-1 (제2017-01차)",
+    "files": [
+      "2016-08-20_새울1호기_조사보고서.pdf",
+      "2016-08-20_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-07-22_월성1호기",
+    "opisEventSeqn": 911,
+    "eventDate": "2016-07-22",
+    "eventTime": "11:24",
+    "unit": "월성1호기",
+    "title": "월성 1호기 제2정지계통 수동정지시험 중 가돌리늄(Gd) 비정상 주입에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "93-2 (제2016-03차)",
+    "files": [
+      "2016-07-22_월성1호기_조사보고서.pdf",
+      "2016-07-22_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-07-04_새울1호기",
+    "opisEventSeqn": 909,
+    "eventDate": "2016-07-04",
+    "eventTime": "16:50",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 80% 부하탈락 시험 중 가압기 고압력에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "93-1 (제2016-03차)",
+    "files": [
+      "2016-07-04_새울1호기_조사보고서.pdf",
+      "2016-07-04_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-06-13_새울1호기",
+    "opisEventSeqn": 908,
+    "eventDate": "2016-06-13",
+    "eventTime": "18:36",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 주증기우회밸브(SBCV) 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "92-6 (제2016-02차)",
+    "files": [
+      "2016-06-13_새울1호기_조사보고서.pdf",
+      "2016-06-13_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-05-12_한울2호기",
+    "opisEventSeqn": 905,
+    "eventDate": "2016-05-12",
+    "eventTime": "11:10",
+    "unit": "한울2호기",
+    "title": "한울 2호기 계획예방정비 중 소내전원 절체실패에 의한 비상디젤발전기 전원공급",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "92-4 (제2016-02차)",
+    "files": [
+      "2016-05-12_한울2호기_조사보고서.pdf",
+      "2016-05-12_한울2호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-05-11_월성1호기",
+    "opisEventSeqn": 907,
+    "eventDate": "2016-05-11",
+    "eventTime": "22:06",
+    "unit": "월성1호기",
+    "title": "월성 1호기 액체방출밸브(LRV PV3) 개방에 따른 가압기 저수위에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "92-5 (제2016-02차)",
+    "files": [
+      "2016-05-11_월성1호기_조사보고서.pdf",
+      "2016-05-11_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-03-29_새울1호기",
+    "opisEventSeqn": 904,
+    "eventDate": "2016-03-29",
+    "eventTime": "12:20",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 저압터빈 고진동에 따른 터빈 점검을 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "92-3 (제2016-02차)",
+    "files": [
+      "2016-03-29_새울1호기_조사보고서.pdf",
+      "2016-03-29_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-03-04_한울3호기",
+    "opisEventSeqn": 903,
+    "eventDate": "2016-03-04",
+    "eventTime": "19:30",
+    "unit": "한울3호기",
+    "title": "한울 3호기 계획예방정비 중 원자로냉각재계통 시료채취배관 연결부 관통결함 발견",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "92-2 (제2016-02차)",
+    "files": [
+      "2016-03-04_한울3호기_조사보고서.pdf",
+      "2016-03-04_한울3호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-02-27_한빛1호기",
+    "opisEventSeqn": 902,
+    "eventDate": "2016-02-27",
+    "eventTime": "05:15",
+    "unit": "한빛1호기",
+    "title": "한빛 1호기 복수기 진공상실에 의한 터빈발전기 및 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "92-1 (제2016-02차)",
+    "files": [
+      "2016-02-27_한빛1호기_조사보고서.pdf",
+      "2016-02-27_한빛1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-01-24_새울1호기",
+    "opisEventSeqn": 900,
+    "eventDate": "2016-01-24",
+    "eventTime": "19:43",
+    "unit": "새울1호기",
+    "title": "신고리 3호기 가압기 안전방출밸브 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "91-2 (제2016-01차)",
+    "files": [
+      "2016-01-24_새울1호기_조사보고서.pdf",
+      "2016-01-24_새울1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2016-01-19_한울1호기",
+    "opisEventSeqn": 897,
+    "eventDate": "2016-01-19",
+    "eventTime": "11:39",
+    "unit": "한울1호기",
+    "title": "한울 1호기 비상정지논리회로 기능시험 중 주증기격리밸브 비정상 닫힘에 의한 안전주입신호 발생 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "91-1 (제2016-01차)",
+    "files": [
+      "2016-01-19_한울1호기_조사보고서.pdf",
+      "2016-01-19_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2015-09-03_고리4호기",
+    "opisEventSeqn": 895,
+    "eventDate": "2015-09-03",
+    "eventTime": "19:55",
+    "unit": "고리4호기",
+    "title": "고리 4호기 써지보호기 손상에 따른 원자로냉각재펌프 ‘B’정지로 인한 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "90-2 (제2015-04차)",
+    "files": [
+      "2015-09-03_고리4호기_조사보고서.pdf",
+      "2015-09-03_고리4호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2015-08-08_한빛2호기",
+    "opisEventSeqn": 894,
+    "eventDate": "2015-08-08",
+    "eventTime": "02:59",
+    "unit": "한빛2호기",
+    "title": "한빛 2호기 비안전모선 계기용변압기 고장에 따른 해당모선 정전 및 원자로냉각재펌프 정지에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "90-1 (제2015-04차)",
+    "files": [
+      "2015-08-08_한빛2호기_조사보고서.pdf",
+      "2015-08-08_한빛2호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2015-06-03_한빛2호기",
+    "opisEventSeqn": 893,
+    "eventDate": "2015-06-03",
+    "eventTime": "11:26",
+    "unit": "한빛2호기",
+    "title": "한빛 2호기 스위치야드 차단기 비정상 개방으로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "89-3 (제2015-03차)",
+    "files": [
+      "2015-06-03_한빛2호기_조사보고서.pdf",
+      "2015-06-03_한빛2호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2015-04-16_한빛3호기",
+    "opisEventSeqn": 891,
+    "eventDate": "2015-04-16",
+    "eventTime": "13:29",
+    "unit": "한빛3호기",
+    "title": "한빛 3호기 원자로냉각재펌프 차단기 비정상 개방에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "89-1 (제2015-03차)",
+    "files": [
+      "2015-04-16_한빛3호기_조사보고서.pdf",
+      "2015-04-16_한빛3호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-10-17_한빛3호기",
+    "opisEventSeqn": 886,
+    "eventDate": "2014-10-17",
+    "eventTime": "02:09",
+    "unit": "한빛3호기",
+    "title": "한빛 3호기 증기발생기 세관 누설 정비를 위한 출력감발 중 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "88-1 (제2015-02차)",
+    "files": [
+      "2014-10-17_한빛3호기_조사보고서.pdf",
+      "2014-10-17_한빛3호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-10-10_신고리1호기",
+    "opisEventSeqn": 885,
+    "eventDate": "2014-10-10",
+    "eventTime": "16:14",
+    "unit": "신고리1호기",
+    "title": "신고리 1호기 765kV 스위치야드 차단기 비정상 작동으로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "87-3 (제2015-01차)",
+    "files": [
+      "2014-10-10_신고리1호기_조사보고서.pdf",
+      "2014-10-10_신고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-08-25_고리2호기",
+    "opisEventSeqn": 881,
+    "eventDate": "2014-08-25",
+    "eventTime": "15:54",
+    "unit": "고리2호기",
+    "title": "국지성 폭우 중 순환수펌프실 침수에 의한 터빈 수동정지 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "86-1 (제2014-04차)",
+    "files": [
+      "2014-08-25_고리2호기_조사보고서.pdf",
+      "2014-08-25_고리2호기_등급평가.pdf"
+    ],
+    "failureCause": "외부 영향",
+    "status": "published"
+  },
+  {
+    "id": "2014-06-19_한울1호기",
+    "opisEventSeqn": 879,
+    "eventDate": "2014-06-19",
+    "eventTime": "21:32",
+    "unit": "한울1호기",
+    "title": "시료채취열교환기 내부누설에 따른 1차측기기냉각수계통 고방사능 경보 발생",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "85-4 (제2014-03차)",
+    "files": [
+      "2014-06-19_한울1호기_조사보고서.pdf",
+      "2014-06-19_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-06-17_월성4호기",
+    "opisEventSeqn": 878,
+    "eventDate": "2014-06-17",
+    "eventTime": "10:30",
+    "unit": "월성4호기",
+    "title": "계획예방정비 중 가압기 증기배출밸브 배관연결부 관통결함 발견",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "85-3 (제2014-03차)",
+    "files": [
+      "2014-06-17_월성4호기_조사보고서.pdf",
+      "2014-06-17_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-06-09_한울1호기",
+    "opisEventSeqn": 877,
+    "eventDate": "2014-06-09",
+    "eventTime": "12:50",
+    "unit": "한울1호기",
+    "title": "한울1호기 제어봉집합체 낙하로 인한 사분출력 경사비 제한치 초과 관련 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "85-2 (제2014-03차)",
+    "files": [
+      "2014-06-09_한울1호기_조사보고서.pdf",
+      "2014-06-09_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-05-18_한울5호기",
+    "opisEventSeqn": 876,
+    "eventDate": "2014-05-18",
+    "eventTime": "13:30",
+    "unit": "한울5호기",
+    "title": "4.16kV 안전모선 B 저전압에 의한 비상디젤발전기 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "85-1 (제2014-03차)",
+    "files": [
+      "2014-05-18_한울5호기_조사보고서.pdf",
+      "2014-05-18_한울5호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-03-15_월성3호기",
+    "opisEventSeqn": 869,
+    "eventDate": "2014-03-15",
+    "eventTime": "06:47",
+    "unit": "월성3호기",
+    "title": "월성 3호기 액체영역제어계통 수위제어 비정상에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "84-3 (제2014-02차)",
+    "files": [
+      "2014-03-15_월성3호기_조사보고서.pdf",
+      "2014-03-15_월성3호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-03-03_한빛1호기",
+    "opisEventSeqn": 868,
+    "eventDate": "2014-03-03",
+    "eventTime": "22:35",
+    "unit": "한빛1호기",
+    "title": "한빛 1호기 정상운전 중 전동기구동 보조급수펌프(P018)의 부적절한 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "87-1 (제2015-01차)",
+    "files": [
+      "2014-03-03_한빛1호기_조사보고서.pdf",
+      "2014-03-03_한빛1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-02-28_한빛2호기",
+    "opisEventSeqn": 867,
+    "eventDate": "2014-02-28",
+    "eventTime": "10:50",
+    "unit": "한빛2호기",
+    "title": "M-G set 출력차단기의 부적절한 개방에 의한 원자로정지 및 안전주입",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "84-2 (제2014-02차)",
+    "files": [
+      "2014-02-28_한빛2호기_조사보고서.pdf",
+      "2014-02-28_한빛2호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2014-01-29_한울5호기",
+    "opisEventSeqn": 866,
+    "eventDate": "2014-01-29",
+    "eventTime": "04:17",
+    "unit": "한울5호기",
+    "title": "제어봉집합체 다중 위치편차에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "84-1 (제2014-02차)",
+    "files": [
+      "2014-01-29_한울5호기_조사보고서.pdf",
+      "2014-01-29_한울5호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-11-28_고리1호기",
+    "opisEventSeqn": 864,
+    "eventDate": "2013-11-28",
+    "eventTime": "01:18",
+    "unit": "고리1호기",
+    "title": "발전기 여자변압기 고압측 케이블 단자 접속부 손상에 의한 터빈-발전기 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "83-2 (제2014-01차)",
+    "files": [
+      "2013-11-28_고리1호기_조사보고서.pdf",
+      "2013-11-28_고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-08-21_한빛6호기",
+    "opisEventSeqn": 863,
+    "eventDate": "2013-08-21",
+    "eventTime": "14:44",
+    "unit": "한빛6호기",
+    "title": "한빛6호기 원자로냉각재펌프 정지에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "82-2 (제2013-04차)",
+    "files": [
+      "2013-08-21_한빛6호기_조사보고서.pdf",
+      "2013-08-21_한빛6호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-07-05_한울5호기",
+    "opisEventSeqn": 862,
+    "eventDate": "2013-07-05",
+    "eventTime": "15:49",
+    "unit": "한울5호기",
+    "title": "증기발생기 고수위에 의한 원자로 정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "82-1 (제2013-04차)",
+    "files": [
+      "2013-07-05_한울5호기_조사보고서.pdf",
+      "2013-07-05_한울5호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-04-23_신월성1호기",
+    "opisEventSeqn": 861,
+    "eventDate": "2013-04-23",
+    "eventTime": "07:44",
+    "unit": "신월성1호기",
+    "title": "제어봉구동장치 제어카드 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "81-4 (제2013-03차)",
+    "files": [
+      "2013-04-23_신월성1호기_조사보고서.pdf",
+      "2013-04-23_신월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-04-14_고리4호기_859",
+    "opisEventSeqn": 859,
+    "eventDate": "2013-04-14",
+    "eventTime": "09:22",
+    "unit": "고리4호기",
+    "title": "증기발생기 이물질 신호 점검을 위한 수동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": true,
+    "agendaNo": "81-2 (제2013-03차)",
+    "files": [
+      "2013-04-14_고리4호기_859_조사보고서.pdf",
+      "2013-04-14_고리4호기_859_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-04-04_고리4호기",
+    "opisEventSeqn": 858,
+    "eventDate": "2013-04-04",
+    "eventTime": "16:34",
+    "unit": "고리4호기",
+    "title": "주변압기 보호계전기 동작에 의한 터빈-발전기 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "81-1 (제2013-03차)",
+    "files": [
+      "2013-04-04_고리4호기_조사보고서.pdf",
+      "2013-04-04_고리4호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2013-01-17_한울1호기",
+    "opisEventSeqn": 857,
+    "eventDate": "2013-01-17",
+    "eventTime": "11:19",
+    "unit": "한울1호기",
+    "title": "출력 고증가율 신호 발생에 의한 원자로 자동정지",
+    "inesGrade": 1,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "80-1 (제2013-02차)",
+    "files": [
+      "2013-01-17_한울1호기_조사보고서.pdf",
+      "2013-01-17_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-11-06_한빛5호기",
+    "opisEventSeqn": 854,
+    "eventDate": "2012-11-06",
+    "eventTime": "05:50",
+    "unit": "한빛5호기",
+    "title": "주변압기(A상)의 절연유 내 가스농도 증가원인 확인 및 교체를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "79-5 (제2013-01차)",
+    "files": [
+      "2012-11-06_한빛5호기_조사보고서.pdf",
+      "2012-11-06_한빛5호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-10-29_월성1호기",
+    "opisEventSeqn": 853,
+    "eventDate": "2012-10-29",
+    "eventTime": "21:29",
+    "unit": "월성1호기",
+    "title": "안전모선 저전압 및 발전기 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "79-4 (제2013-01차)",
+    "files": [
+      "2012-10-29_월성1호기_조사보고서.pdf",
+      "2012-10-29_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2012-10-28_한울2호기",
+    "opisEventSeqn": 852,
+    "eventDate": "2012-10-28",
+    "eventTime": "02:45",
+    "unit": "한울2호기",
+    "title": "터빈제어계통 비정상에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "79-3 (제2013-01차)",
+    "files": [
+      "2012-10-28_한울2호기_조사보고서.pdf",
+      "2012-10-28_한울2호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-10-02_한빛5호기",
+    "opisEventSeqn": 847,
+    "eventDate": "2012-10-02",
+    "eventTime": "10:45",
+    "unit": "한빛5호기",
+    "title": "발전소 제어계통 통신카드 고장에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "79-2 (제2013-01차)",
+    "files": [
+      "2012-10-02_한빛5호기_조사보고서.pdf",
+      "2012-10-02_한빛5호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-10-02_신고리1호기",
+    "opisEventSeqn": 846,
+    "eventDate": "2012-10-02",
+    "eventTime": "08:10",
+    "unit": "신고리1호기",
+    "title": "제어봉구동장치 제어계통 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "79-1 (제2013-01차)",
+    "files": [
+      "2012-10-02_신고리1호기_조사보고서.pdf",
+      "2012-10-02_신고리1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-08-23_한울1호기",
+    "opisEventSeqn": 838,
+    "eventDate": "2012-08-23",
+    "eventTime": "18:41",
+    "unit": "한울1호기",
+    "title": "소외전력계통 교란에 따른 안전주입 및 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "78-3 (제2012-03차)",
+    "files": [
+      "2012-08-23_한울1호기_조사보고서.pdf",
+      "2012-08-23_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-08-19_신월성1호기",
+    "opisEventSeqn": 837,
+    "eventDate": "2012-08-19",
+    "eventTime": "10:53",
+    "unit": "신월성1호기",
+    "title": "제어봉구동장치 제어계통 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "78-2 (제2012-03차)",
+    "files": [
+      "2012-08-19_신월성1호기_조사보고서.pdf",
+      "2012-08-19_신월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-07-30_한빛6호기",
+    "opisEventSeqn": 836,
+    "eventDate": "2012-07-30",
+    "eventTime": "14:57",
+    "unit": "한빛6호기",
+    "title": "제어봉구동장치 전원공급계통 출력차단기 개방에 의한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "78-1 (제2012-03차)",
+    "files": [
+      "2012-07-30_한빛6호기_조사보고서.pdf",
+      "2012-07-30_한빛6호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-05-17_월성4호기",
+    "opisEventSeqn": 835,
+    "eventDate": "2012-05-17",
+    "eventTime": "17:00",
+    "unit": "월성4호기",
+    "title": "연료교환기실 차폐문 정비를 위한 원자로 수동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "77-3 (제2012-02차)",
+    "files": [
+      "2012-05-17_월성4호기_조사보고서.pdf",
+      "2012-05-17_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-03-27_신월성1호기",
+    "opisEventSeqn": 834,
+    "eventDate": "2012-03-27",
+    "eventTime": "18:41",
+    "unit": "신월성1호기",
+    "title": "발전소제어계통 오작동에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "77-1 (제2012-02차)",
+    "files": [
+      "2012-03-27_신월성1호기_조사보고서.pdf",
+      "2012-03-27_신월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-03-23_신고리2호기",
+    "opisEventSeqn": 833,
+    "eventDate": "2012-03-23",
+    "eventTime": "20:19",
+    "unit": "신고리2호기",
+    "title": "출력상승시험 중 증기발생기 저수위에 의한 원자로자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-9 (제2012-01차)",
+    "files": [
+      "2012-03-23_신고리2호기_조사보고서.pdf",
+      "2012-03-23_신고리2호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-03-04_신고리2호기",
+    "opisEventSeqn": 831,
+    "eventDate": "2012-03-04",
+    "eventTime": "19:30",
+    "unit": "신고리2호기",
+    "title": "출력상승시험 중 가압기 고압력에 의한 원자로 자동정지 (시운전)",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-7 (제2012-01차)",
+    "files": [
+      "2012-03-04_신고리2호기_조사보고서.pdf",
+      "2012-03-04_신고리2호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-02-02_신월성1호기",
+    "opisEventSeqn": 830,
+    "eventDate": "2012-02-02",
+    "eventTime": "20:39",
+    "unit": "신월성1호기",
+    "title": "시운전 중 증기발생기 고수위로 인한 원자로 자동정지 (시운전)",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-6 (제2012-01차)",
+    "files": [
+      "2012-02-02_신월성1호기_조사보고서.pdf",
+      "2012-02-02_신월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2012-01-12_월성1호기",
+    "opisEventSeqn": 829,
+    "eventDate": "2012-01-12",
+    "eventTime": "04:24",
+    "unit": "월성1호기",
+    "title": "원자로냉각재펌프 정지에 따른 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-5 (제2012-01차)",
+    "files": [
+      "2012-01-12_월성1호기_조사보고서.pdf",
+      "2012-01-12_월성1호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
+    "id": "2011-12-15_월성4호기",
+    "opisEventSeqn": 828,
+    "eventDate": "2011-12-15",
+    "eventTime": "10:24",
+    "unit": "월성4호기",
+    "title": "계획예방정비 기간 중 가압기 증기배출밸브 배관 연결부(용접부) 누설 발생",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-4 (제2012-01차)",
+    "files": [
+      "2011-12-15_월성4호기_조사보고서.pdf",
+      "2011-12-15_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "기계 결함",
+    "status": "published"
+  },
+  {
+    "id": "2011-12-14_고리3호기",
+    "opisEventSeqn": 827,
+    "eventDate": "2011-12-14",
+    "eventTime": "08:36",
+    "unit": "고리3호기",
+    "title": "발전기 중성점 과전압 계전기 동작으로 터빈 및 원자로 자동 정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-3 (제2012-01차)",
+    "files": [
+      "2011-12-14_고리3호기_조사보고서.pdf",
+      "2011-12-14_고리3호기_등급평가.pdf"
+    ],
+    "failureCause": "전기 결함",
+    "status": "published"
+  },
+  {
+    "id": "2011-12-13_한울1호기",
+    "opisEventSeqn": 826,
+    "eventDate": "2011-12-13",
+    "eventTime": "20:05",
+    "unit": "한울1호기",
+    "title": "복수기 진공상실에 의한 터빈 발전기 및 원자로 자동 정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-2 (제2012-01차)",
+    "files": [
+      "2011-12-13_한울1호기_조사보고서.pdf",
+      "2011-12-13_한울1호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2011-10-11_한울6호기",
+    "opisEventSeqn": 825,
+    "eventDate": "2011-10-11",
+    "eventTime": "18:04",
+    "unit": "한울6호기",
+    "title": "원자로냉각재펌프 정지로 인한 원자로 자동정지",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "76-1 (제2012-01차)",
+    "files": [
+      "2011-10-11_한울6호기_조사보고서.pdf",
+      "2011-10-11_한울6호기_등급평가.pdf"
+    ],
+    "failureCause": "계측 결함",
+    "status": "published"
+  },
+  {
     "id": "2015-05-14_월성4호기",
     "opisEventSeqn": 892,
     "eventDate": "2015-05-14",
