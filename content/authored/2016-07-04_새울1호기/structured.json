@@ -1,0 +1,1056 @@
+{
+  "event_id": "2016-07-04_새울1호기",
+  "metadata": {
+    "event_id": "2016-07-04_새울1호기",
+    "title": "신고리 3호기 80% 부하탈락 시험 중 가압기 고압력에 의한 원자로 자동정지",
+    "unit": "새울1호기",
+    "event_date": "2016-07-04",
+    "event_time": "16:50",
+    "reactor_type": "PWR(APR1400) 2 Loops",
+    "report_no": "제2016-11호(160704SK3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "93-1 (제2016-03차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”와 3.2의 “비상디젤발전기가 기동되어 전력을 공급한 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": "설계사·공급사",
+      "is_decision_point": true,
+      "description": "(설계 단계, 날짜는 원문에 없음) 설계사는 증기유량 대표값을 계산하는 ‘AVG’, ‘X’, ‘Y’ 모드 간 신호가 전환되는 경우 급격한 변화가 발생되지 않도록(bumplessly) 설계할 것을 공급사에 요청. 공급사는 ‘Slew rate’ 개념을 도입하여 모드 전환시 변수 변화율을 제한하는 설계를 제시하였고, 설계사는 별도 의견 없이 이를 수용. ‘Auto’에서는 한 개 신호가 유효범위(-5%~105%)를 벗어나 ‘bad’로 처리되면 유효한 신호값으로 자동 전환",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 · 4.3 · 6.1"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 발전소 운전상태(정격대비 80%에서 부하탈락 시운전 시험 중): 원자로 열출력 80.1%, 발전기 출력 1,203 MWe, 원자로냉각재계통 압력 158.0 kg/cm2, 평균온도 303.7 ℃, 증기발생기 평균압력 72.4 kg/cm2. 주증기유량 채널선택논리는 시험 기간 중 Auto 설정 유지. 시험 시 증기우회제어계통, 원자로출력급감발계통, 가압기 압력 및 수위제어계통 등 관련 계통의 적절한 기능 수행이 요구됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 · 4.3 · 6.1"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-07-04",
+      "time_label": "16:50:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "부하탈락 시험을 위한 스위치야드 차단기(8200, 8272) 개방(원문 16:50:00.776). 터빈제어밸브(V905~907) 및 인터셉트 밸브(V911~916) 급속닫힘 개시(16:50:00.903)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-07-04",
+      "time_label": "16:50:03",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기우회제어계통에서 주증기우회밸브 X그룹(V1001~1004) 급속개방요구신호 발생(원문 16:50:03.794) 및 개방(16:50:05.637). 주증기우회밸브 Y그룹(V1005~8) 급속개방 및 원자로출력 급감발계통 작동요구신호는 발생 안됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-07-04",
+      "time_label": "16:50:09",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "가압기 고압력 원자로보호신호 발생(원문 16:50:09.486, 트립설정치 167.6kg/cm2), 원자로정지차단기 개방(16:50:09.572), 터빈 정지(16:50:10.067). 스위치야드 차단기 2대를 모두 개방한 지 약 8.7초 경과 후 원자로 자동정지. 가압기 압력은 168.4 kg/cm2, 저온관 온도는 297.2℃에 도달하여 LCO 3.4.1 불만족상태 3을 적용하였다가 원자로 정지에 따라 해제. 사건발생 직후 사건전개기록지에 ‘LOW DNBR / HIGH LPD Partial Trip’ 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 · 3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        },
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 · 3.4"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-07-04",
+      "time_label": "16:50:13",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "발전기 정지 및 보호신호 발생(원문 16:50:13.702), 소내보조변압기(UAT) 개방. 4.16 kV 안전모선 A계열(SW01A, SW02A)은 대기보조변압기(SAT)로 전원절체되었으나(16:50:14.419) B계열 SW01B는 전원절체 실패(차단기 투입 실패)하여 비상디젤발전기 B 인입차단기 투입(16:50:16.549). 부하투입(Load Sequence) 중 기기냉각수펌프 02B 기동실패로 01B 자동기동 확인. LCO 3.8.1 불만족상태 1(하나의 소외전원회로가 운전 불가능할 때) 적용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-07-04",
+      "time_label": "16:50:24",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 2번 압력이 주증기안전밸브(V1311/1312) 개방설정치(82.5 kg/cm2)를 초과하여 개방(원문 16:50:24경)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-07-04",
+      "time_label": "16:50:48",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "주증기안전밸브 자동 개방 약 20초 후 운전원이 주증기 대기방출밸브(V104)를 수동개방하여 증기발생기 압력을 주증기안전밸브 개방 설정치 이하(약 75 kg/cm2)로 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-07-04",
+      "time_label": "16:51:20~16:54:50",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 우선-01(원자로 트립후 조치) 수행. 16:51 충전펌프 01A 기동. 원자로 정지 직후 냉각재펌프 4대가 모두 정지되어 LCO 3.4.5 불만족상태 3(운전중인 원자로냉각재계통 유로 없음)에 진입, 노심열제거는 초기 자연순환으로 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 · 3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-07-04",
+      "time_label": "16:54:11",
+      "actor": "주제어실·현장 운전원",
+      "is_decision_point": true,
+      "description": "보조건물 내 21대의 화재감지기가 이때부터 15분 동안 순차적으로 작동. 경보발생 후 운전원 현장 확인결과 실제 화재가 발생되지 않았음을 확인. 무정전 전원이 공급되지 않는 감시모니터의 전원이 상실되었고, 주 화재 감시패널(MFCP)의 열쇠를 찾지 못하여 경보신호 리셋이 지연됨. 경보 발생 지역은 증기발생기 취출수계통 배관이 지나는 지역으로 화재발생 및 탄화 흔적이 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-07-04",
+      "time_label": "16:55:06~16:56:14",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 우선-02(사고진단) 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-07-04",
+      "time_label": "16:56:45~19:54:57",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "비상운전절차서 비상-06(소외전원/강제순환 상실) 수행. 원자로냉각재 재고량/압력제어, 노심열제거 및 RCS 열제거 등 필수안전기능이 적절히 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-07-04",
+      "time_label": "17:03",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "기동용급수펌프 기동. 이후 기동용급수펌프와 주증기우회밸브 운전으로 원자로냉각재 열제거 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-07-04",
+      "time_label": "17:05",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 02A 기동으로 원자로냉각재 강제순환운전을 회복하고 LCO 3.4.5 적용을 해제. 주증기우회밸브(V1001) 운전으로 안정상태 도달 및 유지(운전모드 3, 고온대기)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3.1 운전원 조치 및 안전성 영향평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-07-04",
+      "time_label": "17:06~17:12",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "강제순환 냉각을 개시함에 따라 냉각재온도 감소에 의한 냉각재 수축으로 가압기 수위가 설정범위(25 ~ 56 %) 미만으로 감소(22.6%)하여 LCO 3.4.9 불만족상태 1을 적용하였고, 17:12분 수위가 복구됨에 따라 적용을 해제",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-07-04",
+      "time_label": "17:16",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 01A/02B 기동(17:16), 01B 기동(17:35)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 시간대 별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-07-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음, 7.7 08:40 이전으로 봄) 투입 실패한 안전모선 SW01B 대기보조변압기 인입차단기를 주제어실에서 수동 투입 하였으나 차단기가 투입되지 않는 고장이 재발생됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 · 3.2.3"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-07-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 투입신호가 차단기 투입코일까지 전달되어 투입 전기회로는 정상임을 확인하고 차단기 자체의 기계적 부동작을 투입 실패원인으로 제시. 기계적 요소점검 결과 투입방지판과 투입코일 구동축 간섭가능성이 가장 높은 것으로 평가. 투입방지판과 연결된 인터록 로드가 정상위치에서 약 6 mm 상승하는 경우 간섭으로 투입되지 않음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 · 3.2.3"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 · 4.3 · 6.1"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-07-07",
+      "time_label": "08:40",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "SW01B SAT 인입차단기를 신품으로 교체하고 운전가능성을 확인한 후 LCO 3.8.1 적용을 해제. 개폐시험 및 수동절체 시험결과 양호. 인출한 차단기는 제작사 반출 후 정밀점검을 수행할 계획",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2016-07-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "화재경보 발생원인 분석을 위해 실증시험 실시. 취출수 열교환기에 냉각수를 공급하는 복수펌프가 정지되어 취출수의 온도가 급상승(30℃→184℃)하였고, 배관 보호용 페인트 내의 유기용제와 배관상부의 먼지 등이 열분해 및 순간가열로 배출되어 화재감지기가 작동됨을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2016-07-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 묶음) 기기냉각수펌프 02B 차단기를 인출하여 Disable 경보 발생 원인을 분석. 인터록 로드는 정위치에 있으나 이를 확인하는 리밋스위치(LS3)가 접점간극 불량으로 오작동하여 투입불능 상태가 됨을 확인. 시험장치에 장착하여 투입/개방 동작을 반복수행한 결과 오동작 현상이 재현됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2016-07-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 묶음) ‘LOW DNBR / HIGH LPD Partial Trip’ 경보는 원자로냉각재펌프 02A의 채널 A측 속도지시치 헌팅(나머지 3대는 1,198~1,213 rpm, 해당 채널은 999 rpm 지시)에 의한 것으로 확인. 현장 계측기 점검 결과 속도 감지용 디스크와 프로브(감지기)간 중심선이 불일치하게 설치되었음을 확인하였고, 디스크를 조정(4 mm 하향)하여 재설치 후 정상 작동함을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 · 3.4"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2016-07-20",
+      "time_label": null,
+      "actor": "KINS 사건조사팀·원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 묶음) 실제 유량 계측신호와 제어 출력신호를 분석한 결과, 증기발생기 2번의 유량신호 1개(FT1022Y)가 부하탈락 직후 1초 미만 동안 –5% 미만으로 감소하여 ‘bad’로 처리되고 계산방식이 ‘AVG’→’X’→’AVG’로 변경되면서 2.5%의 Slew rate가 적용되어 유량 출력값이 실제 입력신호를 추종하지 못함. 출력편차가 40%에 도달하지 못하여 주증기우회밸브 Y그룹 급속개방요구신호와 원자로출력급감발요구신호가 발생되지 않음. 유량 계측기 교정 및 응답특성점검에서는 이상 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2016-07-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 묶음) 증기유량 신호의 Slew rate를 ‘OFF’로 전환하고 유효범위를 –9.4 ~ 105%로 변경. 전환로직이 사용된 928개 알고리즘을 점검하여 빠른 전환이 필요한 9개 알고리즘의 Slew rate를 ‘ON’에서 ‘OFF’로 변경하고, 동일 공급사 차단기(안전등급 46대, 비안전등급 37대)의 리밋스위치 간극 점검/조정을 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.2 · 3.2.3"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2016-07-20",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서 발행. 단기조치 결과와 장기조치 이행계획을 적절한 것으로 판단하고, 기술적 측면에서 신고리 3호기 재가동은 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4 · 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 18,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2016-10-20",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2016-3차 원전사건등급평가위원회 안건: 신고리 3호기 원자로 정지 사건은 잠정 0 등급으로 평가됨. 안전문화 결여 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(원자로 자동정지) 80% 부하탈락시 주증기우회밸브 Y그룹 급속개방신호 및 원자로출력급감발요구신호가 발생되지 않아, 원자로 압력이 증가하여 원자로보호신호 트립설정치를 초과",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4 · 5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(증기유량 선택회로 논리설계) 주증기관 증기유량신호 1개가 유효범위를 벗어나 채널선택논리가 전환될 때 Slew rate(2.5%/초)가 적용되어, 제어회로의 증기유량이 부하탈락의 급격한 유량감소를 추종하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "investigation",
+          "page": 17,
+          "section": "3.4 · 5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(증기유량 신호 유효범위) 증기발생기 2번의 유량신호 1개가 부하탈락 직후 짧은 과도기간(1초 미만) 동안 유효범위 하한 –5% 미만으로 감소하여 ‘bad’ 신호로 처리됨. 계측기 교정 및 응답특성점검에서는 이상 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(설계 수용 경위) 공급사가 모드 전환시 변수 변화율을 제한하는 Slew rate 설계를 제시하였고 설계사는 별도 의견 없이 이를 수용함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 신호 미발생 원인 분석 및 개선조치"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(안전모선 SW01B 전원절체 실패, 원자로 정지 원인은 아님) 대기보조변압기 인입차단기의 투입방지판과 투입코일 구동축이 간섭하여 차단기가 투입되지 않았을 가능성이 가장 높은 것으로 평가됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 · 3.2.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 · 4.3 · 6.1"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "(기기냉각수펌프 02B 차단기 투입 실패, 원자로 정지 원인은 아님) 인터록 로드는 정위치에 있으나 이를 확인하는 리밋스위치(LS3)가 접점간극 불량으로 오작동하여 Disable 신호 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.3 차단기 투입 실패 원인 및 조치"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(보조건물 화재감지기 작동, 원자로 정지 원인은 아님) 복수펌프 정지로 취출수 열교환기에 냉각수가 공급되지 않아 취출수 온도가 급상승하였고, 배관 보호용 페인트 내의 유기용제 등이 열분해로 배출되어 작동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1 · 3.3.2"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "발전소 제어계통 전환(Transfer) 알고리즘 검토/보완: 전환로직이 사용된 928개 알고리즘을 검토하여 빠른 전환이 필요한 9개의 Slew rate를 ‘ON’→‘OFF’로 변경 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.3.2 · 3.4"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "주증기유량 전송기 입력신호 Bad Quality 판정조건 변경: 유효범위 하한값(- 5%)를 – 9.4%로 변경 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "주증기 유량전송기 건전성 점검: 교정상태 및 응답시간 양호 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "안전모선 SW01B SAT 인입차단기 신품 교체: 개폐시험 및 수동절체 시험결과 양호 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "동일 공급사 차단기(안전등급 46대, 비안전등급 37대) 리밋스위치 간극 점검/조정: 총 15개 리밋스위치 조정. 투입방지판 정상위치 확인 및 인터록 로드 정위치 표식 작업 실시 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "연기감지기 점검 및 건전성 확보를 위한 전량 신품 교체 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "복수펌프 정지시 증기발생기 취출수 유로 수동차단토록 관련 절차서 개정 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "주제어실 주화재수신반(MFCP) 패널문 상시 개방, 전력설비운전원 자리에 감시용 모니터 및 경보 스피커 추가설치, 주제어실 열쇠관리 개선 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "CPC/PPS 시각동기화 프로그램 재기동 및 정상작동 확인 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로냉각재펌프 속도감지기 디스크 조정(4 mm 하향)으로 센서 디스크 중심선 정렬 (완료)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~16.8",
+      "description": "후속호기 SBCS 시운전시험 절차서 보완: 과도상태 조건에서 전환 알고리즘 유효성을 확인하는 내용을 시운전시험절차서에 반영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~16.12",
+      "description": "고압차단기 신뢰도 제고를 위한 심층 원인분석 실시: 제작사 정밀분석, 설계/제작/설치 등 전반에 대한 심층 분석",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "차기 OH",
+      "description": "주화재수신반 무정전 전원 확보 및 경보패널 추가 설치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "증기발생기 취출수 배관 재도장 실시 검토(필요시 간이 OH 중 작업 예정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "~16.7",
+      "description": "시각 동기화 관련 예방지침 절차서 반영 및 운전원 교육 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "안전모선 전원이 자동절체되지 않으면 비상디젤발전기 공급과 대체 펌프 기동부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "비상운전절차서를 수행하는 중 화재경보가 겹치면 절차를 이어 가면서 현장에서 실제 화재인지 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12
+        },
+        {
+          "document": "investigation",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "text": "차단기가 투입되지 않으면 투입신호가 코일까지 가는지부터 보고 전기회로와 기계 부분을 나눠 점검해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "위치를 확인하는 스위치나 감지기도 고장 날 수 있어요. 지시값과 실제 위치를 현장에서 함께 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11
+        },
+        {
+          "document": "investigation",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "text": "신호를 천천히 따라가게 하는 기능은 부하탈락처럼 급격한 변화에서도 맞는지 따로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "text": "한 신호에서 찾은 설계 문제는 같은 논리를 쓰는 곳까지 점검하되, 바꿀 곳과 유지할 곳을 하나씩 검토해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        },
+        {
+          "document": "investigation",
+          "page": 15
+        }
+      ]
+    }
+  ]
+}
