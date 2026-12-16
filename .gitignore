@@ -54,3 +54,7 @@ __pycache__/
 
 # pdf.js worker·wasm (scripts/copy-pdfjs.mjs가 빌드 전에 복사)
 /public/pdfjs/
+
+# Claude Code: 공유 설정(.claude/agents·skills, .mcp.json)만 커밋. 개인 설정·작업 폴더는 제외
+.claude/worktrees/
+.claude/settings.local.json

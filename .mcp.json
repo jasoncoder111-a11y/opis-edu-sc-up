@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.11"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.87"]
+    },
+    "markitdown": {
+      "command": "uvx",
+      "args": ["markitdown-mcp==0.0.1a9"]
+    },
+    "supabase-docs": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?features=docs&read_only=true"
+    }
+  }
+}
