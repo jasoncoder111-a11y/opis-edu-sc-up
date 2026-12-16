@@ -1,0 +1,614 @@
+{
+  "event_id": "2013-08-21_한빛6호기",
+  "metadata": {
+    "event_id": "2013-08-21_한빛6호기",
+    "title": "한빛6호기 원자로냉각재펌프 정지에 의한 원자로 자동정지",
+    "unit": "한빛6호기",
+    "event_date": "2013-08-21",
+    "event_time": "14:44",
+    "reactor_type": "PWR(KHIC) 2 Loops",
+    "report_no": "제2013-07호(130821HB6)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "82-2 (제2013-04차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2013-08-21",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 발생 전 발전소 상태: 원자로출력 100%, 전기출력 1,034 MWe, 가압기 압력 158㎏/㎠·수위 52.2%, 증기발생기 #1, #2 평균 압력 76.5㎏/㎠·수위 74.5%. 사건 발생 직전 RCP-02A에 영향을 줄만한 작업 사항은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.1 사건 발생 전 발전소 상태"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2013-08-21",
+      "time_label": "14:44:12",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주제어실 “RC System DIV A Trouble/Disable” 경보 발생, 원자로냉각재펌프(RCP) 02A 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2013-08-21",
+      "time_label": "14:44:13~14:44:14",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "DNBR-Lo(핵비등이탈률-저) 신호로 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2013-08-21",
+      "time_label": "14:45",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서(우선-01,02 및 비상-01) 수행 및 원자로 고온대기 상태 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "RCP-02A 정지 전 발생한 경보의 논리 회로 분석. “RC System DIV A Trouble” 경보는 1) 보호계전기 동작 등 전기적 보호신호 발생시, 2) 기동/정지 신호 주입시 기동/정지가 안되는 경우, 3) 제어신호가 주입되지 않음에도 비정상적으로 정지/기동하는 경우에 발생함을 확인 (날짜는 조사기간 8. 21∼8. 23의 끝 날짜, 이하 같음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "조사기간"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "관련된 계전기 동작이 없었고 핸드스위치 조작사항도 없었음을 확인. 핸드 스위치 또는 PCS 계통의 비정상은 아닌 것으로 판단하고, 차단기 자체의 정지회로의 비정상 작동에 초점을 맞추어 원전운영자에게 차단기 연동시험을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "트립코일을 여자 시킬 수 있는 1)286 Lock-out 계전기, 2)PCS 제어 회로에 대한 차단기연동시험 결과 차단기 투입/개방 동작은 모두 정상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "차단기 투입 상태등(R) 회로를 연결한 경우와 분리한 경우로 대조군을 이루어 차단기연동시험 수행. 연결: 차단기 트립(불만족), 분리: 차단기 투입 유지(만족)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "사건조사팀이 차단기 상태표시등의 회로 분석과 건전성 시험을 요구. 원전운영자는 홀더의 회로가 브릿지회로, 바리스터, 저항의 전자 소자로 구성되어 있음을 확인하고, 바리스터 단락시 이상전류가 저항을 거치지 않고 직접 트립코일로 인가되어 차단기 개방을 야기할 가능성이 있는 것으로 분석",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 RCP-02A 차단기 투입 상태 표시등 고장 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "전자 소자별 저항값을 신품과 비교 점검. R1 신품 3.92 ㏀·고장품 3.78 ㏀, R2 신품 3.89 ㏀·고장품 3.82 ㏀, Variable Resistor 신품 ∞·고장품 411.5 Ω으로 바리스터의 기능 상실 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 RCP-02A 차단기 투입 상태 표시등 고장 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.2 RCP-02A 전력공급 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "차단기 트립 코일 동작전압은 70V, 정상운전 시 트립 코일 인가 전압은 약 0.4V임을 확인. 상태 표시등(R) 성능저하 과도 상태의 재현 시험에서 트립코일에 110V의 전압이 인가되는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "바리스터 기능저하에 대한 차단기 트립코일 영향 가능성 분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "램프 홀더 제작공급자의 품질보증 활동 검토 결과, 한빛 5, 6호기의 램프 홀더는 품질 미검증품과 관련사항이 없으며 C of C 및 제품검사성적서, 시험기록 등에 이상이 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "차단기 상태 표시등 기기의 품질보증 활동의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "KINS 현장조사팀",
+      "is_decision_point": false,
+      "description": "경보목록, 1/2차측 주요 운전변수, 운전원일지, 비상운전절차서 사본 등을 확인한 결과 운전원은 절차에 따라 적절히 대응하였고, 방사선 감시 설비의 작동 관련 경보와 환경으로의 방출은 없었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기대책(완료): 차단기 램프 홀더 단락시 과도상태 유발가능 대상기기 16개 선정 및 신품 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "4. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "장기대책 수립: 램프 홀더 저항 측정 등 예방정비 절차서 개정(2013.11), 한빛 3발 램프 홀더 전량 교체 예정(5호기 2013.12, 6호기: 2014.5)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-08-23",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단. 동형 차단기 램프 홀더를 장착한 한울 5호기 교체 계획을 포함하여 Varister가 장착된 국내원전에 대해 교체 필요성 여부 검토 및 계획을 제출할 것을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 보완요구사항"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "6. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-10-29",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "원전사건등급평가위원회에 등급평가 결과(안) 제출. 사건발생 빈도는 예상된 사건, 안전기능의 운영가능성은 완전 충족, 추가 요인 해당 없음으로 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "정상 출력운전 중 RCP-02A 차단기 개방에 따라 RCP-02A가 정지되어 핵비등이탈률-저(DNBR-Lo) 신호에 의해 원자로가 자동 정지됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "차단기 투입 상태등의 고장으로 트립코일에 동작전압(70V) 이상의 전압이 인가되어 RCP-02A 차단기가 개방됨 (재현 시험에서 110V 인가 확인)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "바리스터 기능저하에 대한 차단기 트립코일 영향 가능성 분석"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.2 RCP-02A 전력공급 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "차단기 상태 표시등 홀더 회로의 전자 소자인 바리스터(Variable Resistor)의 단락 (저항값 신품 ∞, 고장품 411.5 Ω)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 RCP-02A 차단기 투입 상태 표시등 고장 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "차단기 개방 제어와 관련이 없어야 하는 상태등 회로가 트립코일과 이어져 있어, 바리스터의 단락시 이상전류가 저항을 거치지 않고 직접 트립코일로 인가될 가능성이 있었음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 RCP-02A 차단기 투입 상태 표시등 고장 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "고장기기(RCP-02A 차단기 투입 상태 표시등)를 교체하여 성능을 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "6. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "차단기 램프 홀더 단락시 과도상태 유발가능 대상기기 16개 선정 및 신품 교체",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "램프 홀더 저항 측정 등 예방정비 절차서 개정",
+      "due_text": "2013.11",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "한빛 3발 램프 홀더 전량 교체",
+      "due_text": "5호기 2013.12, 6호기: 2014.5",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "(KINS 보완요구) 동형 차단기 램프 홀더를 장착한 한울 5호기 교체 계획을 포함하여 Varister가 장착된 국내원전에 대해 교체 필요성 여부 검토 및 계획 제출",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 보완요구사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "원자로가 자동정지되면 정지 원인을 쫓기 전에 진입조건에 따라 비상운전절차서를 수행하고 제어봉 삽입, 증기발생기 수위 같은 필수안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2"
+        }
+      ]
+    },
+    {
+      "text": "경보 하나가 여러 조건에서 울릴 때는 계전기 동작, 조작사항, 작업 사항을 확인해 조건을 하나씩 지워 가요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "상태만 알려 주는 표시등 회로도 트립코일과 이어져 있으면 차단기를 열 수 있는 경로로 보고 함께 시험해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 RCP-02A 차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "고장 소자를 찾으면 그 고장이 실제로 사건을 일으킬 만한지 재현시험으로 수치까지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "바리스터 기능저하에 대한 차단기 트립코일 영향 가능성 분석"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 하나만 바꾸지 않고, 같은 제품이 고장 나면 원자로에 과도를 유발시킬 수 있는 기기를 골라 먼저 교체해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "4. 안전성 평가"
+        }
+      ]
+    },
+    {
+      "text": "한 호기에서 밝혀진 부품 고장은 같은 부품을 쓰는 다른 원전의 교체 필요성 검토로 이어 가요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 보완요구사항"
+        }
+      ]
+    }
+  ]
+}
