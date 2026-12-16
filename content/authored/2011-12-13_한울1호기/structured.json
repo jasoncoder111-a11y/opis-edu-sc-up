@@ -1,0 +1,694 @@
+{
+  "event_id": "2011-12-13_한울1호기",
+  "metadata": {
+    "event_id": "2011-12-13_한울1호기",
+    "title": "복수기 진공상실에 의한 터빈 발전기 및 원자로 자동 정지",
+    "unit": "한울1호기",
+    "event_date": "2011-12-13",
+    "event_time": "20:05",
+    "reactor_type": "PWR(FRAM) 3 Loops",
+    "report_no": "2011-11호(111213U1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-2 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2011-11호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요, 2.1 사건 발생 전 상황"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-13",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 발생 전 발전소 상태: 원자로출력 100%, 전기출력 989MWe, RCS 압력 154 bar, 온도 304.8℃. 보조보일러계통은 1,2호기 공용 설비이며 보조보일러 관리는 2호기에서 주관. 보조보일러계통 주기점검 절차서에는 복수기 공기배출차단밸브(003VA)의 차단기 인출(Rack-out) 확인이 비고 사항으로 기술되어 있음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2.1 사건 발생 전 상황"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 복수기 진공상실 원인, 4.3 인적오류 요인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-12-13",
+      "time_label": "09:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "1,2호기 공용 설비인 보조보일러계통 주기시험(주기-160) 승인. 이 시험은 발전지침-25에 따라 중요시험 A급, B급으로 선정되지 않은 통상적인 주기시험이었음. 시험 오더는 2호기 발전팀장이 승인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2.1 사건 발생 전 상황"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-12-13",
+      "time_label": "17:00",
+      "actor": "1호기 발전팀장",
+      "is_decision_point": true,
+      "description": "터빈밸브 시험이 예정(15시)보다 늦게 완료되어 보조보일러계통 주기시험이 계획 대비 지연되어 착수됨. 1호기 시험 착수 전에 1호기 발전팀장에게 구두로 보고하고 구두 승인 후 ‘B’계열 시험에 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2.1 사건 발생 전 상황"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-12-13",
+      "time_label": "17:30",
+      "actor": "시험원",
+      "is_decision_point": true,
+      "description": "보조보일러계통 ‘B’계열 시험을 성공적으로 완료. 남은 ‘A’계열 시험은 저녁 시간대에 수행하게 됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2.1 사건 발생 전 상황"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-12-13",
+      "time_label": "19:44",
+      "actor": "시험원(현장운전원)",
+      "is_decision_point": true,
+      "description": "주기-160 ‘A’계열 시험 착수. 시험 전에 003VA 밸브 구동전원 차단기 인출(Rack-out)을 확인하도록 되어 있으나 확인이 누락되었고, 003VA 차단기는 rack-in 되어 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "붙임 1 밸브 연동 관계"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2011-12-13",
+      "time_label": "19:55",
+      "actor": "시험원(현장운전원)",
+      "is_decision_point": true,
+      "description": "복수기 공기추출기 증기공급밸브(001VV)를 수동으로 70% 개방하였으나 유량 부족으로 100%까지 완전 개방. 자동 연동기능에 의해 003VA가 개방되었으나 현장 시험운전원은 인지하지 못함. 001VV가 개방된 상태에서는 공기추출기 특성으로 복수기 진공이 저하되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2011-12-13",
+      "time_label": "20:04",
+      "actor": "시험원(현장운전원)",
+      "is_decision_point": true,
+      "description": "시험을 종료하기 위하여 001VV를 수동으로 닫음. 001VV 수동 닫힘 시 003VA 자동 닫힘 연동기능은 없어 003VA는 열림 상태로 유지되고, 이를 통한 공기유입으로 복수기 진공 저하",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "붙임 1 밸브 연동 관계"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2011-12-13",
+      "time_label": "20:04",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "복수기 저-진공 경보(>70mbar) 발생. 주제어실 운전원이 복수기 진공저하를 인지하고 현장운전원에게 통지, 현장운전원이 이를 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2011-12-13",
+      "time_label": "20:05:50",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "현장 확인 중 복수기 저-저 진공(>250mbar) 발생으로 터빈 정지. “터빈정지 + 복수기 이용 불가능 + P16(원자로출력 40% 이상)” 신호에 의해 원자로 자동정지. 운전원은 비상운전절차서 진단(DEC) 및 정지-01(원자로정지)을 수행하고, 복수기 이용불능에 따라 대기방출(덤프)을 통하여 잔열을 제거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "1. 개요, 2.1 사건 발생 전 상황"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2011-12-13",
+      "time_label": "20:18",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "보조증기 저압력 설정치(7bar) 이하로 003VA 밸브 자동 닫힘",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2011-12-14",
+      "time_label": "00:44",
+      "actor": "주제어실 운전원·원전운영자",
+      "is_decision_point": true,
+      "description": "복수기 기능 회복(대기덤프 정지), 이후 복수기를 통한 냉각 수행. 같은 날 KINS 조사팀이 재가동 사전안전성평가를 위한 조사를 수행하고, 원전운영자는 재발방지대책을 수립. KINS는 대책이 적절하며 차기 보조보일러계통 시험 전까지 수행할 필요가 있다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "조사기간"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2012-1차 원전사건등급평가위원회에 등급평가 결과(안) 상정. 원자로정지 사건은 0 등급으로 평가되고 추가 요인(공통원인 고장, 부적절한 절차, 안전문화 결여)은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "시험 중 자동 개방된 복수기 공기배출차단밸브(003VA)가 001VV를 수동으로 닫은 뒤에도 열림 상태로 유지되어, 공기유입으로 복수기 진공이 상실되고 터빈과 원자로가 자동정지됨",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "붙임 1 밸브 연동 관계"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 복수기 진공상실 원인, 4.3 인적오류 요인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "보조보일러계통 주기점검 절차서가 003VA 차단기 인출 확인 단계를 비고(참고) 사항으로 기술하여, 운전원이 이를 누락할 수 있는 환경(가능성)을 제공",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "시험 단계에서 절차서 비고의 주의사항(003VA 차단기 인출)에 대한 확인이 누락됨",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 복수기 진공상실 원인, 4.3 인적오류 요인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "기기 자동 연동기능에 대한 인지 미흡: 001VV를 수동으로 열면 003VA가 열리지만 수동으로 닫을 때는 003VA가 닫히는 연동신호가 없다는 점을 인지하지 못하고, 시험 종료 후 003VA 상태를 확인하지 않음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "붙임 1 밸브 연동 관계"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "취약시간대 작업, 소음 등 열악한 작업환경: 앞선 시험 지연에 따른 시간제약이 있었고, 소음으로 003VA가 작동하는 소리를 들을 수 없었음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "호기 간 차이에 대한 고려 부족: 2호기는 001VV와 003VA의 차단기가 인출(Rack-out)되어 있어 이를 고려할 필요가 없었으나, 2호기를 담당하는 시험원이 1호기의 다른 특성을 고려하지 못함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "감독·확인의 미이행 및 작업준비 부족: 중요시험으로 선정되지 않은 통상적인 주기시험으로 구두 통보와 구두 승인 후 시험을 수행",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "공기추출기 밸브 연동기능에 대한 설비개선 대책 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "차단기 인출 및 확인을 절차서 수행단계에서 기술하도록 절차서 명확화(001VV, 003VA의 개방확인은 “비운전상태(Rack-out)”로 수정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "해당 시험을 발전정지 유발시험으로 포함하여 관리 강화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "작업전회의(PJB) 적용 강화: 중요시험으로 분류되지 않는 일반시험의 경우에도 반드시 작업전회의를 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "시험/작업 절차에 동료점검 등 인적오류 예방기법 확대 및 적용, 동일사례 재발방지를 위해 운전경험 전파 및 교육 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 보조보일러계통 시험 전까지",
+      "description": "취약시간대 시험 관리 강화: 취약시간대 시험 금지 및 부득이하게 수행 시 관리자 입회 및 감독 철저",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "복수기 진공 경보가 울리면 지금 진행 중인 시험과 방금 조작한 밸브부터 현장과 함께 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "text": "통상적인 시험이라도 승인하기 전에 작업전회의로 우리 호기의 밸브 상태와 연동을 함께 확인해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "절차서 비고란의 주의사항도 수행 단계처럼 현장에서 확인하고 기록해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "밸브를 손으로 조작할 때는 자동 조작 때의 연동이 그대로 작동하는지 먼저 확인해요. 열림 연동이 있다고 닫힘 연동도 있는 것은 아니에요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "붙임 1 밸브 연동 관계"
+        }
+      ]
+    },
+    {
+      "text": "시험을 끝낼 때는 내가 조작한 밸브뿐 아니라 연동된 밸브의 위치까지 눈으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "두 호기가 함께 쓰는 설비를 시험할 때는 다른 호기의 상태가 우리 호기와 같다고 가정하지 않아요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "시험이 늦어지면 취약시간대에 서둘러 이어 가기보다 시기와 입회를 다시 정해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 운전조치 평가, 3.3 재발방지 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "붙임 2 인적오류 발생 상세원인 평가"
+        }
+      ]
+    }
+  ]
+}
