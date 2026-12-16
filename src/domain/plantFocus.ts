@@ -46,7 +46,7 @@ export function focusReactor(focus: PlantFocus, choices: readonly PlantChoice[] 
   return choices.find((c) => c.key === focus.key)?.reactor ?? null;
 }
 
-/** 화면 표시: 고른 값 이름과 (발전소면) 노형. 선택 안 함이면 null */
+/** 화면 표시: 고른 값 이름과 (발전소면) 노형·상태 라벨(계속운전 대기 등). 선택 안 함이면 null */
 export function describePlantFocus(
   focus: PlantFocus,
   choices: readonly PlantChoice[] = plantChoices(),
@@ -54,7 +54,7 @@ export function describePlantFocus(
   if (!focus) return null;
   if (focus.kind === "reactor") return { label: reactorLabel(focus.key), sub: null };
   const c = choices.find((x) => x.key === focus.key);
-  return c ? { label: c.label, sub: reactorLabel(c.reactor) } : null;
+  return c ? { label: c.label, sub: c.statusLabel ? `${reactorLabel(c.reactor)} · ${c.statusLabel}` : reactorLabel(c.reactor) } : null;
 }
 
 /** 공개 사건이 있는 발전소 선택지 키 (사건 호기 이름 → 기준표 호기). 없는 곳은 고른 뒤 "같은 노형 사건" 안내 */

@@ -40,6 +40,8 @@ export interface Progress {
   challenge: ChallengeState;
 }
 
+const JOB_MODES: readonly unknown[] = ["operator", "maintenance", "other"] satisfies JobMode[];
+
 export const emptyProgress: Progress = {
   jobMode: null,
   plantFocus: null,
@@ -140,7 +142,7 @@ export function normalizeProgress(raw: unknown): Progress {
   const r = raw as Partial<Progress>;
   const notes = Array.isArray(r.notes) ? r.notes : [];
   return {
-    jobMode: r.jobMode ?? null,
+    jobMode: JOB_MODES.includes(r.jobMode as JobMode) ? (r.jobMode as JobMode) : null,
     plantFocus: normalizePlantFocus(r.plantFocus),
     xp: typeof r.xp === "number" ? r.xp : 0,
     streak: { ...emptyStreak, ...(r.streak ?? {}) },

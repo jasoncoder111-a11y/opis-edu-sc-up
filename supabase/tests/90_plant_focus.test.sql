@@ -31,6 +31,12 @@ update public.profiles set job_mode = 'operator', plant_focus_kind = 'plant', pl
 select pg_temp.assert((select job_mode = 'operator' and plant_focus_key = 'hanbit-2' from public.profiles where id = auth.uid()),
   'job_mode와 함께 쓴다');
 
+-- 기존 학습자 열(display_name·league_opt_in)도 여전히 쓴다 (열 권한을 다시 줄 때 빠지지 않았는지)
+update public.profiles set display_name = '김노형' where id = auth.uid();
+select pg_temp.assert((select display_name from public.profiles where id = auth.uid()) = '김노형', '본인 표시 이름을 쓴다');
+update public.profiles set league_opt_in = true where id = auth.uid();
+select pg_temp.assert((select league_opt_in from public.profiles where id = auth.uid()), '본인 이름 공개를 쓴다');
+
 -- 남의 행은 못 쓴다 (RLS: 0행)
 do $$
 declare n int;

@@ -108,7 +108,10 @@ export function PlantFocusPicker({
                   />
                   <span>
                     <span className="block font-semibold">{c.label}</span>
-                    <span className={subCls(plant === c.key)}>{reactorLabel(c.reactor)}</span>
+                    <span className={subCls(plant === c.key)}>
+                      {reactorLabel(c.reactor)}
+                      {c.statusLabel && ` · ${c.statusLabel}`}
+                    </span>
                   </span>
                 </label>
               ))}

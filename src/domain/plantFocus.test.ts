@@ -40,6 +40,7 @@ describe("선택 표시와 노형", () => {
     expect(focusReactor({ kind: "reactor", key: "candu" })).toBe("candu");
     expect(focusReactor(null)).toBeNull();
     expect(describePlantFocus({ kind: "plant", key: "hanul-1" })).toEqual({ label: "한울 1발전소", sub: "프라마톰형" });
+    expect(describePlantFocus({ kind: "plant", key: "hanbit-1" })?.sub).toBe("웨스팅하우스형 · 계속운전 대기");
     expect(describePlantFocus({ kind: "reactor", key: "opr1000" })).toEqual({ label: "OPR1000 (한국표준형)", sub: null });
     expect(describePlantFocus(null)).toBeNull();
   });

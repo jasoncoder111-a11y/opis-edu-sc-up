@@ -35,6 +35,11 @@ describe("완료 처리", () => {
     expect(normalizeProgress(null)).toEqual(emptyProgress);
     expect(normalizeProgress({ xp: "x", notes: 3 }).xp).toBe(0);
   });
+  it("직무는 세 가지만 받고 그 밖은 null", () => {
+    expect(normalizeProgress({ jobMode: "maintenance" }).jobMode).toBe("maintenance");
+    expect(normalizeProgress({ jobMode: "admin" }).jobMode).toBeNull();
+    expect(normalizeProgress({ jobMode: 3 }).jobMode).toBeNull();
+  });
   it("노형·발전소 선택: 옛 기록은 선택 안 함, 기준표에 없는 키는 버린다", () => {
     expect(normalizeProgress({ xp: 10 }).plantFocus).toBeNull();
     expect(normalizeProgress({ plantFocus: { kind: "reactor", key: "opr1000" } }).plantFocus).toEqual({
