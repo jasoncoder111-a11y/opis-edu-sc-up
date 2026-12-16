@@ -1,0 +1,843 @@
+{
+  "event_id": "2016-08-20_새울1호기",
+  "metadata": {
+    "event_id": "2016-08-20_새울1호기",
+    "title": "신고리 3호기 원자로-터빈발전기 출력편차 교정을 위한 원자로 수동정지",
+    "unit": "새울1호기",
+    "event_date": "2016-08-20",
+    "event_time": "20:30",
+    "reactor_type": "PWR(APR1400) 2 Loops",
+    "report_no": "제2016-15호(160820SK3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "94-1 (제2017-01차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2009-09-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "신고리 3호기 주급수 유량 측정용 벤츄리 공급계약 체결(2009년 9월, 날짜는 보고서에 없음). 공급사는 국내 업체인 S산업",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2010-10-01",
+      "time_label": null,
+      "actor": "공급사",
+      "is_decision_point": false,
+      "description": "신고리 3호기 벤츄리 납품(2010.10, 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-02-01",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 1호기에서 성능보증 불만족 사항이 발생(2011.2, 날짜는 보고서에 없음). 2011.3부터 원인분석을 수행함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-02-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "신고리 1호기는 정확한 원인의 비교/분석을 위해 EVOQUA사 제품을 구매하여 벤츄리를 교체 완료(2012.2, 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-11-01",
+      "time_label": null,
+      "actor": "공급사·원전운영자",
+      "is_decision_point": true,
+      "description": "신고리 1호기 불만족 사항에 대한 원인분석 완료(2012.11, 날짜는 보고서에 없음). 공급사는 탭 모서리 정밀가공 부족, 검교정시 Upstream part 제외, Support ring 설치 후 검교정 미수행 등의 문제점이 개선된 것으로 판단하였고, 신고리 3호기는 교체대상에서 제외함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-07-31",
+      "time_label": "10:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "시운전 출력상승 중 원자로출력(BSCAL) 95%에서 발전기출력이 설계출력의 100%(1,455MWe)에 도달. 편차가 발생함에 따라 출력상승을 중지함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-08-04",
+      "time_label": "10:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "운전여유도의 추가확보를 위해 원자로출력(BSCAL) 90%, 발전기출력 1,395MWe로 감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1, 4.2"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-08-09",
+      "time_label": "14:18:58",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "발전기출력 측정값의 적절성 확인: 원자로출력 약 90%시점에서 발전단 측정전력(1379.1 MW)과 송전단·소내보조변압기·여자변압기 전력의 합(1379.02 MW)을 비교한 결과 99.99% 동일함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-08-19",
+      "time_label": null,
+      "actor": "원전운영자·설계사·공급사",
+      "is_decision_point": true,
+      "description": "발전기출력 100% 도달 상태의 실제 원자로출력을 일차측 열평형방법(설계사 수행)과 터빈측 주요 운전변수를 설계자료와 비교하는 방법(공급사 수행)으로 계산하여 각각 98.3%, 100.0%로 평가. 출력편차 원인 규명 시까지 보수적 운전을 위해 COLSS, CPCS 벌점을 상향 적용함(평가·적용 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1, 4.2"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-08-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주급수 유량이 설계대비 약 3.35% 적게 측정됨을 확인. 원자로출력(BSCAL) 93% 상태의 자료 검토에서 증기발생기 1번 및 2번 주급수 유량이 설계유량에 미달하였고, 증기발생기 2번의 채널 간 편차(5.68%)가 경보설정치(>5%)를 초과함(확인 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-08-19",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "현장에 설치된 차압계를 정밀도가 높은 특설계측기로 교체 설치하여 유량을 측정. 기존 계측기와의 차이가 0.18% 이하로 양호하여 계측기 자체는 건전한 것으로 판단하고 벤츄리 자체의 문제를 원인으로 추정함(측정 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-08-19",
+      "time_label": "08:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "상세 원인 분석 및 정비를 위한 수동정지를 위해 출력감발 개시(등급평가는 08:30분경으로 적음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1, 4.2"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-08-20",
+      "time_label": "20:30",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로 수동정지 완료(미임계 도달, 대수출력 < 5.0×10-4%). 수동정지 과정에서도 특이사항 없이 정상적으로 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1, 4.2"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-08-24",
+      "time_label": "18:06",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "운전모드 5(상온정지) 도달. 원자로는 안정적으로 유지되었고 방사선영향도 없었음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2016-09-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "벤츄리 교정기록 검토결과, 관련 기술기준(ASME PTC-6)의 판정기준은 만족하였으나 일부 권고사항을 반영하지 않음을 확인. 증기발생기 #1측 벤츄리 1번 탭은 20개 시험결과 중 8개가 천이구역에 존재하고, 일부 교정 데이터가 유사 레이놀즈 수에서 0.1%를 벗어남(수동정지 이후 원인분석, 날짜가 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2016-09-13",
+      "time_label": null,
+      "actor": "원전운영자·해외 전문가",
+      "is_decision_point": true,
+      "description": "벤츄리 설계/제작에 대한 해외 전문가 자문과 분해 후 육안점검 및 치수검사. 저압탭의 테프론(내열온도 290℃) 밀봉부가 용접부와 근접해 있어 후열처리(620℃) 시 변형 가능성이 있는 설계적 취약점을 발견하고, 증기발생기 #2측에서 3.256 ㎜의 편심(요구 0.8 ㎜ 이내)과 제거되지 않은 일부 심(Shim)을 확인함(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2016-09-13",
+      "time_label": null,
+      "actor": "원전운영자·공급사",
+      "is_decision_point": true,
+      "description": "EVOQUA사 벤츄리로 교체 설치. 신규 벤츄리의 교정기록이 기술기준의 권고사항을 만족하였고 인출 벤츄리에서 확인한 문제점이 없는 것으로 확인. 용접, 열처리, 비파괴검사 등은 승인받은 절차서에 따라 적합하게 수행됨(날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 전개과정 확인결과, 3.2.1"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 주급수 유량 측정용 벤츄리 교체 정비"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2016-09-13",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "동일 공급사 벤츄리가 선행호기에서 교체된 사례가 다수 확인됨에 따라 신고리 3호기에 다시 설치된 사유와 검토 프로세스 개선을 위한 대책을 요구. S산업 벤츄리는 총 14개 중 11개를 교체완료하였고 신고리 4호기(2개) 및 한빛 5호기(1개)는 교체 예정임",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2016-09-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "재발방지대책 제시: 벤츄리 교체(완료), 차기 OH 까지 초음파 주급수 유량계 병행 운영, 인출 벤츄리 재시험 후 근본원인 분석, 유사사례 재발방지를 위한 프로세스 검토/보완. KINS는 적절한 것으로 판단함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2017-01-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안): 예상된 사건, 안전기능 완전충족, 추가 상향 요인 없음으로 0 등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        },
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "주급수 유량 측정용 벤츄리의 유량이 실제보다 적게 측정되었고, 이로 인해 원자로출력(BSCAL)이 낮은 값으로 계산되어 발전기출력과의 편차가 발생함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "벤츄리 교정시험이 관련 기술기준(ASME PTC-6)의 일부 권고사항(천이영역 회피, 방출계수 차이 0.1% 이상 시 추가 시험)을 반영하지 않아 교정결과의 신뢰도가 상대적으로 낮음",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "테프론을 이용한 저압탭 밀봉부가 용접부에 인접해 있어, 제작 중 후열처리시 밀봉부 손상과 탭 손상으로 차압이 감소될 가능성이 있음(설계적 취약점)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "분해점검 결과 증기발생기 #2측 벤츄리에서 약 3.3mm의 편심이 확인되어 출력편차와 채널간 유량측정치 편차 발생에 기여함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "등급평가는 벤츄리관 출구측 Recovery Cone과 배관의 간극차도 유량편차 발생에 기여한 것으로 적음. 조사보고서는 조립 시 사용된 심(Shim)이 일부 제거되지 않았음을 확인함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "S산업 제작 벤츄리에서 다수의 문제점이 발생되었음에도 신고리 3호기는 교체대상에서 제외되어 설치되었고 출력편차를 발생시킴(선행호기 사례 반영)",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "신고리 3호기 주급수 유량 측정용 벤츄리 교체(S산업→EVOQUA사, 완료)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "초음파 주급수 유량계를 병행 운영하여 유량 측정 참고자료로 활용",
+      "due_text": "차기 OH 까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "인출 벤츄리를 전문업체(Alden lab.)에서 재시험 후 근본원인 분석 시행(교정 예정일 2017년 2월)",
+      "due_text": "2017년 2월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "교정결과에 따라 재발방지를 위한 원인 규명 실시: 분해검사, 치수검사, 용접부 비파괴검사, 저압탭 수압시험 등",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "시운전 주요 현안사항의 사내/외 전문가 심층검토 프로세스 보완",
+      "due_text": "차기 OH 까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "설계/제작/검증 단계 근본원인 분석 및 결과에 따른 피드백 조치",
+      "due_text": "차기 OH 까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.4 재발방지 조치 적절성, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "S산업에서 제작한 벤츄리가 남아 있는 신고리 4호기(2개) 및 한빛 5호기(1개) 교체 예정",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "원자로출력과 발전기출력이 설계와 다르게 어긋나면 출력상승을 멈추고 다른 방법으로 실제 원자로출력을 평가해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "text": "출력편차의 원인을 모르는 동안에는 운전여유도를 더 확보하고 COLSS, CPCS 벌점을 상향 적용해 보수적으로 운전해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대 별 사건전개 과정, 3.1 사건 전개과정 확인결과"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2, 4.3 주급수 유량 측정용 벤츄리의 측정값 오류 원인"
+        }
+      ]
+    },
+    {
+      "text": "유량이 낮게 나오면 정밀도가 더 높은 계측기로 다시 측정해 차압계와 벤츄리 중 어느 쪽 문제인지 나눠 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "text": "벤츄리는 육안점검과 함께 치수검사로 배관과 노즐의 동심도까지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "text": "새 부품을 설치하기 전에 기존 부품에서 확인한 문제점이 없는지 교정기록과 구조를 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2.3 주급수 유량 측정용 벤츄리 교체 정비"
+        }
+      ]
+    },
+    {
+      "text": "교정기록은 판정기준 만족 여부와 함께 기술기준의 권고사항을 반영했는지도 검토해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.1, 3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2.2 주급수 유량 측정용 벤츄리의 문제점 발생 원인 분석"
+        }
+      ]
+    },
+    {
+      "text": "선행호기에서 문제가 나온 같은 공급사 제품은 개선되었다는 판단의 근거를 확인한 뒤 우리 호기의 교체 여부를 정해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.3, 3.2.4 주급수 유량 측정용 벤츄리 관련 선행호기 사례 반영 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.4, 3.3, 3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
