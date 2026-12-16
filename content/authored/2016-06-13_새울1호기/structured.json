@@ -1,0 +1,594 @@
+{
+  "event_id": "2016-06-13_새울1호기",
+  "metadata": {
+    "event_id": "2016-06-13_새울1호기",
+    "title": "신고리 3호기 주증기우회밸브(SBCV) 정비를 위한 원자로 수동정지",
+    "unit": "새울1호기",
+    "event_date": "2016-06-13",
+    "event_time": "18:36",
+    "reactor_type": "PWR(APR1400) 2 Loops",
+    "report_no": "제2016-10호(160613SK3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "92-6 (제2016-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.1 “원자로가 자동 또는 수동으로 정지된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-06-10",
+      "time_label": "23:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로출력 50% 출력 시험 중 주증기우회밸브 방출량 시험을 위해 원자로출력을 30%로 감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-06-11",
+      "time_label": "20:50",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로출력 30%에서 주증기우회밸브 방출량 시험 결과 불만족. 8대 중 5대(V1001, V1004, V1005, V1007, V1008)의 방출용량이 기준치 11%를 초과하였고, 최대 초과 밸브는 V1007로 11.5%로 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-06-12",
+      "time_label": "9:25~11:19",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주증기우회밸브 V1001 방출량 재시험 결과 11.07%로 판정기준을 초과하여 불만족",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-06-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주증기우회밸브의 점검을 위하여 원자로 수동정지를 결정. 정비 조치가 밸브 급속/조절 개방·닫힘 시간에 영향을 줄 수 있어 정상운전 온도/압력(고온대기모드)에서 재시험이 필요함(결정 시각은 보고서에 없음. 재시험 이후, 출력감발 착수 이전)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-06-13",
+      "time_label": "14:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로출력 30%에서 정지를 위한 출력감발 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-06-13",
+      "time_label": "18:36",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로 미임계 도달(수동정지). 원자로는 고온대기(Mode 3)에 진입하여 안정적으로 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-06-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "설계요건서, 밸브 제작사 설계계산자료, 도면 등을 검토. 최소 증기방출량 요건은 설계상 스트로크 219 mm에서 만족되고, 최대 증기방출량 제한요건(< 11%)은 완전 개방인 238 mm에서 만족되어야 하며 필요시 Adjustable Limiter로 스트로크를 조절하도록 제작됨을 확인. 제작사의 추가 여유도로 많은 증기가 방출된 것으로 평가함(검토 날짜는 보고서에 없어 스트로크 조정 완료일에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주증기우회밸브 방출용량 초과 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-06-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주증기우회밸브 8대의 스트로크를 238 mm에서 219 mm로 조정하고 관련계측기 위치 조절 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-06-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로냉각재계통 정상온도 및 압력조건에서 조절·급속 개방·닫힘 작동시간 측정시험 재수행 완료. 급속 개방 0.78 ~ 0.84 초(기준 1초 이내), 급속 닫힘 2 ~ 2.66 초(기준 5초 이내), 조절 열림 17.4 ~ 19.6 초, 조절 닫힘 15.1 ~ 18.9 초(기준 15 ~ 20 초)로 모두 만족",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-06-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "중장기 조치로 limiter 기계적 잠금 설치, 출력 30% 방출용량 시험 재수행, 밸브 열림 위치 경보설정 및 감시 방안, 정비·시험절차서 개정, 신뢰성 제고를 위한 개선 계획을 제시(제시 날짜는 보고서에 없어 조사보고서 날짜에 둠)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-06-20",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "사건발생의 직접적인 원인 및 기여원인이 확인, 조치되었으므로 기술적 측면에서 신고리 3호기 재가동은 문제가 없는 것으로 판단. 보완요구사항 없음(조사보고서 날짜)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-07-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "등급평가: 재시험결과 방출유량(최대 10.2%)을 포함한 성능이 모두 판정기준을 만족함을 확인한 것으로 적음. 안전 및 방사선 영향 없음, 0 등급으로 평가(재시험 날짜는 보고서에 없어 등급평가 안건 날짜에 둠)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 주증기우회밸브 방출유량 초과 원인, 5. 안전 및 방사선 영향 평가"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2. 등급평가 수행"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "주증기우회밸브 8대 중 5대의 방출용량이 기준치 11%를 초과하여, 밸브의 점검과 정비를 위해 원자로를 수동정지함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "제작사 설계계산서에서는 스트로크 238 mm에서도 최대 증기방출량 제한요건(< 11%)을 만족하는 것으로 평가되어 있었으나, 밸브 제작 시 고려하는 제작사의 추가 여유도로 인하여 많은 증기가 방출됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주증기우회밸브 방출용량 초과 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 주증기우회밸브 방출유량 초과 원인, 5. 안전 및 방사선 영향 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "주증기우회밸브가 최대 스트로크 238 mm로 설정된 상태로 설치되어, 용량시험 시 완전 개방된 상태로 유지되면서 증기방출량이 제한요건을 초과함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "제작사에서 고려한 실제 제작여유도는 시운전시험 이전에는 확인할 수 없었음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "출력운전 중 방출량을 조절하면 미임계 정상온도/압력에서 기 수행한 밸브 조절·급속 개방·닫힘 시간의 유효성이 상실되어, 정비 및 시험 재수행에 원자로 정지가 필요했음(방출량 초과의 원인이 아니라 정지가 필요했던 이유)",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주증기우회밸브 방출용량 초과 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "주증기우회밸브 스트로크를 238 mm에서 219 mm로 조정하고, 관련계측기 위치 조절 완료",
+      "due_text": "6.15.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "주증기우회밸브 조절·급속 개방·닫힘 작동시간 측정시험 재수행 완료",
+      "due_text": "6.16.",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주증기우회밸브 limiter 기계적 잠금 설치: Limiter 부위에 Cap 씌움 후 용접",
+      "due_text": "방출용량 시험 수행 전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주증기우회밸브 방출용량 시험 재수행",
+      "due_text": "임계후 출력 30%",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "밸브 열림 위치 경보설정 및 운전 중 감시 방안 수립 및 이행",
+      "due_text": "시운전후 간이정비",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주증기우회밸브 정비절차서 및 관련 시험절차서 개정: 스트로크 측정 절차를 반영하여 주기적으로 확인·관리하고 정비이력을 DREAMS에 등록",
+      "due_text": "간이정비 전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "주증기우회밸브 신뢰성 제고를 위한 개선 시행: 현 공급사를 통한 개선 또는 기기 교체 방안 검토, 개선계획 수립·제출",
+      "due_text": "제1차 계획예방정비 전까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "주증기우회밸브 시험은 전체 방출용량과 함께 밸브 한 대마다의 상한도 따로 판정해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "밸브를 조정하면 앞서 확인한 개방·닫힘 시간이 더는 유효하지 않을 수 있으니, 재시험할 조건까지 생각해 발전소 상태를 정해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주증기우회밸브 방출용량 초과 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정, 4.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "스트로크는 최대 방출량과 최소 방출량 요건을 함께 만족하는 범위에서 정해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주증기우회밸브 방출용량 초과 원인"
+        }
+      ]
+    },
+    {
+      "text": "작동시간 시험을 통과해도 방출용량은 출력 30% 시험에서 따로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 주증기우회밸브 정비 및 시험 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "판정기준을 다루기 전에 그 기준이 어떤 사고해석 조건에서 나왔는지 확인해요.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "조정한 값은 기계적으로 잠그고, 측정 절차와 정비이력으로 주기적으로 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
