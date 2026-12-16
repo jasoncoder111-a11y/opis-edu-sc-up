@@ -103,7 +103,7 @@ events(id, opis_event_seqn int unique, source_folder text unique, event_date dat
        title text, ines_grade int, safety_culture_upgrade bool, report_no text, agenda_no text, report_basis text,
        status text check in ('draft','review','published'), created_at)
   -- reactor_type = 원문 표지 "원자로형" 칸 그대로(정규화 안 함, 표시용). 학습용 노형(분류)·발전소·설비용량·운영허가일은 DB에 두지 않고
-  --   src/domain/plant.ts 기준표에서 unit으로 계산한다. 값의 출처(원문 표지·한수원·원안위 공개 자료)와 확인 상태는 13_노형별학습 4절 표
+  --   src/domain/plant.ts 기준표에서 unit으로 계산한다. 값의 출처(OPIS 국내 원전 운영 현황·원문 표지·공개 보도)와 확인 상태는 13_노형별학습 4절 표
 documents(id, event_id FK, kind text check in ('investigation','grade'), storage_path, page_count, sha256)
 chunks(id, document_id FK, page int, section text, content text, embedding vector(1024), embedding_model text, tsv tsvector)
 figures(id, event_id FK, document_id FK, page int, figure_no text, caption text, storage_path,
@@ -436,7 +436,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 src/
   domain/            # 순수 타입·규칙 (외부 의존 없음)
     event.ts  scenario.ts  gamification/xp.ts  gamification/streak.ts
-    plant.ts           # 발전소 기준표(본부→발전소→호기, 노형·루프·설비용량·운영허가일) + 호기 이름 해석 (T3.15)
+    plant.ts           # 발전소 기준표(본부→발전소→호기, 노형·루프·설비용량·운영허가일·상태) + 호기 이름 해석(cardArt도 사용) (T3.15)
   ports/             # 인터페이스 (DIP의 "추상")
     llm.ts(TextGenerator·Embedder)  contentRepo.ts  progressRepo.ts  …   # EventSource·Evaluator는 파이프라인(Python)에 둔다
   adapters/          # 구현 (교체 가능)
