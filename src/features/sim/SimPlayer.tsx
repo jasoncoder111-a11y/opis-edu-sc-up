@@ -4,6 +4,7 @@ import { useReducer, useState } from "react";
 import type { OpisEvent } from "@/domain/event";
 import { isHumanReviewed, type Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
+import { unitBasisNote } from "@/domain/unitInfo";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
 import { newlyEarnedTiers, type EarnedTier, type TaggedScenario } from "@/domain/gamification/badges";
 import {
@@ -58,6 +59,7 @@ export function SimPlayer({
   );
   const [state, dispatch] = useReducer((s: SimState, a: SimAction) => simReducer(scenario, s, a), initialSimState);
   const [started, setStarted] = useState(false);
+  const basisNote = unitBasisNote(event.unit);
   const [progress, save] = useProgress();
   const [outcome, setOutcome] = useState<CompletionOutcome | null>(null);
   const [earnedBadges, setEarnedBadges] = useState<EarnedTier[]>([]);
@@ -119,6 +121,8 @@ export function SimPlayer({
           <p>{scenario.summary}</p>
           <Card>
             <p className="text-ink-sub">실제 사건을 보고서 기반으로 재구성했어요. 당시 현장 정보와 다를 수 있어요.</p>
+            {/* T3.19: 같은 노형이라도 호기마다 다르다는 안내 (05_UXUI 5.6) */}
+            {basisNote && <p className="mt-2 text-ink-sub">{basisNote}</p>}
           </Card>
           {label(false)}
           <button

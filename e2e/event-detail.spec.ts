@@ -51,3 +51,14 @@ test("로컬 모드의 안전문화 칩·필터는 저장소 사건 값을 따�
     await expect(page.locator("header").getByText("안전문화 결여", { exact: true })).toHaveCount(0);
   }
 });
+
+// 이 호기 정보 (T3.19, UX 5.6): 머리말 아래 접힘 카드, 기준표의 호기 고정 정보만
+test("사건 상세 '이 호기 정보' 카드는 펼치면 노형·설비용량·출처를 보인다", async ({ page }) => {
+  await page.goto("/events/2025-09-19_월성2호기");
+  const info = page.locator("details", { hasText: "이 호기 정보" });
+  await info.getByText("이 호기 정보", { exact: true }).click();
+  await expect(info.locator("dl")).toContainText("가압중수로 (CANDU)");
+  await expect(info.locator("dl")).toContainText("675 MWe");
+  await expect(info.locator("dl")).toContainText("계속운전 대기");
+  await expect(info).toContainText("출처: KINS OPIS 국내 원전 운영 현황");
+});
