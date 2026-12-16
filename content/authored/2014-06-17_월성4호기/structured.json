@@ -1,0 +1,925 @@
+{
+  "event_id": "2014-06-17_월성4호기",
+  "metadata": {
+    "event_id": "2014-06-17_월성4호기",
+    "title": "계획예방정비 중 가압기 증기배출밸브 배관연결부 관통결함 발견",
+    "unit": "월성4호기",
+    "event_date": "2014-06-17",
+    "event_time": "10:30",
+    "reactor_type": "PHWR CANDU(AECL) 4 Loops",
+    "report_no": "2014-8호(140617W4)",
+    "ines_grade": 1,
+    "safety_culture_upgrade": true,
+    "agenda_no": "85-3 (제2014-03차)",
+    "report_basis": "원자력안전위원회고시 제2013-50호 별표 3.5 “원자로냉각재 압력경계에서 관통결함이 발견되었거나 누설이 확인된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 11,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "월성 4호기에서 결함 및 누설 발생 위치가 동일한 최초 사건 발생. 당시 원인분석결과는 용접결함이 원인인 것으로 평가하여 결함부위 보수용접(GTAW)을 실시하고 보수용접부위를 포함한 유사부위에 대한 확대검사를 실시. 결함발생부위는 2인치 소구경배관의 용접부로 장기 가동중검사 계획서상의 비파괴검사 대상이 아니며, 최초 사건 발생후 3주기 2차(’18.2월 예정) 및 4차(‘21.11월 예정) 계획에 반영됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.5 사건의 재발원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.2.1.1"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 최근 유사 사례 분석"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-01-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "월성 4호기에 국부과출력(ROP)에 따른 압력관 Creep Penalty 적용(‘12.1.2). 이후 증기배출밸브 PCV-5 개방 횟수가 급격히 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 가압기 증기배출밸브 운전으로 인한 영향"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-03-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "월성 3호기에서도 동일부위에 결함이 확인되어 보수용접이 수행됨. 월성 3호기의 경우 배관지지대의 설치상태 불량에 의한 배관의 추가응력 발생 가능성이 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 최근 유사 사례 분석"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "안전문화 결여"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2014-05-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "월성 4호기 제12차 계획예방정비 착수. 4호기 계획예방정비 기간(제11차, 제12차) 중 배관지지대 설치상태에 대한 상세점검이 수행되지 않았음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 최근 유사 사례 분석"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "안전문화 결여"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2014-06-16",
+      "time_label": "15:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "고정지역삼중수소감시기(FTAM) 1.25 DAC에서 상승 감지. 원자로 출력 0%, 원자로 냉각재계통 압력 3.5 bar(g), 평균 온도 43℃이며, 가압기는 냉각재계통과 격리되어 냉각 및 감압(610kPa/164℃→350kPa/87℃) 되고 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2014-06-16",
+      "time_label": "15:10",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로건물 각 지역 점검 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2014-06-16",
+      "time_label": "16:00~16:35",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "현장점검 및 조치: 감속재 상층기체 온라인분석기 격리, 감속재계통 파열판(RD1~4) 및 누설 의심부위(PCV5,6) 임시밀봉조치(연결배관을 비닐과 테이프로 밀봉 조치)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2014-06-16",
+      "time_label": "16:02",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "FTAM 3.27 DAC(최고점 도달)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2014-06-16",
+      "time_label": "16:35",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "FTAM 측정치 2.85DAC에서 감소 시작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2014-06-16",
+      "time_label": "18:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "FTAM 측정치 상승 전 수준 회복(1.0 DAC). 동 기간 중 원자로건물내 방사선감시기 측정치는 계측하한치(0.01mGy/hr) 미만 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "3.3.1"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2014-06-17",
+      "time_label": "10:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "가압기 증기배출밸브(PCV5) 연결배관 용접부 결함확인. 비닐 밀봉된 부위에서 누설 중수 0.9kg 회수. 병렬설치된 PCV-6 동일부위 검사결과는 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2014-06-25",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "현장입회(‘14.6.25)를 통해 배관지지대 PH-29의 설치 상태가 허용기준(1/16’‘)을 불만족하는 접촉상태(고착)임을 확인. PH-28은 일부 모서리에 부분적인 접촉이 있음. 고착 원인은 건설 당시 시공불량인 것으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2.2 설치 적합성 검토"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 용접부 관통결함 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2014-06-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(6.23~27) 결함 원인 파악을 위한 파단면 분석 수행(한국원자력연구원, 단면 1개소 및 파면 2개소). 결함 형태가 전형적인 부식피로 형상을 보였으며, 반복적 열하중과 배관 지지대와의 간섭에 의한 인장 응력이 종합적으로 작용한 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1.1 파단면 분석"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2014-07-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(7.2~5) 보수용접을 위해 밸브노즐을 가공하는 과정에서 PCV5 노즐 내면 선형지시 확인. 결함 원인파악 및 결함제거 보수조치 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 밸브 내부 선형결함 분석"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2014-07-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(7.6~7) 보수용접 수행 및 용접부 비파괴검사 완료. 방사선투과검사 현장입회결과(7.6) KEPIC MNX-5300의 허용기준을 만족하는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.1.2 교체작업의 기준 만족여부 확인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2014-07-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "PH-29 지지대 재설치 정비작업. KINS 사건조사팀이 현장입회를 통해 최종 설치상태가 설계 허용기준(1/16인치)을 만족하는 것을 확인. PH-28 지지대는 간극을 재조정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.2.2 지지대 정비"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2.2 지지대 정비"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2014-07-11",
+      "time_label": null,
+      "actor": "원전운영자·KINS",
+      "is_decision_point": true,
+      "description": "(조사보고서 작성일 기준) 설치상태(PH-29 고착)와 밸브 운전이력을 반영한 배관 응력해석 결과, 해석 상 최대 응력 발생위치가 실제 결함이 발생한 위치와 동일. 누적피로계수는 설계기준치(CUF≤1)를 초과하는 최소 1.463으로 계산되었으며, ‘11.12월 보수이후 PCV5 운전횟수인 582회 도달시간 이내에서 관통결함으로 충분히 성장할 수 있음을 확인. 재발원인은 최초 결함 발생시 원인분석이 미흡하였던 점과 보수용접부위 비파괴검사 주기가 부적절하였던 점으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 배관 응력해석 결과 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3 (평가 결과의 타당성)"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.5 사건의 재발원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2014-07-11",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 작성일 기준) 재발방지대책 수립: 연결배관 결함 정비와 지지대 점검 및 정비 등 단기대책 완료, 증기배출밸브 운전방법 개선, 3호기 증기배출밸브 용접부 밀착감시, 유사부위 가동중검사 주기단축 등 중장기대책",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2014-07-24",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 상정: 기초등급 0등급에 추가 상향 요인 안전문화 결여(+1)를 적용하여 1 등급으로 평가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "추가 요인 고려"
+        },
+        {
+          "document": "grade",
+          "page": 11,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "배관이 고착된 상태에서 증기배출밸브의 열림/닫힘 작동에 따른 반복적 열하중이 발생하여 증기배출밸브(PCV5) 전단 용접부에서 부식피로 균열이 발생하고 관통누설로 이어짐",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사 결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "배관지지대(PH-29)의 건설 당시 시공불량으로 배관이 완전히 밀착(고착)되어, PCV5 밸브 전단과 2인치 배관 연결부에 설계시 고려하지 않은 추가응력이 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2.2 설치 적합성 검토"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.3"
+        },
+        {
+          "document": "investigation",
+          "page": 16,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "배관지지대(PH-29)가 고착될 경우 밸브 작동에 의한 반복적 열하중이 피로를 유발할 수 있음. 월성 4호기는 Creep Penalty 적용 이후 PCV-5 개방 횟수가 급격히 증가하였음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.4 가압기 증기배출밸브 운전으로 인한 영향"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "배관 연결부는 이종금속 용접부(배관: 탄소강, 밸브: 스테인레스)이고 배관 단면적이 감소하는 부위로, 응력해석결과 최대응력 발생위치인 것으로 평가됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 용접부 관통결함 발생원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "최초 사건발생시(‘11.12) 원인분석과정에서 설계적합성, 시공적합성, 현장검증 등 종합검토가 미흡하였음",
+      "cause_tags": [
+        "CAP"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.5 사건의 재발원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "해당 보수용접부위 비파괴검사 주기가 사건의 재발을 방지할 수 있도록 적절히 설정되지 못하여, 금번 계획예방정비 기간 중 비파괴검사가 수행되지 못함",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.5 사건의 재발원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "동일 조직(월성 2발전소)에서 3호기 동일 배관 연결부점검 결과 배관지지대 불량에 의한 추가응력 발생 가능성이 확인되었으나, 계획예방정비 중 이를 반영한 4호기 배관지지대 종합 점검이 수행되지 않아 사건의 재발을 방지하지 못함(안전문화 결여)",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "안전문화 결여"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "가압기 증기배출밸브 연결배관 결함 정비: 밸브전단 스풀 신품교체, PCV5전단 연결배관 보수용접 및 비파괴검사(PT, RT, UT)로 건전성 확인 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "단기대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "냉각재 압력/체적제어계통 지지대 점검 및 정비: 배관 40개소 점검, PH-28 간극 조정 및 PH-29 분리 후 재설치하여 정비 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "단기대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동종밸브 및 이종금속 용접부위 추가 비파괴검사(총 12개소) 완료: 양호",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "단기대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "이종금속용접부 용접절차시방서(WPS) 개정(입열량 최소화 등 반영) 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 14,
+          "section": "단기대책"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "배관 고착부위 배관감육 여부 확인: 양호",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "발전소 기동 시 PCV5,6 연결배관 연신량 감시: 연신량표식 설치(PH-29인접배관 포함) 등 3개소 감시",
+      "due_text": "금번 기동시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "증기배출밸브 운전방법 개선: 연료교체 후 출력 증발 시 1%/5분→ 0.5%/2.5분으로 분할입력, 기동시 밸브 온도/진동 등 검토 후 Lead 밸브 선택",
+      "due_text": "금번 기동시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "3호기 증기배출밸브(PCV5,6) 용접부 밀착감시: 증기배출밸브실 삼중수소 농도 측정 및 감시(1회/일), 50 DAC 이상 증가 및 누설 확인 시 발전소 즉시 정지 및 냉각감압 후 가압기 격리",
+      "due_text": "'14.9 OH시 까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "증기배출밸브(PCV5,6) 신품 교체(3호기, 4호기)",
+      "due_text": "3호기 ‘15.12, 4호기 ’15.8월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "발전소 정지 시 PCV5,6 연결배관 배관 수축 거동 확인(3호기, 4호기)",
+      "due_text": "3호기 ‘14.9월, 4호기 ’15.8",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "월성 2,3호기 동일부위 용접부 비파괴검사(PT, RT, VT) 및 연결배관 지지대 점검",
+      "due_text": "2호기 ‘14.7, 3호기 ’14.9월",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "기동시 변위측정결과와 전체계통을 모델링한 상세응력분석 수행",
+      "due_text": "‘14.10",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "유사부위 가동중검사 주기단축: 동종밸브 및 이종금속용접부 매주기 점검 등",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "배관지지대 PH-28, PH-29 상태 주기점검",
+      "due_text": "매 OH시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "밸브 내부결함 점검용 초음파검사 방법 개선 및 절차서 개발",
+      "due_text": "‘15.6",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "방사선투과검사(RT)시 선명도 확보 및 보완방안 마련(UT등)",
+      "due_text": "14.8",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "용접부 파단면 재료분석 등 상세 분석",
+      "due_text": "‘14.9",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 15,
+          "section": "중장기대책"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "누설 위치가 아직 확실하지 않아도 의심부위를 먼저 밀봉해 두면, 누설된 냉각재를 회수하고 누설 위치도 찾아낼 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3
+        },
+        {
+          "document": "investigation",
+          "page": 4
+        },
+        {
+          "document": "investigation",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "text": "농도가 제자리로 돌아와도 왜 올랐는지 확인될 때까지 밀봉 부위와 누설 의심부위를 계속 살펴요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4
+        },
+        {
+          "document": "investigation",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "text": "같은 자리에 결함이 다시 생기면 용접부만 보지 않고 지지대 설치상태처럼 응력을 주는 주변 조건까지 실제로 재 봐요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "코드 요건에 맞는 작업이라도 재발했다면 용접절차와 검사 선명도를 다시 검토하고 목업으로 확인해요.",
+      "cause_tags": [
+        "CAP",
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10
+        },
+        {
+          "document": "investigation",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "다른 호기에서 새로 확인된 원인 요소는 같은 설비를 가진 우리 호기의 다음 정비 계획에 바로 반영해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 6
+        },
+        {
+          "document": "grade",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "보수한 자리의 검사 주기는 일반 장기 계획을 그대로 따르지 않고, 재발을 일찍 찾을 수 있게 정해요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9
+        },
+        {
+          "document": "investigation",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "text": "원인 해석은 도면 값만 쓰지 않고 실제 설치상태와 운전이력을 넣어 확인해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    }
+  ]
+}
