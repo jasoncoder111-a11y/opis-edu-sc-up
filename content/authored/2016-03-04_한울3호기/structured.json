@@ -1,0 +1,586 @@
+{
+  "event_id": "2016-03-04_한울3호기",
+  "metadata": {
+    "event_id": "2016-03-04_한울3호기",
+    "title": "한울 3호기 계획예방정비 중 원자로냉각재계통 시료채취배관 연결부 관통결함 발견",
+    "unit": "한울3호기",
+    "event_date": "2016-03-04",
+    "event_time": "19:30",
+    "reactor_type": "PWR(한국표준형) 2 Loops",
+    "report_no": "제2016-05호(160304HU3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "92-2 (제2016-02차)",
+    "report_basis": "원자력안전위원회고시 제2014-17호 별표 3.5 “원자로냉각재 압력경계에서 관통결함이 발견되었거나 누설이 확인된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요 · 2. 사건 경위"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2016-02-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제 13차 계획예방정비 착수. 원전운영자는 Alloy 600 재료가 사용된 원자로/가압기 관통부위와 원자로냉각재계통(RCS) 소구경 배관 용접부에 대하여 강화된 검사를 수행하고 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 개요 · 3.2.1 시료채취배관 연결부 결함 점검 결과"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2016-03-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "계획예방정비 중, 연료 인출 완료 상태. RCS 고온관에는 10개의 온도측정노즐, 8개의 압력측정노즐, 1개의 시료채취배관 등 총 19개의 소구경 관통부가 설치되어 있으며 매 계획예방정비 때 붕산부식검사(BAC)로 결함여부를 확인함. 노즐은 Alloy 690, 용접부 재료는 Alloy 600. 시료채취노즐 연결부위는 지난 주기 점검에서 이상 없음을 확인함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 개요 · 3.2.1 시료채취배관 연결부 결함 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2016-03-04",
+      "time_label": "19:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "BAC 검사 과정에서 고온관(42˝)에 설치된 시료채취노즐(3/4˝) 연결부에서 관통결함에 의한 붕산석출을 확인. “원자로냉각재 압력경계에서 관통결함이 발견되었거나 누설이 확인된 경우”에 해당하는 보고대상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 개요 · 3.2.1 시료채취배관 연결부 결함 점검 결과"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2016-03-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "half-nozzle 정비를 위한 최종안전성분석보고서 개정 및 대체적용신청서, 보수계획서 인허가 신청. 결함 부위가 고방사선지역으로 작업자 접근이 매우 어려워, 결함을 제거하지 않고 구조건전성을 확보하는 보수 방안을 수립함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.1 정비방법 · 3.3.2 정비결과 점검"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2016-04-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "시료채취배관 및 모재(탄소강) 비파괴검사(4.13~4.15). 시료채취노즐 내부에 설치된 오리피스를 제거한 뒤 비파괴 검사(UT, ECT) 및 육안 검사를 수행. 노즐과 J-홈 용접부 사이 계면에서 2개의 선형 결함 지시, J-홈 용접부 표면에서 선형 결함 지시를 확인. 시료채취노즐 및 고온관 모재에서 결함은 발견되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 시료채취배관 연결부 결함 점검 결과"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2016-04-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "상세사건보고서 제출",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2016-05-12",
+      "time_label": null,
+      "actor": "규제기관",
+      "is_decision_point": false,
+      "description": "half-nozzle 정비를 위한 최종안전성분석보고서 개정 및 대체적용신청서, 보수계획서 인허가 승인(적합)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.1 정비방법 · 3.3.2 정비결과 점검"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2016-05-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "시료채취배관 정비 및 비파괴검사 착수(5.13~5.20). 결함 용접부는 유지한 상태에서 노즐 후단을 제거하고 새로운 노즐을 고온관 배관 외면에 설치. 고선량 지역에 대한 차폐체 설치, Mock-up 장치 활용, 작업장 출입통제 관리 조치를 이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2016-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "시료채취배관 정비 및 비파괴검사 완료. 보수 작업전, 중, 후 모재 및 용접부의 표면검사 또는 체적검사와 가동전검사가 허용기준을 만족함. 원자로냉각재계통 압력경계는 고온관 내면에서 고온관 외면으로 변경됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3.2 정비결과 점검 · 3.4.1 누설량 및 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음, 조사보고서 발행일에 묶음) 누설부위의 석출물 0.5 g을 회수하여 누설량 평가. Co-57 등의 핵종은 검출되었으나 Cs-134/137 핵종은 검출되지 않아 정확한 누설 시점 산정은 불가하였으며, 보수적으로 최대 2.29 ℓ의 냉각재가 누설된 것으로 평가. 원자로건물 방사능농도, 습도, 집수조 수위, 확인/미확인 누설량은 통상 운전범위 이내에서 유의할 만한 변화가 나타나지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3.2 정비결과 점검 · 3.4.1 누설량 및 영향 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜 없음, 조사보고서 발행일에 묶음) 유사한 환경의 고온관 연결 소구경 노즐 용접부 18개소는 붕산부식검사로 누설없이 건전함을, 유사한 형상의 고온관 압력측정용 도압관 8개소는 주변 고온관 모재 비파괴검사(UT)로 결함이 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음, 조사보고서 발행일에 묶음) 시료채취노즐과 간섭이 되는 온도측정용 케이블(RTD)의 영향 평가. 배관에 부과되는 응력은 ASME 코드 허용 응력 대비 최대 89.2% 수준으로 직접적인 손상 원인은 아닌 것으로 평가되었으나, 보수적으로 해당 계측케이블을 간섭이 없는 위치로 이동 조치함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 결함 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2016-07-04",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 없음, 조사보고서 발행일에 묶음) 단기조치 완료(노즐 교체 정비, 유사 관통부 비파괴검사, 계측케이블 이설, 보수부 주기 점검계획 수립). 장기조치로 차기 OH 이전에 Alloy 600 재질 소구경 배관 관통부 중장기 관리방안을 수립하기로 함. 작업자중 최대 개인 피폭선량은 2.83 mSv, 집단선량은 41.39 man-mSv로 계획(65 man-mSv)대비 63.67% 수준",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2016-07-13",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2016-2차 원전사건등급평가위원회 상정. 심층방어 기능 저하로 평가해 기초등급 0, 추가 요인(공통원인 고장, 부적절한 절차, 안전문화 결여) 해당 없음, 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "의결주문·주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "시료채취노즐과 고온관 모재를 연결하는 J-홈 용접부(Alloy 600)의 표면 결함부와, 노즐과 용접부 경계면의 결함부위가 연결되는 관통결함을 통하여 누설이 발생한 것으로 평가됨",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 시료채취배관 연결부 결함 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "Alloy 600 재질의 용접부가 고온지역인 고온관에서 장기간 운전되는 조건에서 발생한 1차계통수응력부식균열(PWSCC). KINS는 운전환경, 비파괴검사 결과, 국내·외 손상경험에 근거할 때 적절한 평가로 판단함(시료채취를 통한 정밀 분석은 하지 않음)",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 결함 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "Alloy 600 재료는 가압경수로형 원전에서 PWSCC에 취약한 것으로 알려져 있고, 한울3,4호기는 노즐은 Alloy 690이나 용접재료는 Alloy 600으로 설치됨. 한울5,6호기 이후 노즐 및 용접재료가 모두 Alloy 690으로 변경됨",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 개요 · 3.2.1 시료채취배관 연결부 결함 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 시료채취배관 연결부 결함 점검 결과"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "결함이 발생한 시료채취노즐에 대한 교체 정비(half-nozzle 보수, alloy 690 재질 사용)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 요약"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "유사 고온관 소구경 관통부 8개소 비파괴검사 실시: 모재 건전성 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "시료채취배관에 간섭을 초래한 계측케이블 이설",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 결함 원인 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "보수된 시료채취노즐부에 대한 건전성 주기 점검계획 수립",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "Alloy 600 재질 소구경 배관 관통부 중장기 관리방안 수립(선제적으로 정비하는 방안 검토 등을 포함)",
+      "due_text": "차기 OH 이전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.5 재발방지대책의 적절성 평가 · 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "운전 중 누설감시 값이 평소와 같아도 감지 수준 이하의 작은 누설은 있을 수 있어요. 정지 중 붕산부식검사 결과와 함께 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 사건 영향 및 안전성 평가 · 3.5 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 개요 · 3.2.1 시료채취배관 연결부 결함 점검 결과"
+        }
+      ]
+    },
+    {
+      "text": "원자로냉각재 압력경계에서 누설 흔적을 보면 양이 적어도 보고대상인지부터 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요 · 2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "text": "붕산 석출물은 닦아 내기 전에 회수해 분석해요. 누설량과 시점을 가늠하는 근거가 돼요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3.2 정비결과 점검 · 3.4.1 누설량 및 영향 평가"
+        }
+      ]
+    },
+    {
+      "text": "결함을 남겨 두는 보수를 할 때는 결함이 모재로 번지지 않았는지, 남은 부위가 건전한지까지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.2.1 시료채취배관 연결부 결함 점검 결과"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3.1 정비방법 · 3.3.2 정비결과 점검"
+        }
+      ]
+    },
+    {
+      "text": "정지 중에는 닿지 않는 케이블과 배관도 가열되면 열팽창으로 닿을 수 있으니 운전 상태의 위치로 간섭을 따져요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2.2 결함 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "한 곳에서 결함을 찾으면 재료와 환경, 모양이 비슷한 곳까지 점검 범위를 넓히고, 장기 관리방안으로 이어가요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2.3 유사 부위 점검 결과 · 3.3.1 정비방법"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.5 재발방지대책의 적절성 평가 · 5. 결론"
+        }
+      ]
+    }
+  ]
+}
