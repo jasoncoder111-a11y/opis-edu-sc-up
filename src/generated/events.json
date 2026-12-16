@@ -1,5 +1,56 @@
 [
   {
+    "id": "2018-03-06_한빛2호기",
+    "opisEventSeqn": 932,
+    "eventDate": "2018-03-06",
+    "eventTime": "17:30",
+    "unit": "한빛2호기",
+    "title": "한빛 2호기 4.16 kV 안전모선 'B' 계열 저전압에 의한 비상디젤발전기 'B' 자동기동",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "100-1 (제2018-03차)",
+    "files": [
+      "2018-03-06_한빛2호기_조사보고서.pdf",
+      "2018-03-06_한빛2호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2018-01-24_월성4호기",
+    "opisEventSeqn": 931,
+    "eventDate": "2018-01-24",
+    "eventTime": "19:15",
+    "unit": "월성4호기",
+    "title": "월성 4호기 원자로정지 후 발전소 냉각 중 비상급수계통 격리밸브 개방",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "99-1 (제2018-02차)",
+    "files": [
+      "2018-01-24_월성4호기_조사보고서.pdf",
+      "2018-01-24_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
+    "id": "2017-03-27_월성4호기",
+    "opisEventSeqn": 924,
+    "eventDate": "2017-03-27",
+    "eventTime": "14:40",
+    "unit": "월성4호기",
+    "title": "월성 4호기 신연료 취급 중 핵연료다발 낙하",
+    "inesGrade": 0,
+    "safetyCultureUpgrade": false,
+    "agendaNo": "96-1 (제2017-03차)",
+    "files": [
+      "2017-03-27_월성4호기_조사보고서.pdf",
+      "2017-03-27_월성4호기_등급평가.pdf"
+    ],
+    "failureCause": "인적 오류",
+    "status": "published"
+  },
+  {
     "id": "2020-07-19_한울6호기",
     "opisEventSeqn": 959,
     "eventDate": "2020-07-19",
