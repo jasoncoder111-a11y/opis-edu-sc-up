@@ -29,6 +29,11 @@ describe("검수 안내 문구", () => {
     expect(FLOW_STEPS.find((s) => s.id === "publish")!.text).toContain("AI 교차 검수");
     expect(FLOW_STEPS.find((s) => s.id === "reject")!.text).toContain("사람 확인 필요");
   });
+  it("사건 분석은 반려가 없고 사람 검수로 표시된다는 점을 따로 알린다", () => {
+    const t = FLOW_STEPS.find((s) => s.id === "structure")!.text;
+    expect(t).toContain("반려가 없어요");
+    expect(t).toContain("사람 검수");
+  });
   it("비난형 단어와 전문가 검수 완료로 읽히는 문구가 없다", () => {
     for (const t of allText) {
       for (const w of REVIEW_BLAME_WORDS) expect(t).not.toContain(w);

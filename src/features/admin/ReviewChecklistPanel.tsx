@@ -19,11 +19,17 @@ export function ReviewChecklistPanel({ kind }: { kind: ChecklistKind }) {
     });
 
   return (
-    <details className="rounded-card border border-line bg-surface shadow-card" data-testid="review-checklist">
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 py-2 font-semibold">
+    <details className="group rounded-card border border-line bg-surface shadow-card" data-testid="review-checklist">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 font-semibold [&::-webkit-details-marker]:hidden">
         <span>검수 체크리스트</span>
-        <span className="text-caption font-normal text-ink-sub" aria-live="polite">
-          {done.size}/{items.length} 확인
+        <span className="flex items-center gap-2 text-caption font-normal text-ink-sub">
+          <span aria-live="polite">
+            {done.size}/{items.length} 확인
+          </span>
+          {/* flex라 기본 펼침 삼각형이 사라져 직접 둔다 (UsageGuide와 같은 방식) */}
+          <span aria-hidden className="transition-transform group-open:rotate-180 motion-reduce:transition-none">
+            ▾
+          </span>
         </span>
       </summary>
       <div className="border-t border-line px-4 py-3">
