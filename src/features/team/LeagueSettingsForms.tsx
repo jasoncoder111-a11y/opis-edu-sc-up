@@ -48,7 +48,7 @@ export function LeagueOptInToggle({ optedIn }: { optedIn: boolean }) {
         </button>
       </div>
       {failed && (
-        <p role="alert" className="mt-1 text-caption text-danger">
+        <p role="alert" className="mt-1 text-caption text-red-700 dark:text-danger">
           저장하지 못했어요. 다시 로그인해 주세요.
         </p>
       )}
@@ -85,7 +85,7 @@ export function DisplayNameForm({ displayName }: { displayName: string | null })
       {state.status !== "idle" && state.message && (
         <p
           role={state.status === "error" ? "alert" : "status"}
-          className={`text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}
+          className={`text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}
         >
           {state.message}
         </p>

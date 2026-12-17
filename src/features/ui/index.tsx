@@ -15,7 +15,7 @@ const toneClass: Record<Tone, string> = {
   culture: "bg-culture/15 text-sky-700 dark:text-sky-300 border-transparent",
   rare: "bg-rare/15 text-purple-700 dark:text-purple-300 border-transparent",
   xp: "bg-xp/15 text-green-800 dark:text-green-300 border-transparent",
-  caution: "bg-caution/15 text-amber-700 dark:text-amber-300 border-transparent",
+  caution: "bg-caution/15 text-amber-800 dark:text-amber-300 border-transparent",
 };
 
 export function Chip({ children, tone = "neutral" }: { children: ReactNode; tone?: Tone }) {

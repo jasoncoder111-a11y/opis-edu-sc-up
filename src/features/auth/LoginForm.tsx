@@ -37,7 +37,7 @@ export function LoginForm({
         />
       </label>
       {state.status === "error" && (
-        <p role="alert" className="text-caption text-danger">
+        <p role="alert" className="text-caption text-red-700 dark:text-danger">
           {state.message}
         </p>
       )}
