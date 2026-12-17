@@ -1,0 +1,782 @@
+{
+  "event_id": "2012-05-17_월성4호기",
+  "metadata": {
+    "event_id": "2012-05-17_월성4호기",
+    "title": "연료교환기실 차폐문 정비를 위한 원자로 수동정지",
+    "unit": "월성4호기",
+    "event_date": "2012-05-17",
+    "event_time": "17:00",
+    "reactor_type": "PHWR 2 Loops",
+    "report_no": "2012-08호(120517W4)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "77-3 (제2012-02차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 10,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "1997-03-10",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "월성 2호기 유사사례: 시운전 중 미임계상태에서 차폐문의 Limit 스위치 교정 도중 차폐문 고착 발생. 윤활유 부족, 베어링 파손, 토크리미터 손상이 원인으로 평가되어 Bogie Assembly 예비품 교체, 토크리미터 교체 및 재조정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [국내·외 차폐문 고장사례]"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2007-04-30",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "해외 유사사례(Onagawa-3, 일본): 원자로 주변 대각선에 위치한 차폐문이 닫음 시 고착 발생. 가이드롤러 및 가이드롤러 베어링 위치가 정상위치에 있지 않은 것이 원인으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1 [국내·외 차폐문 고장사례]"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-12-18",
+      "time_label": "13:58",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제10차 계획예방정비 후 임계도달(계통병입은 2011. 12. 19(월) 15:00)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-05-14",
+      "time_label": "11:56:42",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "원자로출력 100%, 전기출력 715MWe로 정상운전 중 연료교체를 위해 연료교환기실 차폐문 개방. 차폐문 개폐는 주제어실에서 수행하고 카메라를 통해 현장 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-05-14",
+      "time_label": "12:00:47",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "C측 차폐문 경보 발생(차폐문 개방 완료시간이 240초 초과시 경보(Completion Check Time Exceeded) 발생). 운전원이 차폐문 열림/닫힘을 2-3차례 수행하였으나 약 1.5m 정도 구동 후 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-05-14",
+      "time_label": "14:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "14:00경 차폐문 열림/닫힘 불가 확인. A측 차폐문은 열림/닫힘 신호에 따라 정상작동하고 있음을 확인(확인 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-05-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "차폐문 정비를 위한 방사선방호: “방사선 피폭 최소화(ALARA) 운영” 절차서에 따라 ALARA 실무위원회를 개최(날짜는 보고서에 없음). 작업 전 작업구역에 커튼형 납차폐체 설치, 삼중수소 호흡기 및 납조끼 착용, 방사선작업관리요원 전담투입, 작업시간 관리 등 작업자 보호조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 방사선방호조치 및 작업자 피폭선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-05-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "5월 15일~16일 내시경을 이용한 차폐문 하부점검(이물질 등 특이사항 없음) 및 유압구동기를 이용한 차폐문 열림/닫힘 수행. 운전전류 등의 점검결과를 바탕으로 고장원인을 차폐문의 기계적인 결함으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-05-16",
+      "time_label": "17:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "17:30경 유압구동기(용량: 100톤)를 이용하여 C측 차폐문 완전 닫음. 운전제한조건에 해당되는 것은 아니나, 차폐문 고착 원인 점검 후 방사선 차폐를 위해 강제 닫음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-05-16",
+      "time_label": "17:40",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "17:40경 내시경을 이용한 차폐문 하부 2차 점검(특이사항 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-05-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로 수동정지 전 작업(’12.5.14~16) 총 45명의 피폭선량 평가: 최대 개인피폭량 9.93mSv(차폐문이 열린 상태에서 작업장 방사선량 측정 및 작업장 차폐를 위해 차폐문 근처에서 작업), 차폐문 내시경 점검 작업자 5.69mSv, 차폐문 구동 작업자 3.08mSv, 평균 1.91mSv. 최대 피폭자의 연간 누적선량은 11.50mSv로 월성 2발전소 자체한도(13mSv) 및 연간 선량한도(20mSv) 미만(평가한 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 방사선방호조치 및 작업자 피폭선량 평가"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 차폐문 고장 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "5.2 소내·외 방사선영향"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-05-17",
+      "time_label": "11:00",
+      "actor": "한수원·전력거래소",
+      "is_decision_point": true,
+      "description": "연료교체를 할 수 없어 반응도 부족으로 반응도 보상 조절봉 운전(Shim 운전)을 검토하였으나, 11:00경 한수원과 전력거래소의 협의에 따라 원자로 수동정지 결정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-05-17",
+      "time_label": "13:00",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "출력감발 시작. 계통절차서(계통-308, 원자로냉각재계통)의 출력률 제한치 이내로 출력감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-05-17",
+      "time_label": "16:00",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "계통병해",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-05-17",
+      "time_label": "17:00",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "원자로 정지, 연료교환기실 차폐문 정비 착수. 수동정지 후 원자로는 고온대기 상태로 유지되고 미임계 유지 및 냉각 등 필수 안전기능은 적절히 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "수동정지 후 차폐문 고장 원인 파악을 위한 점검(날짜는 보고서에 없음): 차폐문을 들어올린 상태에서 모터를 구동시켰을 때 구동 휠(wheel)은 정상적으로 회전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "차폐문을 레일에 재안착한 상태에서 모터를 구동시켰을 때 모터 쪽의 토크리미터는 회전(모터, 감속기, 기어박스는 양호 확인)하였으나 Bogie Assembly 쪽의 토크리미터가 회전하지 않아 상호 슬립(slip) 발생. 모터 #2 레일에 긁힘 자국 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "#2 Bogie Assembly 분해점검: 각 구동 휠의 전단 베어링에는 윤활유(그리스)가 정상적으로 공급되어 양호하였으나, 후단 베어링은 윤활유가 거의 없고 완전 파손된 상태로 주위가 심하게 손상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 차폐문 고장 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "전단 베어링을 통과한 윤활유가 후단 베어링으로 공급되는 유로(샤프트 중공, 직경 약 8mm)가 막힌 것으로 추정. 가는 봉을 샤프트 중공에 넣었을 때 봉이 통과하지 못하여 실제 막힘을 확인(정비부서 면담 결과). 후단 베어링은 구동 휠 고착 후 유압구동기를 사용한 차폐문의 수동 닫힘 과정에서 파손된 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 차폐문 고장 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "C측 차폐문의 #2 Bogie Assembly를 예비품으로 교체하고, #1 Bogie Assembly도 고장예방을 위해 예비품으로 교체. 커플링 축 정렬, 모터 진동점검, 차폐문 구동점검 및 운전전류 측정 결과 모두 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": false,
+      "description": "분해된 Bogie Assembly 육안점검과 4호기 주제어실에서의 A측, C측 차폐문 구동과정 확인 결과, 원전운영자의 원인평가와 고장원인 해소 및 작업조치가 타당하다고 판단. 수동정지 후 총 95명 작업자의 피폭선량 평가(작업기간: ‘12.5.17~20) 결과 최대 개인피폭량 1.50mSv, 평균 0.20mSv",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 방사선방호조치 및 작업자 피폭선량 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-05-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "재발방지대책 수립: 단기 — 예비품 교체(2대), A/C측 차폐문 건전성 확인, 차폐문 모터 운전전류 측정 주기 단축(6개월→1주) 계획 수립. 중장기 — 월성 1~4호기 차폐문 Bogie Assembly 교체계획 수립 및 교체 수행, 예비품 확보 및 주기교체계획, 정비절차서 명시, 윤활유 주입 및 배유라인 개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-07-19",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "원전사건등급평가위원회 상정(제2012-2차). 심층방어 기능저하 기초등급 0, 추가요인(공통원인고장, 부적절한 절차, 안전문화 결여) 해당 없음, 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의안 표지"
+        },
+        {
+          "document": "grade",
+          "page": 10,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "연료교환기실 C측 차폐문이 약 1.5m 개방상태에서 고착되어 연료를 교체할 수 없었고, 고장원인 파악 및 정비를 위해 원자로를 수동정지",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "#2 Bogie Assembly 후단 베어링의 윤활상태 불량으로 후단 베어링에 과도한 마찰하중이 발생하였으며, 이로 인해 베어링 고착이 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "전단 베어링을 통과한 윤활유가 후단 베어링으로 공급되는 유로(샤프트 중공, 직경 약 8mm)가 막혀 후단 베어링까지 윤활유가 공급되지 않음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.2 차폐문 고장 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "윤활유 주입주기, 주입방법 그리고 주입시 유로막힘을 방지할 수 있는 방법이 정비절차서에 명시될 필요(재발방지대책의 정비절차서 명시 항목)",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "연료교환기실 C측 차폐문 Bogie Assembly 예비품 교체(2대)",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "연료교환기실 A/C측 차폐문 건전성 확인(양호 확인)",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "차폐문 모터 운전전류 측정 주기 단축(6개월→1주) 계획 수립 완료",
+      "due_text": "완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "월성 1~4호기 차폐문 Bogie Assembly 교체계획 수립 및 교체 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "차폐문 Bogie Assembly 예비품 확보 및 주기교체계획 수립",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "윤활유 주입주기, 주입방법 그리고 주입시 유로막힘을 방지할 수 있는 방법을 정비절차서에 명시",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "윤활유 주입 및 배유라인 개선(주입구 변경 및 배유라인 연장 등)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "한쪽 주입구로 넣은 윤활유가 먼 쪽 베어링까지 닿았는지 확인한다. 가까운 쪽이 양호해도 먼 쪽은 윤활유가 거의 없을 수 있다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "text": "무게가 걸리지 않은 상태의 정상 회전만으로 양호하다고 보지 않고, 실제로 하중이 걸린 상태에서 다시 구동해 비교한다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 [차폐문 고장 원인평가]"
+        }
+      ]
+    },
+    {
+      "text": "기기가 명령대로 움직이지 않으면 몇 차례 동작으로 범위를 확인하고, 같은 설비의 다른 쪽과 견주어 고장 위치를 좁힌다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "연료교체가 막혀 반응도가 부족해지면 출력을 유지하는 방법과 정지 후 정비를 함께 검토하고, 정지할 때는 계통절차서의 출력률 제한치를 지킨다.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "고방사선 구역의 긴급 정비는 작업 전에 차폐체, 보호구, 전담 관리요원, 작업시간을 함께 정하고 개인별 누적선량을 자체한도와 견주어 본다.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 방사선방호조치 및 작업자 피폭선량 평가"
+        }
+      ]
+    },
+    {
+      "text": "같은 구조의 설비에서 있었던 고착 사례를 함께 살펴, 고장난 한 곳이 아니라 같은 부품을 쓰는 호기 전체로 대책을 넓힌다.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 [국내·외 차폐문 고장사례]"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치"
+        }
+      ]
+    }
+  ]
+}
