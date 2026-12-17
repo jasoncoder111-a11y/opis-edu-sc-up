@@ -1,0 +1,732 @@
+{
+  "event_id": "2012-03-04_신고리2호기",
+  "metadata": {
+    "event_id": "2012-03-04_신고리2호기",
+    "title": "출력상승시험 중 가압기 고압력에 의한 원자로 자동정지 (시운전)",
+    "unit": "신고리2호기",
+    "event_date": "2012-03-04",
+    "event_time": "19:30",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-03호(120304SK2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-7 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2009-08-25",
+      "time_label": null,
+      "actor": "대리검사기관",
+      "is_decision_point": true,
+      "description": "원전운영자 대리검사기관이 제작검사에서, 제작사의 제작 중 점검(내부결선이 도면과 일치함을 점검)이 적절히 이루어졌다고 승인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2010-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제어패널 현장설치검사에서 내부 배선상태를 확인. 논리회로의 건전성이 아니라 배선 연결상태를 점검하는 정도",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2010-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "현장설치 후 절차서에 따라 터빈정지밸브(4개) Limit 스위치부터 제어패널 연결 단자대까지의 회로와 단자대 후단부터 DPS 채널 2 회로의 건전성을 개별적으로 점검. 전체 회로결선의 건전성 점검은 절차화되어 있지 않았고 수행되지 못함 (현장설치 후, 날짜 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-12-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 2호기 운영허가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-03-04",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "시운전 출력상승시험 중. 원자로출력 99.8%, 발전기출력 1,046MWe, 원자로냉각재 온도 310.4℃ (사건발생 전 상태)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-03-04",
+      "time_label": "18:30",
+      "actor": "시험 수행원",
+      "is_decision_point": true,
+      "description": "‘RPCS 우회 상태에서의 터빈정지 및 자연순환냉각 기능시험’ 작업전회의(PJB) 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-03-04",
+      "time_label": "19:27",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "DPS를 Disable에서 Enable로 전환하고 RPCS를 Manual(우회)로 전환",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-03-04",
+      "time_label": "19:30:27",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "터빈 수동정지, 터빈정지 시험 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-03-04",
+      "time_label": "19:30:27",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "DPS 채널 1은 정상적으로 작동했으나 채널 2는 신호가 발생하지 않아 DPS에 의한 원자로정지가 이루어지지 않음. 원자로냉각재계통 압력 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-03-04",
+      "time_label": "19:30:36",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로보호계통(RPS) 가압기 고압력 신호(설정치 167.5 ㎏/㎠)로 원자로 자동정지. 터빈정지 약 9초 후",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-03-04",
+      "time_label": "19:30:36",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "원자로 자동정지 진입조건에 따라 비상운전절차서 우선-01(원자로 트립 후 조치)과 비상-01(원자로 트립)을 수행하여 안전기능 유지와 계통·기기 거동상태를 파악 (자동정지 후, 시각 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-03-04",
+      "time_label": "19:50",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프(RCP) 01A/01B/02A/02B 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-03-04",
+      "time_label": "20:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "자연순환냉각시험(NCCT) 조건 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-03-04",
+      "time_label": "20:50~21:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "RPS에 의한 원자로정지를 최종 확인하고 시험 불만족을 보고",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-03-04",
+      "time_label": "21:18",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "자연순환냉각시험(NCCT) 종료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-03-04",
+      "time_label": "21:22~21:35",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "원자로냉각재펌프(RCP) 01A/01B/02A/02B 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-03-04",
+      "time_label": "21:35",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "고온대기상태 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-03-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제어패널 내부 DPS 채널 2 터빈트립계전기 구동용 전원배선이 도면과 다르게 결선된 것을 확인. 도면은 TBC36-1과 TBC41-8 단자 연결, 현장은 TBC41-1과 TBC41-8 단자 연결 (사건 후, 날짜 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-03-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "터빈트립계전기 구동용 전원을 도면과 일치되게 재결선 (사건 후, 날짜 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-03-08",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "회로점검 및 기능시험으로 건전성을 확인. DPS 회로(채널 1 포함), M-G Set 출력단자기 회로, 터빈정지밸브 Limit 스위치도 확인 (사건 후, 날짜 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-03-08",
+      "time_label": null,
+      "actor": "KINS 사건조사팀",
+      "is_decision_point": true,
+      "description": "동일 제작사가 공급한 동종 패널을 임의 선정하여 내부 결선상태를 점검하도록 운영자에게 요구. 운영자는 총 11개 중 1개(필수냉방수계통 제어패널 01B)를 점검하여 관련 도면과 일치함을 확인 (사건 후, 날짜 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-03-08",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서에서 원인평가와 재발방지대책이 적절하고, 기술적 측면에서 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 예상된 사건, 안전기능 완전 충족으로 0 등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능저하"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "DPS 채널 2 터빈트립계전기 구동용 전원배선 오결선으로 DPS 채널 2로 입력되어야 하는 터빈정지 신호가 발생하지 않음. DPS는 2/2 동시논리를 만족해야 원자로를 정지시킴",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "터빈정지 후 DPS가 작동하지 않아 원자로냉각재계통 압력이 증가했고, 약 9초 후 가압기 고압력 신호로 원자로가 자동정지됨. 원자로정지 논리도 점검, 현장확인, 재현시험 결과 운영자의 원인평가는 타당한 것으로 판단",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "오결선은 공장 제작단계에서 공정상 오류로 발생한 것으로 추정. 현장 설치 후 내부 배선과 관련된 작업이 없었고, 사건 직후 현장 패널상태(케이블 형상, 길이, 설치상태 등) 점검결과에 근거",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "터빈정지밸브 Limit 스위치부터 원자로정지 신호까지 전체 회로결선의 건전성을 점검하는 절차가 없어, 현장설치 후에도 오결선을 사전에 확인하지 못함",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "터빈정지에 의한 원자로정지 신호는 터빈-발전기 제어계통(MARK-VI)과 연계되지 않고 제어패널을 통해 직접 DPS에 인가되기 때문에 MARK-VI 시운전 범위에서 누락됨",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "터빈트립계전기 구동용 전원 재결선 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "DPS 회로 건전성 점검 및 기능시험 완료(DPS 채널 1 포함). 터빈트립 신호에 의한 원자로정지 신호 발생 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "기타 관련회로(M-G Set 출력단자기 회로 및 터빈정지밸브 Limit 스위치) 점검 및 건전성 확인 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "후속호기 경험전파",
+      "due_text": "~3/10 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "시운전시험절차서(9P-C-511-01, Turbine Protection Test) 개정. 터빈정지밸브 닫힘 시 DPS 채널 1, 채널 2 신호 발생여부 점검항목 추가",
+      "due_text": "3월 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "절차서(정비-6511I 터빈정지 논리회로 점검) 개정. 매 계획예방정비 시 DPS 터빈정지 릴레이 동작 및 신호 발생여부 점검항목 추가",
+      "due_text": "12.3.30",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "제작사/위탁검사기관 점검 실시 및 시공, 검사 품질향상 방안 수립, 시행",
+      "due_text": "12.3.30",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "시험에서는 원자로가 멈췄는지와 함께, 시험이 겨냥한 신호로 멈췄는지를 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "text": "시험 중에 일어난 자동정지라도 비상운전절차서의 진입조건에 맞으면 절차서를 먼저 수행해요.",
+      "cause_tags": [
+        "절차 준수",
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "배선이 단단히 연결된 것과 도면대로 연결된 것은 달라요. 단자 번호까지 도면과 맞춰 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "구간별 점검이 모두 양호해도, 처음 신호부터 마지막 신호까지 한 번에 이어지는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "배선을 고친 뒤에는 고친 곳만 보지 말고 이어진 회로의 기능까지 시험해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "text": "시험 범위를 나눌 때는 어느 계통에도 속하지 않아 빠지는 신호가 있는지 살펴봐요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "한 곳에서 찾은 결선 오류는 같은 제작사의 다른 패널과 후속호기에서도 살펴봐요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    }
+  ]
+}
