@@ -6,6 +6,8 @@ PIPELINE_TEST_DB_URL이 있을 때만 돈다 (scripts/db-test.sh가 DB_TEST_PYTE
 from __future__ import annotations
 
 import os
+import threading
+import uuid
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -104,3 +106,85 @@ def test_적재_재적재_게시본_보호(conn: Any, out_dir: Path) -> None:
     assert _one(conn, "select count(*), min(model) from public.ai_provenance where target_type = 'event_structure' and target_id = %s", event_uuid) == (1, "published/model")
     assert _one(conn, "select bool_and(feedback = '게시 때 기록') from public.qa_runs where target_type = 'event_structure' and target_id = %s", event_uuid)[0]
     assert any("출처·검수 기록을 바꾸지 않음" in line for line in log)
+
+
+REVIEWERS = ("00000000-0000-0000-0000-0000000026a1", "00000000-0000-0000-0000-0000000026a2", "00000000-0000-0000-0000-0000000026a3")
+
+
+def _add_reviewers(cur: Any) -> None:
+    cur.execute("insert into public.allowed_email_domains (domain) values ('approve.test') on conflict do nothing")
+    for i, uid in enumerate(REVIEWERS):
+        cur.execute("insert into auth.users (id, email) values (%s, %s)", (uid, f"r{i}@approve.test"))
+        cur.execute("update public.profiles set role = 'reviewer' where id = %s", (uid,))
+
+
+def _approve(cur: Any, uid: str, sid: Any) -> str:
+    """그 검수자로 로그인해 승인한다 (화면과 같은 경로: authenticated 역할 + review_scenario)."""
+    cur.execute("select set_config('request.jwt.claim.sub', %s, true)", (uid,))
+    cur.execute("set local role authenticated")
+    cur.execute("select public.review_scenario(%s, 'publish', null)", (sid,))
+    result = cur.fetchone()[0]
+    cur.execute("reset role")
+    return str(result)
+
+
+def test_첫_승인만_받은_시나리오를_재적재하면_같은_행을_교체하고_승인은_무효(conn: Any, out_dir: Path) -> None:
+    data = read_output(out_dir)
+    load(conn, data)
+    [(sid, *_)] = _scenarios(conn, "operator")
+    with conn.cursor() as cur:
+        _add_reviewers(cur)
+        assert _approve(cur, REVIEWERS[0], sid) == "approved_once"
+    assert _one(conn, "select first_approved_by is not null from public.scenarios where id = %s", sid)[0]
+
+    load(conn, data)  # 새 버전을 만들지 않는다. 내용이 같아도 교체했으면 다시 검수한다
+    assert _scenarios(conn, "operator") == [(sid, 1, "review", "passed")]
+    assert _one(conn, "select first_approved_by is null from public.scenarios where id = %s", sid)[0]
+    with conn.cursor() as cur:
+        assert _approve(cur, REVIEWERS[1], sid) == "approved_once"  # 앞선 승인과 합쳐 게시되지 않는다
+        assert _approve(cur, REVIEWERS[0], sid) == "published"
+
+    load(conn, data)  # 게시된 뒤에는 지금처럼 새 버전
+    assert [(r[1], r[2]) for r in _scenarios(conn, "operator")] == [(1, "published"), (2, "review")]
+
+
+def test_두_명이_동시에_승인해도_한_번만_게시된다() -> None:
+    """첫 승인이 있는 시나리오를 두 검수자가 동시에 승인한다. 커밋이 필요해 새 사건으로 하고 끝에 지운다."""
+    import psycopg
+
+    assert DB_URL
+    event, sid = uuid.uuid4(), uuid.uuid4()
+    with psycopg.connect(DB_URL, autocommit=True) as admin:
+        try:
+            with admin.transaction(), admin.cursor() as cur:
+                _add_reviewers(cur)
+                cur.execute("""insert into public.events (id, source_folder, event_date, unit, title, status)
+                               values (%s, 'approve-race', '2025-06-01', '동시1호기', '동시 승인', 'draft')""", (event,))
+                cur.execute("""insert into public.scenarios (id, event_id, job_mode, title, status)
+                               values (%s, %s, 'operator', '동시 승인', 'review')""", (sid, event))
+                assert _approve(cur, REVIEWERS[0], sid) == "approved_once"
+
+            results: list[str] = []
+
+            def second() -> None:
+                try:
+                    with psycopg.connect(DB_URL) as c, c.cursor() as cur:
+                        results.append(_approve(cur, REVIEWERS[2], sid))
+                except psycopg.Error as e:
+                    results.append(str(e.sqlstate))
+
+            with psycopg.connect(DB_URL) as first, first.cursor() as cur:
+                assert _approve(cur, REVIEWERS[1], sid) == "published"  # 아직 커밋 전: 행을 잡고 있다
+                t = threading.Thread(target=second)
+                t.start()
+                t.join(1)
+                assert t.is_alive() and results == []  # 두 번째는 기다린다
+                first.commit()
+                t.join(10)
+            assert results == ["22023"]  # 이미 게시됨 → 거절
+            assert _one(admin, "select count(*) from public.reviews where target_id = %s and decision = 'approve'", sid)[0] == 1
+        finally:
+            with admin.cursor() as cur:
+                cur.execute("delete from public.events where id = %s", (event,))
+                cur.execute("delete from auth.users where id = any(%s::uuid[])", (list(REVIEWERS),))  # reviews도 함께 지워진다
+                cur.execute("delete from public.allowed_email_domains where domain = 'approve.test'")

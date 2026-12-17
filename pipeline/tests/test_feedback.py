@@ -11,7 +11,7 @@ import pytest
 from pipeline.ai.fake import FakeGenerator
 from pipeline.ai.port import GenerateRequest, Result
 from pipeline.ai.router import Profile, Router
-from pipeline.feedback import MAX_CHARS, NOTES_FILE, fetch_notes, read_notes
+from pipeline.feedback import MAX_CHARS, NOTES_FILE, fetch_notes, fetch_rejected, read_notes
 from pipeline.run import run_event
 
 from .conftest import EVENT_ID, FIXED_NOW
@@ -93,6 +93,16 @@ def test_게시되지_않은_시나리오의_반려_사유만_최근_것부터_�
         assert list(notes) == ["operator"] and len(notes["operator"]) == 2
         assert notes["operator"][0].startswith("둘째 사유 가") and len(notes["operator"][0]) == MAX_CHARS
         assert notes["operator"][1] == "첫 사유"
+        # 전체 목록: 반려된 채 남은 것만. 새 버전이 생기거나 다시 적재(review)되면 빠진다
+        assert fetch_rejected(conn)[EVENT_ID] == {"operator": notes["operator"]}
+        with conn.cursor() as cur:
+            cur.execute("update public.scenarios set status = 'review' where id = %s", (ids["op"],))
+        assert EVENT_ID not in fetch_rejected(conn)
+        with conn.cursor() as cur:
+            cur.execute("update public.scenarios set status = 'draft' where id = %s", (ids["op"],))
+            cur.execute("""insert into public.scenarios (event_id, job_mode, title, version, status)
+                           values (%s, 'operator', '새 버전', 92, 'review')""", (event,))
+        assert EVENT_ID not in fetch_rejected(conn)
     finally:
         conn.rollback()
         conn.close()

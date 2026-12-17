@@ -74,7 +74,10 @@ reset role;
 -- 검수 함수: 검수자가 시나리오·구조화를 게시 ---------------------------------
 set local role authenticated;
 select pg_temp.login('00000000-0000-0000-0000-0000000006a2');
-select pg_temp.assert(public.review_scenario('61000000-0000-0000-0000-000000000001', 'publish', null) = 'published', 'review_scenario로 게시');
+select pg_temp.login('00000000-0000-0000-0000-0000000006a1');
+select pg_temp.assert(public.review_scenario('61000000-0000-0000-0000-000000000001', 'publish', null) = 'approved_once', 'review_scenario 첫 승인(관리자)');
+select pg_temp.login('00000000-0000-0000-0000-0000000006a2');
+select pg_temp.assert(public.review_scenario('61000000-0000-0000-0000-000000000001', 'publish', null) = 'published', 'review_scenario로 두 번째 승인 → 게시');
 select pg_temp.assert(public.review_structure('60000000-0000-0000-0000-0000000000e1', 'publish') = 4, 'review_structure로 게시');
 reset role;
 select pg_temp.assert((select status = 'published' and reviewed_at is not null from public.scenarios

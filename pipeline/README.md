@@ -211,12 +211,13 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
 - **상태**: AI 검수 `passed`·`needs_attention` → `status='review'`(검수 대기열), 그 밖 → `draft`. 적재는 절대 게시하지 않습니다.
   AI 통과선(인용 5점 등)은 그대로이고, 미달 초안은 버리지 않고 사람이 검토해 게시할 수 있습니다.
 - **재적재(같은 사건·직무)**: 게시 승인 이력(`reviews.decision='approve'`)이 없는 미게시 시나리오가 있으면 그 행을 제자리에서 교체합니다
-  (id·version 유지 → 반려 기록이 이어짐, 장면·선택지·`qa_runs`·`ai_provenance`는 새로). 없으면 새 행을 `version = 최대+1`로 만듭니다.
+  (id·version 유지 → 반려 기록이 이어짐, 장면·선택지·`qa_runs`·`ai_provenance`는 새로). 첫 승인만 받은 시나리오(1/2)도 교체하고, 그 승인은 무효가 됩니다(마이그레이션 026). 없으면 새 행을 `version = 최대+1`로 만듭니다.
   **게시본과 게시 이력이 있는 행은 건드리지 않습니다.** 새 버전을 사람이 게시하면 이전 게시본은 자동으로 내려갑니다(DB 함수 `review_scenario`).
 - **구조화**: `events`는 `source_folder`(=사건 ID)로 찾아 비어 있는 열(`event_time`·`reactor_type`·`report_no`·`report_basis`)만 채웁니다(제목·상태 등은 그대로).
   DB에 없는 사건은 `draft` 사건으로 추가합니다. 타임라인·원인·조치·교훈은 표마다 그 사건의 게시 행이 있으면 건너뜁니다.
   구조화의 `qa_runs`·`ai_provenance`는 사건당 한 벌이라, **네 표 중 하나라도 게시 행이 있으면 바꾸지 않습니다**(게시 내용의 출처 보호, 안내 출력). 게시 행이 없는 표의 새 초안은 적재되지만 그 실행의 검수 기록·출처는 남지 않습니다 — 필요하면 `/admin/structure`에서 게시본을 내린 뒤 다시 적재합니다.
 - **반려 사유**: `/admin/scenarios`에서 반려하면 `reviews.comment`에 사유가 남습니다. `python -m pipeline.feedback --event <사건>`이 그 사건의 **게시되지 않은** 시나리오에 달린 사유를 직무별로 최근 3건(각 500자)까지 읽어 `pipeline/out/<사건>/reviewer_notes.json`에 씁니다(DB는 읽기만). 다음 실행은 이 파일을 `reviewer_notes`로 작성·개선 프롬프트에 넣습니다. 파일이 없으면 입력이 그대로라 응답 캐시도 유지됩니다. `process.yml`은 `SUPABASE_DB_URL`이 있을 때 실행 전에 자동으로 가져오고, 이 파일은 아티팩트에 넣지 않습니다. 사유 글은 AI 제공자에게 전달되므로 개인정보를 적지 않습니다.
+  직접 작성(`content/authored`)을 고칠 때는 `python -m pipeline.feedback --all`로 반려된 채 남은 시나리오 전체를 `pipeline/out/rejected.json`(사건 → 직무 → 사유)에 모아 읽습니다. 고쳐서 다시 적재하면 목록에서 빠집니다. 같은 사유는 `/admin/scenarios`의 초안·반려 목록에도 보입니다.
 - 테스트: `python3 -m pytest pipeline/tests/test_load.py`(행 매핑, DB 없이), 로컬 시험 DB 통합 테스트는 `DB_TEST_PYTEST=1 npm run db:test`.
 
 ## 담당자(KO)가 할 일

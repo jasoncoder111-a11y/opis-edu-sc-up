@@ -5,8 +5,11 @@ import {
   belowCount,
   checkReviewNote,
   latestRuns,
+  openRejections,
   parseReviewAction,
   parseScenarioListStatus,
+  parseSeenRev,
+  reviewActionLabel,
   reviewActions,
   scenarioDetailHref,
   scenarioReviewHref,
@@ -26,6 +29,39 @@ describe("검수 동작", () => {
     expect(reviewActions("published")).toEqual(["unpublish"]);
     expect(reviewActions("review")).toEqual(["publish", "send_back"]);
     expect(reviewActions("draft")).toEqual(["publish", "send_back"]);
+  });
+
+  it("2인 승인: 내가 승인했으면 승인 버튼이 없고, 문구는 첫 승인·두 번째 승인이 다르다", () => {
+    const none = { rev: 3, firstApproved: false, mine: false };
+    const other = { rev: 3, firstApproved: true, mine: false };
+    const mine = { rev: 3, firstApproved: true, mine: true };
+    expect(reviewActions("review", none)).toEqual(["publish", "send_back"]);
+    expect(reviewActions("review", other)).toEqual(["publish", "send_back"]);
+    expect(reviewActions("review", mine)).toEqual(["send_back"]);
+    expect(reviewActions("published", none)).toEqual(["unpublish"]);
+    expect(reviewActionLabel("publish", none)).toBe("승인");
+    expect(reviewActionLabel("publish", other)).toBe("승인하고 게시");
+    // 마이그레이션 026 전 DB: 승인 1번에 게시되므로 전과 같은 문구
+    expect(reviewActionLabel("publish", null)).toBe("게시");
+    expect(reviewActionLabel("send_back", other)).toBe("반려");
+  });
+
+  it("내용 번호는 0 이상의 정수만 받는다", () => {
+    expect(parseSeenRev("0")).toBe(0);
+    expect(parseSeenRev("12")).toBe(12);
+    for (const bad of [null, "", "-1", "1.5", "a", "99999999999"]) expect(parseSeenRev(bad)).toBeNull();
+  });
+
+  it("반려 사유: 시나리오별 가장 최근 것, 그 뒤 게시됐으면 해결된 것", () => {
+    const row = (targetId: string, decision: string, comment: string | null, createdAt: string) => ({ targetId, decision, comment, createdAt });
+    const m = openRejections([
+      row("a", "request_changes", "옛 사유", "2026-12-01"),
+      row("a", "request_changes", " 새 사유 ", "2026-12-03"),
+      row("a", "first_approve", null, "2026-12-04"),
+      row("b", "request_changes", "해결된 사유", "2026-12-01"),
+      row("b", "approve", null, "2026-12-02"),
+    ]);
+    expect([...m]).toEqual([["a", { comment: "새 사유", createdAt: "2026-12-03" }]]);
   });
 
   it("알 수 없는 동작은 버린다", () => {

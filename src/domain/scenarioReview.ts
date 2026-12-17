@@ -54,8 +54,33 @@ export const REVIEW_ACTION_LABEL: Record<ReviewAction, string> = {
   unpublish: "게시 내리기",
 };
 
+/** 시나리오를 게시하려면 승인해야 하는 서로 다른 검수자 수 (DB review_scenario와 같은 규칙) */
+export const APPROVALS_REQUIRED = 2;
+
+/** 지금 내용의 승인 상태. 2인 승인 마이그레이션(026) 전 DB면 없다(null) → 승인 1번으로 게시되던 때의 화면 */
+export interface ScenarioApproval {
+  /** 이 화면이 읽은 내용 번호. 승인할 때 함께 보내 그 사이 바뀐 내용을 승인하지 않게 한다 */
+  rev: number;
+  /** 지금 내용을 승인한 검수자가 있는지 (있으면 1/2) */
+  firstApproved: boolean;
+  /** 그 승인이 내가 한 것인지 */
+  mine: boolean;
+}
+
+/** 버튼 문구. 2인 승인이면 '게시' 동작은 첫 승인 또는 승인+게시다 */
+export function reviewActionLabel(action: ReviewAction, approval: ScenarioApproval | null): string {
+  if (action !== "publish" || !approval) return REVIEW_ACTION_LABEL[action];
+  return approval.firstApproved ? "승인하고 게시" : "승인";
+}
+
+/** 폼에서 온 내용 번호. 없거나 잘못된 값이면 null */
+export function parseSeenRev(raw: unknown): number | null {
+  return typeof raw === "string" && /^\d{1,9}$/.test(raw) ? Number(raw) : null;
+}
+
 /** reviews.decision 값 → 화면 문구 */
 export const REVIEW_DECISION_LABEL: Record<string, string> = {
+  first_approve: `승인 1/${APPROVALS_REQUIRED}`,
   approve: "게시",
   request_changes: "반려",
   unpublish: "게시 내림",
@@ -71,8 +96,33 @@ export function parseReviewAction(raw: unknown): ReviewAction | null {
 }
 
 /** 지금 상태에서 할 수 있는 검수 동작 (DB 함수 review_scenario와 같은 규칙) */
-export function reviewActions(status: ContentStatus): ReviewAction[] {
-  return status === "published" ? ["unpublish"] : ["publish", "send_back"];
+export function reviewActions(status: ContentStatus, approval: ScenarioApproval | null = null): ReviewAction[] {
+  if (status === "published") return ["unpublish"];
+  // 이미 승인한 사람에게는 승인 버튼을 다시 보이지 않는다 (눌러도 DB가 1명으로 센다)
+  return approval?.mine ? ["send_back"] : ["publish", "send_back"];
+}
+
+/** 아직 풀리지 않은 반려 사유 */
+export interface RejectionNote {
+  comment: string;
+  createdAt: string;
+}
+
+/** 시나리오별 최근 반려 사유. 반려 뒤에 게시된 적이 있으면 해결된 것으로 본다 (pipeline/feedback.py와 같은 규칙) */
+export function openRejections(
+  rows: { targetId: string; decision: string; comment: string | null; createdAt: string }[],
+): Map<string, RejectionNote> {
+  const latest = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) {
+    if (r.decision !== "request_changes" && r.decision !== "approve") continue;
+    const cur = latest.get(r.targetId);
+    if (!cur || r.createdAt > cur.createdAt) latest.set(r.targetId, r);
+  }
+  const out = new Map<string, RejectionNote>();
+  for (const [id, r] of latest) {
+    if (r.decision === "request_changes" && r.comment?.trim()) out.set(id, { comment: r.comment.trim(), createdAt: r.createdAt });
+  }
+  return out;
 }
 
 export const REVIEW_NOTE_MAX = 2000;
@@ -81,7 +131,7 @@ export const REVIEW_NOTE_MAX = 2000;
 export function checkReviewNote(action: ReviewAction, raw: unknown): { ok: true; note: string | null } | { ok: false; message: string } {
   const note = typeof raw === "string" ? raw.trim() : "";
   if (note.length > REVIEW_NOTE_MAX) return { ok: false, message: `메모는 ${REVIEW_NOTE_MAX}자 이하로 적어 주세요.` };
-  if (action === "send_back" && !note) return { ok: false, message: "반려 사유를 적어 주세요. 다음 재생성 때 AI가 이 사유를 읽어요." };
+  if (action === "send_back" && !note) return { ok: false, message: "반려 사유를 적어 주세요. 다음 수정 때 이 사유를 보고 고쳐요." };
   return { ok: true, note: note || null };
 }
 

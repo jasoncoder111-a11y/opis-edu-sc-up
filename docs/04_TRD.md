@@ -1,6 +1,6 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.12 (2026-12-16, 첫 실행 흐름 `/onboarding/trial`·사용법 `/me/settings/guide`, 진도 스냅샷 `guide`) · v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
+- 버전: v0.13 (2026-12-17, 시나리오 2인 승인 마이그레이션 026 — T6.3) · v0.12 (2026-12-16, 첫 실행 흐름 `/onboarding/trial`·사용법 `/me/settings/guide`, 진도 스냅샷 `guide`) · v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
 - 근거: 03_PRD.md v0.6
 - 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
@@ -152,10 +152,11 @@ rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
-reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit'),
+reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit','first_approve'),
         reason_code text, comment, created_at)   -- 'unpublish'는 마이그레이션 012, 'edit'(검수 화면에서 내용 고침)은 023에서 추가.
   -- edit 행: target은 시나리오('scenario') 또는 사건 구조화('event_structure'), reason_code='표.열', comment={"id","before","after"} JSON 글자.
   -- 반려 재생성(pipeline/feedback.py, request_changes만)·재적재 승인 판정(pipeline/load.py, approve만)은 edit을 읽지 않는다
+  -- first_approve(026): 시나리오 첫 승인(1/2, 게시 전). approve는 계속 "게시됨"을 뜻하므로 위 두 판정은 그대로다
 
 -- AI 검수루프·출처·신고: ai_provenance(2-2절), qa_runs·content_reports(6-1절)
 ```
@@ -213,7 +214,12 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   구조화의 `qa_runs`·`ai_provenance`(`event_structure`, 사건당 한 벌)는 네 표 중 하나라도 게시 행이 있으면 교체하지 않는다(게시 내용의 출처 보호).
 > - ⑦은 `/admin/scenarios`(검수자·관리자). DB 함수 `review_scenario(id, 'publish'|'send_back'|'unpublish', note)`(012는 security invoker였고 021부터 security definer·`search_path=''`, 스태프가 아니면 42501)가
 >   시나리오·장면·선택지 상태와 `reviews` 1행을 한 트랜잭션으로 바꾼다. 게시 = `reviewed_at` 기록(학습자 "사람 검수" 표시 근거, `qa_status`는 AI 결과로 유지),
->   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → 다음 refine 입력 예정). 지금은 1인 게시, 2인 승인은 남음.
+>   새 버전 게시 시 같은 사건·직무의 이전 게시본은 draft로 내린다. 반려는 사유 필수(`reviews.comment` → `pipeline/feedback.py`가 읽음. `--all`이면 반려된 시나리오 전체를 `rejected.json`으로).
+> - **2인 승인**(026, 시나리오만): `'publish'`는 승인이다. 첫 승인은 게시하지 않고 `scenarios.first_approved_by`에 남긴 뒤 `'approved_once'`를 돌려주고(`reviews` `first_approve`, 상태 review), 다른 검수자가 승인하면 게시한다(`approve`). 같은 사람이 다시 누르면 바뀌는 것이 없다.
+>   승인 무효: 시나리오·장면·선택지 내용이 바뀌면(`edit_content`·재적재·직접 갱신) 트리거 `touch_scenario_content`·`touch_scenario_self`가 `scenarios.content_rev`를 올리고 `first_approved_by`를 비운다. 반려·게시 내리기·승인자 계정 삭제 때도 비운다. 두 열은 로그인 사용자가 직접 못 바꾼다(42501).
+>   화면은 읽은 `content_rev`를 `p_seen_rev`로 보내고, 그 사이 내용이 바뀌었으면 55000으로 거절한다(보지 않은 내용을 승인하지 않게. 보내지 않으면 검사하지 않음 — 이전 앱 호환). 모든 경로가 `scenarios` 행을 잠가 동시에 승인해도 한 번만 게시된다.
+>   첫 승인만 받은 행의 재적재는 게시된 적이 없으므로 제자리 교체이고(새 버전 아님) 승인은 무효가 된다. 게시 중 고치기(`edit_content`)는 전처럼 바로 반영되고 다시 승인받지 않는다.
+>   적용 순서: 026과 앱 배포는 어느 쪽이 먼저여도 된다. 앱이 먼저면 전처럼 1인 게시로 동작하고(열이 없으면 그 열 없이 다시 읽음), 026이 먼저면 이전 앱에서도 2인 승인이 강제된다(문구만 "처리했어요").
 > - 구조화(타임라인·원인·조치·교훈)는 `/admin/structure`(검수자·관리자, 1인 게시). DB 함수 `review_structure(event_id, 'publish'|'unpublish')`(019, security definer·`search_path=''`,
 >   스태프가 아니면 42501·비로그인 실행 불가, 잘못된 입력 22023)가 그 사건의 네 표 행을 잠근 뒤(`for update`, 동시 게시는 차례로) 상태와 `reviews` 1행(`target_type='event_structure'`, approve·unpublish)을
 >   한 트랜잭션으로 바꾸고 바뀐 행 수를 돌려준다. 게시 = draft/review → published, 내리기 = published → review. 바뀐 행이 없으면 기록하지 않는다.

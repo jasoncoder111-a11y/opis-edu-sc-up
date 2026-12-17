@@ -12,6 +12,8 @@
 재적재(같은 사건·직무)와 게시본 보호 (plan_scenario):
   - 한 번도 게시 승인(reviews.decision='approve')을 받지 않은 미게시 시나리오가 있으면 그 행을 **제자리에서 교체**한다
     (id·version 유지 → 반려 기록 reviews가 그대로 이어진다). 장면·선택지·qa_runs·ai_provenance는 지우고 다시 넣는다.
+    첫 승인만 받은 행(1/2, reviews.decision='first_approve')도 게시된 적이 없으므로 여기에 든다. 장면이 바뀌면
+    DB 트리거(마이그레이션 026)가 그 승인을 지워, 새 내용은 다시 2명이 승인해야 게시된다.
   - 없으면(게시본만 있거나, 게시됐다가 내려간 행만 있으면) **새 행을 version = 최대 version + 1** 로 만든다.
     게시본은 건드리지 않는다. 새 버전을 사람이 게시하면 review_scenario가 이전 게시본을 내린다.
 사건 구조화(타임라인·원인·조치·교훈):
@@ -51,7 +53,7 @@ class ExistingScenario:
     id: str
     version: int
     status: str
-    approved: bool  # 한 번이라도 게시 승인(reviews approve)을 받았는지
+    approved: bool  # 한 번이라도 게시됐는지 (reviews approve. 1/2 승인은 first_approve라 해당 없음)
 
 
 @dataclass(frozen=True)

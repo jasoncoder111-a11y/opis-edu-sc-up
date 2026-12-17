@@ -3,10 +3,12 @@ import type { Citation, JobMode, QaStatus } from "@/domain/scenario";
 import { toCitations } from "@/domain/scenarioRow";
 import {
   latestRuns,
+  openRejections,
   REVIEW_STATUSES,
   toScores,
   toStringList,
   type QaRunSummary,
+  type RejectionNote,
   type ReviewStatus,
 } from "@/domain/scenarioReview";
 import type {
@@ -35,6 +37,8 @@ interface ScenarioRow {
   qa_status: QaStatus;
   qa_iterations: number;
   events: EventRow | null;
+  content_rev?: number;
+  first_approved_by?: string | null;
 }
 
 interface QaRunRow {
@@ -52,6 +56,9 @@ interface QaRunRow {
 }
 
 const SCENARIO_COLUMNS = "id, title, job_mode, version, status, qa_status, qa_iterations, events(source_folder, event_date, unit, title, status)";
+/** 2인 승인 열 (마이그레이션 026). 아직 없는 DB에서는 이 열 없이 다시 읽는다 */
+const APPROVAL_COLUMNS = "content_rev, first_approved_by";
+const UNDEFINED_COLUMN = "42703";
 const RUN_COLUMNS = "target_id, iteration, scores, rule_problems, warnings, passed, details, evaluator_model";
 
 function eventInfo(e: EventRow | null): ReviewEventInfo {
@@ -82,7 +89,7 @@ function runSummary(r: QaRunRow): QaRunSummary {
   };
 }
 
-function listItem(s: ScenarioRow, run: QaRunRow | undefined): ScenarioReviewListItem {
+function listItem(s: ScenarioRow, run: QaRunRow | undefined, userId: string): ScenarioReviewListItem {
   return {
     id: s.id,
     title: s.title,
@@ -93,15 +100,20 @@ function listItem(s: ScenarioRow, run: QaRunRow | undefined): ScenarioReviewList
     qaIterations: s.qa_iterations,
     event: eventInfo(s.events),
     lastRun: run ? runSummary(run) : null,
+    approval:
+      s.content_rev === undefined
+        ? null
+        : { rev: s.content_rev, firstApproved: Boolean(s.first_approved_by), mine: s.first_approved_by === userId },
   };
 }
 
 const MODE_ORDER: Record<JobMode, number> = { operator: 0, maintenance: 1, other: 2 };
 
 function writeResult(error: { code?: string } | null, data: unknown): ScenarioReviewWriteResult {
-  if (!error && typeof data === "string") return { ok: true, status: data as ContentStatus };
+  if (!error && typeof data === "string") return { ok: true, status: data as ContentStatus | "approved_once" };
   if (error?.code === "42501") return { ok: false, reason: "denied" };
   if (error?.code === "22023" || error?.code === "P0002") return { ok: false, reason: "invalid" };
+  if (error?.code === "55000") return { ok: false, reason: "stale" };
   return { ok: false, reason: "failed" };
 }
 
@@ -114,10 +126,22 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
   async list(status: ReviewStatus) {
     const s = await staffSession();
     if (!s) return null;
-    const { supabase } = s;
+    const { supabase, userId } = s;
+    // 1/2 승인된 것이 200건 제한에 잘리지 않게 먼저 읽는다 (두 번째 검수자가 찾을 수 있게)
+    const readList = async () => {
+      const res = await supabase
+        .from("scenarios")
+        .select(`${SCENARIO_COLUMNS}, ${APPROVAL_COLUMNS}`)
+        .eq("status", status)
+        .order("first_approved_by", { nullsFirst: false })
+        .limit(200);
+      return res.error?.code === UNDEFINED_COLUMN
+        ? supabase.from("scenarios").select(SCENARIO_COLUMNS).eq("status", status).limit(200)
+        : res;
+    };
     const count = (st: ReviewStatus) => supabase.from("scenarios").select("id", { count: "exact", head: true }).eq("status", st);
     const [listRes, ...countRes] = await Promise.all([
-      supabase.from("scenarios").select(SCENARIO_COLUMNS).eq("status", status).limit(200),
+      readList(),
       ...REVIEW_STATUSES.map(count),
     ]);
     if (listRes.error || countRes.some((r) => r.error)) throw new Error("시나리오 목록을 불러오지 못했어요");
@@ -134,10 +158,30 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
       runs = latestRuns((data as QaRunRow[]).map((r) => ({ ...r, targetId: r.target_id })));
     }
 
+    let rejections = new Map<string, RejectionNote>();
+    if (status === "draft" && rows.length > 0) {
+      const { data, error } = await supabase
+        .from("reviews")
+        .select("target_id, decision, comment, created_at")
+        .eq("target_type", "scenario")
+        .in("decision", ["request_changes", "approve"])
+        .in("target_id", rows.map((r) => r.id));
+      if (error) throw new Error("반려 사유를 불러오지 못했어요");
+      rejections = openRejections(
+        (data as { target_id: string; decision: string; comment: string | null; created_at: string }[]).map((r) => ({
+          targetId: r.target_id,
+          decision: r.decision,
+          comment: r.comment,
+          createdAt: r.created_at,
+        })),
+      );
+    }
+
     const items = rows
-      .map((r) => listItem(r, runs.get(r.id)))
+      .map((r) => listItem(r, runs.get(r.id), userId))
       .sort(
         (a, b) =>
+          Number(b.approval?.firstApproved ?? false) - Number(a.approval?.firstApproved ?? false) ||
           b.event.eventDate.localeCompare(a.event.eventDate) ||
           MODE_ORDER[a.jobMode] - MODE_ORDER[b.jobMode] ||
           b.version - a.version,
@@ -146,6 +190,7 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
       status,
       counts: Object.fromEntries(REVIEW_STATUSES.map((st, i) => [st, countRes[i].count ?? 0])) as Record<ReviewStatus, number>,
       items,
+      rejections,
     };
   },
 
@@ -153,15 +198,14 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
     const s = await staffSession();
     if (!s) return null;
     const { supabase, userId } = s;
-    const { data: row, error } = await supabase
-      .from("scenarios")
-      .select(
-        `${SCENARIO_COLUMNS}, summary, difficulty, reviewed_at, cause_chain, lessons,
+    const columns = `${SCENARIO_COLUMNS}, summary, difficulty, reviewed_at, cause_chain, lessons,
          scenes(id, seq, clock_label, narrative, question, visible_info,
-           choices(id, seq, label, is_best, outcome_text, why_plausible, missed_cues, correct_action, citations, evidence))`,
-      )
-      .eq("id", id)
-      .maybeSingle();
+           choices(id, seq, label, is_best, outcome_text, why_plausible, missed_cues, correct_action, citations, evidence))`;
+    const read = (cols: string) => supabase.from("scenarios").select(cols).eq("id", id).maybeSingle();
+    // 내용과 내용 번호를 한 번에 읽는다 (따로 읽으면 사이에 바뀐 내용을 승인할 수 있다)
+    let found = await read(`${columns}, ${APPROVAL_COLUMNS}`);
+    if (found.error?.code === UNDEFINED_COLUMN) found = await read(columns);
+    const { data: row, error } = found;
     if (error) throw new Error("시나리오를 불러오지 못했어요");
     if (!row) return undefined;
 
@@ -226,7 +270,7 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
       | undefined;
 
     return {
-      ...listItem(r, runsRes.data.length ? (runsRes.data[runsRes.data.length - 1] as QaRunRow) : undefined),
+      ...listItem(r, runsRes.data.length ? (runsRes.data[runsRes.data.length - 1] as QaRunRow) : undefined, userId),
       summary: r.summary,
       difficulty: r.difficulty,
       reviewedAt: r.reviewed_at,
@@ -271,10 +315,12 @@ export const supabaseScenarioReview: ScenarioReviewAdmin = {
     };
   },
 
-  async act(id, action, note) {
+  async act(id, action, note, seenRev) {
     const s = await staffSession();
     if (!s) return { ok: false, reason: "denied" };
-    const { data, error } = await s.supabase.rpc("review_scenario", { p_scenario_id: id, p_action: action, p_note: note });
+    // 내용 번호는 026 뒤 DB에서 읽은 화면만 보낸다 → 026 전 DB에는 인자 3개로 부른다
+    const rev = seenRev === null ? {} : { p_seen_rev: seenRev };
+    const { data, error } = await s.supabase.rpc("review_scenario", { p_scenario_id: id, p_action: action, p_note: note, ...rev });
     return writeResult(error, data);
   },
 };
