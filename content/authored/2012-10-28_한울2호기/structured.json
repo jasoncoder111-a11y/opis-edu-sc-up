@@ -1,0 +1,820 @@
+{
+  "event_id": "2012-10-28_한울2호기",
+  "metadata": {
+    "event_id": "2012-10-28_한울2호기",
+    "title": "터빈제어계통 비정상에 의한 원자로 자동정지",
+    "unit": "한울2호기",
+    "event_date": "2012-10-28",
+    "event_time": "02:45",
+    "reactor_type": "PWR(Framatome) 3 Loops",
+    "report_no": "2012-14호(121028UC2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "79-3 (제2013-01차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건 개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "2.3 심층방어 기능 저하"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-10-27",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(사건 전 운전상태) 전 출력 운전 중. 원자로 열출력 100%, 발전기 출력 1,009MWe, 원자로냉각재계통 압력 157.0 kg/cm2, 평균온도 305.0℃, 증기발생기 평균압력 59.2kg/cm2",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-10-27",
+      "time_label": "03:36:45",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "터빈제어계통 유압변환기 012RG의 위치검출기 고장경보(012GRE 006AA) 발생. 경보는 이후에도 유지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-10-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(10월 27일 고장경보 이후 02:45:05 이전, 시각은 원문에 없음) 터빈제어계통 제어함, 위치전송기 및 유압변환기 등을 점검하고, 위치전송기 A 또는 유압변환기 012RG 내부의 위치검출기 A의 고장 때문에 경보가 발생한 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 최초 경보 발생 후 조치 미수행 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(고장경보 이후, 시각은 원문에 없음) 경보 제거를 위한 조치방안 검토. 위치검출기 별도 교체와 유압변환기 012RG 전체 교체는 불가능, 위치전송기 A 교체는 위치전송기 B의 공급전원 상실로 발전정지가 발생할 가능성이 있는 것으로 검토됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 최초 경보 발생 후 조치 미수행 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-10-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(고장경보 이후, 시각은 원문에 없음) 원제작사 Alstom사 등의 기술지원으로 조치방안을 도출할 때까지 최초 경보상태(Fail Lo)를 유지하면서 터빈제어계통을 감시하기로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 최초 경보 발생 후 조치 미수행 평가"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건 개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-10-28",
+      "time_label": "02:45:05",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "012GRE 006AA 경보 소멸과 동시에 터빈제어밸브(총 10개) 닫힘 발생. 15% 급속 부하감발 신호(C-7A) 및 50% 급속부하감발 신호(C-7B) 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-10-28",
+      "time_label": "02:45:06",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "터빈우회증기계통 그룹 #1 및 #2 밸브(총 8개) 개방 시작. 그룹 #3 및 #4 밸브는 개방되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-10-28",
+      "time_label": "02:45:11",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "가압기 고 압력 경보(163.2kg/cm2) 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-10-28",
+      "time_label": "02:45:19",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "가압기 고-고 압력 경보(167.7kg/cm2) 발생, 원자로 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-10-28",
+      "time_label": "02:45:20",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "터빈 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-10-28",
+      "time_label": "02:45:20",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "(원자로 정지 이후, 시각은 원문에 없음) DEC(진단 및 진입) 진단 결과에 따라 비상운전절차서 정지-01(원자로 비상정지)을 적용하여 안전기능과 발전소의 안전 상태 유지를 위한 필요조치 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-10-28",
+      "time_label": "02:45:20",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "(원자로 정지 이후, 시각은 원문에 없음) 터빈우회증기계통, 가압기 압력 및 수위 제어계통, 급수제어계통 등이 적절하게 작동되어 주요 운전변수가 고온대기 조건에서 안정적으로 유지됨. 방사선 감시계통의 비정상적인 증가 및 경보 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건전개 과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 묶음) 유압변환기 제어모듈 육안점검. 012RG 제어모듈의 위치측정회로 B 출력값은 0.255 Vdc로 정상, 위치측정회로 A의 출력값은 13.15 Vdc로 비정상적으로 증가되어 지시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜 원문에 없음) 위치검출기 A, B를 위치전송기 A, B와 교차 연결해 출력전압 측정. 비정상 값이 위치검출기 A를 따라 옮겨 가 위치검출기 A의 고장임을 확인하고, 회로점검으로 내부코일 단선을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 원문에 없음) 터빈우회증기계통 그룹 #3 및 #4 밸브 제어회로에 모의신호를 인가한 실증시험에서도 밸브가 개방되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 원문에 없음) 제어회로 건전성 점검 결과, Permission 제어회로 내 원자로정지불능완화설비 채널 2 작동신호 관련 접점 부분에서 접촉 불량 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 원문에 없음) 신호선 절단부와 러그 끝단간의 저항이 무한대(∞)로 측정되고, 외피 제거 후 금속부와 신호선 모두가 압착 부위에서 절단되어 있는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜 원문에 없음) 유압변환기 012RG 신품 교체, 012RG 및 011RG 위치지시회로 교정과 출구압력·위치검출신호 선형성 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜 원문에 없음) 압착불량 러그 교체 후 그룹 #3 및 #4 밸브 Permission 제어회로 건전성 확인시험 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜 원문에 없음) 1․2차 계통 내 모든 계통(총 103개 계통) 제어회로의 입력 신호선 러그 압착상태 점검 및 14개 이상부위 조치 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-10-31",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서 발행. 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단, 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "4. 보완요구사항"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원전사건등급평가위원회(제2013-1차)에 등급평가 결과(안) 상정, 최종등급 0등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "의결주문"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "유압변환기 012RG 내부 위치검출기 A의 고장으로 위치측정회로 A의 측정값이 비정상적으로 증가(Fail High)하여 제어모듈에서 터빈제어밸브 닫힘신호가 발생, 터빈제어밸브 10개가 닫힘",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "50% 이상 급속 부하감발 신호(C-7B)에도 터빈우회증기계통 그룹 #3 및 #4의 8개 밸브가 개방되지 않아 1차계통의 열 제거가 충분하지 못했고, 가압기 고-고 압력 신호가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "위치검출기 내부코일 단선. 위치검출기가 극소·일체형으로 되어 단선 원인은 확인이 불가하였음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "description": "2002년에 원자로정지불능완화설비의 작동신호 입력 신호선을 터빈우회증기계통 제어회로에 연결할 때 러그를 과다하게 압착하여 접촉 불량인 상태에서 설치된 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "계획예방정비 시 성능시험은 Permission 제어회로로 작동하는 2개 솔레노이드 밸브를 미리 개방한 상태에서 수행하여, Permission 제어회로 내 입력 신호선 러그 등의 건전성은 함께 확인하지 않았음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "유압변환기 제어모듈은 위치측정회로 A, B의 측정값 중 큰 값을 선택하고 2대 유압변환기 중 낮은 압력의 제어유가 터빈제어밸브 10개에 공급되는 구조여서, 측정회로 하나가 높은 쪽으로 고장 나도 전체 밸브가 닫히는 방향으로 동작",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "최초 경보를 제거하기 위한 조치를 즉시 수행하지 못한 것은 불가피하였던 것으로 판단. 위치검출기와 유압변환기는 운전 중 교체할 수 없고, 위치전송기 교체는 발전정지 가능성이 있다는 원전운영자의 검토결과는 적절함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 최초 경보 발생 후 조치 미수행 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "고장 유압변환기 012RG 신품 교체, 012RG 및 011RG 위치지시회로 교정과 성능 점검(출구압력, 위치검출신호 선형성)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "원자로정지불능완화계통 입력 신호선 러그 압착상태 점검 및 압착불량 러그 2개 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "1․2차 계통 내 모든 계통(총 103개 계통) 제어회로의 입력 신호선 러그 압착상태 점검 및 14개 이상부위 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "계전기반 러그 작업 오류 방지 지침 수립(케이블 종류별 사용 러그 및 압착기 규격, 압착 작업 전․후 확인절차)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "신호선 러그 교체 후 터빈우회증기계통 그룹 #3 및 #4 밸브 Permission 제어회로 건전성 확인시험 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "차기 계획예방정비까지",
+      "description": "유압변환기 내 제어유 누설 점검 강화(주 1회), 동일 경보 재발 시 해당 위치측정회로 입력신호 격리 등 터빈제어계통 고장 유형별 대응계획 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 4월",
+      "description": "터빈제어밸브 조절용 유압장치 및 위치측정회로 3중화 개선. 통합제어식 유압변환기 2대를 터빈제어밸브 개별 서보밸브 10대로 교체(분산제어식)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 3월",
+      "description": "터빈우회증기계통 제어회로 건전성 주기점검 절차 수립, 계획예방정비 시 점검 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 10월",
+      "description": "울진 1호기 러그 상태 점검(제19차 계획예방정비)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "고장경보가 꺼졌다고 회복으로 단정하지 않아요. 신호가 반대쪽으로 바뀐 것일 수 있어 제어밸브 움직임을 함께 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "text": "급속 부하감발 신호가 나오면 그 신호에 맞는 터빈우회증기계통 그룹이 모두 열렸는지 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "text": "운전 중 교체가 다른 채널의 전원까지 끊을 수 있으면, 교체보다 감시와 기술지원을 먼저 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 최초 경보 발생 후 조치 미수행 평가"
+        }
+      ]
+    },
+    {
+      "text": "두 채널을 서로 바꿔 연결하면 고장이 어느 부품을 따라가는지 값으로 확인할 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 터빈제어밸브 비정상 닫힘 원인"
+        }
+      ]
+    },
+    {
+      "text": "러그는 케이블에 맞는 규격과 압착기를 쓰고, 압착 작업 앞뒤로 상태를 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "성능시험에서 미리 열어 두고 지나가는 회로가 있는지 살펴, 그 회로도 확인 대상에 넣어요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 터빈우회증기계통 밸브 일부 미개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "접촉 불량 하나가 나오면 같은 방식으로 연결한 다른 계통까지 점검 범위를 넓혀요.",
+      "cause_tags": [
+        "CAP",
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.4 재발방지 조치 적절성"
+        }
+      ]
+    }
+  ]
+}
