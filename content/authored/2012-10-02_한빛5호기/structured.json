@@ -1,0 +1,807 @@
+{
+  "event_id": "2012-10-02_한빛5호기",
+  "metadata": {
+    "event_id": "2012-10-02_한빛5호기",
+    "title": "발전소 제어계통 통신카드 고장에 의한 원자로 자동정지",
+    "unit": "한빛5호기",
+    "event_date": "2012-10-02",
+    "event_time": "10:45",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-13호(121002Y5)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "79-2 (제2013-01차)",
+    "report_basis": "원자력안전위원회 고시 제2012-85호 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "표지·사건 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건 개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-10-02",
+      "time_label": "10:29",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "원자로출력 100% 정상운전 중 주제어실에 ‘PCS MUX COMMON TROUBLE’ 경보 발생. 발전소 제어계통(PCS)은 발전소내 각종 기기와 프로세스에 대한 정보를 수집, 분석하고 기기를 제어 및 감시하는 통합제어시스템이며, MUX는 다수의 신호를 입력받아 단일회선으로 전송하거나 단일회선의 신호를 다수의 신호로 다시 출력하는 기능을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-10-02",
+      "time_label": "10:33",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "경보확인을 위해 전기기기실 PA02-06 Cabinet 문 개방. NETWORK #1 투입버튼 소등 확인(비안전채널 Div. B NET #1이 광통신 격리장치 동작으로 PCS NET #1 전체망에서 격리된 것을 확인). NETWORK #1 투입버튼 누름으로 통신망 복구 시도(실패)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.1 발전소 제어계통 통신망 이상"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-10-02",
+      "time_label": "10:36~10:44",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "주제어실 OWS(운전원 화면)를 통해 PA02-07 System Cabinet 제어카드의 module fault 경보 발생 확인 및 RESET 수행. 주제어실 PCS 관련 기기 핸드스위치 ‘TROUBLE/DISABLE’ 지시등 점등 확인 및 RESET 수행. Cabinet 제어카드 경보가 계속 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-02",
+      "time_label": "10:45:04",
+      "actor": "발전소 제어계통",
+      "is_decision_point": false,
+      "description": "MUX 16-03 Cabinet 24번 제어카드의 ‘NON-CLASS 1E 13.8kV UNDERVOLT INTERLOCK’ 신호 발생으로 운전 중인 주급수승압펌프(04/05), 복수펌프(02/03), 순환수펌프(02/04/06)가 설계된 바대로 정지. 당시 운전 중인 5대의 순환수펌프 중 2대(01/05)는 Div. A에, 3대(02/04/06)는 Div. B에 연결되어 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-10-02",
+      "time_label": "10:45:05",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "주급수승압펌프 정지에 따라 운전 중인 주급수펌프(01/02) 자동정지. 출력급감발계통이 동작하여 조절제어봉이 낙하하고 ‘SBCS TURB BYPASS DEMAND’ 신호 발생. 순환수펌프 3대 이하 운전 시 터빈우회복수기밸브 개방불가(복수기 이용불능) 조건에 따라 복수기로의 증기덤프가 되지 않고 터빈우회대기밸브가 개방됨. ‘SBCS CNDSR INTERLOCK’ 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-10-02",
+      "time_label": "10:45:48",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "증기발생기 급수공급 중단으로 증기발생기 #2 저수위 신호 발생(설정치: 42.78% WR), 원자로 자동정지. 과도 중 주증기 고압력(최대 86.88kg/㎠까지 상승)으로 주증기안전밸브 자동개방(설정치: 87.88kg/㎠±3%). 운전원은 원자로 정지 확인 후 비상운전절차서 우선-01(원자로 정지후 조치), 우선-02(사고진단), 비상-01(원자로트립)을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-10-02",
+      "time_label": "10:47:05",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "증기발생기 수위가 계속 감소함에 따라 보조급수작동신호(AFAS-2) 발생(설정치: 23.6% WR). 보조급수펌프가 자동기동되어 증기발생기 수위를 보충함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-10-02",
+      "time_label": "10:47:12",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "보조급수작동신호에 의해 비상디젤발전기(B/A) 2대 자동기동(무부하 운전상태)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-10-02",
+      "time_label": "10:47:23",
+      "actor": "발전소 계통",
+      "is_decision_point": false,
+      "description": "보조급수작동신호(AFAS-1) 발생(설정치: 23.6% WR)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-10-02",
+      "time_label": "11:25",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "보조급수펌프에 의한 증기발생기 수위 복구 및 안정화 확인 후 발전소 정지 및 고온대기 운전 시 증기발생기 급수공급을 위한 기동용 급수펌프 운전절차(계통-3541B)에 따라 기동용 급수펌프 수동기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-10-02",
+      "time_label": "11:35",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "보조급수펌프 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-10-02",
+      "time_label": "12:18",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "주증기안전밸브 개방에 따른 운전불가능으로 운영기술지침서 3.7.1항(주증기안전밸브)을 증기발생기별로 적용(증기발생기 #1 12:18, #2 12:33)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-10-02",
+      "time_label": "12:30",
+      "actor": "주제어실 운전원",
+      "is_decision_point": false,
+      "description": "비상디젤발전기(B/A) 수동정지(12:30, 12:35)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없음) Div. B 현장 MUX 12-03 Cabinet(터빈건물 73 ft 위치) 통신카드(NIM-1)의 광 손실률 측정. 기준값 -18dBm 이상에 대해 고장제품 광신호 송신기 1은 -14.01 dBm, 송신기 2는 -44.87 dBm, 정상제품은 -14.65 dBm과 -13.90 dBm. 통신카드 내부 광신호 송신기의 성능저하에 따른 광신호 불량으로 확인되어 고장제품을 제작/공급사로 이송 후 정밀점검할 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없음) Data Packet 손상 모의시험. NIM 광케이블 분리(광신호 불량 모사)에 의해 손상된 Data Packet 형식이 정상으로 인식될 수 있는 값(노드ID 또는 보수값)으로 변경되는 현상을 확인. 주소 상위영역은 Foreign Write Protection 기능으로 건전성을 검증하나 주소 하위영역에 대한 검증절차는 없어 예상하지 못한 주소에 정보가 전송될 수 있음. 손상된 Data Packet의 영향으로 발생한 저전압 신호에 의해 2차측 대형펌프가 정지되었다고 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 Div. B의 NET #1 FAIL 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기대책 중 통신망 점검·교체(완료): PCS Div. A/B 통신망 점검(Cabinet NIM의 광감쇄율 및 광케이블 점검), 현장 MUX Cabinet NET #1, #2의 NIM 교체(38개), NIM 정비방법 개선(통신카드 점검지침 수립 및 PCS 표준작업계획서 개정), PCS 감시모니터 프로그램 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기대책 중 절차·논리 개선(완료): NIM 비정상시 대응절차(비정상-3771) 신규작성 및 운전원 교육, Div. A/B System Cabinet의 원자로 정지유발기기 관련 논리를 현장 MUX Cabinet으로 재배치. 영광 6호기는 제8차 계획예방정비 기간에 수행하고 울진2발전소는 10.14일까지 완료 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "중장기대책 수립: 고장 NIM을 제작/공급사로 반출하여 고장 근본원인분석 수행, NIM 정비전략 개선(매주기 광신호 측정 및 교체주기 재설정), 통신망 건전성 확보를 위한 설계개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "정밀점검 수행완료 시까지 사건 재발가능성은 존재할 수 있으나, 단기대책을 통해 동일유형의 사건발생 확률을 현저히 낮출 수 있을 것으로 보아 재발방지대책은 적절하고 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정. 예상된 사건, 안전기능 완전충족, 추가 상향 요인(공통원인 고장, 부적절한 절차, 안전문화 결여) 해당 없음으로 최종등급 0등급",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "운전 중인 주급수승압펌프 정지에 의해 주급수펌프(01/02)가 자동정지되었고, 증기발생기 급수공급이 중단되어 증기발생기 저수위 신호가 발생하여 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4.3 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "손상된 Data Packet의 영향으로 MUX 16-03 Cabinet 24번 제어카드에서 ‘NON-CLASS 1E 13.8kV UNDERVOLT INTERLOCK’ 신호가 발생하여 주급수승압펌프 등 2차측 대형펌프가 정지된 것으로 평가됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 Div. B의 NET #1 FAIL 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "Div. B 현장 MUX 12-03 Cabinet 통신카드(NIM-1) 내부 광신호 송신기의 성능저하에 따른 광신호 불량으로 NET #1 통신망 내 Data Packet이 손상됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "Data Packet 주소 상위영역은 건전성을 검증하나 주소 하위영역에 대한 검증절차는 없어, 하위영역만 손상될 경우 예상하지 못한 주소에 정보가 전송될 수 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 Div. B의 NET #1 FAIL 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "2차측 대형펌프에 저전압 신호를 전송하는 원자로 정지유발기기 관련 논리가 System Cabinet에 있어 손상된 Data Packet의 영향이 펌프 정지로 파급됨(현장 MUX Cabinet으로 재배치하는 대책으로 개선)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 발전소 제어계통 통신망 이상원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PCS Div. A/B 통신망 점검(Cabinet NIM의 광감쇄율 및 광케이블 점검)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "현장 MUX Cabinet NET #1, #2의 NIM 교체(38개)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "NIM 정비방법 개선(통신카드 점검지침 수립 및 PCS 표준작업계획서 개정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PCS 감시모니터 프로그램 점검(OWS/OIS 프로그램 점검 및 메시지 오류발생 여부 추가확인)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "NIM 비정상시 대응절차(PCS 비정상, 비정상-3771, rev.0) 신규작성 및 운전원 교육: 통신망 고장발생 시 원인 파악 후 복구를 시도하고, 복구되지 않을 경우 확인된 고장통신망의 MUX Cabinet을 수동 격리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "2차측 대형펌프에 ‘UNDERVOLT INTERLOCK’ 신호를 전송하는 Div. A/B System Cabinet의 원자로 정지유발기기 관련 논리를 현장 MUX Cabinet으로 재배치(영광 6호기는 제8차 계획예방정비 기간에 수행, 울진2발전소는 10.14일까지 완료 예정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "'12년 12월",
+      "description": "고장 NIM을 제작/공급사로 반출하여 고장 근본원인분석 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "'12년 12월",
+      "description": "NIM 정비전략 개선(매주기 광신호 측정 및 교체주기 재설정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "'13년 12월",
+      "description": "PCS 제작/공급사를 통한 통신망 건전성 확보를 위한 설계개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "제어계통 공통 경보가 뜨면 현장 Cabinet에서 어느 채널, 어느 통신망이 격리됐는지부터 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3
+        },
+        {
+          "document": "investigation",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "text": "RESET해도 경보가 다시 나오면 원인 파악으로 넘어가고, 복구되지 않는 고장통신망은 격리를 검토해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "주증기안전밸브가 열렸다면 설계대로 동작했더라도 운영기술지침서 적용을 따로 판단해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "통신카드는 송신기마다 광신호를 재서 기준값과 비교하고, 같은 카드를 쓰는 통신망 전체로 점검을 넓혀요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "고장 난 카드를 찾은 뒤에는 그 고장이 실제 결과까지 이어지는지 모의시험으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5
+        },
+        {
+          "document": "investigation",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "부품 고장을 막는 대책과, 고장이 나도 원자로 정지로 번지지 않게 하는 대책을 함께 세워요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "같은 제어계통을 쓰는 다른 호기에도 일정을 정해 대책을 적용하고, 남은 원인분석은 기한을 두고 끝까지 추적해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8
+        }
+      ]
+    }
+  ]
+}

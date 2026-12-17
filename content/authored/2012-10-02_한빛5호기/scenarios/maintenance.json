@@ -1,0 +1,355 @@
+{
+  "title": "송신기 두 개 중 하나",
+  "summary": "원자로 정지 뒤 통신카드의 광신호를 재고, 카드 고장이 펌프 정지까지 이어졌는지 확인하고, 교체 범위와 정비 방법을 정하는 계측제어 정비원의 판단이에요. 모두 사건 뒤 점검과 정비예요.",
+  "difficulty": 3,
+  "causeChain": [
+    "통신카드(NIM-1) 광신호 송신기의 성능저하",
+    "광신호 불량으로 통신망 내 Data Packet 손상",
+    "손상된 정보의 영향으로 저전압 신호 발생, 2차측 대형펌프 정지",
+    "증기발생기 저수위로 원자로 자동정지",
+    "통신망 전체 점검과 카드 교체, 정비방법 개선"
+  ],
+  "lessons": [
+    "통신카드는 송신기마다 광신호를 재서 기준값과 비교해요.",
+    "고장 난 카드를 찾으면 그 고장이 실제 결과로 이어지는지 모의시험으로 확인해요.",
+    "교체로 끝내지 않고 매주기 측정과 교체주기로 성능저하를 미리 찾아요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 14,
+      "clockLabel": "원자로 정지 뒤 현장 점검",
+      "narrative": "B계열 통신망이 격리된 원인을 찾고 있어요. 터빈건물 MUX 12-03 Cabinet에서 통신카드(NIM-1)의 광신호를 쟀어요. 카드 안에는 광신호 송신기가 두 개 있어요.",
+      "visibleInfo": [
+        "기준값: -18dBm 이상",
+        "점검한 카드: 송신기 1 -14.01 dBm, 송신기 2 -44.87 dBm",
+        "정상 카드: 송신기 1 -14.65 dBm, 송신기 2 -13.90 dBm",
+        "통신카드에는 자료전달용 광 모뎀과 실시간 자료공유용 기억장치가 내장"
+      ],
+      "question": "측정 결과를 어떻게 처리할까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "송신기 1이 정상이니 카드는 두고 광케이블을 의심해요",
+          "isBest": false,
+          "outcomeText": "실제로는 송신기 2의 측정값이 -44.87 dBm이어서 통신카드 내부 광신호 송신기의 성능저하에 따른 광신호 불량으로 확인됐어요.",
+          "whyPlausible": "한쪽 송신기가 정상 카드와 비슷하게 나와 카드는 살아 있는 것처럼 보였어요.",
+          "missedCues": "송신기 2의 값은 기준값 아래였고, 정상 카드의 송신기 2와도 크게 달랐어요.",
+          "correctAction": "광신호 송신기마다 측정값을 기준값, 정상제품 측정값과 비교해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "내부 광신호 송신기의 성능저하에 따른 광신호 불량으로 확인되었다"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "카드를 다시 꽂고 경보가 재현되는지 지켜봐요",
+          "isBest": false,
+          "outcomeText": "실제로는 고장제품을 다시 쓰지 않고, 제작/공급사로 이송해 정밀점검할 예정으로 두었어요. 통신카드의 광신호 불량은 측정값으로 확인됐어요.",
+          "whyPlausible": "측정 한 번으로 단정하기보다 실제로 경보가 뜨는지 보는 것이 확실해 보였어요.",
+          "missedCues": "송신기 2의 측정값이 이미 기준값에 들지 못했고, 비교할 정상제품 측정값도 있었어요.",
+          "correctAction": "기준값을 벗어난 통신카드는 고장제품으로 분리하고 정밀점검을 준비해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "고장제품을 제작/공급사(미국 DRS-CCI, 구 EATON사)로 이송 후 정밀점검 수행 예정"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "송신기 2를 불량으로 판정하고, 카드를 보관해 공급사 정밀점검을 준비해요",
+          "isBest": true,
+          "outcomeText": "실제로 통신카드(NIM-1) 내부 광신호 송신기의 성능저하에 따른 광신호 불량으로 확인됐고, 고장제품은 제작/공급사로 이송해 정밀점검을 수행할 예정으로 두었어요.",
+          "whyPlausible": "송신기 하나라도 기준을 벗어나면 통신망으로 나가는 신호가 온전하지 않아요.",
+          "missedCues": "송신기 2만 기준값 아래였고 나머지 측정값은 모두 기준 안이라, 이상 위치가 뚜렷했어요.",
+          "correctAction": "광신호 송신기의 측정값으로 불량을 판정하고, 고장제품은 제작/공급사로 이송해 정밀점검해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "광 손실률 측정값 비교 (기준값: -18dBm",
+            "고장제품을 제작/공급사(미국 DRS-CCI, 구 EATON사)로 이송 후"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 14,
+      "clockLabel": "통신카드 불량 확인 뒤",
+      "narrative": "통신카드 불량은 찾았어요. 그런데 펌프들을 멈춘 것은 다른 Cabinet(MUX 16-03) 24번 제어카드의 저전압 신호예요. 통신카드 불량이 어떻게 그 신호로 이어졌는지는 아직 설명하지 못했어요.",
+      "visibleInfo": [
+        "불량 카드: MUX 12-03 Cabinet의 통신카드(NIM-1)",
+        "펌프 정지 신호: MUX 16-03 Cabinet 24번 제어카드 ‘NON-CLASS 1E 13.8kV UNDERVOLT INTERLOCK’",
+        "다른 경보: PA02-07 System Cabinet 제어카드 module fault",
+        "통신카드는 제어카드와 다른 Cabinet으로 제어신호를 전송"
+      ],
+      "question": "두 Cabinet 사이의 연결을 어떻게 확인할까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "광케이블을 분리해 광신호 불량을 흉내 내고, 전송 정보가 어떻게 바뀌는지 시험해요",
+          "isBest": true,
+          "outcomeText": "실제로 NIM 광케이블을 분리해 광신호 불량을 모사했고, 손상된 Data Packet이 정상으로 인식되는 값으로 변경되는 현상을 확인했어요. KINS는 이 시험을 통한 원인분석 평가가 적절하다고 판단했어요.",
+          "whyPlausible": "떨어진 두 Cabinet을 잇는 것은 통신망이니, 통신망 안의 정보가 어떻게 바뀌는지 보면 연결을 확인할 수 있어요.",
+          "missedCues": "통신카드는 다른 Cabinet으로 제어신호를 전송하는 카드였고, 두 Cabinet은 같은 통신망에 물려 있었어요.",
+          "correctAction": "NIM 광케이블 분리로 광신호 불량을 모사해 Data Packet의 손상 가능성과 검증절차 통과 여부를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "NIM 광케이블 분리(광신호 불량 모사)에 의해",
+            "Data Packet 손상 가능성을 확인하였고"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "카드를 바꾸고 통신이 정상이면 원인 조사를 마쳐요",
+          "isBest": false,
+          "outcomeText": "실제로는 카드 불량 확인에서 멈추지 않고 Data Packet 손상 모의시험까지 수행했어요. 그 결과 손상된 Data Packet이 검증절차를 통과해 정상으로 인식될 가능성이 확인됐어요.",
+          "whyPlausible": "불량 부품을 찾아 바꾸면 통신망은 정상으로 돌아오니 원인이 해결된 것으로 보였어요.",
+          "missedCues": "펌프를 멈춘 신호는 불량 카드가 있는 Cabinet이 아니라 MUX 16-03 Cabinet의 제어카드에서 나왔어요.",
+          "correctAction": "광신호 불량이 다른 Cabinet 제어카드의 신호로 이어지는 과정을 시험으로 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "이 손상된 Data Packet이 검증절차를 통과하여 정상으로 인식될 가능성을 확인하였다"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "저전압 신호를 낸 24번 제어카드를 불량으로 보고 교체해요",
+          "isBest": false,
+          "outcomeText": "보고서에 24번 제어카드가 불량이었다는 내용은 없어요. 실제로는 손상된 Data Packet의 영향으로 24번 제어카드에서 저전압 신호가 발생해 2차측 대형펌프가 정지된 것으로 평가됐어요.",
+          "whyPlausible": "신호를 낸 카드가 바로 그 카드이니 가장 직접적인 용의자로 보였어요.",
+          "missedCues": "같은 때 통신망이 격리돼 있었고, 다른 Cabinet의 제어카드에서도 경보가 나오고 있었어요.",
+          "correctAction": "제어카드만 보지 말고 통신망을 통해 전송되는 Data Packet의 건전성을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "손상된 Data Packet의 영향으로 MUX 16-03 Cabinet 24번 제어카드"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 15,
+      "clockLabel": "재가동 전 정비 범위 결정",
+      "narrative": "통신카드 하나의 광신호 불량이 통신망을 거쳐 펌프 정지로 번질 수 있다는 것을 시험으로 확인했어요. 이제 어디까지 점검하고 바꿀지 정해야 해요.",
+      "visibleInfo": [
+        "불량 확인: Div. B NET #1의 통신카드 1개",
+        "비안전채널은 Div. A와 Div. B 2개",
+        "통신망은 #1, #2로 독립",
+        "현장 MUX Cabinet마다 통신카드(NIM)가 있음"
+      ],
+      "question": "점검과 교체를 어디까지 할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "불량이 나온 카드 1개만 바꿔요",
+          "isBest": false,
+          "outcomeText": "실제로는 PCS Div. A/B 통신망의 광감쇄율과 광케이블을 점검하고, 현장 MUX Cabinet NET #1, #2의 NIM 38개를 교체했어요.",
+          "whyPlausible": "측정으로 불량이 확인된 것은 하나뿐이고, 정상 카드를 건드리면 새 문제가 생길 것도 걱정됐어요.",
+          "missedCues": "불량은 송신기의 성능저하였고, 같은 종류의 통신카드가 다른 MUX Cabinet에도 들어 있었어요.",
+          "correctAction": "Cabinet NIM의 광감쇄율과 광케이블을 점검하고, 현장 MUX Cabinet의 NIM을 교체해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "현장 MUX Cabinet NET #1, #2의 NIM 교체(38개)"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "A·B계열 통신망을 모두 점검하고, 두 통신망의 현장 통신카드를 함께 바꿔요",
+          "isBest": true,
+          "outcomeText": "실제로 PCS Div. A/B 통신망에서 NIM의 광감쇄율과 광케이블을 점검했고, 현장 MUX Cabinet NET #1, #2의 NIM 38개를 교체했어요. KINS는 NIM 교체와 통신망 점검 등으로 통신망 신뢰도를 제고하였다고 판단했어요.",
+          "whyPlausible": "송신기의 성능저하가 원인이라면 같은 통신카드를 쓰는 다른 Cabinet도 함께 점검해야 안심할 수 있어요.",
+          "missedCues": "불량은 통신카드 광신호 송신기의 성능저하였고, 통신카드는 NET #1과 #2의 현장 MUX Cabinet에 모두 들어 있었어요.",
+          "correctAction": "PCS Div. A/B 통신망의 광감쇄율과 광케이블을 점검하고, NET #1, #2의 NIM을 교체해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "PCS Div. A/B 통신망 점검(Cabinet NIM의 광감쇄율 및 광케이블 점검)",
+            "현장 MUX Cabinet NET #1, #2의 NIM 교체(38개)"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "격리됐던 B계열 NET #1의 카드만 점검하고 바꿔요",
+          "isBest": false,
+          "outcomeText": "실제로는 PCS Div. A/B 통신망의 광감쇄율과 광케이블을 모두 점검했고, NET #1과 #2의 NIM을 함께 교체했어요.",
+          "whyPlausible": "이상이 나온 통신망이 분명하니 그 범위를 집중해서 보는 것이 효율적으로 보였어요.",
+          "missedCues": "Div. A에도 운전 중인 순환수펌프가 연결돼 있었고, 통신카드는 NET #2에도 쓰이고 있었어요.",
+          "correctAction": "Div. A/B 통신망을 모두 점검하고 NET #1, #2의 NIM을 교체해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "PCS Div. A/B 통신망 점검"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 16,
+      "clockLabel": "단기 정비 완료 뒤",
+      "narrative": "현장 MUX Cabinet의 통신카드를 새것으로 바꾸고 통신망 점검도 마쳤어요. 앞으로 이 카드를 어떻게 관리할지 정비전략을 정하려고 해요.",
+      "visibleInfo": [
+        "교체한 NIM: 38개",
+        "고장 양상: 광신호 송신기의 성능저하",
+        "고장 전 징후는 광신호 측정값으로 비교됨 (기준값 -18dBm 이상)",
+        "고장 카드의 정밀점검은 제작/공급사에서 할 예정"
+      ],
+      "question": "통신카드를 앞으로 어떻게 관리할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "매주기 광신호를 측정하고 교체주기를 다시 정해요",
+          "isBest": true,
+          "outcomeText": "실제로 원전운영자는 통신카드 점검지침을 수립하고 PCS 표준작업계획서를 개정했어요. 중장기대책으로 매주기 광신호를 측정하고 교체주기를 재설정하는 NIM 정비전략 개선을 수립했어요.",
+          "whyPlausible": "성능저하는 값으로 드러나니, 정기적으로 재면 고장 나기 전에 바꿀 시점을 잡을 수 있어요.",
+          "missedCues": "고장 카드와 정상 카드의 차이가 광신호 측정값으로 나타났어요.",
+          "correctAction": "통신카드 점검지침에 따라 매주기 광신호를 측정하고 교체주기를 재설정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "NIM 정비전략 개선(매주기 광신호 측정 및 교체주기 재설정)",
+            "통신카드 점검지침 수립 및 PCS 표준작업계획서 개정"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "새 카드로 바꿨으니 통신 경보가 뜨면 그때 점검해요",
+          "isBest": false,
+          "outcomeText": "실제로는 경보가 뜬 뒤의 점검에 맡기지 않고, 통신카드 점검지침 수립과 매주기 광신호 측정으로 정비방법을 개선하기로 했어요.",
+          "whyPlausible": "새 카드라 당분간 고장 걱정이 없고, 통신 이상은 경보로 알 수 있다고 봤어요.",
+          "missedCues": "이번에는 공통 경보가 뜬 뒤 통신망 복구가 되지 않은 채 펌프가 정지됐어요.",
+          "correctAction": "경보를 기다리지 않고 매주기 광신호를 측정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "NIM 정비방법 개선(통신카드 점검지침 수립 및 PCS 표준작업계획서 개정)"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "공급사 정밀점검 결과가 나올 때까지 지금 점검 방법을 유지해요",
+          "isBest": false,
+          "outcomeText": "실제로는 정밀점검 결과를 기다리지 않고 통신카드 점검지침을 먼저 수립하고 PCS 표준작업계획서를 개정했어요. 고장 NIM의 근본원인분석은 중장기대책으로 따로 두었어요.",
+          "whyPlausible": "고장의 근본원인을 알아야 알맞은 점검 방법과 주기를 정할 수 있다고 봤어요.",
+          "missedCues": "고장제품의 광신호 측정값이 정상제품 측정값과 크게 달라, 성능저하를 측정으로 찾는 방법은 이미 있었어요.",
+          "correctAction": "통신카드 점검지침을 먼저 수립하고, 근본원인분석은 중장기대책으로 이어 가요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "고장 NIM을 제작/공급사(미국 DRS-CCI)로 반출하여 고장 근본원인분석 수행"
+          ]
+        }
+      ]
+    }
+  ]
+}
