@@ -1,0 +1,727 @@
+{
+  "event_id": "2012-07-30_한빛6호기",
+  "metadata": {
+    "event_id": "2012-07-30_한빛6호기",
+    "title": "제어봉구동장치 전원공급계통 출력차단기 개방에 의한 원자로 자동정지",
+    "unit": "한빛6호기",
+    "event_date": "2012-07-30",
+    "event_time": "14:57",
+    "reactor_type": "PWR(KHIC) 2 Loops",
+    "report_no": "제2012-09호(120730Y6)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "78-1 (제2012-03차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2002-01-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 2002년의 첫날로 표기) 건설 당시 M-G Set의 AVR(자동전압조정기)이 설치됨(공급사: 효성중공업, 제작사: 미국 Basler). 제작사 매뉴얼의 교체 주기는 10년",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2006-03-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "2대의 M-G Set 중 1대 고장 시 다른 M-G Set로의 고장파급을 방지하기 위해 역전력 보호설비를 신설하는 설계변경서(영광5,6 M-G Set 역전력 보호설비 신설)가 승인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2007-03-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "역전력계전기 설치를 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-06-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 2011년 6월의 첫날로 표기) 10년간 운전한 AVR을 교체. 이후 사건발생 전까지 약 1년간 사용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-04-27",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": true,
+      "description": "신고리 1호기 동일 계통에서 제작사와 모델이 동일한 AVR의 기기고장이 발생. 정밀점검을 위해 제작사로 고장제품을 반출하여 원인 분석이 진행 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-07-30",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 14:57 이전) 정상운전 중. 원자로출력 100%, 전기출력 1045MWe, 가압기 압력 157㎏/㎠, 수위 52%. M-G Set 2대가 병렬 운전 중이며 출력은 각각 240V/80A",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-07-30",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 14:57:36 이전) M-G Set #1 AVR 제어불량으로 단자전압이 상승하고, M-G Set #1,2 모선에 무효순환전류가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-07-30",
+      "time_label": "14:57:36",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "M-G Set #1, #2의 역전력계전기가 동작하여 두 출력차단기가 개방되고 M-G Set #1 저주파수계전기도 동작. 제어봉이 낙하하고 CEDMCS Bus 1,2,3,4 저전압, 원자로 및 터빈/발전기 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-07-30",
+      "time_label": "14:57:37",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제어봉 낙하, 원자로 및 터빈/발전기 정지에 이어 RPS High Local PWR Density CH 'A' Trip, CH 'B' Trip 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-07-30",
+      "time_label": "14:57:37",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 원자로 자동정지 이후) 비상운전절차서(우선-01,02 및 비상-01)를 수행하여 제어봉 삽입, 증기발생기 수위 안정화 등을 확인. 방사선감시설비의 작동 관련 경보는 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-07-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건발생 직후) 현장기기 상태를 확인. M-G Set #1은 0V/0A, 전자접촉기와 출력차단기 모두 개방. M-G Set #2는 240V/0A, 전자접촉기는 닫힘, 출력차단기만 개방",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-07-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) M-G Set #1의 육안점검과 진동점검 결과 특이사항 없음. CEDMCS는 사건 전 관련 경보가 없었고, 캐비닛 내·외부, 전원공급상태, 접지영향이 정상이며, CEDMCS에서 과전압이 역가압될 가능성도 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-07-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) AVR 육안점검에서 내부소자 소손으로 추정되는 과열흔적을 확인. 성능시험 결과 정상 가변출력범위 0~100 Vdc에서 출력이 85.4~85.5 Vdc로 가변이 불가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-07-31",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 확인시험 이전) 원전운영자가 무효순환전류의 위상이 역전력계전기의 동작영역으로 진입하여 M-G Set #1,2 차단기가 개방되었음을 제시하자, 사건조사팀이 이의 실증을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-08-01",
+      "time_label": "22:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "확인시험 수행. M-G Set #1 AVR 계자전류 변화에 따라 단자전압 크기와 전류 위상차가 크게 발생하여 역전력계전기의 동작영역으로 진입하고, M-G Set #2로 흐르는 무효순환전류의 위상이 지상에서 진상으로 바뀜을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-08-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 조사 기간 중) M-G Set #1은 과부하로 속도가 저하되어 저주파수계전기(설정치 57Hz)가 동작한 것으로 분석. 이 과정에서 저주파수계전기 경보램프 소켓이 단락되면서 관련 퓨즈가 소손되었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-08-03",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 조사보고서 발행 이전) 손상기기를 교체하고 성능시험을 수행. 예방정비 주기를 1회/2주에서 1회/1주로, 감시를 매 4시간에서 2시간으로 강화. AVR 비정상시 주제어실 경보 작동설비를 설치하고 운영절차 수립과 운전원 훈련을 이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-08-04",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 원인분석과 재발방지조치는 적절하고 발전소 재가동에는 문제가 없는 것으로 판단. M-G Set 보호 및 감시설비 개선은 차기계획예방정비 시 완료하고, 전 원전의 보호체계 현황을 파악하여 재발방지대책을 수립하도록 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-10-26",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과 0 등급으로 평가. 실제 개시사건(원자로 정지)이 발생하였으나 반응도 제어 및 원자로 냉각 등 필수 안전기능이 유지되었고 추가 요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "M-G Set의 역전력계전기 작동에 따라 발전기 전원차단기 2대가 개방되어 제어봉 제어 및 구동전원이 상실되고 제어봉이 낙하함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "M-G Set #1 AVR의 외관상 열화부분이 확인되고 성능시험 결과 출력전압 제어가 불량하여, 사건의 최초 발단기기를 AVR로 분석한 것은 타당하다고 판단. 상세 고장원인은 제작사의 분석이 필요함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "두 대의 M-G Set가 병렬 운전 중인 조건에서 AVR 제어불량으로 M-G Set #1의 단자전압 크기와 위상차가 크게 발생하여, 전류의 위상이 역전력계전기의 동작영역으로 진입함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "M-G Set #1에서 M-G Set #2로 무효순환전류가 역방향으로 흐르게 되어 M-G Set #2의 역전력계전기도 동작하고, 두 차단기가 거의 동시에 개방됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "사건 관련 손상기기 교체 및 성능시험",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "AVR 유사고장 방지를 위한 설비 상시감시: 예방정비 주기 단축(1회/2주→1회/1주) 및 감시강화(매 4시간→2시간) 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "AVR 비정상시 주제어실 경보 작동설비 설치 및 운영절차 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "대응설비 운영을 위한 운전원 훈련 이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "AVR 고장 근본원인 제작사 정밀점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "차기계획예방정비시",
+      "description": "M-G Set 보호 및 감시설비 개선방안 종합검토 및 추진",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "(KINS 판단) 제작사의 원인분석을 토대로 AVR 점검방법 및 주기변경을 고려",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "(KINS 보완요구) 전 원전에 대해 제어봉구동장치 제어계통 전원공급계통의 전기적 고장에 대한 보호체계 현황을 파악하고 재발방지대책을 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "5. 보완요구사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "제어봉 구동전원을 잃어 원자로가 정지되면, 전원을 되살리기보다 비상운전절차서로 안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "함께 멈춘 두 설비라도 전압과 접촉기, 차단기 상태를 따로 기록하면 고장이 시작된 쪽을 가릴 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "text": "새 경보 설비를 달면 울렸을 때의 조치 절차와 운전원 훈련까지 함께 갖춰요.",
+      "cause_tags": [
+        "비상조치",
+        "CAP"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "겉에 보이는 흔적은 성능시험으로 확인하고, 안을 볼 수 없는 부품은 제작사의 분석을 받아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        }
+      ]
+    },
+    {
+      "text": "계산으로 설명이 되더라도, 시험으로 같은 현상을 확인한 뒤 원인을 정해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        }
+      ]
+    },
+    {
+      "text": "다른 원전에서 같은 제작사, 같은 모델의 고장이 나면 원인 분석이 끝나기 전이라도 우리 설비를 살펴봐요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 M-G Set #1의 AVR 고장 원인분석"
+        }
+      ]
+    },
+    {
+      "text": "보호장치가 설계대로 움직였더라도, 두 설비를 함께 멈추게 했다면 보호와 감시 방식을 다시 검토해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 역전력계전기 동작에 의한 차단기 #1,2 동시 개방원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    }
+  ]
+}
