@@ -1,0 +1,744 @@
+{
+  "event_id": "2012-08-19_신월성1호기",
+  "metadata": {
+    "event_id": "2012-08-19_신월성1호기",
+    "title": "제어봉구동장치 제어계통 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "unit": "신월성1호기",
+    "event_date": "2012-08-19",
+    "event_time": "10:53",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-10호(120819SW1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "78-2 (제2012-03차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기 운영허가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-07-31",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기 상업운전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-08-19",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "사건 전 출력운전(운전모드 1) 중. 원자로 열출력 100%, 원자로냉각재계통 압력 157.9kg/cm2, 평균온도 310.9℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-08-19",
+      "time_label": "10:53:11",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제어봉구동장치제어계통(CEDMCS) Abnormal 경보(CEA Disable)와 Trouble 경보 발생. 제어봉집합체 채널 A/B/C/D 위치편차 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-08-19",
+      "time_label": "10:53:11",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "핵비등이탈률-저(DNBR-Lo) 신호 발생으로 원자로가 자동정지되고, 터빈 및 발전기도 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-08-19",
+      "time_label": "10:53:11",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 원자로 정지 이후로만 확인됨) 비상운전절차서 우선-01(원자로트립 후 조치), 우선-02(사고진단), 비상-01(원자로트립)을 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-08-19",
+      "time_label": "10:53:11",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 원자로 정지 이후로만 확인됨) 증기우회제어계통, 가압기 압력 및 수위제어계통, 급수제어계통 등이 작동되어 1차 및 2차 계통의 주요 운전변수가 고온대기 조건에서 안정적으로 유지됨. 방사선감시설비 경보는 발생하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 사건전개기록지, 경보목록 등을 확인. 정지그룹 B 내 부그룹 #6의 제어봉집합체 #24가 낙하하여 다른 제어봉집합체(#22, 26, 28)와 위치편차가 발생했고, 노심보호연산기의 DNBR 계산에 페널티 1.32가 부가되어 신호가 발생한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없음) 전력함(PSA) #6을 인출해 구동코일 전원 공급회로를 점검. 3상 회로 인입부의 차단기가 개방되고 A상 및 B상 회로의 퓨즈가 용단된 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 구동코일, 실리콘제어정류소자(SCR), 절연상태 등을 점검. Upper Gripper 구동코일 A상 SCR의 순/역방향 저항이 1.64Ω으로 측정되어(기준값 2MΩ 이상) 양극-음극이 통전 상태로 손상된 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 구동회로를 분석. A상 SCR 손상으로 A상 회로에 지속적으로 교류전압이 인가되는 상태에서 B상 SCR에 Gate 신호가 부가되는 순간 A상과 B상이 단락되어 과전류가 발생한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "사건조사팀",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) A상 SCR 고장을 유발한 원인을 규명하기 위해 원전운영자에게 전력함 부품들의 영향 분석을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없음) ZCD 카드는 전력함에 하나씩 설치되어 제어봉집합체 4개 모두에 신호를 전달하므로, 제어봉집합체 #24의 SCR 및 퓨즈에만 손상을 미칠 가능성은 없는 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 광격리카드 육안점검에서 A상 Gate 프린트 배선의 변색 흔적을 확인하고, A상 및 B상 회로 단락에 의한 과전류의 영향으로 평가. 기능점검 결과 카드 성능에는 이상 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 전력함 내부 다른 부품의 영향으로 SCR 고장이 발생하였을 가능성은 없는 것으로 평가하고 SCR 기기 자체 고장으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 고장 PSA 및 광격리카드를 신품으로 교체. 광격리카드 소자 기능별 입력신호에 따른 출력파형 건전성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없음) PSA 전량(19개) 기능점검. 73개 제어봉집합체 구동코일 전량(292개 코일)의 출력파형 건전성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-08-20",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없음) 교체된 PSA #6의 제어봉집합체 동작시험으로 운전가능성을 확인하고, 최종시험으로 #24 제어봉의 정상적인 구동을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 표지 기준) 고장 난 SCR의 근본원인을 규명하기 위해 공급사(미국, WEC)로 반출하여 정밀점검 추진",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-08-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 표지 기준) 장기조치로 제어봉구동장치 제어계통 이중화 추진계획 수립과 단일 제어봉집합체 낙하시 원자로정지 방지 설계변경을 제시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-08-23",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 표지 기준) 원자로의 안전성은 유지되었고, 운영자의 조치사항과 원전상태를 평가한 결과 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 안전성평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-10-26",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": true,
+      "description": "등급평가 안건 상정. 발생빈도는 예상된 사건, 안전기능은 완전충족, 추가 상향 요인은 해당 없음으로 평가하여 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "정지그룹 B 내 부그룹 #6에 속한 제어봉집합체 #24가 낙하하여 부그룹 내 다른 제어봉집합체(#22, 26, 28)와 위치편차가 발생. 노심보호연산기의 DNBR 계산에 페널티가 부가되어 DNBR-Lo 신호로 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "3상 회로의 퓨즈 A, B 용단 및 차단기 개방으로 제어봉집합체 #24의 구동코일 전원이 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "Upper Gripper 구동코일 A상 회로의 SCR이 통전 상태로 손상되어, B상 SCR에 Gate 신호가 부가되는 순간 A상과 B상이 단락되면서 과도한 고장전류가 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "SCR 손상은 전력함 내부 다른 부품의 영향이 아닌 SCR 기기 자체 고장으로 확인. 자체 손상 원인은 공급사 정밀점검을 수행할 예정으로 조사보고서 작성 시점에는 규명되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "단일 제어봉집합체 낙하 시에도 원자로 정지를 수반하는 과도상태가 생김. 이를 방지하는 설계변경 계획은 재발방지대책으로 타당한 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 안전성평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "고장 PSA 및 광격리카드 신품 교체 및 동작시험(광격리카드 출력파형 건전성 확인, 교체된 PSA #6의 제어봉집합체 동작시험)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "PSA 전량(19개) 기능점검. 73개 제어봉집합체 구동코일 전량(292개 코일)의 출력파형 건전성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "해당 제어봉 구동 확인시험. 기기 교체 및 점검 후 최종시험으로 #24 제어봉의 정상적인 구동을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "고장기기를 공급사(미국, WEC)로 반출하여 정밀점검 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "제어봉구동장치 제어계통 이중화 추진계획 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "단일 제어봉집합체 낙하시 원자로정지 방지 설계변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "원자로가 정지되면 짐작되는 원인이 있어도 사고진단 절차를 거쳐 다음 절차서로 넘어가요.",
+      "cause_tags": [
+        "절차 준수",
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "핵비등이탈률-저 신호는 제어봉 위치편차만으로도 나올 수 있으니, 기록지와 경보목록으로 원인을 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "저항값은 기준값과 상별 값을 함께 견주어 손상된 소자를 가려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "의심되는 부품이 몇 개의 제어봉에 신호를 주는지 보면, 실제 손상 범위와 맞는지 따질 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "부품을 바꾼 뒤에는 출력파형에서 멈추지 말고 제어봉의 실제 구동까지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 소자를 찾은 다음에는 무엇이 그 고장을 일으켰는지 주변 부품의 영향까지 살펴요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "안전기능이 유지된 사건도 부품 하나의 고장이 원자로 정지로 이어지지 않게 개선할 점을 찾아요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 안전성평가"
+        }
+      ]
+    }
+  ]
+}
