@@ -102,9 +102,9 @@ OPIS에 새 사건이 올라오면 **등급평가가 확정된 뒤** 이 순서�
 | ① 자동 수집 | `collect.yml` (매주 월 09:00 KST) | OPIS 「사고·고장 검색」에서 2021년 이후·index.csv에 없는 사건을 찾아 조사보고서·등급평가 PDF를 받고 PR `data: OPIS 신규 사건 N건 수집 (<날짜>)`을 연다 | 실행 요약에 `신규 N건`·제외 사유별 건수 |
 | ② 수집 PR 병합 | 담당자 | PR 본문 체크리스트: 안전문화결여_등급상향 열 채우기(등급평가 PDF의 "안전문화 결여" 확인 → `1`/`0` → `npm run gen:events && npm run gen:seed` → 커밋), PDF 2종이 맞는 사건인지, CI 통과 | 병합 후 라이브러리·도감에 사건 표시(배포 후) |
 | ③ 콘텐츠 작성 | Claude Code | 원문을 읽고 `content/authored/<사건>/`(구조화 + 3직무 시나리오) 작성 → `python -m pipeline.authored <사건> --strict` 규칙 문제·경고 0 → `docs/11` 3절에 검수 확인사항 → PR | PR CI(app·db·pipeline) |
-| ④ 운영 적재 | 담당자 확인 후 | Actions → `load-authored` → `event`=`<사건>` `dry_run` 켠 채 → 미리보기 확인 → 끄고 다시 실행 | `/admin/scenarios`·`/admin/structure`에 **검수 대기** |
+| ④ 운영 적재 | 담당자 확인 후 | Actions → `load-authored` → `event`=`<사건>` `dry_run` 켠 채 → 미리보기 확인 → 끄고 다시 실행 → Review deployments에서 승인 | `/admin/scenarios`·`/admin/structure`에 **검수 대기** |
 | ⑤ 검수·게시 | 검수자(사람) | `/admin/structure` 구조화 게시 → `/admin/scenarios` 직무별 게시 (반려 시 사유를 남기면 다음 작성에 반영) | 학습자 화면에 "✓ 사람 검수" |
-| ⑥ AI 조사관(쓸 때만) | 담당자 | Actions → `chunk` → `event`=`<사건>`, `dry_run` 끄고 | 사건 상세에서 질문하면 이 사건 출처 인용 |
+| ⑥ AI 조사관(쓸 때만) | 담당자 | Actions → `chunk` → `event`=`<사건>`, `dry_run` 끄고 → 승인 | 사건 상세에서 질문하면 이 사건 출처 인용 |
 
 **등급 확정 전 사건은 어떻게 되나**
 - 목록 등급이 `평가예정`(제목에 "(조사중)")인 사건은 수집하지 않습니다(요약에 `제외: eventSeqn=… (등급 평가예정)`). index.csv에 넣지 않았으므로, 등급이 확정되어 목록에 `0`·`1`·`2` 등으로 바뀐 **다음 주 실행에서 자동으로 신규로 잡힙니다.** 따로 할 일은 없습니다.
