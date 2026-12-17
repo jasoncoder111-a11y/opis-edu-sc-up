@@ -1,0 +1,538 @@
+{
+  "event_id": "2011-12-15_월성4호기",
+  "metadata": {
+    "event_id": "2011-12-15_월성4호기",
+    "title": "계획예방정비 기간 중 가압기 증기배출밸브 배관 연결부(용접부) 누설 발생",
+    "unit": "월성4호기",
+    "event_date": "2011-12-15",
+    "event_time": "10:24",
+    "reactor_type": "PHWR 2 Loops",
+    "report_no": "2011-13호(111215W4)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-4 (제2012-01차)",
+    "report_basis": "원자력안전위원회고시 제2011-11호 별표 3.5 “원자로 압력경계에서 관통결함이 발견되었거나 누설이 확인된 경우”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "1. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "2. 사건발생 전 발전소 상태"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-15",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제10차 계획예방정비의 정비활동 종료 후 재기동을 위해 가열 중. 원자로 출력 0%(mode 5: 보증정지), 원자로냉각재 온도/압력 52.3℃/5.3kg/cm2. 가압기는 압력 70bar의 격리상태",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "2. 사건발생 전 발전소 상태"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-12-15",
+      "time_label": "10:21",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로건물 내 삼중수소 농도(R-501, FTAM) 0.12DAC",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-12-15",
+      "time_label": "10:24",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건 발생일시. 가압기 압력 70bar의 격리상태에서 원자로건물 내의 삼중수소 농도가 증가하여 현장점검 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "2. 사건발생 전 발전소 상태"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-12-15",
+      "time_label": "11:00",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로건물 내 삼중수소 농도(R-501, FTAM) 33.1DAC",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-12-15",
+      "time_label": "14:40",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로건물 내 삼중수소 농도(R-501, FTAM) 9.1DAC. 현장점검 결과 가압기 증기배출밸브(PCV5)의 전단(가압기측) 용접부에서 누설이 발견되어 정비를 위해 감압(발견·감압 시각은 보고서에 없음). 누설부위는 안전등급 1등급, 배관 직경 2inch, 공칭두께 5.2mm",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2011-12-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 발행일 기준, 수행 날짜는 보고서에 없음) 누설이 확인된 부위에 대한 침투탐상시험(PT), 방사선투과시험(RT)을 수행. 용접부 균열진전에 의한 표면부 크랙(2mm×3) 및 내부 약 10cm 균열 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2011-12-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 발행일 기준, 수행 날짜는 보고서에 없음) 보수계획 수립 및 보수작업 수행. 결함위치 확인(RT), 결함부위 제거, 보수용접(GTAW), 용접부 비파괴검사(RT 및 PT) 및 계통누설시험의 순서로 진행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2011-12-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 발행일 기준, 수행 날짜는 보고서에 없음) 유사문제 발생 가능성이 있는 부위 점검. PCV-6 용접부(전·후단 2개소)는 RT 및 PT, 압력경계 내 2inch 안전등급 1 밸브 용접부 12개소는 PT 수행결과 결함없이 건전함을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3. 원전운영자 조치사항 평가결과"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2011-12-17",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(조사보고서 발행일 기준, 수행 날짜는 보고서에 없음) 선량평가 결과 집단선량(총 75명) 6.56man-mSv, 개인 최대선량 0.44mSv. 전체 작업자 중 최대선량자에 대한 연간선량은 12.24mSv로 연간 선량한도를 초과하는 피폭은 없는 것으로 판단. 중수누설량은 6.2kg",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 배관 연결부 누설 확인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2011-12-17",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "12.15부터 전문가를 현장에 파견해 정비활동 적절성 평가 및 입회. 원전운영자의 원인평가, 조치사항 및 조치계획이 적절함을 확인하고, 월성 1, 2, 3호기 유사부위 점검과 결함 발생원인 규명을 추가 규제조치 필요사항으로 제시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "4. 추가 규제조치 필요사항"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가결과(안) 상정. 안전층의 수 3개 초과, 추가요인(공통원인고장, 부적절한 절차, 안전문화 결여) 해당 없음으로 0 등급 평가. 균열원인은 상세분석 중",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가결과"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "가압기 증기배출밸브(PCV5)와 배관의 연결부 용접부에서 균열진전에 의한 표면부 핀홀이 발생하여 누설",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "누설부의 비파괴검사 결과(RT)를 확인한 결과, 균열발생에 의한 누설임을 확인",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "3. 원전운영자 조치사항 평가결과"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "가압기 증기배출밸브 전단 용접부 누설 발견 후 정비를 위해 감압",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "누설이 확인된 부위에 대한 침투탐상시험(PT), 방사선투과시험(RT) 수행으로 누설원인 규명",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "보수작업 대상, 작업일정, 적용 기술요건, 작업절차서 및 작업순서 등을 기술한 보수계획 수립",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "결함부위 제거 후 보수용접(GTAW), 용접부 비파괴검사(RT 및 PT) 및 계통누설시험 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동일한 가동환경, 재질 및 구조의 PCV-6 용접부에 대한 방사선투과시험 및 침투탐상시험 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3. 원전운영자 조치사항 평가결과"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "압력경계 내에 위치한 2inch 안전등급 1 밸브 용접부에 대한 침투탐상시험 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3. 원전운영자 조치사항 평가결과"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "누설지역 작업자와 원자로건물 내 작업자의 삼중수소 농도 증가 관련 선량평가 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "월성 1, 2, 3호기에 대해 유사부위 점검 수행",
+      "due_text": "차기 계획예방정비기간 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "4. 추가 규제조치 필요사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "가동환경 분석, 건설시의 결함 존재여부 확인 등 결함 발생원인을 규명",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "4. 추가 규제조치 필요사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "재기동을 위해 가열하다가 삼중수소 농도가 오르면 현장점검으로 새는 곳을 찾고, 정비할 수 있게 감압해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "text": "원자로 압력경계의 누설은 확인된 것만으로 보고 대상이에요. 농도가 내려도 판단은 달라지지 않아요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "1. 사건개요"
+        }
+      ]
+    },
+    {
+      "text": "겉에 보이는 핀홀만 보지 않고 방사선투과시험과 침투탐상시험으로 용접부 안쪽 균열까지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    },
+    {
+      "text": "결함부위를 제거하고 보수용접한 뒤 비파괴검사와 계통누설시험까지 마쳐요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        }
+      ]
+    },
+    {
+      "text": "결함이 나온 용접부와 가동환경·재질·구조가 같은 곳, 압력경계 안의 비슷한 밸브까지 점검 범위를 넓혀요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 원전운영자 조치사항"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3. 원전운영자 조치사항 평가결과"
+        }
+      ]
+    },
+    {
+      "text": "누설은 균열 때문이라고 확인해도, 균열이 왜 생겼는지는 따로 규명해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "4. 추가 규제조치 필요사항"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 삼중수소 농도 증가 원인"
+        }
+      ]
+    }
+  ]
+}
