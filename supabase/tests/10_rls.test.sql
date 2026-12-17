@@ -276,7 +276,12 @@ select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-0000000000
 select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000003') = 'draft', '반려하면 초안으로');
 select pg_temp.assert((select count(*) from public.reviews where target_id = '20000000-0000-0000-0000-000000000003'
   and decision = 'request_changes' and comment = '3쪽 인용을 확인해 주세요' and reviewer_id = auth.uid()) = 1, '반려 기록에 사유가 남는다');
--- 게시: 시나리오·장면·선택지가 함께 게시되고, 같은 사건·직무의 이전 게시본(…0001)은 내려간다
+-- 첫 승인(관리자)은 게시하지 않고 1/2로 남는다 (2인 승인, 20261212000026. 자세한 시험은 95_two_approvals)
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000c', true);
+select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-000000000003', 'publish', null) = 'approved_once', '첫 승인은 게시하지 않는다');
+select pg_temp.assert((select status from public.scenarios where id = '20000000-0000-0000-0000-000000000001') = 'published', '첫 승인 때 이전 게시본은 그대로');
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', true);
+-- 두 번째 승인 → 게시: 시나리오·장면·선택지가 함께 게시되고, 같은 사건·직무의 이전 게시본(…0001)은 내려간다
 select pg_temp.assert(public.review_scenario('20000000-0000-0000-0000-000000000003', 'publish', '확인함') = 'published', 'reviewer는 게시한다');
 select pg_temp.assert((select reviewed_at is not null from public.scenarios where id = '20000000-0000-0000-0000-000000000003'), '게시하면 사람 검수 시각을 남긴다');
 select pg_temp.assert((select qa_status from public.scenarios where id = '20000000-0000-0000-0000-000000000003') = 'needs_attention', '게시해도 AI 검수 결과(qa_status)는 그대로 둔다');

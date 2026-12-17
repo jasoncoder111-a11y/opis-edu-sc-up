@@ -103,7 +103,7 @@ OPIS에 새 사건이 올라오면 **등급평가가 확정된 뒤** 이 순서�
 | ② 수집 PR 병합 | 담당자 | PR 본문 체크리스트: 안전문화결여_등급상향 열 채우기(등급평가 PDF의 "안전문화 결여" 확인 → `1`/`0` → `npm run gen:events && npm run gen:seed` → 커밋), PDF 2종이 맞는 사건인지, CI 통과 | 병합 후 라이브러리·도감에 사건 표시(배포 후) |
 | ③ 콘텐츠 작성 | Claude Code | 원문을 읽고 `content/authored/<사건>/`(구조화 + 3직무 시나리오) 작성 → `python -m pipeline.authored <사건> --strict` 규칙 문제·경고 0 → `docs/11` 3절에 검수 확인사항 → PR | PR CI(app·db·pipeline) |
 | ④ 운영 적재 | 담당자 확인 후 | Actions → `load-authored` → `event`=`<사건>` `dry_run` 켠 채 → 미리보기 확인 → 끄고 다시 실행 | `/admin/scenarios`·`/admin/structure`에 **검수 대기** |
-| ⑤ 검수·게시 | 검수자(사람) | `/admin/structure` 구조화 게시 → `/admin/scenarios` 직무별 게시 (반려 시 사유를 남기면 다음 작성에 반영) | 학습자 화면에 "✓ 사람 검수" |
+| ⑤ 검수·게시 | 검수자(사람) | `/admin/structure` 구조화 게시 → `/admin/scenarios` 직무별 게시(026 적용 뒤 검수자 2명 승인) (반려 시 사유를 남기면 다음 작성에 반영) | 학습자 화면에 "✓ 사람 검수" |
 | ⑥ AI 조사관(쓸 때만) | 담당자 | Actions → `chunk` → `event`=`<사건>`, `dry_run` 끄고 | 사건 상세에서 질문하면 이 사건 출처 인용 |
 
 **등급 확정 전 사건은 어떻게 되나**

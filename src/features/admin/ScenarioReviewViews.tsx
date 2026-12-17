@@ -4,6 +4,7 @@ import { scenarioReview } from "@/composition.server";
 import type { ContentStatus } from "@/domain/event";
 import type { Citation } from "@/domain/scenario";
 import {
+  APPROVALS_REQUIRED,
   belowCount,
   JOB_MODE_LABEL,
   parseScenarioId,
@@ -90,7 +91,7 @@ function Scores({ cells }: { cells: ScoreCell[] }) {
   );
 }
 
-function StatusChips({ item }: { item: Pick<ScenarioReviewListItem, "status" | "qaStatus" | "qaIterations" | "version" | "lastRun"> }) {
+function StatusChips({ item }: { item: Pick<ScenarioReviewListItem, "status" | "qaStatus" | "qaIterations" | "version" | "lastRun" | "approval"> }) {
   const badge = qaBadge(item.qaStatus, item.lastRun);
   return (
     <span className="flex flex-wrap items-center gap-1.5">
@@ -99,6 +100,7 @@ function StatusChips({ item }: { item: Pick<ScenarioReviewListItem, "status" | "
         {QA_BADGE_LABEL[badge]}
         {badge !== "authored" && item.qaIterations > 0 ? ` · ${item.qaIterations}회차` : ""}
       </Chip>
+      {item.approval?.firstApproved && <Chip tone="grade">승인 1/{APPROVALS_REQUIRED}</Chip>}
       <Chip>v{item.version}</Chip>
     </span>
   );
@@ -154,6 +156,7 @@ async function ScenarioReviewList({ params }: { params: SearchParams }) {
           {data.items.map((item) => {
             const cells = scoreCells(item.lastRun?.scores ?? null, RUBRIC);
             const problems = item.lastRun?.ruleProblems.length ?? 0;
+            const rejection = data.rejections.get(item.id);
             const below = item.lastRun?.scores ? belowCount(cells) : null;
             return (
               <li key={item.id}>
@@ -185,6 +188,13 @@ async function ScenarioReviewList({ params }: { params: SearchParams }) {
                       {!item.event.published && <p className="mt-1 text-ink-sub">사건 게시 전</p>}
                     </div>
                   </div>
+                  {rejection && (
+                    <p className="mt-2 whitespace-pre-line break-words border-l-2 border-line pl-2 text-caption">
+                      <strong>반려 사유</strong> · {formatDate(rejection.createdAt.slice(0, 10))}
+                      {"\n"}
+                      {rejection.comment}
+                    </p>
+                  )}
                 </Link>
               </li>
             );
@@ -237,8 +247,18 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
         {!d.event.published && (
           <p className="mt-2 text-caption text-ink-sub">이 사건은 아직 게시 전이라, 시나리오를 게시해도 사건이 게시될 때 학습자에게 보여요.</p>
         )}
+        {d.approval && !published && (
+          <p className="mt-2 text-caption text-ink-sub">
+            {!d.approval.firstApproved
+              ? `서로 다른 검수자 ${APPROVALS_REQUIRED}명이 승인하면 게시돼요. 아직 승인이 없어요.`
+              : d.approval.mine
+                ? `내가 승인했어요 (1/${APPROVALS_REQUIRED}). 다른 검수자 1명이 더 승인하면 게시돼요.`
+                : `다른 검수자가 승인했어요 (1/${APPROVALS_REQUIRED}). 승인하면 바로 게시돼요.`}{" "}
+            내용을 고치면 앞선 승인은 무효가 돼요.
+          </p>
+        )}
         <div className="mt-3">
-          <ScenarioReviewActions scenarioId={d.id} actions={reviewActions(d.status)} />
+          <ScenarioReviewActions scenarioId={d.id} actions={reviewActions(d.status, d.approval)} approval={d.approval} />
         </div>
       </Card>
 

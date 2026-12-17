@@ -1,7 +1,7 @@
 /** 스태프(검수자·관리자) 시나리오 검수·게시 포트 (T6.3). 실제 권한 검사는 DB(RLS is_staff, review_scenario 함수)가 한 번 더 한다. */
 import type { ContentStatus } from "@/domain/event";
 import type { Citation, JobMode, QaStatus } from "@/domain/scenario";
-import type { QaRunSummary, ReviewAction, ReviewStatus } from "@/domain/scenarioReview";
+import type { QaRunSummary, RejectionNote, ReviewAction, ReviewStatus, ScenarioApproval } from "@/domain/scenarioReview";
 
 export interface ReviewEventInfo {
   /** 앱 사건 id (폴더명 YYYY-MM-DD_호기). 없으면 null */
@@ -24,12 +24,17 @@ export interface ScenarioReviewListItem {
   event: ReviewEventInfo;
   /** 마지막 검수루프 회차. 기록이 없으면 null */
   lastRun: QaRunSummary | null;
+  /** 2인 승인 상태. 마이그레이션 026 전 DB면 null */
+  approval: ScenarioApproval | null;
 }
 
 export interface ScenarioReviewList {
   status: ReviewStatus;
   counts: Record<ReviewStatus, number>;
+  /** 1/2 승인된 것 먼저, 그다음 최신 사건 순 */
   items: ScenarioReviewListItem[];
+  /** 초안·반려 목록에서만: 시나리오 id → 아직 풀리지 않은 최근 반려 사유 */
+  rejections: Map<string, RejectionNote>;
 }
 
 export interface ReviewChoice {
@@ -91,10 +96,13 @@ export interface ScenarioReviewDetail extends ScenarioReviewListItem {
   provenance: ReviewProvenance | null;
 }
 
-/** 쓰기 결과. denied: 스태프 아님·로그인 전, invalid: 지금 상태에서 할 수 없는 동작·사유 없음, failed: 그 밖 */
+/**
+ * 쓰기 결과. status는 바뀐 상태이고 approved_once는 첫 승인(게시 전 1/2).
+ * denied: 스태프 아님·로그인 전, invalid: 지금 상태에서 할 수 없는 동작·사유 없음, stale: 화면을 연 뒤 내용이 바뀜, failed: 그 밖
+ */
 export type ScenarioReviewWriteResult =
-  | { ok: true; status: ContentStatus }
-  | { ok: false; reason: "denied" | "invalid" | "failed" };
+  | { ok: true; status: ContentStatus | "approved_once" }
+  | { ok: false; reason: "denied" | "invalid" | "stale" | "failed" };
 
 export interface ScenarioReviewAdmin {
   /** 로그인한 사용자가 스태프(reviewer·admin)인지 */
@@ -103,5 +111,5 @@ export interface ScenarioReviewAdmin {
   list(status: ReviewStatus): Promise<ScenarioReviewList | null>;
   /** 스태프가 아니면 null, 없는 시나리오면 undefined */
   get(id: string): Promise<ScenarioReviewDetail | null | undefined>;
-  act(id: string, action: ReviewAction, note: string | null): Promise<ScenarioReviewWriteResult>;
+  act(id: string, action: ReviewAction, note: string | null, seenRev: number | null): Promise<ScenarioReviewWriteResult>;
 }
