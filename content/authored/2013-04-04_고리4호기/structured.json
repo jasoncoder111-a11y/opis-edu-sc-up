@@ -1,0 +1,843 @@
+{
+  "event_id": "2013-04-04_고리4호기",
+  "metadata": {
+    "event_id": "2013-04-04_고리4호기",
+    "title": "주변압기 보호계전기 동작에 의한 터빈-발전기 및 원자로 자동정지",
+    "unit": "고리4호기",
+    "event_date": "2013-04-04",
+    "event_time": "16:34",
+    "reactor_type": "PWR(Westinghouse) 3 Loops",
+    "report_no": "2013-02호(130404K4)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "81-1 (제2013-03차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-02-20",
+      "time_label": null,
+      "actor": "고리1∼4호기 송·수전선로 개선공사 설계용역기관",
+      "is_decision_point": false,
+      "description": "통합스위치야드 공사의 계전분야 설계사에게 고리3,4호기 보호 및 제어케이블 자료·도면(주변압기 비율차동계전 587MT 포함)을 송부",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-05-21",
+      "time_label": null,
+      "actor": "설계용역기관·계전분야 설계사",
+      "is_decision_point": true,
+      "description": "통합스위치야드 제어설계 관련 회의에서 주변압기 비율차동계전기의 계기용변류기를 Δ 결선하는 것으로 협의, 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-09-18",
+      "time_label": null,
+      "actor": "통합스위치야드 설계용역기관",
+      "is_decision_point": false,
+      "description": "기존까지 Y 결선으로 표기된 것을 Δ 결선으로 변경하는 것으로 설계도면을 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-11-01",
+      "time_label": null,
+      "actor": "한전",
+      "is_decision_point": true,
+      "description": "(원문은 2012.9∼11 기간, 날짜는 마지막 달의 첫날) 고리3호기 제21차 계획예방정비 기간 중 3호기용 계기용변류기 결선을 Y에서 Δ로 변경. 당시 운영 중이던 4호기용 송·수전선로의 계기용변류기 결선은 변경하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.3 스위치야드 계기용 변류기 결선방식 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-04-01",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(원문은 2013.1∼4 기간, 날짜는 마지막 달의 첫날) 고리4호기 제21차 계획예방정비 기간에도 통합스위치야드 내 해당 변류기의 결선을 변경하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.3 스위치야드 계기용 변류기 결선방식 오류 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-04-02",
+      "time_label": "23:40",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "계획예방정비를 마치고 원자로 임계 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-04-03",
+      "time_label": "22:05",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "발전기 출력 계통병입. 소내 전력계통 보호설비 시험절차서에 위상각 측정이 누락되어, 계통병입 이후 위상각 측정은 수행되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-04-04",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 16:34:19 이전) 출력상승 중. 원자로 열출력 66%, 발전기출력 658 MWe, 원자로냉각재계통 평균온도 302.8℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건 전 발전소 운전상태"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-04-04",
+      "time_label": "16:34:19",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "주변압기 B상 비율차동보호계전기(587MT) 작동, 통합스위치야드 차단기(7B00, 7B72) 개방, 터빈-발전기 및 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-04-04",
+      "time_label": "16:34:19",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 자동정지 시각, 개별 조치 시각은 원문에 없음) 비상운전절차서 비상-0(원자로트립 또는 SI), 보조-0.1(원자로트립 시 조치), 진단-0(CSF Tree)을 수행하여 안전상태 유지를 위한 필요조치를 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-04-04",
+      "time_label": "16:34:19",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 자동정지 시각, 도달 시각은 원문에 없음) 증기덤프계통, 가압기 압력 및 수위 제어계통, 급수제어계통 등이 작동하여 주요 운전변수가 고온대기 조건에서 안정적으로 유지됨. 비정상적인 방사선 증가 및 경보 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 사건전개기록지와 경보목록 등으로 비율차동보호계전기 작동, 차단기 개방, 터빈-발전기 정지, 원자로 자동정지의 순서를 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 계전기 작동 원인을 확인하기 위해 전력계통 상태감시기, 주변압기-통합스위치야드 송전선로, 비율차동보호계전기 내부 건전성 및 입력신호 연결부 등을 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 고압구간 전류 입력신호를 공급하는 계기용변류기가 설계도면(Δ 결선)과 다르게 Y 결선으로 결선되어 있는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 비율차동보호계전기 작동원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 결선방식에 따른 계전기 회로 동작특성 분석. 고압구간이 Y 결선이면 위상차 영향으로 계전기 내부에 전류 차이가 발생하고, 발전기 출력이 정격출력의 64%에 도달할 때 1.13 A 정도이며 오차 등을 고려하면 동작 설정치 이상으로 증가할 수 있는 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 비율차동보호계전기 작동원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "KINS 조사팀",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 보호계전기 관리지침에는 시험 시 원칙적으로 위상각 측정을 수행하도록 기술되어 있으나 시험절차서에는 누락되어, 계통병입 이후 결선 오류를 발견하지 못한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 4호기 주변압기 비율차동보호계전기에 사용되는 통합스위치야드 내 계기용변류기의 결선을 Δ 형식으로 변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 고리3,4호기 기동용변압기·주변압기 보호용 및 신고리1∼4호기 강압변압기 보호용 계기용변류기(총 32개) 결선의 도면 일치상태 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 주변압기 전기성능(권선간 절연저항, 유중가스분석, 절연역률시험 등)과 A/B/C상 각 계전기(전류인가시험, 절연저항시험 등)의 건전성 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 스위치야드 설비관리 및 점검체계 개선, 변류기 결선상태 확인 절차 보완, 시험 계통병입 공정 신설 검토, 보호계전기반 디지털 설비화 개선 등 장기대책 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2013-04-09",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 원전운영자의 조치와 대책이 타당하며 기술적 측면에서 재가동에 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2013-07-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "(날짜는 등급평가 안건 상정일) 원자로 정지 사건을 0 등급으로 평가. 공통원인 고장, 부적절한 절차, 안전문화 결여는 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "주변압기 고압구간의 전류 입력신호를 공급하는 통합스위치야드 내 계기용변류기가 설계도면(Δ 결선)과 다르게 Y 결선으로 되어 있어, 입력전류의 위상차 영향으로 비율차동보호계전기 내부에 전류 차이가 발생하고 계전기(587MT)가 작동함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 비율차동보호계전기 작동원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.3 스위치야드 계기용 변류기 결선방식 오류 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "계기용변류기의 결선 오류 때문에 비율차동보호계전기에서 전류 차이가 발생하여 동작한 것으로 분석한 원전운영자의 평가결과는 적절하다고 판단. 계전기 작동으로 차단기가 개방되어 터빈-발전기가 정지되고 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 비율차동보호계전기 작동원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "고리3호기용 계기용변류기는 3호기 계획예방정비 기간 중 Δ 결선으로 변경하였으나 당시 운영 중이던 4호기용은 변경하지 못했고, 2013년 4호기 계획예방정비 기간에도 변경하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.3 스위치야드 계기용 변류기 결선방식 오류 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "description": "보호계전기 관리지침에는 위상각 측정을 수행하도록 기술되어 있으나 소내 전력계통 보호설비 시험절차서에는 누락되어, 계통병입 이후 위상각 측정으로 발견할 수 있었던 결선 오류를 발견하지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "4호기 주변압기 비율차동보호계전기에 사용되는 통합스위치야드 내 계기용변류기의 결선을 Δ 형식으로 변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "통합스위치야드 내 발전소 설비보호를 위한 계기용변류기(총 32개) 결선의 도면 일치상태 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "주변압기 건전성 점검(권선간 절연저항, 유중가스분석, 절연역률시험 등)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "주변압기 비율차동보호계전기 건전성 점검(A/B/C상 각 계전기 전류인가시험, 절연저항시험 등)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 4월, 계통병입 후",
+      "description": "4호기 주변압기 보호계전기(587MT, 587U) 실부하 위상각 측정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 6월",
+      "description": "전 원전 스위치야드 설비관리 및 점검체계 개선: 한수원-한전 간 점검구간 세분화와 도면·설비 표기, 한전 관리부분 협조점검 절차 수립·시행, 정비품질 관리 강화",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 8월",
+      "description": "고리3,4호기 보호계전기 실부하 위상각 측정 절차서 신규 작성, 종합운전절차서 및 기동공정 내 측정단계 반영, 보호계전기 관리지침서 개정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 12월",
+      "description": "전 발전소 보호계전기 시험절차서 재검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 12월",
+      "description": "고리3,4호기 기동 시 위상각 측정, 설비점검 등을 위한 시험 계통병입 공정 신설 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2016년 12월",
+      "description": "발전기 및 주변압기 보호계전기반 디지털 설비화 개선(기계식을 3중화 디지털 보호계전기로 교체)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "전기설비 보호동작으로 원자로가 정지해도 비상운전절차서를 순서대로 수행하며 안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "여러 설비가 한꺼번에 멈추면 사건전개기록지와 경보목록을 맞춰 무엇이 먼저 작동했는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "계통병입 뒤 실제 부하가 걸린 상태에서 위상각을 측정하면 변류기 결선 오류를 찾을 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "관리지침에는 있는데 시험절차서에는 없는 항목을 보면, 건너뛰지 말고 차이를 알리고 채워요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "보호계전기가 작동하면 계전기 자체뿐 아니라 입력신호를 보내는 변류기 결선까지 도면과 맞춰 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 비율차동보호계전기 작동원인"
+        }
+      ]
+    },
+    {
+      "text": "운전 중이라 함께 바꾸지 못한 설비는 남은 작업으로 올려 두고, 다음 정비 때 현장 결선까지 확인해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 통합스위치야드 계기용변류기 오결선 원인"
+        }
+      ]
+    },
+    {
+      "text": "관리 기관이 나뉘는 설비는 점검구간을 세분화해 도면과 설비에 표기하고, 협조점검 절차를 함께 만들어요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    }
+  ]
+}
