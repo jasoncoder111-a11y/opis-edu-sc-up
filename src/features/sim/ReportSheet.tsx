@@ -10,6 +10,7 @@ import { reportScene } from "./reportActions";
 export function ReportSheet({ sceneId }: { sceneId: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const pressedBackdrop = useRef(false); // 글을 끌어 선택하다 배경에서 놓아도 닫히지 않게, 누른 곳도 본다
   const titleId = useId();
   const reasonId = useId();
   const hintId = useId();
@@ -48,8 +49,11 @@ export function ReportSheet({ sceneId }: { sceneId: string }) {
         ref={dialog}
         aria-labelledby={titleId}
         onClose={() => trigger.current?.focus()}
+        onPointerDown={(e) => {
+          pressedBackdrop.current = e.target === e.currentTarget;
+        }}
         onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close(); // 바깥(배경) 탭
+          if (pressedBackdrop.current && e.target === e.currentTarget) dialog.current?.close(); // 바깥(배경) 탭
         }}
         className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-card border border-line bg-surface p-0 text-left text-ink backdrop:bg-ink/40"
       >
