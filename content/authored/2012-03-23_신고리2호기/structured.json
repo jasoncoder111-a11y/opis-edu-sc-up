@@ -1,0 +1,941 @@
+{
+  "event_id": "2012-03-23_신고리2호기",
+  "metadata": {
+    "event_id": "2012-03-23_신고리2호기",
+    "title": "출력상승시험 중 증기발생기 저수위에 의한 원자로자동정지",
+    "unit": "신고리2호기",
+    "event_date": "2012-03-23",
+    "event_time": "20:19",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-05호(120323SK2)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-9 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 2호기 운영허가. 이후 시운전 기간 중 급수승압펌프 입구여과기는 계통 내 잔존 이물질 제거와 기기 보호를 목적으로 다소 작은 크기의 구멍을 갖는 40 Mesh를 사용",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-02-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "세정작업 시 급수승압펌프 입구여과기에 축적된 금속성 슬러지의 성분분석을 실시. 주요성분은 철산화물인 자철광(Fe3O4)으로 분석됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-03-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(시각은 보고서에 없고 시험 착수 전) 100% 부하탈락시험, 소내부하운전 입증시험, 소외전원상실시험을 이어서 수행하고 출력상승시험을 종료할 예정. 원자로출력 99.7%, 발전기출력 1,046.3MWe",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-03-23",
+      "time_label": "06:30",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(06:30경) 급수승압펌프 04, 05, 06번 입구여과기의 차압은 각각 0.11, 0.10, 0.21kg/cm2",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 급수승압펌프 정지원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-03-23",
+      "time_label": "20:00:31",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "765kV 스위치야드 차단기를 개방하여 100% 부하탈락시험에 착수. 착수 직후 입구여과기 차압은 0.07, 0.07, 0.18kg/cm2로 약간 감소",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-03-23",
+      "time_label": "20:00:33",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기우회제어계통(SBCS)과 출력급감발계통(RPCS)이 작동하여 원자로출력 60%, 발전기출력 46MWe로 감발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-03-23",
+      "time_label": "20:07:01",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "(원문 표기 20:07:01~09:04) 급수승압펌프 06, 04, 05 입구여과기에서 차압경보가 발생. 설정치는 04번 0.28kg/cm2, 05·06번 0.46kg/cm2. 시험 착수 10분 경과 후 차압은 0.5kg/cm2까지 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-03-23",
+      "time_label": "20:11",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(20:11경) 100% 부하탈락시험을 만족한 결과로 완료하고 소내부하운전 입증시험에 착수. 원자로출력 45%, 발전기출력 45MWe. 20시 10분 이후 탈기기 압력의 감소에 따라 급수승압펌프의 NPSH도 하락",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-03-23",
+      "time_label": "20:11:59",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "계획에 따라 주급수펌프 03과 급수승압펌프 06을 수동으로 정지. NPSH가 가장 낮은 펌프를 선정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-03-23",
+      "time_label": "20:14",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(20:14~20:15) 급수승압펌프 04, 05의 NPSH가 계속 하락하자 주급수펌프 재순환유량을 400 l/s에서 340 l/s로 줄여 NPSH 저하를 막고자 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-03-23",
+      "time_label": "20:16:22",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "급수승압펌프 04가 유효흡입양정 저-저(NPSH Lo-Lo) 신호로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-03-23",
+      "time_label": "20:16:23",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "주급수펌프 01 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-03-23",
+      "time_label": "20:17:15",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "운전원이 주급수펌프 01 정지를 확인한 뒤, 정지시켰던 급수승압펌프 06을 수동으로 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-03-23",
+      "time_label": "20:17:28",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "급수승압펌프 05도 유효흡입양정 저-저 신호로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-03-23",
+      "time_label": "20:17:29",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주급수펌프 02 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-03-23",
+      "time_label": "20:18:02",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "주급수펌프 03을 수동으로 기동하여 증기발생기 수위 복구를 시도",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-03-23",
+      "time_label": "20:19:11",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로보호계통에서 증기발생기 #1 CH D 및 B 저수위 트립 발생(44.6% 광역수위)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-03-23",
+      "time_label": "20:19:12",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "증기발생기 저수위에 의해 원자로가 자동정지(20:19:12:279, 정지 전 원자로출력 32.4%)하고, 이어서 터빈이 정지(20:19:12:382)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-03-23",
+      "time_label": "20:19:15",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "소내보조변압기(UAT)에서 대기보조변압기(SAT)로 전원 절체. 소내부하운전 중이어서 잔류전압절체 방식으로 절체됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-03-23",
+      "time_label": "20:19:17",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "전원절체 결과로 급수승압펌프 06과 주급수펌프 03이 자동정지. 원자로냉각재펌프, 순환수펌프, 복수펌프 등 비안전등급 대형 전동기 펌프도 자동정지(이 펌프들의 정지 시각은 보고서에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-03-23",
+      "time_label": "20:22:06",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "기동용 급수펌프를 수동으로 기동. 증기발생기 #1 수위는 38%(광역수위)까지 감소한 뒤 약 63~67%(광역수위)에서 안정적으로 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-03-23",
+      "time_label": "20:22:06",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 원자로 자동정지 이후) 비상운전절차서 우선-01, 우선-02, 비상-06을 수행하고, 기동공정 절차에 따라 원자로냉각재펌프 등 필요기기를 재기동하여 안정적인 상태를 유지. 방사선감시설비의 작동 관련 경보는 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-03-24",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) 사건조사팀이 급수승압펌프 3대의 입구여과기 분해점검을 요구. 점검 결과 04, 05, 06번에서 각각 약 213g, 118g, 206g의 금속성 슬러지가 수거됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-03-24",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) 입구여과기 청소이력을 검토. 시운전 기간 중 차압경보가 발생할 때마다(총 17회) 통지를 발행하여 적절히 청소하였음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-03-26",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "저압·고압 급수가열기 동체 세정, 탈기기와 급수승압펌프 사이 배관 세정 등 복수/급수계통 세정에 착수(3/30까지). 수집된 금속성 슬러지의 성분분석을 중앙연구원에 의뢰",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원자력안전위원회",
+      "is_decision_point": true,
+      "description": "신고리 2호기가 40 Mesh 스트레이너를 사용한 이유, Mesh 변경시 영향평가, 스트레이너 청소의 체계적 관리 필요성, 후속호기 슬러지 저감대책 등에 대한 원전운영자의 답변내용을 확인하도록 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2012-03-30",
+      "time_label": null,
+      "actor": "원자력안전위원회",
+      "is_decision_point": false,
+      "description": "40 mesh를 20 mesh로 바꿀 시 안전성 영향분석, 슬러지 분석결과 및 출처, 향후 스트레이너 운영방안 등을 추가로 확인하도록 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2012-04-02",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "금속성 슬러지의 주요성분이 지난 2월 분석과 유사하게 자철광(Fe3O4)인 것으로 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2012-04-04",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 원인평가는 타당하고 재발방지대책은 적절하며, 기술적 측면에서 재가동에는 문제가 없는 것으로 판단. 보완요구사항은 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "6. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "(날짜는 안건 상정일) 등급평가 결과 0 등급. 실제 개시사건(원자로 정지)이 발생하였으나 필수 안전기능이 유지되었고 추가요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "급수승압펌프 정지에 따른 급수공급 차단으로 증기발생기 수위가 감소하여 증기발생기 저수위 원자로보호신호가 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "급수승압펌프 입구압력이 낮아져 유효흡입양정이 상실되고, NPSH Lo-Lo 신호로 가동 중인 급수승압펌프 2대가 연속적으로 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "부하탈락시험 과정 중 발생한 계통과도로 2차계통 배관 및 기기 내부에 부착된 금속성 슬러지가 이탈하여 급수승압펌프 입구여과기로 다량 유입됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "탄소강 배관 및 기기에서 생성된 철산화물이 2차계통 내 유동 감소 구간에 국부적으로 침적되어 있었음. 신규원전 가동 초기에는 산화피막이 불안정하여 유입되는 철산화물의 양이 상대적으로 많음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "급수승압펌프 입구여과기 규격 변경(40→20 Mesh) 및 영향 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "3/26",
+      "description": "저압/고압 급수가열기 동체(shell 측) 세정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "3/26~3/30",
+      "description": "탈기기와 급수승압펌프 사이 배관 세정 및 급수승압펌프 재순환 운전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "3/26~3/30",
+      "description": "복수/급수 교체를 위한 Feed & Bleed 운전 등 복수/급수계통 세정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "3/23~재기동시",
+      "description": "(사건조사팀 요구에 따라 추가) 증기발생기 취출수계통 이용 세정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": "3/26~3/30",
+      "description": "(사건조사팀 요구에 따라 추가) 탈기기 탱크 연속배수 운전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "(사건조사팀 요구) 입구여과기에서 수집된 금속성 슬러지의 성분분석 및 출처 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "2차계통 스트레이너 및 필터의 운영상태를 확인하고, 발전소 재기동 전·후 기간 중 청소, 교체 계획을 수립하여 이행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 재발방지대책의 적절성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "(후속원전 대책) 수질관리로 부식을 억제하고, 축적된 부식생성물은 세정작업으로 주기적으로 제거",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "(KINS 평가) 미량의 탄소성분은 개스킷 성분으로 추정되므로 플랜지 체결 시 세심한 주의가 필요",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "여러 펌프에서 같은 경보가 잇달아 나면, 세울 펌프와 남길 펌프를 흡입 쪽 여유로 비교해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "한 대가 정지하면 남은 펌프의 상태까지 보고, 세워 둔 펌프로 급수를 잇는 조치를 서둘러요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.3 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "전원이 바뀌며 큰 펌프가 함께 멈추면, 사고진단을 거쳐 맞는 비상운전절차서로 안전기능을 지켜요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "여과기에서 나온 이물질은 버리기 전에 성분을 분석해, 어디에서 왔는지 실마리를 찾아요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "여과기가 막혔다면 청소이력과 차압 기록을 함께 놓고, 언제부터 쌓였는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "여과기 구멍 크기를 바꿀 때는 펌프뿐 아니라 하류 설비가 받을 영향까지 평가해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    },
+    {
+      "text": "완전히 막을 수 없는 현상은 수질관리와 주기적인 세정으로 줄이고, 그 한계도 함께 알려요.",
+      "cause_tags": [
+        "CAP",
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "4. 원자력안전위원회 요구사항에 대한 답변내용 평가"
+        }
+      ]
+    }
+  ]
+}
