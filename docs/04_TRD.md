@@ -282,6 +282,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | 수동 (Environment `production` 승인) | 운영 DB에 없는 `supabase/migrations` 파일을 번호 순서대로 적용(T0.11). 입력 `dry_run`(기본 켬: 대기 파일 이름·사전 점검만)·`target`(이 버전까지)·`assume_applied_through`(기록 없이 손으로 적용한 마지막 버전). 적용 여부는 `supabase_migrations.schema_migrations`(CLI와 같은 기록 표, 버전 또는 이름)로 판단, 기록 없는 파일은 `assume_applied_through` 이하만 적용됨으로 본다. 순서 어긋남·기록 없는데 표가 있으면 멈춤. 실제 적용 전 `backup.yml`을 먼저 부르고, 파일마다 한 트랜잭션(적용+기록 1행), 첫 실패에서 멈춤. 스크립트 `scripts/migrate.sh`, CI `db` 작업이 로컬 Postgres로 두 번 실행해 멱등 확인(`scripts/migrate-test.sh`). main push 자동 적용은 운영 DB 변경이 KO 확인 대상이라 하지 않는다(9-1절 옵션 B에서 다시 검토) |
+| `load-passed.yml` | 수동 (Environment `production` 승인 1번) | 교차 검수(`content/crosscheck/`) 판정이 `통과`인 시나리오만 일괄 ⑥ 적재(T7.3, `pipeline/load_passed.py`). 입력 `events`(비우면 전부)·`dry_run`(기본 켬). 미리보기 작업이 목록을 보여 준 뒤 승인을 기다린다. 검수 뒤 바뀐 파일·규칙 문제가 있는 사건은 빼고, DB 최신 버전과 같은 파일이면 건너뛴다. 구조화는 바꾸지 않고 게시도 하지 않는다 |
 | `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
 
 - OPIS 접근: `--http1.1`, 요청 간 1~2초 간격, 재시도 3~4회 (서버 응답 느림 확인)
