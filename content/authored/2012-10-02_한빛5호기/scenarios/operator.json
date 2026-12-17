@@ -1,0 +1,370 @@
+{
+  "title": "RESET해도 다시 뜨는 경보",
+  "summary": "정상운전 중 뜬 제어계통 공통 경보부터 2차측 펌프 정지, 원자로 자동정지 뒤 조치까지를 주제어실 운전원 관점으로 판단해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "비안전채널 B계열 통신망(NET #1)이 전체망에서 격리되고 공통 경보 발생",
+    "통신망 복구 시도 실패, 제어카드 경보가 계속 발생",
+    "저전압 신호로 주급수승압펌프·복수펌프·순환수펌프 정지",
+    "주급수펌프 정지로 증기발생기 급수 중단",
+    "증기발생기 저수위로 원자로 자동정지"
+  ],
+  "lessons": [
+    "제어계통 공통 경보는 현장 Cabinet에서 어느 통신망이 격리됐는지부터 확인해요.",
+    "RESET해도 경보가 계속되면 원인 파악과 고장통신망 격리로 판단을 옮겨요.",
+    "열렸던 주증기안전밸브는 운영기술지침서 적용까지 판단해요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 1,
+      "clockLabel": "10:29",
+      "narrative": "원자로출력 100%로 정상운전 중이에요. 주제어실에 ‘PCS MUX COMMON TROUBLE’ 경보가 떴어요. 나는 주제어실 운전원이에요.",
+      "visibleInfo": [
+        "경보: PCS MUX COMMON TROUBLE (발전소 제어계통 공통 경보)",
+        "PCS: 발전소내 각종 기기를 제어 및 감시하는 통합제어시스템",
+        "MUX Cabinet은 현장에, System Cabinet은 전기기기실에 위치",
+        "통신망은 안전채널 4개와 비안전채널 2개가 독립된 통신망 #1, #2로 연결"
+      ],
+      "question": "이 경보를 어떻게 다룰까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "주제어실에서 경보를 RESET하고 다시 뜨는지 지켜봐요",
+          "isBest": false,
+          "outcomeText": "실제로는 10:33 경보확인을 위해 전기기기실 Cabinet 문을 열었고, NETWORK #1 투입버튼이 꺼진 것을 확인했어요. Div. B NET #1이 PCS NET #1 전체망에서 격리된 상태였어요.",
+          "whyPlausible": "출력과 펌프가 모두 정상이라 일시적인 통신 경보로 보였어요.",
+          "missedCues": "공통 경보라 주제어실에서는 어느 Cabinet, 어느 통신망의 이상인지 드러나지 않았어요.",
+          "correctAction": "경보확인을 위해 전기기기실 Cabinet에서 통신망 상태를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "경보확인을 위해 전기기기실 PA02-06 Cabinet 문 개방",
+            "NETWORK #1 투입버튼 소등 확인"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "전기기기실 Cabinet을 열어 어느 통신망이 이상인지 확인해요",
+          "isBest": true,
+          "outcomeText": "실제로 10:33 전기기기실 PA02-06 Cabinet 문을 열어 NETWORK #1 투입버튼이 꺼진 것을 확인했어요. 이로써 Div. B NET #1이 전체망에서 격리된 것을 알았고, 투입버튼을 눌러 통신망 복구를 시도했지만 실패했어요.",
+          "whyPlausible": "공통 경보는 이상이 있다는 것만 알려 주니, 현장에서 위치를 좁혀야 다음 조치를 정할 수 있어요.",
+          "missedCues": "경보 이름이 MUX 공통 이상이었고, System Cabinet은 전기기기실에 있어 바로 확인하러 갈 수 있는 곳이었어요.",
+          "correctAction": "경보확인을 위해 전기기기실 Cabinet 문을 열고 투입버튼 상태로 어느 통신망이 격리됐는지 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 4
+            }
+          ],
+          "evidence": [
+            "NETWORK #1 투입버튼 누름으로 통신망 복구 시도(실패)",
+            "System Cabinet은 기기를 제어, 감시하고"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "비안전계통 경보로 보고 정비부서에 점검만 요청해요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 10:33 경보확인을 위해 전기기기실 Cabinet에서 NET #1 격리를 확인하고 통신망 복구를 시도했어요.",
+          "whyPlausible": "통신 설비는 정비부서가 잘 아는 분야라 맡기는 편이 정확해 보였어요.",
+          "missedCues": "PCS는 발전소내 각종 기기를 제어 및 감시하는 통합제어시스템이라 운전 중인 펌프들도 이 계통에 연결돼 있었어요.",
+          "correctAction": "정비부서에 알리면서, 운전원도 Cabinet에서 통신망 격리 여부를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "발전소내 각종 기기",
+            "Div. B NET #1이 PCS NET #1 전체망에서 격리되었음을 확인하였다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 3,
+      "clockLabel": "10:36~10:44",
+      "narrative": "B계열 통신망(NET #1)은 전체망에서 격리됐고, 투입버튼을 눌러도 복구되지 않았어요. 운전원 화면에 제어카드 경보가 뜨고 핸드스위치 지시등도 켜져요. RESET해도 경보가 계속 나와요.",
+      "visibleInfo": [
+        "Div. B NET #1: 전체망에서 격리, 복구 시도 실패",
+        "PA02-07 System Cabinet 제어카드: module fault 경보",
+        "주제어실 핸드스위치: ‘TROUBLE/DISABLE’ 지시등 점등",
+        "주급수승압펌프·복수펌프·순환수펌프는 운전 중"
+      ],
+      "question": "경보가 멈추지 않아요. 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "뜨는 경보를 그때마다 확인하고 RESET해요",
+          "isBest": false,
+          "outcomeText": "실제로 10:36부터 10:44까지 제어카드 경보와 핸드스위치 지시등을 확인하고 RESET을 수행했어요. 경보가 계속 발생하는 과정에서 10:45경 저전압 신호가 발생해 주급수승압펌프, 복수펌프, 순환수펌프가 정지됐어요.",
+          "whyPlausible": "지시등을 하나씩 정상으로 돌리면 핸드스위치를 다시 쓸 수 있으니 필요한 조치로 보였어요.",
+          "missedCues": "RESET한 뒤에도 제어카드 경보가 계속 발생했고, 통신망 복구 시도는 이미 실패한 상태였어요.",
+          "correctAction": "통신망 고장발생 시 원인 파악 후 복구를 시도하고, 복구되지 않으면 고장통신망의 MUX Cabinet을 수동 격리해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "경보가 계속 발생하는 과정에서",
+            "통신망 고장발생시 원인 파악 후 복구를 시도하도록"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "NETWORK #1 투입버튼을 다시 눌러 통신망을 살려요",
+          "isBest": false,
+          "outcomeText": "보고서에 이 선택의 결과는 따로 없고, 실제로는 투입버튼 누름으로 한 통신망 복구 시도가 실패한 뒤 제어카드 경보 확인과 RESET을 수행했고, 10:45경 주급수승압펌프 등이 정지됐어요.",
+          "whyPlausible": "통신망만 다시 붙으면 경보가 한꺼번에 사라질 것 같았어요.",
+          "missedCues": "투입버튼 누름으로 한 복구 시도가 이미 실패했고, 격리장치는 비정상 신호가 들어올 때 채널을 떼어 놓는 장치였어요.",
+          "correctAction": "원인을 모른 채 다시 투입하지 말고, 원인 파악 후 복구를 시도해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "투입버튼 누름으로 통신망 복구 시도(실패)",
+            "광통신 격리장치에서 비정상 채널을 전체 통신망에서 격리함"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "정비부서와 고장 난 Cabinet을 찾아 통신망에서 격리하는 방안을 정해요",
+          "isBest": true,
+          "outcomeText": "당시에는 이 조치를 한 기록이 없고, 실제로는 경보 확인과 RESET을 수행하던 중 10:45경 2차측 펌프들이 정지됐어요. 사건 뒤 원전운영자는 통신망이 복구되지 않을 경우 고장통신망의 MUX Cabinet을 수동 격리하는 절차를 새로 작성했어요.",
+          "whyPlausible": "복구도 안 되고 RESET도 듣지 않으니, 이상 신호를 내는 곳을 찾아 떼어 내는 쪽이 원인에 가까운 조치예요.",
+          "missedCues": "복구 시도 실패, RESET 뒤에도 계속되는 경보, 여러 기기의 지시등이 함께 켜진 점이 한 기기 문제가 아니라 통신망 문제를 가리켰어요.",
+          "correctAction": "통신망 고장의 원인을 파악하고, 복구되지 않으면 확인된 고장통신망의 MUX Cabinet을 수동 격리해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 8
+            }
+          ],
+          "evidence": [
+            "확인된 고장통신망의 MUX Cabinet을 수동 격리",
+            "TROUBLE/DISABLE' 지시등 점등 확인"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 6,
+      "clockLabel": "10:45 원자로 정지 직후",
+      "narrative": "주급수펌프가 멎고 원자로가 자동정지됐어요. 비상운전절차서를 수행하는 중이에요. 주증기 압력은 올라갔는데 터빈우회 복수기밸브는 열리지 않았고 ‘SBCS CNDSR INTERLOCK’ 경보가 떠 있어요.",
+      "visibleInfo": [
+        "정지된 펌프: 주급수승압펌프(04/05), 복수펌프(02/03), 순환수펌프(02/04/06)",
+        "사건 전 순환수펌프 5대 운전 중이었음",
+        "순환수펌프 3대 이하 운전 시 터빈우회 복수기밸브 개방불가",
+        "터빈우회 대기밸브는 개방됨"
+      ],
+      "question": "열리지 않는 복수기밸브를 어떻게 볼까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "순환수펌프 대수로 인터록을 확인하고, 다른 밸브로 압력이 조절되는지 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 순환수펌프 3대가 정지돼 복수기밸브는 개방불가 조건이었어요. 터빈우회 대기밸브가 개방됐고, 주증기 고압력으로 주증기안전밸브도 자동개방됐어요. KINS는 계통과 기기가 설계된 바대로 동작했고 운전원 조치는 적절했다고 판단했어요.",
+          "whyPlausible": "인터록 경보가 떴으니 밸브보다 조건을 먼저 보는 것이 빨라요.",
+          "missedCues": "인터록 경보와 순환수펌프 3대 정지가 함께 나타나 있었고, 대기밸브는 이미 열려 있었어요.",
+          "correctAction": "순환수펌프 3대 이하면 복수기 이용불능 조건이에요. 대기밸브와 주증기안전밸브로 주증기관 과압이 방지되는지 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "순환수펌프 3대 이하 운전시 터빈우회복수기밸브의 개방불가",
+            "SBCS CNDSR INTERLOCK' 경보가 발생함"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "밸브 고장으로 보고 복수기밸브를 수동으로 열어요",
+          "isBest": false,
+          "outcomeText": "실제로 복수기밸브는 고장이 아니라 순환수펌프 3대 이하 운전 시 개방불가 조건에 걸려 있었어요. 복수기로의 증기덤프가 되지 않아 대기밸브가 개방됐고, 주증기안전밸브가 자동개방됐어요.",
+          "whyPlausible": "압력이 오르는데 열려야 할 밸브가 닫혀 있으니 밸브 이상으로 보였어요.",
+          "missedCues": "‘SBCS CNDSR INTERLOCK’ 경보가 떠 있었고 순환수펌프 3대가 멎어 있었어요.",
+          "correctAction": "복수기 이용불능 조건인지 먼저 확인하고, 대기밸브로 증기가 나가는지 봐요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "복수기로의 증기덤프가 되지 않아 터빈우회대기밸브가 개방되었으나"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "멎은 순환수펌프를 바로 다시 기동해 복수기를 살려요",
+          "isBest": false,
+          "outcomeText": "보고서에 순환수펌프를 바로 재기동했다는 기록은 없어요. 실제로 운전원은 원자로 정지 확인 후 비상운전절차서를 수행해 원자로 미임계와 냉각유지를 확인했고, 증기는 대기밸브와 주증기안전밸브로 나갔어요.",
+          "whyPlausible": "순환수펌프가 돌면 인터록이 풀려 복수기로 증기를 보낼 수 있으니 근본적인 해결로 보였어요.",
+          "missedCues": "순환수펌프만이 아니라 주급수승압펌프와 복수펌프도 같은 때 정지됐는데, 그 이유를 아직 몰랐어요.",
+          "correctAction": "비상운전절차서에 따라 원자로 미임계와 냉각유지부터 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "비상운전절차서를 수행하여 원자로 미임계, 냉각유지"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 11,
+      "clockLabel": "11:35 이후",
+      "narrative": "보조급수로 증기발생기 수위를 되찾고 기동용 급수펌프로 바꿔 급수하고 있어요. 과도 중에 열렸던 주증기안전밸브에 대해 판단할 차례예요.",
+      "visibleInfo": [
+        "과도 중 주증기 압력: 최대 86.88kg/㎠까지 상승",
+        "주증기안전밸브 자동개방 (설정치: 87.88kg/㎠±3%)",
+        "증기발생기 수위: 복구 및 안정화 확인",
+        "원자로: 정지 상태, 보조급수펌프는 수동정지"
+      ],
+      "question": "열렸던 주증기안전밸브를 어떻게 처리할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "설계대로 열린 것이니 기록만 남기고 마쳐요",
+          "isBest": false,
+          "outcomeText": "실제로는 기록으로 끝내지 않고, 주증기안전밸브 개방에 따른 운전불가능으로 보아 운영기술지침서 3.7.1항을 적용했어요.",
+          "whyPlausible": "주증기관 과압을 막으려고 자동으로 열린 것이라 밸브가 제 역할을 했다고 볼 만했어요.",
+          "missedCues": "주증기안전밸브가 과도 중에 실제로 자동개방됐고, 운영기술지침서에 주증기안전밸브 항목이 따로 있었어요.",
+          "correctAction": "주증기안전밸브 개방에 따른 운전불가능 여부를 판단하고 운영기술지침서 3.7.1항을 적용해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "주증기관 과압방지를 위해 주증기안전밸브가 자동개방"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "운전불가능으로 보고 운영기술지침서 주증기안전밸브 항목을 적용해요",
+          "isBest": true,
+          "outcomeText": "실제로 운전원은 주증기안전밸브 개방에 따른 운전불가능으로 운영기술지침서 3.7.1항을 증기발생기별로 12:18과 12:33에 적용했어요. KINS는 운영기술지침서 적용 등의 운전원 조치가 적절하다고 판단했어요.",
+          "whyPlausible": "한 번 열린 안전밸브는 다음에도 제 기능을 하는지 확인되기 전까지 보수적으로 보는 것이 맞아요.",
+          "missedCues": "주증기안전밸브가 자동개방됐고, 이 밸브를 다루는 운영기술지침서 항목이 있었어요.",
+          "correctAction": "주증기안전밸브 개방에 따른 운전불가능으로 운영기술지침서 3.7.1항(주증기안전밸브)을 적용해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "주증기안전밸브 개방에 따른 운전불가능으로 운영기술지침서 3.7.1항(주증기안전밸브)을 적용"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "지금은 정지 상태니 재가동을 준비할 때 판단해요",
+          "isBest": false,
+          "outcomeText": "실제로는 재가동 준비까지 미루지 않고 당일 12:18과 12:33에 증기발생기별로 운영기술지침서 3.7.1항(주증기안전밸브)을 적용했어요.",
+          "whyPlausible": "원자로가 이미 멎었고 수위도 안정돼 급한 일은 끝난 것처럼 보였어요.",
+          "missedCues": "원자로가 정지한 뒤에도 증기발생기로 냉각을 유지하고 있었고, 주증기안전밸브는 그 증기발생기의 과압을 막는 밸브였어요.",
+          "correctAction": "원자로 정지 뒤에도 비상운전절차서 수행과 함께 운영기술지침서 적용을 바로 판단해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "비상운전절차서 수행 및 운영기술지침서 적용 등의 운전원 조치는 적절하다"
+          ]
+        }
+      ]
+    }
+  ]
+}
