@@ -74,14 +74,20 @@ export function SampleLabel() {
   return <p className="text-caption text-ink-sub">🤖 예시 · 미검수 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
 }
 
-/** 사람이 검수해 게시한 콘텐츠 표시 */
+/** AI 교차 검수를 통과해 사람이 게시한 시나리오 표시. 전문가 검수 전이므로 그렇게 밝힌다 (docs/15, KO 결정 12-17) */
+export function CrossCheckedLabel() {
+  return <p className="text-caption text-ink-sub">🤖 AI 교차 검수 · 전문가 미검수 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
+}
+
+/** 사람이 검수해 게시한 콘텐츠 표시 (사건 구조화) */
 export function ReviewedLabel() {
   return <p className="text-caption text-ink-sub">✓ 사람 검수를 거쳐 게시한 콘텐츠예요. 공식 절차서를 우선하세요.</p>;
 }
 
-/** 검수 여부에 따라 "사람 검수" 또는 "🤖 예시 · 미검수" 표시 (사람 검수 전 콘텐츠는 항상 SampleLabel) */
-export function ContentLabel({ reviewed }: { reviewed: boolean }) {
-  return reviewed ? <ReviewedLabel /> : <SampleLabel />;
+/** 게시 전·예시는 "예시 · 미검수", 게시한 시나리오는 "AI 교차 검수 · 전문가 미검수", 게시한 구조화는 "사람 검수" */
+export function ContentLabel({ reviewed, kind = "scenario" }: { reviewed: boolean; kind?: "scenario" | "structure" }) {
+  if (!reviewed) return <SampleLabel />;
+  return kind === "structure" ? <ReviewedLabel /> : <CrossCheckedLabel />;
 }
 
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {

@@ -258,7 +258,7 @@ export function StructureSections({ structure, reviewed = true }: { structure: E
   if (isEmptyStructure(structure)) return null;
   return (
     <>
-      <ContentLabel reviewed={reviewed} />
+      <ContentLabel reviewed={reviewed} kind="structure" />
       {structure.timeline.length > 0 && <TimelineSection timeline={structure.timeline} />}
       <CausesSection causes={structure.causes} />
       <ActionsSection actions={structure.actions} />

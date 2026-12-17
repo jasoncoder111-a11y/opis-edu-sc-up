@@ -9,7 +9,7 @@ import { ContentLabel } from "./index";
 
 const QA_LOOP_LABEL: Record<QaStatus, string> = {
   passed: "통과",
-  needs_attention: "통과선 미달 → 사람이 확인해 게시",
+  needs_attention: "통과선 미달 → 확인 뒤 게시",
   pending: "평가 전",
 };
 
@@ -30,7 +30,7 @@ export interface ProvenanceSheetProps {
 export function LabelWithSource(props: ProvenanceSheetProps) {
   return (
     <div className="flex items-center gap-1">
-      <ContentLabel reviewed={props.reviewed} />
+      <ContentLabel reviewed={props.reviewed} kind={props.rubric} />
       <ProvenanceSheet {...props} />
     </div>
   );
@@ -55,6 +55,9 @@ export function ProvenanceSheet({
   const p = provenance;
   const cells = p?.qaScores ? scoreCells(p.qaScores, rubrics[rubric]) : [];
   const reviewedDate = seoulDate(reviewedAt);
+  // 시나리오는 AI 교차 검수만 거쳤다. 사람이 검수했다고 쓰지 않는다 (docs/15)
+  const status = rubric === "structure" ? "✓ 사람 검수 후 게시" : "🤖 AI 교차 검수 후 게시 · 전문가 미검수";
+  const madeBy = rubric === "structure" ? "만들고 사람이 검수했어요." : "만들고 다른 AI가 원문과 대조했어요. 전문가 검수는 아직이에요.";
 
   return (
     <>
@@ -95,7 +98,7 @@ export function ProvenanceSheet({
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <dt className="text-caption text-ink-sub">검수 상태</dt>
             <dd>
-              {reviewed ? `✓ 사람 검수 후 게시${reviewedDate ? ` (${reviewedDate})` : ""}` : "🤖 예시 · 미검수"}
+              {reviewed ? `${status}${reviewedDate ? ` (${reviewedDate})` : ""}` : "🤖 예시 · 미검수"}
               {qaStatus && reviewed && (
                 <span className="block text-caption text-ink-sub">
                   AI 검수루프: {p?.authored && !p.qaScores ? "평가 모델 없음 (Claude 작성 · 규칙 검사만 통과)" : QA_LOOP_LABEL[qaStatus]}
@@ -178,7 +181,7 @@ export function ProvenanceSheet({
                 )}
               </section>
               <p className="text-caption text-ink-sub">
-                {reviewed ? "AI가 KINS OPIS 공개 보고서로 만들고 사람이 검수했어요." : "AI가 KINS OPIS 공개 보고서로 만들었고, 아직 사람 검수 전이에요."}{" "}
+                {reviewed ? `AI가 KINS OPIS 공개 보고서로 ${madeBy}` : "AI가 KINS OPIS 공개 보고서로 만들었고, 아직 사람 검수 전이에요."}{" "}
                 보고서 기반이라 한계가 있어요. 공식 절차서를 우선하세요.
               </p>
             </>
