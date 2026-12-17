@@ -56,7 +56,7 @@ export function EditableField({
 
   const message =
     state.status !== "idle" && state.message ? (
-      <p role={state.status === "error" ? "alert" : "status"} className={`mt-1 text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}>
+      <p role={state.status === "error" ? "alert" : "status"} className={`mt-1 text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}>
         {state.message}
       </p>
     ) : null;

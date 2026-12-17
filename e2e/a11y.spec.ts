@@ -1,4 +1,4 @@
-// 접근성 점검 (T8.2, 05_UXUI 2절·7절): axe(WCAG 2 A/AA)로 로컬 모드 학습자 화면과 바텀시트를 검사하고,
+// 접근성 점검 (T8.2, 05_UXUI 2절·7절): axe(WCAG 2 A/AA)로 로컬 모드 학습자·관리자 화면과 바텀시트를 검사하고,
 // 모션 줄이기·글자 크기 최대(360px 화면)·배지 토스트 라이브 영역을 확인한다.
 // 실제 기기 스크린리더(TalkBack·VoiceOver) 낭독은 자동화로 대신할 수 없어 수동 점검으로 남긴다.
 import { readFileSync } from "node:fs";
@@ -61,6 +61,25 @@ for (const scheme of SCHEMES) {
       for (const s of screens) {
         await page.goto(s.path);
         await s.ready();
+        await expectNoAxeViolations(page, s.path);
+      }
+    });
+
+    // 관리자 화면은 로컬 모드에서 데이터 없이 안내만 열린다 (admin-*.spec.ts와 같은 방식). 공통 레이아웃·제목·안내 카드를 본다.
+    test("관리자 화면: 시나리오·사건 분석·사건·그림·초대·사용자·AI 프로필 (로컬 모드 안내)", async ({ page }) => {
+      const screens = [
+        { path: "/admin/scenarios", title: "시나리오 검수" },
+        { path: "/admin/structure", title: "사건 분석 검수" },
+        { path: "/admin/events", title: "사건 관리" },
+        { path: "/admin/figures", title: "그림 검수" },
+        { path: "/admin/invites", title: "초대 관리" },
+        { path: "/admin/users", title: "사용자 역할" },
+        { path: "/admin/ai-profiles", title: "AI 프로필" },
+      ];
+      for (const s of screens) {
+        await page.goto(s.path);
+        await expect(page.getByRole("heading", { level: 1, name: s.title })).toBeVisible();
+        await expect(page.getByText(/기능은 서버\(Supabase\) 연결 후에/)).toBeVisible();
         await expectNoAxeViolations(page, s.path);
       }
     });

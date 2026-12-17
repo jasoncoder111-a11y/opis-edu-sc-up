@@ -13,7 +13,7 @@ function Message({ state }: { state: EventAdminState }) {
   return (
     <p
       role={state.status === "error" ? "alert" : "status"}
-      className={`text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}
+      className={`text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}
     >
       {state.message}
     </p>
@@ -61,7 +61,7 @@ export function EventStatusForm({
               key={to}
               type="button"
               onClick={() => setChosen(to)}
-              className={`${buttonCls} ${to === "published" ? "bg-primary text-white" : "border border-line"}`}
+              className={`${buttonCls} ${to === "published" ? "bg-primary text-on-primary" : "border border-line"}`}
             >
               {EVENT_ACTION_LABEL[to]}
             </button>
@@ -90,7 +90,7 @@ export function EventStatusForm({
         <button
           type="submit"
           disabled={pending}
-          className={`${buttonCls} flex-1 ${chosen === "published" ? "bg-primary text-white" : "border border-primary text-primary"}`}
+          className={`${buttonCls} flex-1 ${chosen === "published" ? "bg-primary text-on-primary" : "border border-primary text-primary"}`}
         >
           {pending ? "처리 중…" : `${EVENT_ACTION_LABEL[chosen]} 확인`}
         </button>

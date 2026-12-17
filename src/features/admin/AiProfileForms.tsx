@@ -11,7 +11,7 @@ const smallBtnCls = "min-h-12 shrink-0 rounded-button border border-line px-4 te
 function FormMessage({ state }: { state: AiProfileFormState }) {
   if (state.status === "idle" || !state.message) return null;
   return (
-    <p role={state.status === "error" ? "alert" : "status"} className={`text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}>
+    <p role={state.status === "error" ? "alert" : "status"} className={`text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}>
       {state.message}
     </p>
   );
@@ -157,7 +157,7 @@ export function AiConnectionTestButton({ id, name }: { id: string; name: string 
       <button type="button" onClick={run} disabled={state.status === "running"} aria-label={`${name} 연결 테스트`} className={smallBtnCls}>
         {state.status === "running" ? "테스트 중…" : "연결 테스트"}
       </button>
-      <p role="status" className={`text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}>
+      <p role="status" className={`text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}>
         {state.status === "ok" && `연결됨 · ${state.latencyMs}ms`}
         {state.status === "error" && `연결 실패 · ${state.message}`}
       </p>

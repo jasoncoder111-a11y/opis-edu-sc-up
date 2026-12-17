@@ -21,7 +21,7 @@ export function BulkPublishForm({
     state.status !== "idle" && state.message ? (
       <p
         role={state.status === "error" ? "alert" : "status"}
-        className={`text-caption ${state.status === "error" ? "text-danger" : "text-ink-sub"}`}
+        className={`text-caption ${state.status === "error" ? "text-red-700 dark:text-danger" : "text-ink-sub"}`}
       >
         {state.message}
       </p>
