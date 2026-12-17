@@ -1,0 +1,633 @@
+{
+  "event_id": "2011-12-14_고리3호기",
+  "metadata": {
+    "event_id": "2011-12-14_고리3호기",
+    "title": "발전기 중성점 과전압 계전기 동작으로 터빈 및 원자로 자동 정지",
+    "unit": "고리3호기",
+    "event_date": "2011-12-14",
+    "event_time": "08:36",
+    "reactor_type": "PWR(WH) 3 Loops",
+    "report_no": "2011-12호(111214K3)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-3 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2011-11호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 2,
+        "section": "3. 주요내용"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2008-01-22",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "영광4호기 운전경험: 제작 당시 케이블 단말 처리과정에서 칼흠집에 의한 절연체 손상이 장기 사용에 따라 확대되어 사건이 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2008-05-01",
+      "time_label": null,
+      "actor": "두산중공업",
+      "is_decision_point": false,
+      "description": "(날짜는 2008년 5월의 첫날로 표기) 고리3호기에 현재 운영 중인 여자변압기 및 케이블을 설치. 고압측 케이블을 신품으로 교체·설치하면서 단말 처리를 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-12-14",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 08:36 이전) 정상운전 중. 원자로출력 100%, 전기출력 1,047MWe, RCS 압력 157kg/cm2, 온도 307.8℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-12-14",
+      "time_label": "08:36",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주발전기 지락과전압 보호계전기(359N) 작동. 스위치야드 차단기(PCB 7300, 7372)가 개방되어 터빈/발전기가 정지하고, 원자로출력 30% 이상에서 터빈정지에 따른 원자로 정지신호로 원자로가 자동정지. 소내 전원은 소내보조변압기(UAT)에서 기동용변압기(SUT)로 절체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-12-14",
+      "time_label": "08:36~08:52",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서(비상-0, 보조-0.1)에 따른 발전소 안정화 조치 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2011-12-14",
+      "time_label": "08:37",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "보조급수펌프(MDP 2대, TDP 1대) 자동기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2011-12-14",
+      "time_label": "08:37",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "기동용급수펌프 기동 및 주급수펌프(A, B, C) 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2011-12-14",
+      "time_label": "08:42",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "터빈구동 보조급수펌프 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2011-12-14",
+      "time_label": "08:44",
+      "actor": "주제어실 운전원",
+      "is_decision_point": true,
+      "description": "모터구동 보조급수펌프 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2011-12-14",
+      "time_label": "12:00~15:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주발전기 고정자권선, 상분리모선, 중성점변압기 등의 절연저항 측정과 계전기 개체시험 수행. 계전기는 이상 없음. 소내전력계통 고장기록계에는 주발전기 중성점 전압이 기록되어 있어 실제 지락이 발생한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2011-12-14",
+      "time_label": "19:30~23:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주발전기 고정자권선 정밀절연진단과 상분리모선 내전압시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2011-12-14",
+      "time_label": "20:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "터빈건물 135ft에 위치한 여자변압기 C상 고압측 케이블의 손상을 육안점검으로 확인. 손상 위치는 케이블과 여자변압기를 연결시키는 접속부(단말부)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2011-12-15",
+      "time_label": "04:00~16:20",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "여자변압기 C상 고압측 케이블을 울진2호기 예비품으로 교체하고 건전성시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2011-12-15",
+      "time_label": "04:00~16:20",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(시각은 교체 및 건전성시험 시간대로 표기) 유사부위(여자변압기 A상, B상)와 신규 설치된 케이블에 대해 내전압시험(정격전압 12.7kV의 125%, 1분 유지)을 수행해 건전성 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2011-12-15",
+      "time_label": "04:00~16:20",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 케이블 교체 시간대에 묶음) 여자변압기 고압측 케이블 시공 중 발생한 절연체 손상이 전기적 스트레스로 인해 절연이 파괴되어 발생되었을 것으로 추정. 상세원인은 원전운영자의 근본원인분석으로 밝힐 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2011-12-15",
+      "time_label": "04:00~16:20",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 케이블 교체 시간대에 묶음) 중장기 후속대책 수립: 케이블 손상원인 상세분석, 같은 케이블 타입 8개 호기 육안점검, 전력케이블 시공지침 제정, 여자변압기 예방정비기준(PMT) 보완",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2011-12-15",
+      "time_label": "04:00~16:20",
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(시각은 보고서에 없고 조사기간 마지막 날) 사건 발생원인, 계통·기기 거동 및 운전조치, 재발방지조치를 평가해 발전소 재가동에는 문제가 없는 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "5. 결론"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 안건 상정일) 등급평가 결과 0 등급. 실제 개시사건(원자로정지)이 발생했으나 필수 안전기능이 유지되었고 추가요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "3. 주요내용"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "주발전기 여자기용 변압기의 C상 고압측 케이블 단말부 손상으로 순간 지락이 발생하여 주발전기 중성점에 과전압이 유기되고, 지락과전압 보호계전기가 설계된 바대로 작동하여 원자로출력 30% 이상에서 터빈/발전기가 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(추정) 여자변압기 고압측 케이블 시공 중 발생한 절연체 손상이 전기적 스트레스로 인해 절연이 파괴됨. KINS는 손상위치가 단말부이고 영광4호기 운전경험이 있는 점을 근거로 추정원인이 타당한 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(추정) 케이블 시공 중 절연/스트레스 제어튜브 시공 불량. 제어튜브의 불균일 열수축으로 공극이 발생하고 전기장 집중과 지속적인 부분방전으로 절연물이 약화되어 절연파괴, 지락발생으로 이어짐",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 지락발생 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "손상이 확인된 여자변압기 C상 고압측 케이블을 울진2호기 예비품으로 교체·설치·시험",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "유사부위(여자변압기 A상, B상) 및 신규 설치된 케이블에 대해 내전압시험(정격전압 12.7kV의 125%, 1분 유지)을 통해 건전성 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "케이블 손상원인 상세분석",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "8개 호기(고리1,2,3,4/월성2,3,4/울진2호기) 여자변압기 전원케이블 육안점검",
+      "due_text": "매계획예방정비시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전력케이블(4.16kV 이상) 시공지침 제정·운영: 유자격자 시공, 절연체 손상방지대책, 단말처리 시 절연체 표면손상 검사기준, 접속부 열수축상태 건전성 확인기준 수립, 전용 특수공구 사용 관리감독",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "여자변압기 예방정비기준(PMT) 보완: 국내외 최신기술 및 운전경험을 반영하여 교류저주파수(VLF) 시험기법을 적용한 진단 시행 등",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "터빈 정지로 원자로가 정지되면 고장 난 곳을 찾기보다 비상-0, 보조-0.1 절차에 따라 발전소부터 안정시켜요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "text": "원자로 정지 뒤에는 증기발생기 급수량과 증기량을 함께 조절해 냉각을 이어 가요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "보호계전기가 작동하면 고장기록계의 기록과 계전기 시험 결과를 함께 놓고 실제 고장인지 가려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "손상된 곳을 하나 찾았어도 하던 정밀진단을 마쳐 다른 설비가 건전한지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 상을 바꾼 뒤에는 새 케이블과 같은 부위의 다른 상까지 내전압시험으로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "상세원인이 아직 나오지 않았으면 추정이라고 적고, 상세분석을 후속대책으로 남겨 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "다른 호기로 점검을 넓힐 때는 같은 형식의 설비를 쓰는 곳부터 가려내요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    }
+  ]
+}
