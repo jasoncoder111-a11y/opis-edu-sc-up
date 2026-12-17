@@ -1,0 +1,691 @@
+{
+  "event_id": "2012-10-02_신고리1호기",
+  "metadata": {
+    "event_id": "2012-10-02_신고리1호기",
+    "title": "제어봉구동장치 제어계통 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "unit": "신고리1호기",
+    "event_date": "2012-10-02",
+    "event_time": "08:10",
+    "reactor_type": "PWR(DHIC) 2 Loops",
+    "report_no": "2012-12호(121002SK1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "79-1 (제2013-01차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 2,
+        "section": "3. 주요내용"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-08-19",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기에서 제어봉집합체 #24 Upper Gripper 구동코일 A상 회로의 실리콘제어정류소자(SCR)가 통전 상태로 손상되어 원자로가 정지됨. 이후 고장난 SCR을 공급사(미국, WEC)로 반출해 정밀점검 진행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-10-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 08:10 이전) 전출력 운전 중. 원자로 열출력 100%, 발전기 출력 1,050MWe, 원자로냉각재계통 압력 158.2kg/cm2, 평균온도 310.1℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.1 사건 전 발전소 운전상태"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-10-02",
+      "time_label": "08:10:03",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제어봉구동장치 제어계통(CEDMCS) Trouble 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-02",
+      "time_label": "08:10:08",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "제어봉집합체(CEA) 채널 A/B/C/D 위치편차 경보 발생, DNBR-Lo(핵비등이탈률-저) 신호 발생에 의한 원자로 자동정지, CEDMCS Abnormal 경보 발생(CEA Disable)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-10-02",
+      "time_label": "08:10:08",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 원문에 없음. 원자로 자동정지 이후) 비상운전절차서 우선-01(원자로트립 후 조치) 및 비상-01(원자로트립)을 수행. 증기우회제어계통, 가압기 압력 및 수위제어계통, 급수제어계통 등이 작동되어 주요 운전변수가 고온대기 조건에서 안정적으로 유지되고 비정상적인 방사선 증가는 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 사건전개기록지, 경보목록 등을 확인한 결과 정지그룹 A 부그룹 #3의 제어봉집합체 #7이 낙하해 다른 3개 제어봉집합체(#9, 11, 13)와 위치편차가 발생했고, 노심보호연산기의 DNBR 계산에 페널티 1.33이 부가되어 DNBR-Lo 신호가 발생된 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 제어봉집합체 4개에 구동전원을 공급하는 전력함(PSA) #3을 인출해 점검. 전동기-발전기로부터 240Vac 전원을 수전하는 3상회로의 인입부에서 A상 및 C상 회로의 퓨즈 용단을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 제어봉 낙하 발생원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 제어봉 낙하 발생원인"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 구동코일, SCR, 절연상태 등 구동회로의 건전성을 점검. Upper Gripper 구동코일 A상 SCR의 순/역방향 저항이 2.6Ω(기준 2MΩ 이상), 게이트-순방향 저항이 1.7Ω(기준 20∼50Ω 이상)으로 측정되어 양극-음극이 통전된 손상을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) A상 SCR이 통전된 상태에서 C상 SCR에 정상적으로 Gate 신호가 부가되는 순간 A상과 C상 간 단락에 의한 과도한 고장전류가 발생해 A상 및 C상 퓨즈가 용단된 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 사건조사팀이 신월성 1호기 원자로 정지사건과의 비교분석을 요구. 신월성 1호기는 전력함 인입부 차단기가 개방되고 두 경보가 동시에 발생했으나, 신고리 1호기는 차단기가 개방되지 않고 Trouble 경보 발생 5초 후 Abnormal 경보가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 차단기 개방 차이는 고장전류의 크기에 따른 퓨즈와 차단기의 동작특성 차이로, 경보발생 시간 차이는 Upper Gripper 구동코일 전류 변화량의 차이로 평가. KINS는 두 분석이 타당하다고 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 사건조사팀이 전력함 내 타 부품 영향에 의한 SCR 소자 손상 가능성이 있는지 평가할 것을 원전운영자에게 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.5 전력함 내 타 부품에 의한 고장파급 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) ZCD 카드는 전력함 내 제어봉집합체 4개에 동일 신호를 전달하고 #7의 광격리카드 기능은 정상으로 확인되어, 다른 부품의 영향으로 SCR 고장이 발생하였을 가능성은 없는 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.5 전력함 내 타 부품에 의한 고장파급 영향 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 현재까지 발생한 CEDMCS 관련 사건 총 21건 중 신월성 1호기 사건과 금번 사건의 2건에서 SCR 소자 손상이 있었음에 주목해 타 호기와의 차이점을 평가하도록 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 타 호기와의 설계차이나 설계변경 사항이 없고 캐비넷 운전환경(온도, 습도 등)에도 차이가 없어, 선행호기와의 차이에 의해 발생한 사건이 아닌 것으로 제시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 고장 전력함 #3을 신품으로 교체하고, 12발 제어봉집합체 관련 7개 전력함의 Upper Gripper 구동코일 SCR 84개를 신품 교체, 나머지 11개 전력함의 SCR 528개를 정밀점검. 73개 제어봉집합체 구동코일 전량(292개 코일)의 출력파형 건전성을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 원문에 없어 조사보고서 발행일에 둠) 장기조치 완료 시까지 동일유형 사건의 재발 가능성을 완전히 배제할 수는 없으나 현재 조건에서 취할 수 있는 최선의 조치를 취한 것으로 보고, 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "6. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-01-17",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "발생빈도 ‘예상된 사건’, 안전기능 이용가능도 ‘완전충족’, 추가 상향 요인 없음으로 0등급 평가안을 상정",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "제어봉집합체 #7의 낙하로 부그룹 #3 내 다른 3개 제어봉집합체와 위치편차가 발생하고, 노심보호연산기의 DNBR 계산에 페널티가 부가되어 DNBR-Lo 신호로 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "전력함 #3의 제어봉집합체 #7 Upper Gripper 구동코일 A상 SCR이 통전 상태로 손상되어 A상과 C상이 단락되고, 과도한 고장전류로 인입부 퓨즈가 용단되어 구동코일 전원이 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 제어봉집합체 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "SCR 손상은 전력함 내 다른 부품의 이상에 의한 파급영향이 아닌 SCR 소자 자체 문제인 것으로 판단. 손상의 근본원인은 조사보고서 발행 때까지 규명되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "description": "고장부품과 고장파급 유형이 유사한 신월성 1호기 사건의 SCR 근본원인 규명 정밀점검이 진행 중이어서, 그 결과가 신고리 1호기에 적용되기 전에 사건이 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "고장 전력함 #3 신품 교체(광격리카드 1개, SCR 48개 및 전력회로 소자 전량 교체) 및 내부 소자 정밀점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "12발 제어봉집합체 관련 7개 전력함(#1, #2, #5, #6, #7, #9, #10)의 Upper Gripper 구동코일 SCR 84개 신품 교체 및 내부 소자 정밀점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "4발 제어봉집합체 관련 11개 전력함 내부 SCR 528개 정밀점검(저항, 누설전류, 유지전류)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "관리강화 차원의 SCR 예방교체(#1 및 #7 전력함 내 각 1개, #4 및 #8 전력함 내 각 1개, #18 전력함 내 2개)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "73개 제어봉집합체 구동코일 전량(292개 코일)의 출력파형 건전성 확인 및 제어봉집합체 전량에 대한 동작시험",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "11월말까지",
+      "description": "고장 SCR 원인규명 정밀점검 수행. 신월성 1호기에서 손상된 SCR은 공급사(미국, WEC)에서 2012년 11월말까지 정밀점검 완료 예정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.6 선행호기와의 설비비교 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2015～2016년",
+      "description": "제어봉구동장치 제어계통을 디지털 이중화 제어설비로 전면 개선(2013년 6월 설비개선 기본계획 수립 예정, 신고리 1,2호기는 표준형원전 개선 완료 후 적용 예정)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2013년 4월",
+      "description": "단일 제어봉집합체 낙하 시 원자로 정지방지 설계변경(1호기 2013년 4월, 2호기 2014년 8월 적용 예정, 운영변경허가 심사 진행 중)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "제어봉 위치편차와 함께 원자로가 정지되면 제어봉을 움직이기보다 우선-01, 비상-01 절차부터 수행해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "정지 신호의 까닭은 사건전개기록지와 경보목록을 시각 순서로 놓고 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "퓨즈가 끊어졌으면 새 퓨즈를 끼우기 전에 구동코일과 SCR, 절연상태까지 구동회로를 점검해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 전력함 전원상실 원인"
+        }
+      ]
+    },
+    {
+      "text": "다른 부품이 고장을 일으켰는지는 같은 신호를 받는 이웃 제어봉의 상태와 카드 기능 확인으로 가려요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.5 전력함 내 타 부품에 의한 고장파급 영향 평가"
+        }
+      ]
+    },
+    {
+      "text": "부품 하나가 고장 나도, 같은 부품이 원자로 정지를 일으킬 수 있는 곳까지 교체와 점검 범위를 정해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "text": "비슷한 사건과 견줄 때는 같은 점뿐 아니라 차단기 동작과 경보 시각처럼 다른 점까지 설명해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.4 신월성 1호기 사건 비교분석"
+        }
+      ]
+    },
+    {
+      "text": "근본원인이 아직 밝혀지지 않았으면 재발 가능성이 남아 있음을 적고 장기조치 일정을 함께 관리해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.3 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "6. 결론"
+        }
+      ]
+    }
+  ]
+}
