@@ -1,0 +1,791 @@
+{
+  "event_id": "2012-11-06_한빛5호기",
+  "metadata": {
+    "event_id": "2012-11-06_한빛5호기",
+    "title": "주변압기(A상)의 절연유 내 가스농도 증가원인 확인 및 교체를 위한 원자로 수동정지",
+    "unit": "한빛5호기",
+    "event_date": "2012-11-06",
+    "event_time": "05:50",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-16호(121106Y05)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "79-5 (제2013-01차)",
+    "report_basis": "원자력안전위원회고시 제2012-85호 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건 개요"
+      },
+      {
+        "document": "grade",
+        "page": 7,
+        "section": "2.3 심층방어 기능 저하"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-10-13",
+      "time_label": "00:35",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "10월 2일 사건의 재가동승인 이후 원자로 임계. 같은 날 계통병입을 하고 출력증발에 들어감",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-10-14",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 조사보고서에 없고, 유중가스를 인지한 뒤 분석기 기록으로 확인한 내용) 57% 부하에서 주변압기 A상 유중가스가 발생하였고 이후 지속적으로 증가 추세였음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-10-14",
+      "time_label": "15:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "출력 100%에 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-14",
+      "time_label": "23:05",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "온라인 유중가스 분석기를 통해 주변압기 A상의 유중가스 농도 증가추세를 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-10-14",
+      "time_label": "23:15",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "주변압기 A상 현장점검을 수행하고 유중가스 분석기 경보를 확인. 절연유 온도와 권선 온도는 모두 정상이었으나 유중가스의 방출량이 증가함을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-10-14",
+      "time_label": "23:30",
+      "actor": "전기팀",
+      "is_decision_point": true,
+      "description": "현장점검에 착수하고 유중가스 분석주기를 8hr에서 1hr로 변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-10-15",
+      "time_label": "01:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "주변압기 A상 운전변수 순시 점검주기를 1회/hr로 단축",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-10-15",
+      "time_label": "04:00",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "주변압기 A상 냉각팬 운전모드를 변경하고 운전그룹을 추가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-10-15",
+      "time_label": "10:50",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "변압기 유중가스 증가를 완화하기 위해 발전소 출력 15% 감발(100%에서 85%로) 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-10-15",
+      "time_label": "13:20",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "온라인 유중가스 분석기를 통해 유중가스가 하향 안정상태로 유지 중임을 확인. 총 유중가스 최대농도는 10월 15일 기준 2,693ppm으로 정지권고치인 4,000ppm 이하",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-10-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 출력 감발 이후로 둠) 가스 종류를 분석한 결과 C2H4와 CH4가 가장 많이 발생하였고, 발생량은 C2H4 > CH4 > H2 > C2H6 > C2H2 순임을 확인. 절연유 특성분석 결과는 양호",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-10-16",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 가스 분석 이후) 700℃ 정도에서 절연유가 열분해된 것으로 분석하고, 온도상승 부위를 도체부분이 아닌 부도체부분(철심 등)으로 판단. 도체부분 이상으로 1000℃ 이상에서 분해되었다면 H2 및 C2H6가 가장 많이 발생하였을 것으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-11-02",
+      "time_label": "14:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "주변압기 점검 및 교체를 위해 출력감발 착수",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-11-06",
+      "time_label": "02:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "계통병해",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-11-06",
+      "time_label": "05:50",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "원자로정지차단기를 개방하여 원자로를 수동정지. 정지과정 중 계통, 기기에 특이할 만한 사항은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-11-06",
+      "time_label": "20:20",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "주변압기 교체를 위해 운영기술지침서 3.8.1.1(교류전원-운전 중, 적용모드 1~4)을 적용하여 운전모드 5(RCS 온도 99℃)에 진입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-11-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 원자로 정지 후) 사건조사팀 입회하에 주변압기 내부 총 32개소를 육안점검. 저압측 X1 붓싱 리드의 절연 Wall 및 너트에서 탄화흔적을, 그 밖에 절연물질 파편으로 추정되는 소량의 이물질을 발견",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-11-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 육안점검 이후) 지난 O/H 때 설치한 절연 끈에는 탄화가 없는 것을 고려해 탄화흔적은 최초 제작 시 발생한 것으로 판단. 철심부분의 탄화흔적 확인은 제작사에서 분해점검을 해야만 가능한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-11-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 원자로 정지 후) 지난 O/H의 정비 및 시험 내역과 변압기 이력을 품질증명서류로 검토하였으나 원인으로 추정될 만한 특이사항은 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-11-07",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 원자로 정지 후) 2009년 울진 4호기 유사사건과 비교. 유중가스 패턴이 C2H4-A 주도형으로 유사하고 울진 4호기의 원인이 철심과열 및 아크였던 점을 고려해 철심부위의 비정상적인 과열로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 울진 4호기 사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-11-07",
+      "time_label": null,
+      "actor": "제작사",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 예비 주변압기 이송 전) 교체할 주변압기에 대해 절연유 가스분석, 변압비 측정 등 총 23개 항목을 시험하여 모두 기준치를 만족",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-11-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 현장 이송, 인수 후) 주파수응답 분석시험과 여자전류시험 2개 항목을 수행하여 공장 출하값과 일치함을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-11-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(12일부터 14일까지) 주변압기 A상 교체. 절연저항 측정, 극성 측정 등 총 12항목의 현장 준공시험과 교체 완료 후 성능시험 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-12-18",
+      "time_label": null,
+      "actor": "제작사",
+      "is_decision_point": false,
+      "description": "제작사로 반출한 고장 주변압기 A상의 철심 적층상태 등을 점검 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-12-31",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 표지 기준) 원전운영자의 대응조치와 주변압기 교체 및 건전성 확인은 적절하며 발전소 재가동에는 문제가 없는 것으로 판단. 상세원인은 분해점검을 통해 확인되므로 계획에 차질 없이 진행할 것을 언급",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "주변압기 A상 절연유의 열분해로 C2H4, CH4 등 유중가스 농도가 증가하여, 원인 확인과 예비 주변압기로의 교체를 위해 원자로를 수동정지함",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건요약"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "가스 종류 분석과 울진 4호기 유사사건 비교 결과, 주변압기 내부 철심부위의 국부적인 과열이 유중가스 증가원인인 것으로 추정(절환기의 접촉불량, 접속부의 이완, 다점접지에 의한 국부과열도 가능성 있는 원인으로 분석)",
+      "cause_tags": [
+        "기타",
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "유중가스 분석과 유사사건 비교분석을 통한 원인분석은 적절하나, 정확한 기기의 근본원인은 주변압기를 분해점검한 후 확인된다고 판단",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "유중가스 증가를 완화하기 위해 원자로 출력을 85%로 감발하고 온라인 유중가스 분석기로 안정상태를 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "주변압기 A상을 건전한 예비품으로 교체",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "교체할 주변압기에 대해 절연유 가스분석시험 포함 총 23개 항목의 제작사 공장시험 실시",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "변압기 이송 후 주파수응답 분석시험 및 여자전류시험 실시",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "절연저항 측정 포함 총 12개 항목의 현장 준공시험 실시",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "고장 주변압기 A상을 제작사로 반출하여 분해점검 및 상세 원인분석",
+      "due_text": "‘13년 1월 중순경까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "제작사의 분해점검 결과를 고려하여 재발방지대책 수립",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.4 재발방지조치 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "온도 같은 운전변수가 정상이어도 유중가스가 늘고 있으면 변압기 내부 이상 신호로 보고 현장을 확인한다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "이상 추세를 확인하면 분석주기와 순시 점검주기를 줄이고, 출력을 낮춘 뒤 효과가 있는지 같은 분석기로 확인한다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 시간대별 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 원자로 수동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "정지권고치에 이르지 않았더라도 원자로 과도를 예방하는 차원에서 계획된 정지와 예비품 교체를 검토한다.",
+      "cause_tags": [
+        "기타"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "점검에서 흔적을 발견하면 언제 생긴 것인지 따져 보고, 눈으로 보지 못한 부위는 확인되지 않은 채로 남았음을 분명히 한다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        }
+      ]
+    },
+    {
+      "text": "교체할 변압기는 출하 직전, 현장 이송 직후, 설치 이후로 나누어 건전성을 확인한다.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    },
+    {
+      "text": "다른 발전소의 유사사건과 비교해 원인을 추정하되, 근본원인과 재발방지대책은 분해점검 결과로 확정한다.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 주변압기 유중가스 증가원인 분석"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 교체된 주변압기에 대한 건전성 평가"
+        }
+      ]
+    }
+  ]
+}
