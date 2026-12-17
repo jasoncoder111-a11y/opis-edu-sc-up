@@ -27,6 +27,8 @@ jobs:
   load:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # DB에 쓸 때만 담당자 승인을 기다린다. dry_run이면 환경 없이 바로 돈다
+    environment: ${{ !inputs.dry_run && 'production' || '' }}
     env:
       HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
     steps:

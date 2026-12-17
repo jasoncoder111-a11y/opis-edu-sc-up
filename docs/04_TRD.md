@@ -190,6 +190,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
   - 구현(T6.4, 024): 키 넣기·바꾸기는 `set_ai_profile_key(p_profile_id, p_key)`(security definer·`search_path=''`, 관리자 아니면 42501, 빈 값·공백·500자 초과 22023, 없는 프로필 P0002, 반환 void). 같은 프로필의 키를 바꾸면 같은 Vault 비밀을 갱신한다. 키 읽기는 `ai_profile_key(p_profile_id)`(definer, **service_role만** 실행 — 관리자 포함 로그인 사용자·비로그인 불가). 로그인 사용자는 `vault_secret_id` 열에 insert·update 권한이 없다(다른 Vault 비밀 id를 끼워 넣어 연결 테스트로 내보내는 것을 막음). 화면은 "API 키 설정됨/없음"만 보이고 입력란은 password·미리 채우지 않음(쓰기 전용, 비우면 그대로). 시험: `supabase/tests/80_ai_profiles.test.sql`(Vault는 `00_supabase_stub.sql`의 평문 대역)
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
+- **응답 보안 헤더**(T8.4, `next.config.ts`): `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`(카메라·마이크·위치 차단), `Content-Security-Policy`(`frame-ancestors`·`base-uri`·`form-action`만 `'self'`). 검수 화면이 같은 출처의 PDF를 iframe으로 열므로 프레임은 같은 출처만 허용. `script-src`는 인라인 스크립트 nonce가 필요해 넣지 않음
 
 ## 6. 콘텐츠 파이프라인 (GitHub Actions)
 
@@ -276,9 +277,9 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | 워크플로 | 주기 | 내용 |
 |---|---|---|
 | `collect.yml` | 주 1회 (월 09:00 KST) + 수동 | ① collect(T2.13). 신규가 없으면 "신규 없음"으로 끝. 신규가 있으면 `collect/<날짜>` 브랜치에 PDF·`index.csv`·`events.json`·`seed.sql`을 커밋하고 main으로 PR(GITHUB_TOKEN, 병합은 사람이 안전문화 결여 열을 채운 뒤). 수동 실행은 `dry_run`(기본 켬: 목록만). 사건 수를 세는 테스트는 index.csv·seed에서 직접 세므로 고치지 않는다 |
-| `process.yml` | 수동 / 신규 사건 시 | ②~⑥ |
-| `load-authored.yml` | 수동 | 직접 작성 콘텐츠(`content/authored/<사건>/`) 규칙 검사 → ⑥ 적재. 입력 `event`·`dry_run`(기본 켬: 검사·적재 미리보기만). AI 호출 없음 |
-| `chunk.yml` | 수동 | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
+| `process.yml` | 수동 / 신규 사건 시 (Environment `production` 승인) | ②~⑥ |
+| `load-authored.yml` | 수동 (`dry_run`을 끄면 `production` 승인) | 직접 작성 콘텐츠(`content/authored/<사건>/`) 규칙 검사 → ⑥ 적재. 입력 `event`·`dry_run`(기본 켬: 검사·적재 미리보기만). AI 호출 없음 |
+| `chunk.yml` | 수동 (`dry_run`을 끄면 `production` 승인) | ③ 중 청크·임베딩 적재(T2.6). 입력 `event`(사건 ID 또는 `all`)·`dry_run`(기본 켬: 청크 수만 확인). 임베딩 모델은 7절 채택 모델 고정 |
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | 수동 (Environment `production` 승인) | 운영 DB에 없는 `supabase/migrations` 파일을 번호 순서대로 적용(T0.11). 입력 `dry_run`(기본 켬: 대기 파일 이름·사전 점검만)·`target`(이 버전까지)·`assume_applied_through`(기록 없이 손으로 적용한 마지막 버전). 적용 여부는 `supabase_migrations.schema_migrations`(CLI와 같은 기록 표, 버전 또는 이름)로 판단, 기록 없는 파일은 `assume_applied_through` 이하만 적용됨으로 본다. 순서 어긋남·기록 없는데 표가 있으면 멈춤. 실제 적용 전 `backup.yml`을 먼저 부르고, 파일마다 한 트랜잭션(적용+기록 1행), 첫 실패에서 멈춤. 스크립트 `scripts/migrate.sh`, CI `db` 작업이 로컬 Postgres로 두 번 실행해 멱등 확인(`scripts/migrate-test.sh`). main push 자동 적용은 운영 DB 변경이 KO 확인 대상이라 하지 않는다(9-1절 옵션 B에서 다시 검토) |

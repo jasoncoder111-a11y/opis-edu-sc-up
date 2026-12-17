@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     # 사건 1건은 임베딩 호출 3회 안팎, all(35건)은 약 90회다. 호출 하나의 제한 시간을 넉넉히 잡아도 30분 안에 끝난다
     timeout-minutes: 30
+    # DB에 쓸 때만 담당자 승인을 기다린다. dry_run이면 환경 없이 바로 돈다
+    environment: ${{ !inputs.dry_run && 'production' || '' }}
     env:
       # 시크릿 값이 아니라 "등록됐는지"만 단계 조건에 쓴다 (secrets는 if에서 직접 못 읽음)
       HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
