@@ -1,0 +1,841 @@
+{
+  "event_id": "2012-02-02_신월성1호기",
+  "metadata": {
+    "event_id": "2012-02-02_신월성1호기",
+    "title": "시운전 중 증기발생기 고수위로 인한 원자로 자동정지 (시운전)",
+    "unit": "신월성1호기",
+    "event_date": "2012-02-02",
+    "event_time": "20:39",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-02호(120202SW1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-6 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-11호) 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "2.3 심층방어 기능 저하"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-08-10",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "초기 제어밸브 설치 및 성능시험 이후, 추가로 제어밸브의 동특성시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-09-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "제어밸브 동특성시험 수행 결과를 KEPCO E&C에 검토의뢰",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-09-08",
+      "time_label": null,
+      "actor": "KEPCO E&C",
+      "is_decision_point": false,
+      "description": "동특성시험 결과에 대한 검토의견(공문)으로 Economizer 제어밸브의 열림/닫힘 시간 불만족, Downcomer 조절밸브 닫힘 시간 불만족을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-10-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 예비품 교체일 기준) 밸브의 튜닝(공기압 확인 등) 후 성능시험을 수행하는 과정에서 증기발생기 #2 Economizer 제어밸브의 제어기 성능 불만족(완전개방 불능)을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-10-25",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "증기발생기 #2 Economizer 제어밸브 제어기를 예비품으로 교체하고 제어밸브의 교정상태를 점검한 결과 양호한 것으로 평가. 교체설치 완료 후 성능시험은 수행하였으나, 교체된 예비품의 제작사 품질기록에 대한 확인은 시운전 자재관리 절차에 따라 수행하지 않은 것이 사건 후 조사에서 확인됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2011-12-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기 운영허가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-01-07",
+      "time_label": "17:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "최초 임계 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-01-27",
+      "time_label": "16:22",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "계통병입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-01-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "증기발생기 주급수 유로 자동전환 시험이 성공적으로 이루어짐. 출력 증발시 원자로 출력 20%에서 Downcomer→Economizer 전환, 출력 감발시 원자로 출력 18%에서 Economizer→Downcomer 전환",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-01-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 보고서에 없고 주급수 밸브 전환시험 이후) 원자로 출력 20%에서 원자로냉각재계통 유량측정 시험 등 20여건 시험의 원활한 수행을 위해 전환설정치를 18%(증발시), 16%(감발시)로 변경. 시험 수행완료 후 전환설정치를 복구하는 것으로 함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-01-31",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "주증기계통 배수라인 용접부(1인치 배관)에서 증기누설이 확인되어 정비 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-02-02",
+      "time_label": "17:05",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "같은 배수라인에서 증기누설과 균열성장 진행이 확인됨(당시 원자로 출력 20%)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-02-02",
+      "time_label": "17:05",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(시각은 보고서에 없고 17:05 이후) 작업환경 조성을 위해 원자로 출력을 20%에서 15%로 감발 후 정비 수행. 이때 Economizer 제어밸브에서 Downcomer 조절밸브로의 자동전환(전환설정치: 16%)은 정상적으로 이루어짐",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-02-02",
+      "time_label": "17:05",
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(시각은 보고서에 없고 정비 이후) 주증기 배수라인 정비 후 원자로 출력을 16%에서 20%로 증발",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-02-02",
+      "time_label": "20:36:56",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "원자로 출력 18%에서 주급수 밸브 전환(Downcomer→Economizer). 사건 발생 전 상태는 전기출력 106MWe, 원자로냉각재 압력 157.9 bar, 온도 295.4℃. 증기발생기 #1은 정상 자동전환",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-02-02",
+      "time_label": "20:39",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(20:39:21.049) 증기발생기 #2 고수위 발생(설정치: 협역수위 92.9%)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-02-02",
+      "time_label": "20:39",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(20:39:21.156) 주증기격리신호 발생, (21.176) 원자로 자동정지, (21.302) 터빈 자동정지, (21.403) 주급수펌프 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-02-02",
+      "time_label": "20:39",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 원자로 자동정지 이후) 비상운전절차서(우선-01, 비상-01)를 수행하여 제어봉 삽입 및 주증기격리밸브 동작, 주급수펌프 정지 후 증기발생기 수위 안정화 등 필수 안전기능을 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-02-03",
+      "time_label": "04:30~07:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "Economizer 제어밸브 제어기 상태점검을 위한 성능시험 실시. 제어기가 밸브 열림신호(주제어실, 현장에서 수행) 요구에 응답하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 고장 제어기를 교체, 설치한 후 성능시험을 통해 건전성을 확인. 2011년 교체 당시의 고장유형(완전개방 불능)과 이번 고장유형(요구신호에 대한 응답오류)은 다름",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 동형 제어밸브(Downcomer 2개, Economizer 1개) 점검. 증기발생기 #1 Economizer와 #2 Downcomer 제어기의 응답특성은 정상, #1 Downcomer 제어기는 개방신호에 대한 미세 응답특성이 고르지 못함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 증기발생기 #1 Downcomer 제어밸브 제어기를 신품으로 교체한 후 재성능시험에서 양호한 응답특성을 확인. 제어기로 공급되는 계기용 압축공기 필터(4개소)도 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 성능시험 재수행(재현시험)을 요구하여 해당 제어기의 요구/응답이 적절하지 않음을 확인. 제어기 내 Pilot valve Spool의 고장을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 재발방지대책 수립: 제작사 상세점검, 급수제어계통 제어기 이중화, 가동원전 운전경험을 건설원전에 반영하는 시스템 구축, 이중화 전 안전점검 강화, 매 계획예방정비기간 중 성능시험",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-02-06",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 발행일) 원전운영자의 원인 평가와 후속대책은 적절하고 재가동에 문제가 없는 것으로 판단. 가동중 원전 설비개선사항 미적용과 급수밸브 제어기 이중화에 대한 보완을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 보완 요구사항"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과 0등급으로 상정. 제어기 분해점검(ABB사) 결과 pilot valve 집합체 내에서 이물질이 발견되었고 이로 인해 제어기가 오동작하였을 것으로 평가(분해점검 날짜는 보고서에 없음)",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "원자로 출력 18%에서 증기발생기 주급수 유로가 Downcomer에서 Economizer로 자동전환되는 과정에서 급수과다로 증기발생기 #2 고수위(설정치: 협역수위 92.9%)가 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "증기발생기 #2 Economizer 제어밸브(V-1122) 제어기의 오작동(과다열림). 성능시험에서 밸브 열림신호 요구에 응답하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(추정) 제작사(ABB사) 분해점검에서 pilot valve 집합체 내 이물질이 발견되었고, 이로 인해 제어기가 오동작하였을 것으로 평가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "description": "가동중 원전에서 과도상태(발전정지 또는 출력감발)를 경험한 SPV(Single Point Vulnerability) 기기의 설계변경사항(이중화)이 건설중 원전 설계에 적시 반영되지 않은 것. KINS는 이를 근본원인 중 하나로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "증기발생기 #2 Economizer 제어밸브 제어기 신품 교체 및 성능시험(건전성 확인)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "증기발생기 #1, #2 제어밸브 제어기 점검. 증기발생기 #1 Downcomer 제어밸브 제어기는 신품 교체 후 재성능시험",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "제어기로 공급되는 계기용 압축공기 필터(4개소) 점검 및 주기점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "제어기 오동작 원인에 대한 제작사의 상세점검 및 유사고장 발생사례 분석",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "신월성1호기: 간이예방정비기간, 신월성2호기: 출력상승시험 착수전",
+      "description": "증기발생기 급수제어계통 제어기 이중화 추진",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘12.2월말까지",
+      "description": "가동원전 SPV 기기 관련 운전경험을 건설원전에 적기 반영하는 시스템(System) 구축·추진(기한은 구축 이행계획 제출)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "제어기 이중화 전 안전점검 강화: 주급수라인 전환전 제어기 사전점검의 절차화, 압축공기 건전성 확인, 제어기 고장유형 사례교육 등",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": null,
+      "description": "매 계획예방정비기간 중 제어기 건전성 확인을 위한 성능시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "2012. 2. 29일까지",
+      "description": "(KINS 보완요구) 가동원전 SPV 기기 관련 운전경험의 건설(중) 원전 미반영 사유 및 반영방안, 고장 밸브 제어기에 대한 운전경험 적기 미반영 사유 제출",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 보완 요구사항"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "신월성2호기에 대해 초기출력상승시 운전시험(PAT) 이전까지",
+      "description": "(KINS 보완요구) 증기발생기 급수밸브의 제어기 이중화. 신월성1호기는 출력상승시 운전시험(PAT) 후 간이정비시 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "4. 보완 요구사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "급수 유로가 자동으로 바뀔 때는 증기발생기마다 전환과 수위를 따로 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "원자로가 정지된 뒤에는 제어봉, 주증기격리밸브, 증기발생기 수위 안정까지 절차에 따라 확인해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "예비품으로 교체할 때는 제작사 품질기록 확인과 교체 후 성능시험을 함께 해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 제어기 하나로 끝내지 말고 같은 형식의 제어밸브 응답특성도 점검해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "다시 고장 난 기기는 지난번 고장유형과 견준 뒤 교체할지 판단해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "가동중 원전에서 겪은 고장과 설계변경은 건설중 원전에도 제때 반영해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건 발생 원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "text": "근본적인 개선이 끝나기 전까지는 그 사이에 할 점검을 정해 두고 운전해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ]
+}
