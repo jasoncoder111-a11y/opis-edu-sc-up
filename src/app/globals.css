@@ -302,3 +302,13 @@ body {
     animation: none;
   }
 }
+
+/* 사건 목록 카드(128건 안팎): 화면 밖 카드는 그리기를 미룬다 (T8.3). paint containment가 그림자를 자르지 않게
+   카드 바깥쪽 여백을 padding으로 두고 목록 간격(space-y-3)을 같은 크기의 음수 margin으로 되돌린다.
+   contain-intrinsic-size는 카드 한 장의 대략 높이(auto = 한 번 그린 뒤에는 실제 높이를 기억) */
+.library-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 8.5rem;
+  padding: 4px;
+  margin: -4px;
+}

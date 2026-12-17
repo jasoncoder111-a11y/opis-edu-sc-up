@@ -154,9 +154,9 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
         </select>
       </div>
       <p className="mb-2 text-caption text-ink-sub">{list.length}건</p>
-      <ul className="space-y-3">
+      <ul className="flex flex-col gap-3">
         {list.map((e) => (
-          <li key={e.id}>
+          <li key={e.id} className="library-item">
             <Link href={`/events/${e.id}`} className="block rounded-card border border-line bg-surface p-4 shadow-card">
               <p className="text-caption text-ink-sub">
                 {formatDate(e.eventDate)} · {e.unit}
