@@ -1,0 +1,686 @@
+{
+  "event_id": "2012-01-12_월성1호기",
+  "metadata": {
+    "event_id": "2012-01-12_월성1호기",
+    "title": "원자로냉각재펌프 정지에 따른 원자로 자동정지",
+    "unit": "월성1호기",
+    "event_date": "2012-01-12",
+    "event_time": "04:24",
+    "reactor_type": "PHWR 2 Loops",
+    "report_no": "2012-01호(120112W1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-5 (제2012-01차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2011-11호) 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2006-01-01",
+      "time_label": null,
+      "actor": "월성 2발전소",
+      "is_decision_point": true,
+      "description": "(2006년, 월·일은 원문에 없어 1월 1일로 둠) 월성 2발전소에서 전원공급단자 고장개방 발견(AGM 스위치 Lamp Fail 사례). 이후 개정된 절차서(월2-기행-25, 계측예방점검)에 따라 2주에 1회 스위치 Lamp 동작 유무를 육안점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-05-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(2011년 5월 계획예방정비기간, 일자는 원문에 없어 1일로 둠) 온도스위치(TS) 공급전원 분리 설계변경 작업 후 전체 회로점검을 위해 원자로냉각재펌프 상부 추력베어링의 전체 16개 전원공급단자를 인출하고 다시 투입. 월성 1발전소는 매 계획예방정비기간 중 점검지침(지침-기술-078)에 따라 전원공급단자를 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-07-12",
+      "time_label": "21:37",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로 임계 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-07-18",
+      "time_label": "00:39",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "계통병입",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-07-18",
+      "time_label": "07:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로출력 100% 도달, 이후 정상 출력운전",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-01-12",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 04:24:30 이전) 원자로출력 100%, 전기출력 694MWe로 정상운전 중. 원자로냉각재펌프 전동기 상부 추력베어링의 온도는 약 65℃ 이하로 유지되었고 경보(경보치: 90℃)도 발생하지 않음. 추력베어링 온도가 트립설정치(110℃)를 초과하면 4개 온도스위치의 2/4 Logic으로 펌프를 정지시키는 설계",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-01-12",
+      "time_label": "04:24:30",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로냉각재펌프 #1 상부 추력베어링 TEMP-HI 신호 발생, 원자로냉각재펌프 #1 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-01-12",
+      "time_label": "04:24:37",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "냉각재 저유량(설계유량의 80%)에 의한 제1정지계통 작동, 원자로 자동정지. 중수로는 원자로 자동정지 후 터빈은 자동정지되지 않고, 원자로 정지 후 30분 이내 재기동하는 Poison Out Prevent 운전이 가능하도록 모터링 운전이 허용되는 설계",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-01-12",
+      "time_label": "04:24:37",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 원문에 없음. 원자로 자동정지 이후) 원자로 자동정지 진입조건에 따라 비상운전절차서 EOP-001(출력감발시 우선조치)을 수행하여 발전소 안전기능 유지 및 계통·기기 거동상태를 파악",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-01-12",
+      "time_label": "04:45:00",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "터빈 수동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-01-12",
+      "time_label": "07:00:00",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "정지냉각펌프 기동에 의한 냉각재 냉각 및 감압으로 운전모드 4(상온정지) 도달(원자로냉각재 압력 5 bar, 온도 54℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 사건 발생 전 상부 추력베어링의 온도 추이, 원자로냉각재펌프 속도 및 전동기 진동 추이를 확인한 결과 특이사항은 발견되지 않음. TEMP-HI 신호는 실제 베어링 온도가 트립설정치를 초과하거나 TS로의 전원공급 차단 등으로 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 추력베어링 TS 전원공급단자 현장 확인 결과, TS 32#1(단자 #19)과 TS 32#4(단자 #65)의 접점이 개방되어 있음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) TS 전원공급단자를 개방하는 재현시험 수행. TS 2개 작동 조건에서 설계된 바대로 펌프 정지 신호와 “상부추력베어링 온도 고” 신호가 발생했고, 4개의 원자로냉각재펌프에서 동일한 결과를 확인. TS 1개 작동에 의한 경보는 없어 운전원의 개방상태 인지는 불가능",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 개방된 단자(#19, #65)를 인출하여 정밀점검. 단자 접점이 분리되는 분리하중은 #19 약 1,200g, #65 약 420g, 나머지 14개 900∼2,200g, 미사용 기기 2개 2,000g 이상. 접점간극(mm)은 #65가 1.9로 미사용 기기에 비해 약 2배, #19는 1.1로 유사",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 사건 발생 전 전원공급단자 점검활동 확인. 2011년 5월 점검에 대한 담당자 면담결과 모든 단자는 정상이었다는 답변이 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 2011년 5월 점검 이후부터 이번 사건 발생 전까지 전원공급단자 점검활동은 없었음. 월성 2발전소의 Lamp Fail 및 절차서 개정 등에 대해 월성 1발-2발 간의 정보교류는 없었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 인위적 전원공급단자 개방 가능성 점검. 사건 발생 전후 발전소 정문, 주제어실, 제어기기실 출입기록 및 당시 운전원과의 면담 결과, 제어기기실에 출입한 운전원 및 작업자는 없어 인위적인 개방 가능성은 없음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜·시각은 원문에 없어 조사보고서 발행일에 둠) 단기대책 완료: 모든 전원공급단자(714개) 점검(양호 확인), Locking Wire를 이용한 모든 전원공급단자 강제고정, 원자로냉각재펌프 상부 추력베어링 TS 전원공급단자 16개 전량 교체, TS 상태 확인 점검구 설치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지 조치"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-01-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "조사보고서(재가동 사전안전성평가 결과) 발행. 원전운영자의 원인평가와 재발방지 대책이 적절하고 방사선 영향을 포함한 안전 관련 사항도 없어, 기술적 측면에서 월성 1호기의 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2012-1차 원전사건등급평가위원회에 등급평가 결과(안) 상정. 예상된 사건, 안전기능 완전충족으로 0등급이며 추가 상향요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "원자로냉각재펌프 #1 상부 추력베어링 온도스위치(TS 32#1, 32#4)의 전원공급단자 고장개방으로 전원공급이 차단되어 온도스위치가 작동, 원자로냉각재펌프 #1이 정지되고 냉각재 저유량 신호에 의한 제1정지계통 작동으로 원자로가 자동정지됨. 실제 추력베어링 온도가 트립설정치를 초과한 것은 아님",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "전 주기 계획예방정비기간(2011년 5월) 중 수행한 상부 추력베어링 온도스위치 전원공급단자 불완전 체결과 상대적으로 체결력이 약한 공급단자의 설치로 가동 중 고장개방이 발생한 것으로 판단",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "온도스위치 1개의 작동에 의한 경보는 없어 운전원이 전원공급단자의 개방상태를 인지하는 것은 불가능함(재현시험 확인)",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "월성 2발전소는 2006년 전원공급단자 고장개방 발견 이후 개정된 절차서에 따라 육안점검을 하고 있었으나, Lamp Fail 및 절차서 개정 등에 대해 월성 1발-2발 간의 정보교류는 없었음. 2011년 5월 점검 이후 사건 발생 전까지 전원공급단자 점검활동도 없었음",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "모든 전원공급단자(714개) 점검(외관 및 접속상태 등): 완료(양호 확인)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "Locking Wire를 이용한 모든 전원공급단자 강제고정: 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "원자로냉각재펌프 상부 추력베어링 TS 전원공급단자 16개 전량 교체: 완료(건전성 확인)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "원자로냉각재펌프 상부 추력베어링 TS 상태 확인 점검구 설치: 완료",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "원자로냉각재펌프 상부 추력베어링 TS 현장점검 절차 개발",
+      "due_text": "2012년 1월말",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "원자로냉각재펌프 상부 추력베어링 TS 주기점검(절차 개발 후 지속 수행)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "전원공급단자 개선(단자 체결형식 변경) 수행",
+      "due_text": "차기 계획예방정비기간 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "경보 이름이 \"온도 고\"여도 실제 온도·진동 추이와 맞는지 함께 확인해요. 신호는 전원공급 차단으로도 나올 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "원자로가 자동정지되면 원인을 찾기 전에 비상운전절차서로 안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.2 발전소 계통․기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "단자를 뽑았다가 다시 넣은 뒤에는 회로가 정상인지만 보지 말고, 단자마다 완전히 체결됐는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "열린 단자를 찾았다면 그것이 실제로 펌프를 정지시키는지 재현시험으로 확인하고 원인을 정리해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "한 발전소에서 찾은 고장 사례와 절차서 개정 내용은 같은 부지의 이웃 발전소와 나눠요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건 발생원인 평가"
+        }
+      ]
+    },
+    {
+      "text": "하나만 작동했을 때 경보가 없는 설비는, 상태를 직접 볼 수 있는 점검구와 주기점검을 마련해요.",
+      "cause_tags": [
+        "확인 수단",
+        "CAP"
+      ],
+      "job_modes": [
+        "operator",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1 사건 발생원인 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지 조치"
+        }
+      ]
+    }
+  ]
+}
