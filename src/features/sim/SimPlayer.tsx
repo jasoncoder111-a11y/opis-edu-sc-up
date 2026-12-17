@@ -27,6 +27,7 @@ import { RagSheet } from "@/features/rag/RagSheet";
 import type { RagEventFiles } from "@/features/rag/ragView";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
+import { ReportSheet } from "./ReportSheet";
 
 export function SimPlayer({
   scenario,
@@ -34,6 +35,7 @@ export function SimPlayer({
   badgeScenarios,
   provenance,
   ragEvents,
+  reportable,
 }: {
   scenario: Scenario;
   event: OpisEvent;
@@ -43,6 +45,8 @@ export function SimPlayer({
   provenance: Provenance | null;
   /** AI 조사관 출처 칩이 원문을 찾는 사건 목록 (완료 화면에서만 쓴다) */
   ragEvents: RagEventFiles[];
+  /** "이 문제 이상해요" 신고 링크를 보일지 (서버에 게시된 시나리오만. 예시·로컬 모드는 받을 곳이 없어 숨긴다) */
+  reportable: boolean;
 }) {
   const reviewed = isHumanReviewed(scenario);
   // 진행 중(시작·장면)에는 근거 쪽 목록을 숨기고 완료 화면에서만 보인다 (사후편향 방지)
@@ -192,6 +196,7 @@ export function SimPlayer({
               >
                 {state.sceneIndex >= total - 1 ? "결과 보기" : "다음 →"}
               </button>
+              {reportable && <ReportSheet sceneId={scene.id} />}
             </section>
           )}
         </div>
