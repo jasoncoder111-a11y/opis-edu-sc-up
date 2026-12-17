@@ -1,0 +1,734 @@
+{
+  "event_id": "2013-04-23_신월성1호기",
+  "metadata": {
+    "event_id": "2013-04-23_신월성1호기",
+    "title": "제어봉구동장치 제어카드 고장에 따른 제어봉 위치편차에 의한 원자로 자동정지",
+    "unit": "신월성1호기",
+    "event_date": "2013-04-23",
+    "event_time": "07:44",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "제2013-05호(130423SW1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "81-4 (제2013-03차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.1 “원자로 정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사 결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "2.3 심층방어 기능 저하"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-04-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 ‘12.4월의 첫날로 표기) 광격리카드 인수시 점검 결과 특이사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-05-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 ’12.5월의 첫날로 표기) 광격리카드 최초 적용시 점검 결과 특이사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-08-19",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기에서 CEDMCS 고장에 의해 원자로가 자동정지됨. CEA 구동코일에 전원을 공급하는 SCR의 고장(단락)으로 퓨즈가 용단되어 CEA가 낙하. 원자로정지 사건시(‘12.8월) 광격리카드 점검 결과 특이사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-10-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신고리 1호기에서도 CEDMCS의 SCR 고장(단락)으로 퓨즈가 용단되어 CEA가 낙하하고 원자로가 자동정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2013-04-23",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 07:44 이전) 정상운전 중. 원자로출력 100%, 전기출력 1,048MWe, RCS 평균 압력 157.8kg/㎠, 온도 310.7℃",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2013-04-23",
+      "time_label": "07:44",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(07:44:01.840) 제어봉구동장치제어계통(CEDMCS) Trouble 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2013-04-23",
+      "time_label": "07:44",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(07:44:02.209) 제어봉집합체 채널 A/B/C/D 위치편차 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2013-04-23",
+      "time_label": "07:44",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(07:44:02.402) 핵비등이탈률-저(DNBR-Lo) 신호 발생, (02.573) 원자로 자동정지, (02.692) 원자로 정지에 의한 터빈 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2013-04-23",
+      "time_label": "07:44",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 보고서에 없고 원자로 자동정지 이후) 가압기 수위가 감소(최소 20.7%)하여 운영기술지침서 3.4.9항(가압기) 적용 후 정상수위(27~57%)로 복구. 비상운전절차서 우선-01(원자로트립 후 조치), 비상-01(원자로트립)을 수행하여 미임계, 노심냉각 등의 안전기능을 확인. 주요 운전변수는 고온대기 조건에서 안정적으로 유지됨(RCS 158kg/㎠, 296℃)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) 사건전개기록지(SOER), 경보목록 등을 확인. 원자로출력 80% 이상으로 운전 중 부그룹내 CEA 간의 위치편차가 25.15cm 이상 발생하면 노심보호연산기에서 DNBR-Lo 신호가 발생하여 원자로가 정지됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) 제어봉집합체연산기(CEAC) 기록지 점검. 정지시점 CEA 위치는 375.32(#18), 372.97(#19), 341.97(#20), 353.00(#21)로, #20과 부그룹내 두번째 높은 #19와의 위치편차는 31cm",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 사건 이후) CEA #20의 낙하 원인을 확인하기 위해 CEDMCS의 전력함(PSA) #5를 인출하여 내부를 점검",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 전력함 인출 이후) CEA #20, #21 광격리카드 뒷면에서 원형의 소손흔적(반경 각각 약 3cm, 약 2cm), 퓨즈(용량: 30A) 6개의 용단, CEA #21 Lower Lift 코일 C상 SCR의 고장(저항측정값 0.25Ω, 정상값 2㏁이상)을 확인. 두 카드의 뒷면은 서로 마주하고 카드간 이격거리는 2.4cm",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 전력함 점검 이후) CEA #20 광격리카드 Upper Gripper A-B상간의 패턴 단락으로 최초 순간섬락이 발생하고, 섬락에 의한 도전성 플라즈마의 영향으로 CEA #21 광격리카드가 손상된 것으로 평가. 과전류로 퓨즈가 용단되어 CEA #20, #21의 구동코일 전원이 모두 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2013-04-24",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 보고서에 없고 전력함 점검 이후) 패턴 손상을 유발할 가능성이 있는 6가지의 고장형태를 선정하여 발생가능성을 검토하고 외부 전문기관 2곳의 감정을 받음. 자체결함 또는 Tin Whisker 현상에 의한 순간섬락 가능성이 있는 것으로 평가됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.3 광격리카드 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2013-04-30",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 전량 점검 시기인 ’13.4월의 말일로 표기) 손상된 광격리카드, SCR, 퓨즈와 전력함을 교체하고, 전력함 전량(19대)과 CEDMCS의 제어카드 11종 274매 전량을 점검한 결과 양호. 전량 점검에서 자체결함이나 Tin Whisker 현상은 확인되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2013-05-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 중장기대책 수립: 제어카드 점검 절차서 보완, 최초 운전이전 정밀점검 시행방안, 광격리카드 간 섬락영향 방지대책, Upper Gripper와 Lower Gripper 구동코일 공급전원 분리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2013-05-01",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 발행일) 원전운영자가 추정한 원인은 타당하고 재발방지대책은 적절한 것으로 판단. 2012년 두 사건과는 고장부품과 고장형태에 차이가 있어 동일 사건은 아닌 것으로 판단. 보완요구사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2013-07-18",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과 0등급으로 상정. 실제 개시사건(원자로 정지)이 발생하였으나 필수 안전기능이 유지되었고 추가 요인은 해당 없음",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "의결사항"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "정지그룹 A 내 부그룹 5번에 속한 CEA #20이 낙하하여 같은 부그룹 내 CEA(#18, 19, 21)와의 위치편차가 발생. 노심보호연산기의 DNBR 계산에서 페널티가 부가되어 원자로보호신호가 발생함",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "CEA #20 광격리카드 뒷면의 순간섬락으로 패턴이 단락되어 과전류가 발생하고 퓨즈가 용단되어, CEA 구동코일 전원이 상실됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "(추정) 카드 제작시 코팅불량, 국소 절연불량 등의 자체결함이 내재된 상태 또는 Tin Whisker가 생성, 성장하는 상태에서 장시간 운전 중 카드 패턴간 순간섬락이 발생할 가능성",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "cause_tags": [
+        "기타"
+      ],
+      "description": "CEA #20, #21 광격리카드의 뒷면이 서로 마주하고 있어, 섬락에 의한 도전성 플라즈마의 영향으로 CEA #21 광격리카드의 패턴도 단락되고 퓨즈가 용단됨",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "description": "인수시, 최초 적용시, 원자로정지 사건시 점검과 제어카드 전량 점검에서 특이사항이나 자체결함, Tin Whisker 현상이 확인되지 않아 순간섬락의 원인으로 단정할 수는 없으나, 원전운영자가 추정한 원인은 타당한 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "손상된 CEA #20, #21 광격리카드, SCR, 퓨즈 교체 및 신품 전력함의 건전성 확인 후 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "전력함 전량(19대)에 대한 전자카드의 건전성 확인 및 기능점검 등 정밀진단 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "due_text": null,
+      "description": "광격리카드를 포함한 CEDMCS의 제어카드 11종 274매 전량에 대한 정밀점검 및 성능시험 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘13.6",
+      "description": "CEDMCS 제어카드 자체결함 등의 정밀점검을 위한 절차서(제어봉제어계통 점검 및 교정 절차서, 정비-6741A) 보완",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘13.9",
+      "description": "CEDMCS의 최초 운전이전 제어카드에 대한 정밀점검 시행방안 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "‘13.12",
+      "description": "CEDMCS 디지털이중화 전면개선 이전 광격리카드 간 섬락영향 방지대책 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "신월성 1/2호기: ‘13.7/’13.11",
+      "description": "원자로정지신호와 무관한 CEA의 불필요한 낙하방지를 위해 Upper Gripper와 Lower Gripper 구동코일 공급전원 분리",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "신월성 1/2호기: ‘14.10/’15.12",
+      "description": "(2012년 8월 19일 사건 이후 추진 중) 단일 제어봉 낙하시 원자로정지 방지를 위한 설계변경",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "due_text": "신월성 1/2호기: ‘13.8",
+      "description": "(2012년 8월 19일 사건 이후 추진 중) CEDMCS를 디지털이중화 제어설비로 개선하는 계획 수립",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "원자로가 정지되면 어느 경보가 먼저 나왔는지 기록의 순서부터 확인해 원인을 좁혀요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "2. 사건 경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "정지 뒤 가압기 수위가 정상범위를 벗어나면 운영기술지침서를 적용하고 정상수위로 복구해요.",
+      "cause_tags": [
+        "비상조치",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "끊어진 퓨즈는 결과일 수 있으니, 과전류를 만든 카드와 소자까지 확인한 뒤 교체해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "text": "손상의 크기와 위치, 카드 사이 거리를 함께 보면 손상이 어디에서 시작됐는지 가릴 수 있어요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "3.1.2 CEA 낙하 원인"
+        }
+      ]
+    },
+    {
+      "text": "고장 난 카드만 바꾸지 말고 같은 계통의 전력함과 제어카드 전체를 확인해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.3 재발방지대책의 적절성"
+        }
+      ]
+    },
+    {
+      "text": "겉모습이 비슷한 지난 사건이라도 고장 난 부품과 고장형태를 따로 견줘 봐요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.4 최근 유사사건과의 비교분석"
+        }
+      ]
+    },
+    {
+      "text": "결함이 직접 확인되지 않았다면 추정이라고 밝히고, 재발 가능성을 낮출 대책을 함께 세워요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.3 광격리카드 손상 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지대책의 적절성"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "5. 결론"
+        }
+      ]
+    }
+  ]
+}
