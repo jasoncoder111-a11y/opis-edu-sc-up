@@ -1,0 +1,981 @@
+{
+  "event_id": "2012-03-27_신월성1호기",
+  "metadata": {
+    "event_id": "2012-03-27_신월성1호기",
+    "title": "발전소제어계통 오작동에 따른 원자로 자동정지",
+    "unit": "신월성1호기",
+    "event_date": "2012-03-27",
+    "event_time": "18:41",
+    "reactor_type": "PWR 2 Loops",
+    "report_no": "2012-06호(120327SW1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "77-1 (제2012-02차)",
+    "report_basis": "보고규정(원자력안전위원회 고시 제2012-85호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사고·고장 조사보고서 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "3. 등급평가결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2011-12-02",
+      "time_label": null,
+      "actor": null,
+      "is_decision_point": false,
+      "description": "신월성 1호기 운영허가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사고·고장 조사보고서 요약"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-03-26",
+      "time_label": "22:07",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "원자로출력 100% 운전 중 발전소제어계통(PCS)의 입출력(I/O) 카드에 “Disable” 발생으로 13.8kV 비안전등급 전력모선 인입차단기 핸드스위치 “Inoperable” 경보 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-03-27",
+      "time_label": "00:07",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제작사에서 제공한 정비지침서에 따라 PCS I/O 카드 Reset을 수행하여 “Inoperable” 경보 소멸",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-03-27",
+      "time_label": "01:48",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "13.8kV 인입차단기 핸드스위치 “Inoperable” 경보 재발생. PCS 입출력카드에 “Disable” 경보는 없음. 인입차단기의 고장은 아니나 경보 재발에 따라 회로 이상 가능성 등에 대한 상세 검토 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-03-27",
+      "time_label": "08:00~18:00",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "후쿠시마 후속조치 이행을 위한 비상냉각수 배관 용접 작업(핵연료취급건물 Core 드릴링 작업은 10:00~17:00). 모든 작업이 사건 발생 이전에 완료",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-03-27",
+      "time_label": "17:57",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "운전원의 핸드스위치 “Ack” 수행으로 “Inoperable” 경보 소멸",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-03-27",
+      "time_label": "18:41:51",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "입출력카드에 “Disable” 발생으로 13.8kV 인입차단기 핸드스위치 “Inoperable” 경보가 발생하고 13.8kV 인입차단기(SW01M-B2) 개방",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-03-27",
+      "time_label": "18:41:52",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "해당 모선에서 전원을 공급받던 원자로냉각재펌프 01A/02A가 정지하고, 원자로보호계통(핵비등이탈률-저) 작동으로 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-03-27",
+      "time_label": "18:41:52",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(시각은 원자로 정지 과정 중으로만 확인됨) 13.8kV 대기보조변압기(SAT) 인입차단기로 절체되지 않음. 소내보조변압기(UAT) 인입차단기만 트립되고 Unit Protection 트립신호가 발생하지 않아 고속절체 조건이 만족되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-03-27",
+      "time_label": "18:41:52",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "(시각은 원자로 정지 이후로만 확인됨) 원자로 자동정지 진입조건에 따라 비상운전절차서(우선-01, 비상-01)를 수행. 제어봉 삽입, 증기발생기 수위 안정화 등 필수 안전기능 유지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) 13.8kV 인입차단기 트립신호의 종류 4가지(핸드스위치 수동트립, SAT 인입차단기 투입신호, Unit Protection 신호, 전기적 보호신호)를 확인하고 사건전개기록지, 경보리스트, 논리도면으로 각각을 추적",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "사건조사팀",
+      "is_decision_point": true,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) 정상적인 차단기 개방신호에 의한 것이 아니라고 판단. PCS 제어기용 I/O 카드를 가장 유력한 원인으로 보고, 사건 전일과 당일의 원전 상태 비교분석을 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) 양일의 원전 상태를 비교. “Disable” 경보는 양일 모두 동일하고 원자로정지 사건 발생일에만 “Trouble” 경보가 추가로 발생. 이를 제외하면 특이사항 없음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) I/O 카드의 육안점검, 기능시험, 노이즈 인가시험 등에서 사건 당시 현상을 재현하지 못해 HFC 본사(미국 달라스)로 이송하여 4단계의 상세점검 수행",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) 고장모드영향분석 46개 시나리오 중 CPU 프로세서와 메모리 간의 경로 AD00, AD01 교란 시나리오에서 UAT 트립 및 DMT fail 발생. 메모리단자 11, 12 혼촉 시 차단기 트립이 신품 카드 18.3%, 사건 당시 카드 26% 비율로 재현",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) RCP 01A, 02A를 시험모드로 기동하고 13.8kV 차단기를 투입한 뒤 I/O 카드 메모리단자 11, 12에 전도성 이물질을 투입하여 사건 당시와 동일한 현상을 재현",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-03-28",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(분석 기간 3.28~4.23 중, 정확한 날짜는 원문에 없음) 신월성 2호기 PCS 캐비닛 3곳의 이물질 시료를 분석. 철과 아연 성분이 나타났으나 메모리단자 11, 12 혼촉을 야기할 정도의 전도성 이물질은 확인되지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-04-23",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(도포 날짜는 원문에 없음. 원인분석 기간의 끝 날짜로 둠) 혼촉 가능성을 제거하기 위해 발전정지유발기기 및 안전관련설비 300장의 I/O 카드 메모리단자에 절연물질 도포",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-05-11",
+      "time_label": "19:22:20",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "480V 배전반 Trouble 경보 발생, 480V LC01B 저전압 발생. 절연물질 도포를 완료한 동일 I/O 카드의 오동작이 재발하여 480V 배전반 전원공급차단기(SW01B-N1) 개방",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-05-11",
+      "time_label": "19:22:25",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "4.16kV SW01B-N1 차단기 Trip “Inoperable” 경보 발생. 발전소 정지 중 1E급 교류모선 운전가능성 불만족으로 운영기술지침서 3.8.10 적용. EDG-B의 전동기구동 연료유 공급펌프 운전 불가능",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-05-11",
+      "time_label": "21:35",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "LC01B 제어용 PCS I/O 카드 교체",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-05-11",
+      "time_label": "21:43",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "LC01B 공급차단기 투입 및 EDG “B” “Inoperable” 경보 해제. 운영기술지침서 3.8.10 해제",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-05-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(5월 11일 이후, 정확한 날짜는 원문에 없음) 하드웨어, 소프트웨어 상세 원인분석을 통한 재발방지대책 수립을 원전운영자에게 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사고·고장 조사보고서 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-05-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(5월 11일 이후, 정확한 날짜는 원문에 없음) CPU와 PROM 간에 송수신되는 주소정보 및 데이터를 손상시키는 예측 불가능한 하드웨어 랜덤고장이 I/O 카드의 오작동을 유발한 것으로 평가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "date": "2012-05-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(5월 11일 이후, 정확한 날짜는 원문에 없음) 제3자 검증으로 기술적 타당성을 재검토한 후, 소프트웨어 방어기능을 강화하고자 전량(397장)의 I/O 카드 응용프로그램을 개선",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "date": "2012-05-12",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(5월 11일 이후, 정확한 날짜는 원문에 없음) 개선 후 신호선 단락시험, 신호선 개방시험, 소프트웨어 변형시험에서 차단기 비정상 개방신호가 발생하지 않음을 확인. 기기 동작시험 660회도 모두 정상",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "date": "2012-06-04",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "KINS 요구에 따라, 동형의 I/O 카드가 설치된 원전 중 정지상태에 있는 신고리 2호기의 소프트웨어 개선 조치가 6월 4일 완료되었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "date": "2012-06-07",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "(날짜는 조사보고서 표지 기준) 기술적 측면에서 재가동에는 문제가 없는 것으로 판단. 국내 한국표준형 원전의 유사사례 발생 가능성을 검토하여 결과를 제출하도록 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "4. 보완요구사항"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "date": "2012-07-19",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "제2012-2차 원전사건등급평가위원회에 등급평가 결과(안) 상정. 0 등급으로 평가",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 2,
+          "section": "의결주문"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "13.8kV 인입차단기(SW01M-B2)가 개방되어 해당 모선이 정전되고 원자로냉각재펌프 1A와 2A가 정지되어, 핵비등이탈률-저 신호로 원자로가 자동정지",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "발전소제어계통(PCS) 제어기의 입출력(I/O) 카드의 오신호 발생으로 13.8kV 비안전모선 차단기가 개방",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "사고·고장 조사보고서 요약"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "I/O 카드 메모리단자의 혼촉으로 주소정보 경로 AD00과 AD01이 교란되면 잘못된 복귀주소의 명령을 수행하여 차단기 트립이 발생. 혼촉을 야기할 만한 명확한 원인은 확인되지 않음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "I/O 카드 상의 CPU와 PROM 간에 송수신되는 주소정보 및 데이터를 손상시키는 유형의 예측 불가능한 하드웨어 랜덤고장이 I/O 카드의 오작동을 유발",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "불가피하게 발생할 수밖에 없는 하드웨어 랜덤고장에 대비한 소프트웨어 방어기능이 미비",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "발전정지유발기기 및 안전관련설비 300장의 I/O 카드 메모리단자에 절연물질 도포(이후 5월 11일 도포를 완료한 카드에서 오동작 재발)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "5월 11일 오동작한 LC01B 제어용 PCS I/O 카드를 신규 카드로 교체",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "전량(397장)의 I/O 카드 응용프로그램 개선: 출력 허용신호 사전 검증, 손상된 주소데이터에 대한 CPU 오동작 방지, 출력데이터 건전성 비교, 비정상 명령어 차단",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        },
+        {
+          "document": "grade",
+          "page": 6,
+          "section": "4. 사건원인분석"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "소프트웨어 개선 후 실증시험(신호선 단락·개방, 소프트웨어 변형)과 기기 동작시험으로 건전성 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "정지상태에 있는 신고리 2호기의 I/O 카드 소프트웨어 개선 조치 완료(6월 4일)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "신월성 2호기 I/O 카드 소프트웨어 개선 조치",
+      "due_text": "6월 15일까지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "신고리 1호기 I/O 카드 소프트웨어 개선 조치",
+      "due_text": "차기 계획예방정비 기간 중",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "선행호기(울진 5,6호기) 대비 신월성 1,2호기 PCS 변경사항의 품질 적합성 평가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "I/O 카드 인출 및 삽입 시 비정상 동작 방지를 위한 Blocking Diode 설치",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "국내 한국표준형 원전의 유사사례 발생 가능성을 검토하여 결과를 제출(KINS 보완요구사항)",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "4. 보완요구사항"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "사라졌던 경보가 다시 나오면 회로에 이상이 있을 가능성까지 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건전개과정"
+        }
+      ]
+    },
+    {
+      "text": "전원이 자동으로 절체되지 않았을 때는 고장으로 단정하기 전에 절체 허용조건이 만족됐는지 확인해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 12,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "모선의 운전가능성이 불만족이면 다른 펌프를 쓸 수 있어도 운영기술지침서를 적용하고 복구해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "text": "차단기를 열 수 있는 신호를 모두 적고 기록과 하나씩 맞춰 보면 의심할 곳이 좁혀져요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "재현시험은 카드 하나의 현상에서 멈추지 않고 사건 당시 나타난 현상 전체와 비교해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        }
+      ]
+    },
+    {
+      "text": "조치를 마친 카드에서 같은 고장이 재발하면 처음의 원인분석부터 다시 살펴요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.1.2 13.8kV 인입차단기 개방 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "text": "랜덤고장을 원천적으로 차단할 수 없다면, 고장이 나도 잘못된 출력이 나가지 않게 방어기능을 강화해요.",
+      "cause_tags": [
+        "CAP"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.1.4 원전운영자 조치활동"
+        }
+      ]
+    },
+    {
+      "text": "같은 카드를 쓰는 다른 호기에도 교훈을 전하고, 호기 상태에 맞춰 조치 시기를 정해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "3.1.4 원전운영자 조치활동"
+        },
+        {
+          "document": "investigation",
+          "page": 13,
+          "section": "4. 보완요구사항"
+        }
+      ]
+    }
+  ]
+}
