@@ -11,7 +11,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="md:flex md:items-start md:gap-6">
       <aside className="mb-4 space-y-2 md:sticky md:top-6 md:mb-0 md:w-44 md:shrink-0">
-        <Link href="/me" className="text-caption text-ink-sub">
+        <Link href="/me" className="inline-flex min-h-6 items-center text-caption text-ink-sub">
           ← 나
         </Link>
         <Suspense fallback={null}>

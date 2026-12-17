@@ -171,9 +171,9 @@ async function ScenarioReviewList({ params }: { params: SearchParams }) {
                     </div>
                     <div className="mt-2 shrink-0 text-caption md:mt-0 md:text-right">
                       <p>
-                        규칙 문제 <strong className={problems ? "text-danger" : ""}>{problems}건</strong>
+                        규칙 문제 <strong className={problems ? "text-red-700 dark:text-danger" : ""}>{problems}건</strong>
                         {" · "}
-                        통과선 미달 <strong className={below ? "text-danger" : ""}>{below === null ? "-" : `${below}항목`}</strong>
+                        통과선 미달 <strong className={below ? "text-red-700 dark:text-danger" : ""}>{below === null ? "-" : `${below}항목`}</strong>
                       </p>
                       {item.lastRun?.scores ? (
                         <p className="mt-1 text-ink-sub">
@@ -375,7 +375,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
             <Card>
               <h3 className="font-semibold">규칙 문제 · 경고</h3>
               {last.ruleProblems.length > 0 && (
-                <ul aria-label="규칙 문제" className="mt-2 list-disc space-y-0.5 pl-5 text-caption text-danger">
+                <ul aria-label="규칙 문제" className="mt-2 list-disc space-y-0.5 pl-5 text-caption text-red-700 dark:text-danger">
                   {last.ruleProblems.map((p, i) => (
                     <li key={i}>{p}</li>
                   ))}
