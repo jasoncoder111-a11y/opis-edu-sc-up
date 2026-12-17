@@ -73,17 +73,6 @@
       "question": "누설이 의심되는 열교환기를 어떻게 처리할까요?",
       "choices": [
         {
-          "id": "s2a",
-          "label": "운전 중인 펌프 P2를 정지하고 HX1, HX2를 함께 격리해 누설부터 막아요",
-          "isBest": true,
-          "outcomeText": "실제 대응이에요. 04:34경 운전 중이던 저장조 펌프(P2)를 정지하고 열교환기(HX1, HX2)를 격리했어요. KINS는 누설 인지 후 현장점검 및 이에 근거한 누설차단 조치를 우선적으로 신속하게 수행했다고 판단했어요.",
-          "whyPlausible": "어느 열교환기인지 아직 몰라도, 두 대를 함께 격리하면 해수 측으로 빠지는 길을 바로 막을 수 있어요.",
-          "missedCues": "외부누설이 없다는 점은 기기냉각해수 쪽으로의 내부누설을 가리켰고, 기기냉각해수는 바다로 나가는 물이었어요.",
-          "correctAction": "내부누설이 추정되면 누설차단 조치를 우선 실시하고, 이후 시료분석으로 누설 열교환기를 가려 냉각을 복구해요.",
-          "citations": [{"document": "investigation", "page": 7}, {"document": "investigation", "page": 9}],
-          "evidence": ["운전 중이던 저장조 펌프(P2)를 정지 및 열교환기(HX1, HX2) 격리", "누설차단 조치를 우선적으로 신속하게 수행(04:34)"]
-        },
-        {
           "id": "s2b",
           "label": "열교환기를 한 대씩 번갈아 격리하며 수위 변화로 누설 열교환기를 찾아요",
           "isBest": false,
@@ -93,6 +82,17 @@
           "correctAction": "누설 열교환기를 찾는 것보다 누설차단 조치를 우선 실시해요. 건전한 열교환기 식별은 격리 후 시료분석으로 해요.",
           "citations": [{"document": "investigation", "page": 8}, {"document": "investigation", "page": 9}],
           "evidence": ["열교환기 HX1, HX2를 격리하였음", "시료분석을 2회 실시하"]
+        },
+        {
+          "id": "s2a",
+          "label": "운전 중인 펌프 P2를 정지하고 HX1, HX2를 함께 격리해 누설부터 막아요",
+          "isBest": true,
+          "outcomeText": "실제 대응이에요. 04:34경 운전 중이던 저장조 펌프(P2)를 정지하고 열교환기(HX1, HX2)를 격리했어요. KINS는 누설 인지 후 현장점검 및 이에 근거한 누설차단 조치를 우선적으로 신속하게 수행했다고 판단했어요.",
+          "whyPlausible": "어느 열교환기인지 아직 몰라도, 두 대를 함께 격리하면 해수 측으로 빠지는 길을 바로 막을 수 있어요.",
+          "missedCues": "외부누설이 없다는 점은 기기냉각해수 쪽으로의 내부누설을 가리켰고, 기기냉각해수는 바다로 나가는 물이었어요.",
+          "correctAction": "내부누설이 추정되면 누설차단 조치를 우선 실시하고, 이후 시료분석으로 누설 열교환기를 가려 냉각을 복구해요.",
+          "citations": [{"document": "investigation", "page": 7}, {"document": "investigation", "page": 9}],
+          "evidence": ["운전 중이던 저장조 펌프(P2)를 정지 및 열교환기(HX1, HX2) 격리", "누설차단 조치를 우선적으로 신속하게 수행(04:34)"]
         },
         {
           "id": "s2c",
@@ -119,17 +119,6 @@
       "question": "저장조 냉각을 어떻게 다시 할까요?",
       "choices": [
         {
-          "id": "s3a",
-          "label": "MDA 미만인 HX1만 투입해 펌프를 재기동하고, HX2는 격리한 채 2차 시료를 채취해요",
-          "isBest": true,
-          "outcomeText": "실제 대응이에요. 06:40경 펌프 P2를 재기동하고 열교환기 HX1을 투입(HX2는 격리 유지)했으며 HX2 후단 해수 2차 시료를 채취했어요. KINS는 2회의 시료분석이 건전한 열교환기(HX1)를 식별하여 추가누설 없이 냉각기능을 복구하기 위한 조치로 적절했다고 판단했어요.",
-          "whyPlausible": "1차 시료에서 검출된 것은 HX2뿐이었어요. 건전해 보이는 HX1로 냉각을 되살리면서 HX2는 계속 막아 둘 수 있어요.",
-          "missedCues": "HX1, HX3는 MDA 미만이었고 HX2에서만 삼중수소와 감마핵종이 검출됐어요.",
-          "correctAction": "시료분석으로 건전한 열교환기를 식별해 투입하고, 누설 열교환기는 격리를 유지한 채 확인 분석을 이어가요.",
-          "citations": [{"document": "investigation", "page": 6}, {"document": "investigation", "page": 9}],
-          "evidence": ["열교환기 HX1 In-service", "건전한 열교환기(HX1)을 식별하여 추가누"]
-        },
-        {
           "id": "s3b",
           "label": "온도 여유가 있으니 원인이 밝혀질 때까지 저장조 냉각을 정지해 둬요",
           "isBest": false,
@@ -150,6 +139,17 @@
           "correctAction": "삼중수소가 검출된 HX2는 격리 유지하고, MDA 미만인 HX1만 In-service 해요.",
           "citations": [{"document": "investigation", "page": 6}, {"document": "investigation", "page": 8}],
           "evidence": ["(HX2는 격리 유지) 및 HX2 후단 해수 2차 시료채취", "열교환기 HX2 : 삼중수소(6.99 Bq/cc)", "시료채취 장소가 액체폐기물저장탱크 등 다른 계통 시료채취 라인"]
+        },
+        {
+          "id": "s3a",
+          "label": "MDA 미만인 HX1만 투입해 펌프를 재기동하고, HX2는 격리한 채 2차 시료를 채취해요",
+          "isBest": true,
+          "outcomeText": "실제 대응이에요. 06:40경 펌프 P2를 재기동하고 열교환기 HX1을 투입(HX2는 격리 유지)했으며 HX2 후단 해수 2차 시료를 채취했어요. KINS는 2회의 시료분석이 건전한 열교환기(HX1)를 식별하여 추가누설 없이 냉각기능을 복구하기 위한 조치로 적절했다고 판단했어요.",
+          "whyPlausible": "1차 시료에서 검출된 것은 HX2뿐이었어요. 건전해 보이는 HX1로 냉각을 되살리면서 HX2는 계속 막아 둘 수 있어요.",
+          "missedCues": "HX1, HX3는 MDA 미만이었고 HX2에서만 삼중수소와 감마핵종이 검출됐어요.",
+          "correctAction": "시료분석으로 건전한 열교환기를 식별해 투입하고, 누설 열교환기는 격리를 유지한 채 확인 분석을 이어가요.",
+          "citations": [{"document": "investigation", "page": 6}, {"document": "investigation", "page": 9}],
+          "evidence": ["열교환기 HX1 In-service", "건전한 열교환기(HX1)을 식별하여 추가누"]
         }
       ]
     },
@@ -165,17 +165,6 @@
       "question": "2차 분석 결과를 기다릴까요, 지금 보고할까요?",
       "choices": [
         {
-          "id": "s4a",
-          "label": "2차 시료분석으로 누설을 확인한 뒤 보고해요",
-          "isBest": false,
-          "outcomeText": "현장에서 한 방법으로, 07:40경 2차 분석에서도 HX2에서 삼중수소와 감마핵종이 검출되어 보고대상 사건으로 보고했어요. 원전운영자는 향후 유사 상황 발생 시 우선 보고 후 필요시 이를 정정하는 방식으로 절차를 개선할 계획을 제시했어요.",
-          "whyPlausible": "열교환기 격리는 이미 끝났고 Sb, Co는 검출되지 않았어요. Ag-110m은 공통 시료채취 장소 때문에 오염가능성을 배제할 수 없어, 확인한 뒤 보고하는 것이 정확해 보였어요.",
-          "missedCues": "HX2 해수시료에서 Ag-110m만이 아니라 삼중수소도 검출됐고, 같은 때 채취한 HX1, HX3는 MDA 미만이었어요.",
-          "correctAction": "시료분석 결과로 누설이 의심되면 우선 보고하고, 누설이 아닌 것으로 확인되면 정정보고해요.",
-          "citations": [{"document": "investigation", "page": 6}, {"document": "investigation", "page": 8}],
-          "evidence": ["우선 보고 후 필요시(누설이 아닌 경우) 이를 정정하는 방식으로", "오염가능성을 배제할 수 없음"]
-        },
-        {
           "id": "s4b",
           "label": "1차 결과로 보고대상 사건 보고를 먼저 하고, 누설이 아니면 정정보고해요",
           "isBest": true,
@@ -185,6 +174,17 @@
           "correctAction": "시료분석 결과로 누설 가능성이 확인되면 초기보고를 하고, 누설이 아닌 것으로 확인되면 정정보고를 수행해요.",
           "citations": [{"document": "investigation", "page": 8}, {"document": "investigation", "page": 20}],
           "evidence": ["초기보고 후 누설이 아닌 것으로 확인될 경우 정정", "1차 분석결과 확인(05:50) 후에 이를 즉시 보"]
+        },
+        {
+          "id": "s4a",
+          "label": "2차 시료분석으로 누설을 확인한 뒤 보고해요",
+          "isBest": false,
+          "outcomeText": "현장에서 한 방법으로, 07:40경 2차 분석에서도 HX2에서 삼중수소와 감마핵종이 검출되어 보고대상 사건으로 보고했어요. 원전운영자는 향후 유사 상황 발생 시 우선 보고 후 필요시 이를 정정하는 방식으로 절차를 개선할 계획을 제시했어요.",
+          "whyPlausible": "열교환기 격리는 이미 끝났고 Sb, Co는 검출되지 않았어요. Ag-110m은 공통 시료채취 장소 때문에 오염가능성을 배제할 수 없어, 확인한 뒤 보고하는 것이 정확해 보였어요.",
+          "missedCues": "HX2 해수시료에서 Ag-110m만이 아니라 삼중수소도 검출됐고, 같은 때 채취한 HX1, HX3는 MDA 미만이었어요.",
+          "correctAction": "시료분석 결과로 누설이 의심되면 우선 보고하고, 누설이 아닌 것으로 확인되면 정정보고해요.",
+          "citations": [{"document": "investigation", "page": 6}, {"document": "investigation", "page": 8}],
+          "evidence": ["우선 보고 후 필요시(누설이 아닌 경우) 이를 정정하는 방식으로", "오염가능성을 배제할 수 없음"]
         },
         {
           "id": "s4c",

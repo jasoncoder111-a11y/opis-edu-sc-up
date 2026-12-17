@@ -38,17 +38,6 @@
           "evidence": ["기체 방사성물질은 보조건물 정상배기 공기정화기로 이동하여 RE-013G가 작동하였음", "연료결함이 발생한 경우 1차측 시료채취 시 배수유로를 VCT로 형성하도록"]
         },
         {
-          "id": "s1b",
-          "label": "연료결함으로 RCS 기체 방사성물질 농도가 높은 상황을 고려해 VCT로 배수해요",
-          "isBest": true,
-          "outcomeText": "그때는 EDT로 배수했지만, VCT로 배수 유로를 형성하는 경우에는 계통 내 기기들의 간섭 없이 바로 VCT로 연결되므로, 연료결함이 발생된 상황에서도 이번 사건과 같이 기체 방사성물질이 누출될 우려가 없는 것으로 분석됐어요. 사건 이후 연료결함이 발생한 경우 배수유로를 VCT로 형성하도록 운전권고서가 발행됐어요.",
-          "whyPlausible": "절차서에 연료결함 상황의 기준은 없었지만, 가압기 증기영역 기체가 지나간 모관에서 받는 시료라 탱크 선택을 한 번 더 따져 볼 이유가 있었어요.",
-          "missedCues": "OPR 원전의 시료채취 절차서는 CVCS 정화이온교환기 시료를 VCT로 배수하도록 명시하고, 같은 시료채취 절차를 쓰는 새울 1,2호기도 VCT로 배수하여 시료를 채취했어요.",
-          "correctAction": "연료결함으로 RCS 내 기체 방사성물질의 농도가 높아진 상황에서는 CVCS 정화이온교환기 후단 시료의 배수 유로를 EDT가 아닌 VCT로 선택해요.",
-          "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 16}, {"document": "investigation", "page": 24}],
-          "evidence": ["CVCS 정화이온교환기 시료는 VCT로 배수하도록 명시하고 있음", "계통 내 기기들의 간섭 없이 바로 VCT로 연결되므로"]
-        },
-        {
           "id": "s1c",
           "label": "절차서 기준대로 시료의 붕소농도만 보고 탱크를 정해요",
           "isBest": false,
@@ -58,6 +47,17 @@
           "correctAction": "절차서에 없는 상황(연료결함)이면 그 영향까지 고려해 배수 유로를 정하고, 배수유로 선택에 대한 상황 및 기준과 주의사항을 보완하도록 알려요.",
           "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 24}, {"document": "grade", "page": 15}, {"document": "grade", "page": 16}],
           "evidence": ["채취하고자 하는 시료의 붕소농도를 고려하여 결정", "시료의 배수 유로 선택에 대한 기준이 미흡하였음"]
+        },
+        {
+          "id": "s1b",
+          "label": "연료결함으로 RCS 기체 방사성물질 농도가 높은 상황을 고려해 VCT로 배수해요",
+          "isBest": true,
+          "outcomeText": "그때는 EDT로 배수했지만, VCT로 배수 유로를 형성하는 경우에는 계통 내 기기들의 간섭 없이 바로 VCT로 연결되므로, 연료결함이 발생된 상황에서도 이번 사건과 같이 기체 방사성물질이 누출될 우려가 없는 것으로 분석됐어요. 사건 이후 연료결함이 발생한 경우 배수유로를 VCT로 형성하도록 운전권고서가 발행됐어요.",
+          "whyPlausible": "절차서에 연료결함 상황의 기준은 없었지만, 가압기 증기영역 기체가 지나간 모관에서 받는 시료라 탱크 선택을 한 번 더 따져 볼 이유가 있었어요.",
+          "missedCues": "OPR 원전의 시료채취 절차서는 CVCS 정화이온교환기 시료를 VCT로 배수하도록 명시하고, 같은 시료채취 절차를 쓰는 새울 1,2호기도 VCT로 배수하여 시료를 채취했어요.",
+          "correctAction": "연료결함으로 RCS 내 기체 방사성물질의 농도가 높아진 상황에서는 CVCS 정화이온교환기 후단 시료의 배수 유로를 EDT가 아닌 VCT로 선택해요.",
+          "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 16}, {"document": "investigation", "page": 24}],
+          "evidence": ["CVCS 정화이온교환기 시료는 VCT로 배수하도록 명시하고 있음", "계통 내 기기들의 간섭 없이 바로 VCT로 연결되므로"]
         }
       ]
     },
@@ -129,17 +129,6 @@
           "evidence": ["두 번의 경고 발생은 기체 방사성물질이 실제로 누출되어 방사선감시기가 작동", "시료채취 분석결과가 검출하한치 미만인 경우에 대한 대응조치를 보완하여"]
         },
         {
-          "id": "s3b",
-          "label": "앞선 두 번의 경고도 같은 원인의 실제 누출일 수 있다고 보고, 누출 개소·원인 식별과 배출량 평가에 함께 넣어요",
-          "isBest": true,
-          "outcomeText": "사건 이후 방사선 영향 평가는 시료채취 과정 5회, RE-013G 작동원인 파악 과정 1회, 재순환배수모관 가압시험 과정 1회에서 측정된 RE-013G 및 RE-014G 기록값을 대상으로 수행됐어요. KINS는 배출된 방사성핵종별 농도가 배출관리기준을 만족한 것으로 확인했어요.",
-          "whyPlausible": "같은 감시기에서 비슷한 작업 뒤에 경고가 반복됐다면, 앞선 경고도 같은 원인일 수 있었어요.",
-          "missedCues": "앞선 두 번의 경고도 같은 RE-013G에서, 1차측 시료채취 뒤에 발생했어요.",
-          "correctAction": "방사선감시기에서 배경준위 이상으로 확인되는 경우 해당 기록값에 근거하여 배출량을 평가하고, 연간 배출량에 합산해요.",
-          "citations": [{"document": "investigation", "page": 21}, {"document": "investigation", "page": 23}, {"document": "investigation", "page": 25}],
-          "evidence": ["금번 사건 발생 전/후 수행한 시료채취 과정 5회", "배경준위 이상으로 확인되는 경우 해당 기록값에 근거하여 배출량을 평가하고"]
-        },
-        {
           "id": "s3c",
           "label": "경보가 해소됐으니 감시기 지시값을 지켜보며 다음 조치를 기다려요",
           "isBest": false,
@@ -149,6 +138,17 @@
           "correctAction": "실제 누출이 확인되면 관련 부서와 협조해 누출된 개소와 원인을 식별하고, 배출량을 평가해요.",
           "citations": [{"document": "investigation", "page": 11}, {"document": "investigation", "page": 20}, {"document": "investigation", "page": 21}],
           "evidence": ["경보가 25.03.14.(금) 03:39:58부터 약 57초간 유지되었음", "비상배기 공기정화기로 교체운전 조치를 수행하였음"]
+        },
+        {
+          "id": "s3b",
+          "label": "앞선 두 번의 경고도 같은 원인의 실제 누출일 수 있다고 보고, 누출 개소·원인 식별과 배출량 평가에 함께 넣어요",
+          "isBest": true,
+          "outcomeText": "사건 이후 방사선 영향 평가는 시료채취 과정 5회, RE-013G 작동원인 파악 과정 1회, 재순환배수모관 가압시험 과정 1회에서 측정된 RE-013G 및 RE-014G 기록값을 대상으로 수행됐어요. KINS는 배출된 방사성핵종별 농도가 배출관리기준을 만족한 것으로 확인했어요.",
+          "whyPlausible": "같은 감시기에서 비슷한 작업 뒤에 경고가 반복됐다면, 앞선 경고도 같은 원인일 수 있었어요.",
+          "missedCues": "앞선 두 번의 경고도 같은 RE-013G에서, 1차측 시료채취 뒤에 발생했어요.",
+          "correctAction": "방사선감시기에서 배경준위 이상으로 확인되는 경우 해당 기록값에 근거하여 배출량을 평가하고, 연간 배출량에 합산해요.",
+          "citations": [{"document": "investigation", "page": 21}, {"document": "investigation", "page": 23}, {"document": "investigation", "page": 25}],
+          "evidence": ["금번 사건 발생 전/후 수행한 시료채취 과정 5회", "배경준위 이상으로 확인되는 경우 해당 기록값에 근거하여 배출량을 평가하고"]
         }
       ]
     },
@@ -163,17 +163,6 @@
       "question": "이 운전경험을 어디까지 알릴까요?",
       "choices": [
         {
-          "id": "s4a",
-          "label": "신한울2호기 절차서만 고쳐 같은 일이 없게 해요",
-          "isBest": false,
-          "outcomeText": "원전운영자는 화학 절차서 개정에 더해, 1차측 시료채취 과정 중 방사선감시기 경보 발생 운전경험을 전사에 긴급 운전경험전파했어요. 연료결함이 발생한 경우 배수유로를 EDT로 형성하면 CVCS 필터 Room Vent로 기체 방사성물질이 유입되어 보조건물 방사선감시기 경보가 발생된다는 내용이에요.",
-          "whyPlausible": "사건이 난 곳은 신한울2호기였고, 절차서를 고치면 이곳에서 같은 일은 막을 수 있어 보였어요.",
-          "missedCues": "같은 APR 원전들이 배수 유로를 VCT 또는 EDT 중에서 선택하는 같은 시료채취 절차를 쓰고 있었어요.",
-          "correctAction": "화학 절차서 개정과 함께, 같은 절차를 쓰는 원전에 운전경험을 전파해요.",
-          "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 24}],
-          "evidence": ["전사에 긴급 운전경험전파", "화학 절차서 개정"]
-        },
-        {
           "id": "s4b",
           "label": "연료결함 시 EDT로 배수하면 경보가 날 수 있다는 운전경험을 전사에 긴급 전파해요",
           "isBest": true,
@@ -183,6 +172,17 @@
           "correctAction": "연료결함이 발생한 경우 1차측 시료채취 시 배수유로를 EDT로 형성하면 보조건물 방사선감시기 경보가 발생될 수 있음을 전사에 긴급 운전경험전파해요.",
           "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 24}, {"document": "investigation", "page": 26}],
           "evidence": ["1차측 시료채취 과정 중 방사선감시기 경보 발생 운전경험 긴급전파", "적절한 조치인 것으로 판단한다"]
+        },
+        {
+          "id": "s4a",
+          "label": "신한울2호기 절차서만 고쳐 같은 일이 없게 해요",
+          "isBest": false,
+          "outcomeText": "원전운영자는 화학 절차서 개정에 더해, 1차측 시료채취 과정 중 방사선감시기 경보 발생 운전경험을 전사에 긴급 운전경험전파했어요. 연료결함이 발생한 경우 배수유로를 EDT로 형성하면 CVCS 필터 Room Vent로 기체 방사성물질이 유입되어 보조건물 방사선감시기 경보가 발생된다는 내용이에요.",
+          "whyPlausible": "사건이 난 곳은 신한울2호기였고, 절차서를 고치면 이곳에서 같은 일은 막을 수 있어 보였어요.",
+          "missedCues": "같은 APR 원전들이 배수 유로를 VCT 또는 EDT 중에서 선택하는 같은 시료채취 절차를 쓰고 있었어요.",
+          "correctAction": "화학 절차서 개정과 함께, 같은 절차를 쓰는 원전에 운전경험을 전파해요.",
+          "citations": [{"document": "investigation", "page": 15}, {"document": "investigation", "page": 24}],
+          "evidence": ["전사에 긴급 운전경험전파", "화학 절차서 개정"]
         },
         {
           "id": "s4c",

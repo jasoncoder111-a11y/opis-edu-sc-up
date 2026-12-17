@@ -74,17 +74,6 @@
       "question": "점검을 진행하면서 무엇을 함께 할까요?",
       "choices": [
         {
-          "id": "s2a",
-          "label": "의심 카드를 바꾸면 끝나니, 별도 감시 없이 교체만 해요",
-          "isBest": false,
-          "outcomeText": "실제로는 사건 발생 직후부터 연계논리계통 관련 캐비닛 내 8개소에 연속기록계를 설치하여 감시했어요. 전자카드 교체 후 추가 특이사항은 발생하지 않았어요.",
-          "whyPlausible": "오신호를 낼 만한 카드를 바꾸면 원인이 함께 빠질 것이라 보였어요.",
-          "missedCues": "차단기 개방을 기록하는 SOE 신호가 없어, 오신호가 회로 어디서 났는지 직접 확인할 기록이 없었어요.",
-          "correctAction": "추가적인 고장원인 요소의 존재 가능성 및 사건 재발 시 고장 부위를 특정할 수 있도록 관련 제어회로에 기록계를 설치해요.",
-          "citations": [{"document": "investigation", "page": 3}, {"document": "investigation", "page": 9}],
-          "evidence": ["연계논리계통 관련 캐비닛 내 8개\n소에 연속기록계를 설치하여 감시하였으나", "전자카드 교체 후 추가 특이사항은 발생하지 않음"]
-        },
-        {
           "id": "s2b",
           "label": "Trip·Not permissive·Disable 신호 경로에 기록계를 설치해 재발 시 고장 부위를 특정할 수 있게 해요",
           "isBest": true,
@@ -94,6 +83,17 @@
           "correctAction": "추가 고장원인 요소의 존재 가능성 및 사건 재발 시 고장 부위를 특정할 수 있도록 Trip, Not permissive, Disable 신호 관련 위치에 기록계를 설치해 감시해요.",
           "citations": [{"document": "investigation", "page": 9}, {"document": "investigation", "page": 22}],
           "evidence": ["사건 재발 시 고장 부\n위를 특정할 수 있도록 관련 제어회로에서 8대의 기록계를 설치", "Disable 신호 관련 3개소"]
+        },
+        {
+          "id": "s2a",
+          "label": "의심 카드를 바꾸면 끝나니, 별도 감시 없이 교체만 해요",
+          "isBest": false,
+          "outcomeText": "실제로는 사건 발생 직후부터 연계논리계통 관련 캐비닛 내 8개소에 연속기록계를 설치하여 감시했어요. 전자카드 교체 후 추가 특이사항은 발생하지 않았어요.",
+          "whyPlausible": "오신호를 낼 만한 카드를 바꾸면 원인이 함께 빠질 것이라 보였어요.",
+          "missedCues": "차단기 개방을 기록하는 SOE 신호가 없어, 오신호가 회로 어디서 났는지 직접 확인할 기록이 없었어요.",
+          "correctAction": "추가적인 고장원인 요소의 존재 가능성 및 사건 재발 시 고장 부위를 특정할 수 있도록 관련 제어회로에 기록계를 설치해요.",
+          "citations": [{"document": "investigation", "page": 3}, {"document": "investigation", "page": 9}],
+          "evidence": ["연계논리계통 관련 캐비닛 내 8개\n소에 연속기록계를 설치하여 감시하였으나", "전자카드 교체 후 추가 특이사항은 발생하지 않음"]
         },
         {
           "id": "s2c",
@@ -131,17 +131,6 @@
           "evidence": ["3B161루프의 I/O-10A카드", "입출력카드(I/O-01) 내 U12소자의 성능저하로 \n인해 Disable 및 Trip 신호가 발생하였음을 확인하였다"]
         },
         {
-          "id": "s3b",
-          "label": "오신호 발생 가능 카드 3매(I/O-10A, I/O-01, SBC-01)를 모두 교체하고 기능시험을 해요",
-          "isBest": true,
-          "outcomeText": "원전운영자는 차단기 제어회로(제어루프 번호: 3B775) 전자카드 3매를 차단기 오개방의 원인으로 추정하여 교체했고, 20:35경 정상투입차단기가 정상화됐어요. 교체 삽입한 전자카드에 대해 기능시험 등을 수행했어요.",
-          "whyPlausible": "세 카드 중 어느 것이 오신호를 냈는지 가릴 기록이 없어요. 후보를 모두 바꾸면 원인 카드를 남겨 둘 가능성이 줄고, 뺀 카드는 따로 정밀점검할 수 있어요.",
-          "missedCues": "오신호 후보는 3B775 루프 안의 카드만이 아니라, 부하탈락신호를 제공하는 3B161 루프의 출력카드도 포함됐어요.",
-          "correctAction": "오신호 발생 가능 카드 3매를 교체하고, 교체 삽입한 전자카드에 대해 기능시험 등을 수행한 뒤 인출 카드는 원인 점검에 넘겨요.",
-          "citations": [{"document": "investigation", "page": 3}, {"document": "investigation", "page": 5}, {"document": "investigation", "page": 14}],
-          "evidence": ["교체 삽입한 전자카드에 대해 기능시험 등 수행", "정상투입차단기(01SB-B) 정상화(제어카드 3매 교체 완료)"]
-        },
-        {
           "id": "s3c",
           "label": "카드는 그대로 두고, 오신호가 다시 날 때까지 EDG로 공급하며 원인 카드를 찾아요",
           "isBest": false,
@@ -151,6 +140,17 @@
           "correctAction": "오신호 발생 가능 카드를 교체해 차단기를 정상화하고, 인출 카드는 모의시험기 시험과 정밀점검으로 원인을 확인해요.",
           "citations": [{"document": "investigation", "page": 5}, {"document": "investigation", "page": 9}],
           "evidence": ["20:35경", "전자카드 교체 후 추가 특이사항은 발생하지 않음"]
+        },
+        {
+          "id": "s3b",
+          "label": "오신호 발생 가능 카드 3매(I/O-10A, I/O-01, SBC-01)를 모두 교체하고 기능시험을 해요",
+          "isBest": true,
+          "outcomeText": "원전운영자는 차단기 제어회로(제어루프 번호: 3B775) 전자카드 3매를 차단기 오개방의 원인으로 추정하여 교체했고, 20:35경 정상투입차단기가 정상화됐어요. 교체 삽입한 전자카드에 대해 기능시험 등을 수행했어요.",
+          "whyPlausible": "세 카드 중 어느 것이 오신호를 냈는지 가릴 기록이 없어요. 후보를 모두 바꾸면 원인 카드를 남겨 둘 가능성이 줄고, 뺀 카드는 따로 정밀점검할 수 있어요.",
+          "missedCues": "오신호 후보는 3B775 루프 안의 카드만이 아니라, 부하탈락신호를 제공하는 3B161 루프의 출력카드도 포함됐어요.",
+          "correctAction": "오신호 발생 가능 카드 3매를 교체하고, 교체 삽입한 전자카드에 대해 기능시험 등을 수행한 뒤 인출 카드는 원인 점검에 넘겨요.",
+          "citations": [{"document": "investigation", "page": 3}, {"document": "investigation", "page": 5}, {"document": "investigation", "page": 14}],
+          "evidence": ["교체 삽입한 전자카드에 대해 기능시험 등 수행", "정상투입차단기(01SB-B) 정상화(제어카드 3매 교체 완료)"]
         }
       ]
     },
@@ -166,17 +166,6 @@
       "question": "인출 카드 원인 확인을 어떻게 이어 갈까요?",
       "choices": [
         {
-          "id": "s4a",
-          "label": "소자 점검과 특성 분석에서 이상이 없으니, 일시적 현상으로 보고 점검을 마무리해요",
-          "isBest": false,
-          "outcomeText": "실제로는 전자카드 3매를 제작사로 반출해 신호 및 타이밍 분석 정밀점검을 실시했고, 차단기 개방 오신호는 입출력카드(I/O-01) 내 U12소자의 성능저하로 인해 발생하였음을 확인했어요.",
-          "whyPlausible": "ICT와 소자 특성 분석 두 가지에서 모두 특이사항이 없어, 카드 자체는 건전해 보였어요.",
-          "missedCues": "소내 모의시험기 Aging Test 과정에 ‘disable’ 오신호가 1회 발생했어요.",
-          "correctAction": "오신호가 재현된 이상, 관련 전자카드 3매를 제작사로 반출해 ILS 로직 점검장비 등을 활용한 신호 및 타이밍 분석 정밀점검을 받아요.",
-          "citations": [{"document": "investigation", "page": 9}, {"document": "investigation", "page": 10}],
-          "evidence": ["‘disable’ 오신호\n가 1회 발생됨을 확인하였다", "ILS \n로직 점검장비 등을 활용한 신호 및 타이밍 분석 정밀점검을 실시하였고"]
-        },
-        {
           "id": "s4b",
           "label": "카드 3매를 제작사로 보내 ILS 로직 점검장비로 신호·타이밍을 정밀 분석해요",
           "isBest": true,
@@ -186,6 +175,17 @@
           "correctAction": "오신호가 재현된 카드는 제작사 정밀점검으로 신호 및 타이밍을 분석하고, 의심 소자를 교체해 증상이 해소되는지까지 확인해요.",
           "citations": [{"document": "investigation", "page": 10}, {"document": "investigation", "page": 11}],
           "evidence": ["ILS 로직신호 점검장비(ooooo) 및 논리 분석기(Logic Analyzer)를 \n활용한 신호 및 타이밍 분석", "U12 소자 교체 전 기간 중(3.9~3.21) 총 8회의  \n오경보(Disable 또는 Trip)가 발생하였으나"]
+        },
+        {
+          "id": "s4a",
+          "label": "소자 점검과 특성 분석에서 이상이 없으니, 일시적 현상으로 보고 점검을 마무리해요",
+          "isBest": false,
+          "outcomeText": "실제로는 전자카드 3매를 제작사로 반출해 신호 및 타이밍 분석 정밀점검을 실시했고, 차단기 개방 오신호는 입출력카드(I/O-01) 내 U12소자의 성능저하로 인해 발생하였음을 확인했어요.",
+          "whyPlausible": "ICT와 소자 특성 분석 두 가지에서 모두 특이사항이 없어, 카드 자체는 건전해 보였어요.",
+          "missedCues": "소내 모의시험기 Aging Test 과정에 ‘disable’ 오신호가 1회 발생했어요.",
+          "correctAction": "오신호가 재현된 이상, 관련 전자카드 3매를 제작사로 반출해 ILS 로직 점검장비 등을 활용한 신호 및 타이밍 분석 정밀점검을 받아요.",
+          "citations": [{"document": "investigation", "page": 9}, {"document": "investigation", "page": 10}],
+          "evidence": ["‘disable’ 오신호\n가 1회 발생됨을 확인하였다", "ILS \n로직 점검장비 등을 활용한 신호 및 타이밍 분석 정밀점검을 실시하였고"]
         },
         {
           "id": "s4c",
