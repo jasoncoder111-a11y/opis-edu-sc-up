@@ -1,0 +1,319 @@
+{
+  "title": "저항값 하나가 말하는 것",
+  "summary": "제어봉 하나가 떨어져 원자로가 멈췄어요. 전력함을 꺼내 보니 퓨즈 두 개가 끊어져 있어요. 전력함을 점검하는 정비원의 관점에서 측정값을 읽고 복구 방법을 정해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "Upper Gripper 구동코일 A상 SCR이 통전 상태로 손상",
+    "B상 SCR에 Gate 신호가 들어간 순간 A상과 B상 단락",
+    "과전류로 A상·B상 퓨즈 용단, 차단기 개방",
+    "구동코일 전원 상실로 제어봉집합체 #24 낙하",
+    "전력함과 광격리카드를 신품으로 교체하고 시험"
+  ],
+  "lessons": [
+    "측정값은 기준값과 다른 상의 값을 함께 놓고 읽어요.",
+    "끊어진 퓨즈가 둘이라고 고장 난 소자도 둘인 것은 아니에요.",
+    "부품이 영향을 주는 범위와 실제 손상 범위가 맞는지 따져 봐요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 10,
+      "clockLabel": "사건 이후, 전력함 #6 구동회로 점검",
+      "narrative": "나는 전력함 #6을 점검하는 정비원이에요. 제어봉집합체 #24의 Upper Gripper 구동코일에 전원을 주는 SCR(실리콘제어정류소자)을 상별로 쟀어요.",
+      "visibleInfo": [
+        "순/역방향 저항 기준값: 2MΩ 이상",
+        "순/역방향 저항: A상 1.64Ω, B상 10.55MΩ, C상 10.78MΩ",
+        "게이트-순방향 저항 기준값: 20~50Ω 이상",
+        "게이트-순방향 저항: A상 2.36Ω, B상 26.70Ω, C상 36.16Ω"
+      ],
+      "question": "이 측정값을 어떻게 읽을까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "A상 SCR이 손상돼 양극-음극이 통한 상태로 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 Upper Gripper 구동코일 A상 회로의 SCR이 손상되어 양극-음극이 통전 상태에 있는 것으로 확인됐어요.",
+          "whyPlausible": "막혀 있어야 할 소자의 저항이 거의 없으면 안이 통해 버린 상태예요.",
+          "missedCues": "A상만 순/역방향 저항과 게이트-순방향 저항이 모두 기준값보다 훨씬 낮았어요.",
+          "correctAction": "상별 측정값을 기준값과 비교해 A상 회로에 설치된 SCR의 손상을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "A상회로에설치된SCR이손상되어양극-음극이통전상태에있는"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "A상은 전기가 잘 통하니 정상이고, B상과 C상을 의심해요",
+          "isBest": false,
+          "outcomeText": "실제로는 반대로, 저항이 낮은 A상의 SCR이 손상되어 양극-음극이 통전 상태에 있는 것으로 확인됐어요.",
+          "whyPlausible": "전선처럼 저항이 낮을수록 좋은 부품이라고 생각하기 쉬워요.",
+          "missedCues": "Upper Gripper 구동코일 회로에서 순/역방향 저항의 기준값은 2MΩ 이상이었고, B상과 C상은 이 기준값을 만족했어요.",
+          "correctAction": "순/역방향 저항이 기준값에 못 미치는 A상 회로의 SCR이 손상되어 양극-음극이 통전 상태에 있는지 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "손상되어양극-음극이통전상태에있는"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "세 상의 값이 모두 다르니 SCR이 전부 손상됐다고 봐요",
+          "isBest": false,
+          "outcomeText": "실제로는 전부가 아니라 A상 회로에 설치된 SCR이 손상된 것으로 확인됐어요.",
+          "whyPlausible": "같은 부품인데 값이 제각각이면 모두 미덥지 않아요.",
+          "missedCues": "제어봉 #24 구동코일의 측정항목에서 B상과 C상은 순/역방향 저항과 게이트-순방향 저항이 모두 기준값을 만족했어요.",
+          "correctAction": "구동회로의 건전성을 점검할 때는 측정값을 기준값과 비교해 어느 상 회로에 설치된 SCR이 손상됐는지 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "회로중A상회로에설치된SCR이손상되어"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 10,
+      "clockLabel": "사건 이후, 퓨즈가 끊어진 까닭을 찾으며",
+      "narrative": "손상된 SCR은 A상 하나예요. 그런데 끊어진 퓨즈는 A상과 B상, 두 개예요. 왜 B상 퓨즈까지 끊어졌는지 설명해야 해요.",
+      "visibleInfo": [
+        "A상 SCR: 양극-음극이 통전된 상태로 손상",
+        "B상 SCR: 측정값이 기준값을 만족",
+        "A상·B상 퓨즈 용단, 차단기 개방",
+        "SCR은 광격리카드의 신호를 받아 작동"
+      ],
+      "question": "B상 퓨즈는 왜 끊어졌을까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "B상 SCR에도 숨은 고장이 있다고 보고 B상 SCR을 의심해요",
+          "isBest": false,
+          "outcomeText": "실제로는 B상 SCR의 고장이 아니라, A상 SCR 손상으로 A상과 B상이 단락되어 과전류가 발생한 것으로 평가했어요.",
+          "whyPlausible": "퓨즈가 끊어진 상에 고장도 있다고 잇기 쉬워요.",
+          "missedCues": "B상 SCR의 저항은 기준값을 만족했고, 손상이 확인된 것은 A상 회로의 SCR이었어요.",
+          "correctAction": "구동회로를 분석해, A상 SCR이 통전된 상태에서 B상 SCR이 정상 작동할 때 전류가 어떻게 흐르는지 따져요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "A상SCR에서통전상태의손상이발 생한경우A상과B상간단락에의한과도한고장전류가발생하여"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "두 퓨즈가 낡아 함께 끊어졌다고 보고 퓨즈를 바꿔요",
+          "isBest": false,
+          "outcomeText": "실제로는 과도한 고장전류가 발생하여 A상 및 B상 구동회로 인입부의 퓨즈가 용단되고 차단기가 개방된 것으로 평가했어요.",
+          "whyPlausible": "퓨즈는 소모품이라 바꾸면 끝날 일처럼 보여요.",
+          "missedCues": "퓨즈 용단과 함께 차단기도 개방되어 있었고, A상 SCR은 통전 상태로 손상되어 있었어요.",
+          "correctAction": "퓨즈만 바꾸지 말고, 손상된 A상 SCR이 과도한 고장전류를 만들 수 있는지 구동회로를 분석해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "상구동회로인입부의퓨즈용단및차단기가개방된것으로평가하였다"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "B상이 켜지는 순간 A상과 단락돼 과전류가 흘렀다고 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 A상 회로에 지속적으로 교류전압이 인가되는 상태에서, B상 SCR에 정상적으로 Gate 신호가 부가되는 순간 두 회로가 단락되어 과전류가 발생한 것으로 평가했어요.",
+          "whyPlausible": "한쪽이 늘 통해 있으면, 다른 쪽이 정상으로 켜져도 두 상이 이어져요.",
+          "missedCues": "A상 SCR은 양극-음극이 통전되어 있었고, B상 SCR은 신호를 받으면 정상적으로 작동하는 상태였어요.",
+          "correctAction": "A상 SCR의 통전 손상과 B상 SCR의 Gate 신호를 함께 놓고, A상과 B상의 단락으로 퓨즈 용단을 설명해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "grade",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "부가되는순간A상회로와B상회로가단락되어과전류가발생하였다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 12,
+      "clockLabel": "사건 이후, 전력함 부품 영향 분석",
+      "narrative": "사건조사팀이 A상 SCR을 고장 나게 한 다른 부품은 없는지 분석해 달라고 했어요. 먼저 ZCD(Zero Crossing Detector) 카드를 살펴봐요. 카드 점검결과는 양호해요.",
+      "visibleInfo": [
+        "ZCD 카드는 전력함에 하나씩 설치",
+        "전력함 #6의 제어봉집합체는 #22, #24, #26, #28",
+        "SCR과 퓨즈 손상은 #24에서만 확인",
+        "ZCD 카드 점검결과: 양호"
+      ],
+      "question": "ZCD 카드의 영향을 어떻게 판단할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "점검결과가 양호하니 더 따지지 않고 바로 제외해요",
+          "isBest": false,
+          "outcomeText": "실제로는 점검결과가 양호했지만, SCR 고장을 유발할 수 있는 가능성까지 따로 점검했어요.",
+          "whyPlausible": "점검에서 이상이 없으면 원인이 아니라고 보는 것이 자연스러워요.",
+          "missedCues": "ZCD 카드의 점검결과는 양호했지만, SCR 고장을 유발할 수 있는지는 아직 분석하지 않았어요.",
+          "correctAction": "ZCD 카드의 점검결과에 더해, 고장이 발생할 경우 어느 제어봉집합체에 영향을 주는지 분석해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "원전운영자의ZCD 카드점검결과는양호하였으며, SCR 고장을유발할 수있는가능성을점검한결과"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "고장이라면 네 제어봉에 다 영향이 갔을지 따져 봐요",
+          "isBest": true,
+          "outcomeText": "실제로 ZCD 카드는 4개 제어봉집합체 모두에 영향을 주기 때문에, #24의 SCR 및 퓨즈에만 손상을 미칠 가능성은 없는 것으로 평가했어요.",
+          "whyPlausible": "함께 쓰는 부품이 원인이라면 흔적도 함께 남아야 해요.",
+          "missedCues": "ZCD 카드는 전력함에 하나뿐인데, 손상은 제어봉집합체 #24의 SCR 및 퓨즈에만 있었어요.",
+          "correctAction": "ZCD 카드가 신호를 전달하는 제어봉집합체의 범위와 실제 손상이 생긴 범위를 비교해 가능성을 평가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "4개제어봉집합체모두에영향을주기때문 에"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "신호를 다루는 카드이니 원인으로 보고 새것으로 바꿔요",
+          "isBest": false,
+          "outcomeText": "실제로는 원인으로 보지 않았어요. ZCD 카드가 #24의 SCR 및 퓨즈에만 손상을 미칠 가능성은 없는 것으로 평가했어요.",
+          "whyPlausible": "신호가 어긋나면 SCR이 무리할 수 있다고 짐작할 만해요.",
+          "missedCues": "ZCD 카드 점검결과는 양호했고, 같은 전력함의 다른 제어봉집합체에서는 손상이 확인되지 않았어요.",
+          "correctAction": "ZCD 카드의 오동작이 이번 손상 범위를 설명하는지 먼저 평가하고 원인 여부를 정해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "중1개제어봉집합체(#24)의SCR 및퓨즈에만손상을미칠가능 성은없는것으로평가하였다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 15,
+      "clockLabel": "사건 이후, 복구 방법 결정",
+      "narrative": "원인은 SCR 자체 고장으로 정리됐어요. 이제 전력함을 복구해요. 광격리카드에는 변색 흔적이 있지만 기능점검은 통과했어요. 이 카드를 어떻게 할지 정해야 해요.",
+      "visibleInfo": [
+        "광격리카드 A상 Gate 프린트 배선에 변색 흔적",
+        "변색은 A상·B상 단락 때의 과전류 영향으로 평가",
+        "기능점검 결과: 카드 성능에 이상 없음",
+        "광격리카드는 SCR에 신호를 주는 카드"
+      ],
+      "question": "광격리카드를 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "기능에 이상이 없으니 그대로 다시 써요",
+          "isBest": false,
+          "outcomeText": "실제로는 카드 성능에 이상이 없었는데도 고장 난 전력함과 함께 광격리카드를 신품으로 교체했어요.",
+          "whyPlausible": "시험을 통과한 부품을 굳이 바꿀 까닭이 없어 보여요.",
+          "missedCues": "성능에는 이상이 없었지만 A상 Gate 프린트 배선에 과전류의 영향으로 생긴 변색 흔적이 있었어요.",
+          "correctAction": "과전류의 영향을 받은 광격리카드는 전력함과 함께 신품으로 교체하고 동작시험을 해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "기판의A상Gate 프린트배선에변색흔적을확인하였으며"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "변색된 배선만 손보고, 기능점검을 한 번 더 해요",
+          "isBest": false,
+          "outcomeText": "보고서에 배선을 손봐서 다시 쓴 기록은 없고, 실제로는 광격리카드를 신품으로 교체한 뒤 출력파형 건전성을 확인했어요.",
+          "whyPlausible": "흔적이 작으면 그 부분만 고치는 것이 빠를 것 같아요.",
+          "missedCues": "변색 흔적은 과전류의 영향 때문에 생긴 것으로 평가됐고, 기능점검은 이미 수행했어요.",
+          "correctAction": "광격리카드를 신품으로 교체하고, 소자 기능별 입력신호에 따른 출력파형을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            }
+          ],
+          "evidence": [
+            "고장PSA 및광격리카드신품교체및동작시험"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "신품으로 바꾸고, 입력신호에 따른 출력파형을 확인해요",
+          "isBest": true,
+          "outcomeText": "실제로 고장 난 전력함과 광격리카드를 신품으로 교체하고, 광격리카드 소자 기능별 입력신호에 따른 출력파형 건전성을 확인했어요.",
+          "whyPlausible": "과전류를 겪은 카드는 바꾸고, 새 카드도 제대로 동작하는지 봐야 해요.",
+          "missedCues": "광격리카드에는 과전류의 영향으로 변색 흔적이 있었고, SCR은 이 카드로부터 신호를 받아 작동해요.",
+          "correctAction": "고장 PSA와 광격리카드를 신품으로 교체하고 출력파형 건전성과 동작시험 결과를 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "grade",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "광격리카드소자기능별입력신호에따른출력파형건전성확인"
+          ]
+        }
+      ]
+    }
+  ]
+}
