@@ -1,0 +1,616 @@
+{
+  "event_id": "2011-10-11_한울6호기",
+  "metadata": {
+    "event_id": "2011-10-11_한울6호기",
+    "title": "원자로냉각재펌프 정지로 인한 원자로 자동정지",
+    "unit": "한울6호기",
+    "event_date": "2011-10-11",
+    "event_time": "18:04",
+    "reactor_type": "PWR(KHIC) 2 Loops",
+    "report_no": "2011-10호(111011U6)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "76-1 (제2012-01차)",
+    "report_basis": "보고규정(교과부고시 제2009-37호) 별표 3.1 “원자로정지”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 4,
+        "section": "1. 개요"
+      },
+      {
+        "document": "grade",
+        "page": 3,
+        "section": "I. 사건개요"
+      },
+      {
+        "document": "grade",
+        "page": 8,
+        "section": "3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2009-01-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "(날짜는 2009년의 첫날로 표기) RCP 모터 보호용 디지털 과전류 보호계전기 예비품 2대를 구매. 구매시방서, 제작사가 제출한 품질서류, 공급기기의 모델번호는 모두 기존 사용기기와 같은 접점구성(a접점)으로 작성되어 있었음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2011-10-07",
+      "time_label": "17:00",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "현장점검 중 스위치야드 차단기실에 있는 RCP-02B 디지털 과전류 보호계전기(251M)의 액정화면이 지시되지 않고 있음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2011-10-07",
+      "time_label": "17:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사업소 및 본사 전문가와 기기 공급사 협의를 통해 해당 계전기 문제로 추정하고 교체를 결정 (액정화면 미지시 확인 후, 시각 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2011-10-10",
+      "time_label": "11:00",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "절차(표준기행정비-05)에 따라 보호계전기 교체를 위한 작업계획서 작성. 한수원 본사, 중앙연구원, 계전기 공급사, 한전KPS 등이 검토",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2011-10-11",
+      "time_label": "16:30",
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "발전정지 유발기기의 교체작업이므로 절차(표준기행운영-09)에 따라 계전기 교체작업을 위한 중요작업전회의 실시",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2011-10-11",
+      "time_label": "16:55",
+      "actor": "정비원",
+      "is_decision_point": true,
+      "description": "계전기 교체작업 착수. 개체시험을 실시하여 과전류 보호기능 작동을 확인. 시험장비는 내부접점(트립신호 등)의 상태를 확인하여 표시하지 않음",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "4.1 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2011-10-11",
+      "time_label": "16:55",
+      "actor": "정비원",
+      "is_decision_point": true,
+      "description": "신품 계전기 설치 후 출력접점 개방상태 확인 과정에서, 결선이 해체된 30번 케이블과 계전기 측 31번 단자를 측정하여 정상인 것으로 판단 (교체작업 착수 후, 시각 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2011-10-11",
+      "time_label": "18:04:51",
+      "actor": null,
+      "is_decision_point": true,
+      "description": "케이블 체결 중 RCP-02B 보호신호 발생, 해당 RCP 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2011-10-11",
+      "time_label": "18:04:52",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "핵비등이탈률-저 신호에 의한 원자로 자동정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2011-10-11",
+      "time_label": "18:06",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "진입조건에 따라 비상운전절차서(우선-01, 비상-01) 수행을 통한 안정화 조치",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2011-10-11",
+      "time_label": "18:06",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "제어봉 삽입에 따른 반응도 제어기능과 주급수계통 및 터빈우회계통 등 2차측을 통한 원자로냉각재계통 냉각기능 유지. 방사선감시설비의 작동 관련 경보 없음, 환경방사선감시기 이상 징후 없음 (정지 후 과도상태, 시각 기재 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2011-10-12",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(10월 12일~13일 조사) 현장시험 입회와 면담으로 예비품의 보호신호 접점이 a접점이 아닌 b접점으로 구성되어 있음을 확인. 울진6호기의 측정장비는 접점구성 상태를 확인할 수 없는 장비임을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 2,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2011-10-13",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "(날짜는 조사기간 끝 기준, 조치일 기재 없음) 보호신호 접점을 a접점으로 변경하는 등 기존품과 동일한 상태로 변경 후 설치. 국내 발전소에서 사용되는 동일기기 총 11대(울진3발 제외)의 접점상태가 정상임을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2011-10-13",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": true,
+      "description": "(날짜는 조사보고서 표지 기준) 사건 발생원인은 파악·제거되었고 유사사건 재발방지 대책 마련 계획이 수립되어 울진 6호기의 재가동에 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-04-16",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 안건 상정. 기초등급 0 등급, 공통원인고장·부적절한 절차·안전문화 결여에 따른 추가 상향 요인은 해당 없음으로 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 7,
+          "section": "2.3 심층방어 기능저하"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "2009년 구매하여 이번 교체 정비 시에 설치한 RCP 모터 보호용 디지털 보호계전기의 트립접점이 잘못 구성되어 있어, 계통 연결 시(단자 체결 시) RCP 정지신호가 발생",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 원자로냉각재펌프 정지원인"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "operator",
+      "description": "구매시방서와 제작사가 제출한 품질서류, 모델번호는 기존 사용기기와 동일한 a접점으로 작성되었으나, 실제 계전기의 내부 접점구성은 b접점으로 잘못 설정되어 있었음",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "개체시험에 사용되는 시험장비는 과전류에 의한 보호기능 작동을 확인할 뿐 내부접점의 상태를 확인하여 표시하지 않아, 개체시험에서는 접점구성 상태 이상을 확인할 수 없었음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 원자로냉각재펌프 정지원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "작업계획서에 출력접점(보호신호 생성접점) 확인 절차가 구체적이지 못하여, 설치 후 계전기 측의 30번, 31번 단자가 아니라 결선이 해체된 30번 케이블과 31번 단자를 측정하여 정상인 것으로 판단",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "계전기 개체시험 후 보호신호 접점이 개방상태인지 확인하는 표준화된 절차가 없어 사업소와 점검자에 따라 달라지는 경우가 있었고, “단자” 용어가 혼용되어 사용되는 절차가 있었음",
+      "cause_tags": [
+        "절차 준수",
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4.2 원자로냉각재펌프 정지원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "RCP-02B 디지털 과전류 보호계전기의 보호신호 접점을 a접점으로 변경하는 등 기존품과 동일한 상태로 변경 후 설치하고, 예비품 1대의 내부 트립접점 상태도 a접점으로 변경",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        },
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "동일 및 유사기기 상태 확인: 국내 발전소에서 사용되는 동일기기(RCP 디지털 보호계전기) 총 11대(울진3발 제외)의 접점상태가 정상임을 확인",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "주기시험 절차서(주기-5166C)를 개정하여 과전류 보호계전기 내부 트립접점 상태 확인을 위한 절차를 마련",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "사건 및 조사결과 요약"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "보호계전기 개체시험 후 보호신호 접점상태 확인을 위한 절차 추가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "보호계전기 개체시험에 사용되는 장비의 기능에 접점상태 확인기능 추가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "액정화면 미지시 등 보호계전기의 고장원인 분석 및 기록관리",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "시험이 양호하다는 말이 무엇을 확인했다는 뜻인지, 무엇은 보여 주지 않는지 나눠서 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "측정은 어디에 대는지가 절반이에요. 케이블과 기기 단자를 구분해 짚고, 기기 쪽 단자에서 재요.",
+      "cause_tags": [
+        "확인 수단",
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "작업계획서의 확인 단계에는 측정 위치와 정상으로 볼 상태까지 적어요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "maintenance",
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        }
+      ]
+    },
+    {
+      "text": "작은 화면 이상도 보호기능과 이어진 기기라면 바로 알리고 조치방안을 함께 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2. 사건경위"
+        }
+      ]
+    },
+    {
+      "text": "정지 원인이 짐작되더라도 비상운전절차서의 진입조건에 따라 안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "2.2 사건 전개과정"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.2 발전소 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "서류와 실물이 다를 수 있어요. 한 곳에서 찾은 차이는 같은 기기를 쓰는 다른 발전소에서도 확인해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용",
+        "CAP"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1 사건발생 원인평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.3 재발방지조치"
+        }
+      ]
+    }
+  ]
+}
