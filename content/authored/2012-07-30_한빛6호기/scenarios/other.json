@@ -1,0 +1,344 @@
+{
+  "title": "지키려고 단 장치가 둘 다 멈췄을 때",
+  "summary": "M-G Set 한 대의 고장이 다른 한 대로 번지지 않게 보호장치를 달았어요. 몇 년 뒤, 두 대가 함께 멈췄어요. 설비 관리와 운전경험, 안전평가를 맡은 사람의 관점에서 판단해 봐요.",
+  "difficulty": 3,
+  "causeChain": [
+    "고장파급을 막기 위해 역전력계전기 신설",
+    "신고리 1호기에서 같은 모델의 AVR 고장",
+    "한빛6호기 M-G Set #1의 AVR 제어불량",
+    "두 역전력계전기가 거의 동시에 동작",
+    "제어봉 구동전원 상실로 원자로 자동정지"
+  ],
+  "lessons": [
+    "같은 모델의 고장 소식은 결론이 나기 전에도 우리 설비에 비춰 봐요.",
+    "비안전설비의 고장이라도 안전기능이 유지됐는지 따로 확인해요.",
+    "설계대로 움직인 보호장치도 결과를 보고 다시 검토해요."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "asOfSeq": 1,
+      "clockLabel": "2006년, 설계변경 검토",
+      "narrative": "나는 설비 설계변경을 검토하는 담당자예요. 제어봉에 전원을 주는 M-G Set는 2대가 병렬로 운전해요. 한 대가 고장 나면 그 영향이 다른 한 대로 번질 수 있다는 점이 검토 주제예요.",
+      "visibleInfo": [
+        "M-G Set 2대가 함께 제어봉구동장치 제어계통에 전원 공급",
+        "역전력 보호설비는 아직 없음"
+      ],
+      "question": "어떻게 대비할까요?",
+      "choices": [
+        {
+          "id": "s1a",
+          "label": "2대가 있으니 한 대가 고장 나도 괜찮다고 보고, 지금 그대로 운전해요",
+          "isBest": false,
+          "outcomeText": "실제로는 한 대의 고장이 다른 M-G Set로 파급되는 것을 막기 위해 역전력 보호설비를 신설했어요.",
+          "whyPlausible": "2대 중 1대가 고장 나도 다른 M-G Set가 남아 있으니 여유가 있다고 느껴져요.",
+          "missedCues": "두 대의 M-G Set가 병렬 운전이라, 1대 고장 시 다른 M-G Set로 고장파급이 될 가능성이 있었어요.",
+          "correctAction": "1대 고장 시 다른 M-G Set로의 고장파급을 방지할 보호설비를 추진해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "1대 고장 시 다른 M-G Set로의 고장파급을 방지하기"
+          ]
+        },
+        {
+          "id": "s1b",
+          "label": "고장 난 쪽을 자동으로 떼어 내도록, 역전력 보호설비를 새로 달아요",
+          "isBest": true,
+          "outcomeText": "실제로 2006년 3월 6일에 설계변경서가 승인됐고, 2007년 3월 23일에 역전력계전기 설치를 완료했어요.",
+          "whyPlausible": "이어진 두 설비라면, 고장 난 쪽을 빨리 떼어 내는 장치가 나머지를 지켜 줄 수 있어요.",
+          "missedCues": "M-G Set 2대가 병렬 운전이었고, 고장파급을 방지할 역전력 보호설비는 아직 없었어요.",
+          "correctAction": "설계변경으로 역전력 보호설비를 신설해 고장파급 방지를 추진해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "역전력계전기 설치를 추진하여",
+            "역전력 보호설비 신설"
+          ]
+        },
+        {
+          "id": "s1c",
+          "label": "평소에는 한 대만 운전하고, 다른 한 대는 세워 둬요",
+          "isBest": false,
+          "outcomeText": "보고서에 한 대만 운전하는 방안을 검토한 기록은 없고, 실제로는 두 대를 병렬 운전하면서 역전력계전기를 설치했어요.",
+          "whyPlausible": "떨어뜨려 놓으면 고장이 번질 길도 없어질 것 같아요.",
+          "missedCues": "한 대만 운전하면 그 한 대가 고장 날 때 제어계통에 전원을 줄 M-G Set가 남지 않아요.",
+          "correctAction": "병렬 운전은 유지하고, 1대 고장 시 파급을 방지하는 역전력계전기를 설치해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 6
+            }
+          ],
+          "evidence": [
+            "두 대의 M-G Set가 병렬 운전 중인 조건에서"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "asOfSeq": 5,
+      "clockLabel": "2012년 4월 말, 다른 원전 소식",
+      "narrative": "나는 다른 원전의 고장 사례를 살피는 담당자예요. 신고리 1호기의 같은 계통에서 AVR이 고장 났어요. 우리 발전소도 같은 제작사, 같은 모델을 써요.",
+      "visibleInfo": [
+        "고장품은 정밀점검을 위해 제작사로 보냄",
+        "원인 분석은 진행 중",
+        "우리 AVR은 2011년 6월에 교체"
+      ],
+      "question": "이 소식을 어떻게 쓸까요?",
+      "choices": [
+        {
+          "id": "s2a",
+          "label": "분석을 기다리는 동안에도, 우리 AVR의 점검과 감시를 강화하자고 제안해요",
+          "isBest": true,
+          "outcomeText": "보고서에 사건발생 전 예방정비나 감시를 강화한 기록은 없어요. 실제로는 7월 30일 같은 고장으로 추정되는 사건을 겪은 뒤에 예방정비 주기를 단축하고 감시를 강화했어요.",
+          "whyPlausible": "원인을 몰라도 같은 모델이라는 사실만으로 먼저 살펴볼 이유는 충분해요.",
+          "missedCues": "제작사와 모델이 동일했고, 원인 분석은 아직 진행 중이었어요.",
+          "correctAction": "원인 분석 결과가 나오기 전이라도, 동일 모델 AVR의 예방정비와 감시강화를 추진해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "제작사로 고장제품을 반출하여 원인 분석이 진행 중"
+          ]
+        },
+        {
+          "id": "s2b",
+          "label": "우리 AVR은 교체한 지 얼마 안 됐으니, 해당 없음으로 정리해요",
+          "isBest": false,
+          "outcomeText": "실제로는 교체해 약 1년간 사용한 AVR이 7월 30일에 고장 났고, 신고리 1호기와 동일한 고장으로 추정됐어요.",
+          "whyPlausible": "교체되어 사용한 기간이 짧은 AVR이면 기기고장 걱정이 적다고 생각하기 쉬워요.",
+          "missedCues": "제작사와 모델이 동일했고, 신고리 1호기에서 왜 고장이 났는지는 아직 분석 중이었어요.",
+          "correctAction": "제작사와 모델이 동일하다는 점을 보고, 우리 AVR도 점검방법과 주기변경을 고려해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 4
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            }
+          ],
+          "evidence": [
+            "교체되었으며 사건발생 전까지 약 1년간 사용되었다"
+          ]
+        },
+        {
+          "id": "s2c",
+          "label": "제작사의 분석 결과가 올 때까지 기다렸다가, 그때 할 일을 정해요",
+          "isBest": false,
+          "outcomeText": "실제로는 분석이 진행 중이던 7월 30일에 한빛6호기에서도 AVR이 고장 나 원자로가 자동정지됐어요.",
+          "whyPlausible": "원인을 알아야 무엇을 점검할지 정할 수 있으니 기다리는 것이 맞아 보여요.",
+          "missedCues": "같은 모델의 AVR이 지금도 M-G Set 전압을 조절하고 있었고, 분석이 언제 끝날지는 몰랐어요.",
+          "correctAction": "제작사의 원인 분석을 기다리는 동안에도 유사고장 방지를 위한 감시를 강화해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 3
+            },
+            {
+              "document": "investigation",
+              "page": 5
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "동일한 (제작사, 모델이 동일) AVR"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "asOfSeq": 15,
+      "clockLabel": "사건 이후, 안전성 검토",
+      "narrative": "원자로가 자동정지됐고, 제어봉에 전원을 주던 M-G Set 2대가 모두 기능을 잃었어요. 나는 이 사건이 원자로 안전에 어떤 뜻인지 정리하는 일을 맡았어요.",
+      "visibleInfo": [
+        "M-G Set는 비안전설비",
+        "전원이 끊기자 제어봉이 떨어져 원자로가 정지됨",
+        "방사선감시설비 경보는 없음"
+      ],
+      "question": "안전성을 어떻게 평가할까요?",
+      "choices": [
+        {
+          "id": "s3a",
+          "label": "비안전설비가 고장 난 일이니, 안전성 평가는 필요 없다고 정리해요",
+          "isBest": false,
+          "outcomeText": "실제로는 비안전설비의 고장이었지만 원자로 정지상태 유지, 방사성물질 격리 등의 안전기능이 유지됐는지를 확인했어요.",
+          "whyPlausible": "안전설비가 아니면 안전과는 관계없는 일처럼 들려요.",
+          "missedCues": "M-G Set가 기능을 상실하면서 원자로가 실제로 정지됐어요.",
+          "correctAction": "설비 등급과 별개로, 원자로 정지 및 정지상태 유지와 방사성물질 격리 기능을 확인해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 8
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "물질 격리 등의 안전기능이 유지된 것으로 판단"
+          ]
+        },
+        {
+          "id": "s3b",
+          "label": "두 대를 모두 잃었으니, 단일고장기준을 지키지 못한 일로 정리해요",
+          "isBest": false,
+          "outcomeText": "실제로 M-G Set는 비안전설비라 안전설비에 요구되는 독립성 요건과 단일고장기준이 요구되지 않는 것으로 평가됐어요.",
+          "whyPlausible": "2개의 M-G Set가 모두 기능을 상실했으니 기준을 지키지 못한 일로 보여요.",
+          "missedCues": "M-G Set는 비안전설비였고, 전원이 끊기면 제어봉이 떨어져 원자로가 정지되는 구조였어요.",
+          "correctAction": "M-G Set가 안전설비에 요구되는 요건을 적용받는지 먼저 확인하고, 원자로의 안전성이 유지되었는지 평가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "단일고장기준이 요구되지 않는다"
+          ]
+        },
+        {
+          "id": "s3c",
+          "label": "전원을 잃으면 정지되는 설계임을 확인하고, 안전기능이 유지됐는지도 따로 확인해요",
+          "isBest": true,
+          "outcomeText": "실제로 Fail Safe 개념하에서 원자로의 안전성은 유지됐고, 방사성물질 누출이나 방사선피폭은 없었던 것으로 평가됐어요. 등급은 0 등급이었어요.",
+          "whyPlausible": "전원이 끊겼을 때 안전한 쪽으로 가는 설계인지, 실제로도 그랬는지를 둘 다 보면 빈틈이 없어요.",
+          "missedCues": "CEDMCS로 가는 전력공급이 끊기자 제어봉이 떨어져 원자로가 정지됐고, 방사선 경보는 없었어요.",
+          "correctAction": "전력공급 상실 시 원자로가 정지되는 Fail Safe 개념을 확인하고, 정지상태 유지와 방사성물질 누출 여부를 함께 평가해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 8
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            },
+            {
+              "document": "grade",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "Fail Safe 개념하에서 사건에 따른 원자로의 안전성은 유지되었으며"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "asOfSeq": 17,
+      "clockLabel": "사건 이후, 장기대책 논의",
+      "narrative": "AVR은 새것으로 바꿨고 감시도 늘렸어요. 회의에서 역전력계전기 이야기가 나왔어요. 한 대의 고장이 번지는 것을 막으려고 달았는데, 이번에는 두 대의 차단기가 모두 열렸어요.",
+      "visibleInfo": [
+        "확인시험 결과, 두 계전기 모두 동작영역에 들어가 동작",
+        "고장이 시작된 곳은 #1의 AVR 하나",
+        "주제어실 경보 설비와 운영절차는 마련됨"
+      ],
+      "question": "보호장치는 어떻게 할까요?",
+      "choices": [
+        {
+          "id": "s4a",
+          "label": "역전력계전기가 원자로를 멈추게 했으니, 계전기를 떼어 내요",
+          "isBest": false,
+          "outcomeText": "보고서에 계전기를 떼어 내는 대책은 없고, 실제로는 M-G Set 보호 및 감시설비 개선방안을 종합검토하기로 했어요.",
+          "whyPlausible": "이 계전기가 없었다면 차단기도 열리지 않았을 것 같아요.",
+          "missedCues": "이 계전기는 1대 고장 시 다른 M-G Set로의 고장파급을 방지하려고 설치한 것이었어요.",
+          "correctAction": "보호 기능은 그대로 두고, M-G Set 보호 및 감시설비 전체의 개선방안을 검토해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 6
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "보호 및 감시설비 개선방안 종합검토 및 추진"
+          ]
+        },
+        {
+          "id": "s4b",
+          "label": "보호와 감시 설비를 함께 놓고 개선방안을 검토해, 다음 계획예방정비에 반영해요",
+          "isBest": true,
+          "outcomeText": "실제로 원전운영자는 개선방안 종합검토를 장기대책으로 세웠고, KINS는 차기 계획예방정비 시 완료해야 한다고 봤어요. 전 원전의 보호체계 현황도 파악하라고 했어요.",
+          "whyPlausible": "장치가 제대로 움직였는데도 원하던 결과가 아니었다면, 장치보다 방식을 볼 차례예요.",
+          "missedCues": "두 역전력계전기는 동작영역에 들어가 동작했지만, AVR 하나의 고장으로 두 차단기가 모두 개방됐어요.",
+          "correctAction": "M-G Set 보호 및 감시설비 개선방안을 종합검토하고, 차기 계획예방정비 시 완료하도록 추진해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            },
+            {
+              "document": "investigation",
+              "page": 10
+            }
+          ],
+          "evidence": [
+            "개선추진은 차기 계획예방정비시 완료하여야 할 것으로 판단",
+            "전기적 고장에 대한 보호체계 현황을 파악하고 재발방지대책을 수립할 것"
+          ]
+        },
+        {
+          "id": "s4c",
+          "label": "계전기는 설계대로 동작했으니, 고장 난 AVR을 바꾼 것으로 마무리해요",
+          "isBest": false,
+          "outcomeText": "실제로는 AVR 교체로 끝내지 않고, M-G Set 보호 및 감시설비 개선을 장기대책으로 추진하기로 했어요.",
+          "whyPlausible": "설계된 대로 동작한 역전력계전기라면 개선할 이유가 없어 보여요.",
+          "missedCues": "고장은 #1의 AVR 하나였는데, #2의 차단기까지 거의 동시에 개방됐어요.",
+          "correctAction": "손상기기 교체에 더해, M-G Set 보호 및 감시설비 개선방안을 종합검토하고 추진해요.",
+          "citations": [
+            {
+              "document": "investigation",
+              "page": 7
+            },
+            {
+              "document": "investigation",
+              "page": 9
+            }
+          ],
+          "evidence": [
+            "M-G Set #2 차단기와 M-G Set #1가 거의 동시에 개방되었음"
+          ]
+        }
+      ]
+    }
+  ]
+}
