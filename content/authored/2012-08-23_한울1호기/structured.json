@@ -1,0 +1,896 @@
+{
+  "event_id": "2012-08-23_한울1호기",
+  "metadata": {
+    "event_id": "2012-08-23_한울1호기",
+    "title": "소외전력계통 교란에 따른 안전주입 및 원자로 자동정지",
+    "unit": "한울1호기",
+    "event_date": "2012-08-23",
+    "event_time": "18:41",
+    "reactor_type": "PWR(FRAM) 3 Loops",
+    "report_no": "2012-11호(120823U1)",
+    "ines_grade": 0,
+    "safety_culture_upgrade": false,
+    "agenda_no": "78-3 (제2012-03차)",
+    "report_basis": "보고규정(원자력안전위원회고시 제2012-85호) 별표 3.1 “원자로정지” 및 별표 3.2 “비상노심냉각계통 작동”",
+    "citations": [
+      {
+        "document": "investigation",
+        "page": 1,
+        "section": "표지"
+      },
+      {
+        "document": "investigation",
+        "page": 2,
+        "section": "사건 및 조사결과 요약"
+      },
+      {
+        "document": "investigation",
+        "page": 3,
+        "section": "1. 개요, 2. 사건경위"
+      },
+      {
+        "document": "grade",
+        "page": 9,
+        "section": "추가 요인 고려, 3. 등급평가 결과"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "date": "2012-03-01",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "제18차 계획예방정비 기간(2012. 3 ~ 5월) 중 터빈제어계통을 기존 아날로그(REC 70)에서 디지털(MARK VI-e) 설비로 교체(날짜는 월까지만 원문에 있음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "원자로출력 100%, 전기출력 1,005MWe로 정상운전 중, 강원도 강릉 옥계면 소재 시멘트 광산이 산사태로 무너지는 과정에서 송전철탑 1기가 붕괴되어 지락 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(18:41:42) 동해-신제천간 송전선로 지락 발생으로 송전선로 차단 및 부하탈락에 의한 발전기 주파수 및 터빈속도 증가",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 3,
+          "section": "I. 사건개요"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": "터빈제어계통",
+      "is_decision_point": false,
+      "description": "(18:41:42:830) 터빈속도 가속률 신호 발생(설정치: 70 rpm/sec)으로 터빈제어밸브 급속 닫힘신호 발생. 터빈출력 감소로 복수기 덤프 허용신호(C-7A, C-7B) 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(18:41:43:522) 주증기 고-유량 신호 발생, (18:41:44:192) 복수기 증기덤프",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(18:41:46:173) 터빈속도 가속률 신호 소멸로 터빈제어밸브 재개방, (18:41:48:940) 주증기 저-압력 신호 발생",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(18:41:48:953) 주증기 격리신호, (18:41:48:959) 안전주입 신호(주증기 고-유량 + 주증기 저-압력) 발생, (18:41:48:991) 원자로 정지",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 4,
+          "section": "3. 사건 전개과정"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "(18:41:49:148) 보조급수펌프 기동, (18:41:49:931) 터빈정지, (18:41:51:586) 비상디젤발전기 기동",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": null,
+      "is_decision_point": false,
+      "description": "울진 2호기는 같은 과도에서 터빈속도 가속률 보호신호가 발생하지 않아 터빈제어밸브의 급속 닫힘신호 없이 미세한 출력변동 이후 안정상태로 유지(시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "date": "2012-08-23",
+      "time_label": "18:41",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "비상운전절차서 비상-01(안전주입에 따른 확인 및 원인분석)에 따라 원자로 미임계 및 비상디젤발전기 기동을 확인(조치별 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "date": "2012-08-23",
+      "time_label": "18:41~18:54",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "진단 후 정지-3-1(부적절한 안전주입)의 안전주입 제어절차에 따라 충전펌프를 수동정지하여 안전주입을 종결(18:54:44:584). 재장전수저장탱크로부터 12분간 약 18.4톤의 붕산수가 주입됨(수위 15.38m → 15.21m)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 3,
+          "section": "1. 개요, 2. 사건경위"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "date": "2012-08-23",
+      "time_label": "19:10",
+      "actor": "운전원",
+      "is_decision_point": true,
+      "description": "냉각재계통 붕소농도가 1,189ppm에서 1,659ppm으로 상승. 운전원은 붕산주입탱크의 붕소농도 감소 및 재장전수저장탱크 수위 감소를 확인하고 기술지침서를 적용(붕소농도 21,000ppm 이상, 1,600m3 이상 유지 불만족, 적용 시각은 원문에 없음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가, 3.3 구조건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "date": "2012-08-24",
+      "time_label": "03:40",
+      "actor": "운전원",
+      "is_decision_point": false,
+      "description": "원자로냉각재계통 냉각 및 운전모드-5(잔열제거계통 연결 2상 중간정지, 167℃/27bar) 도달",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "울진 1,2호기 고장기록계 확인결과 약 4회의 지락 고장전류와 주파수 증가(1호기 60.8Hz, 2호기 60.9Hz)를 확인. 터빈속도는 1호기 1,824rpm, 2호기 1,827rpm(주파수로 역추정)까지 상승(확인 날짜는 원문에 없어 보고서 날짜에 묶음)",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "램프(Ramp) 입력신호의 응답특성 시험 결과 터빈속도 가속률 출력신호가 기존 아날로그 설비는 약 156msec 시지연 후, 1호기의 신규 디지털 제어설비는 스캔시간인 약 40msec 이후에 발생하는 것을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "터빈속도 가속률 제어회로에 터빈 회전수(1,824rpm) 연동논리가 누락되었고, 기존 아날로그 회로에 적용되지 않았던 절대함수(ABS) 선택기능이 추가되어 감속 시에도 신호가 검출됨을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "사건과 관련된 부분 이외의 터빈제어계통 점검 결과, 대부분의 제어프로그램 성능은 시운전시험 및 발전소 기동, 운전과정에서 입증되었으나 부하감발회로 등 10개 프로그램은 실증되지 않은 것으로 추정",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "10개 프로그램에 대해 설계자 및 사내·외 전문가 검토팀을 구성하여 추가검토를 수행한 결과 적합하게 반영되었음을 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "터빈출력이 84.4%로 감소되면서 고-유량 설정치가 함께 낮아져 고-유량 신호가, 증기덤프와 터빈제어밸브 재개방으로 주증기 압력이 감소하고 보상된 압력값이 설정치(34.5bar) 미만으로 계산되어 저-압력 신호가 발생한 것으로 확인",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "사건조사팀",
+      "is_decision_point": true,
+      "description": "안전주입으로 원자로냉각재계통 냉각률이 94~97℃/hr로 확인되어 최종안전성분석보고서의 제한치(55.6℃/hr)보다 높음. 조사팀이 압력-온도 과도이력 검토와 원자로용기에 대한 피로 및 열응력 평가를 요구",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가, 3.3 구조건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 안전주입에 따른 구조건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": false,
+      "description": "원자로용기 건전성평가보고서와 피로평가보고서를 제출. 최대압력은 167.6bar로 설계압력인 172.3bar보다 작고 누적피로계수는 1.0보다 작아 허용기준 만족",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 안전주입에 따른 구조건전성 평가"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "원전운영자",
+      "is_decision_point": true,
+      "description": "단기대책 완료: 시간지연 필터(50msec) 추가, 터빈 회전수 연동기능 추가, 절대값(ABS) 선택기능 제거, 터빈 기준출력값을 5%로 조정하는 회로 추가. 중장기대책으로 울진 2호기 터빈제어계통 설비개선 시 단기대책 검토 및 반영",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "date": "2012-08-27",
+      "time_label": null,
+      "actor": "KINS",
+      "is_decision_point": false,
+      "description": "발전소 계통·기기는 설계된 바대로 동작하였고 운전원 조치는 적절하며, 방사선에 의한 소내·외 영향은 없고 기술적 측면에서 발전소 재가동에는 문제가 없는 것으로 판단",
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가, 3.3 구조건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 11,
+          "section": "5. 결론"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "date": "2012-10-26",
+      "time_label": null,
+      "actor": "원전사건등급평가위원회",
+      "is_decision_point": false,
+      "description": "등급평가 결과(안) 상정: 원자로 정지 사건으로 발생빈도 예상된 사건, 안전기능 완전 충족으로 기초등급 0, 추가 요인 해당 없음, 최종등급 0",
+      "citations": [
+        {
+          "document": "grade",
+          "page": 1,
+          "section": "표지"
+        },
+        {
+          "document": "grade",
+          "page": 8,
+          "section": "2.3 심층방어 기능 저하"
+        },
+        {
+          "document": "grade",
+          "page": 9,
+          "section": "추가 요인 고려, 3. 등급평가 결과"
+        }
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "level": "direct",
+      "analyst": "kins",
+      "description": "터빈제어밸브 닫힘과 재열림 과정에서 주증기 고-유량 및 저-압력 신호가 함께 발생하여 안전주입이 발생하고 원자로가 설계된 바대로 자동정지",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "direct",
+      "analyst": "operator",
+      "description": "신규 디지털 제어설비가 급격한 터빈속도 변화 신호에 과민하게 반응. 스캔시간이 약 40msec로 짧아 선행호기(고리 1~4호기)와 같은 시지연 시간을 적용하여야 하나 반영되지 않음",
+      "cause_tags": [
+        "확인 수단",
+        "운전경험(OE) 활용"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "grade",
+          "page": 5,
+          "section": "4. 사건 원인분석"
+        }
+      ]
+    },
+    {
+      "level": "root",
+      "analyst": "kins",
+      "description": "설비개선된 디지털 터빈제어계통(MARK VI-e) 제어프로그램 일부의 설계미흡과, 송전계통의 경미한 과도에도 민감하게 동작한 디지털설비의 설계특성이 복합적으로 작용",
+      "cause_tags": [
+        "기타"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "터빈속도 가속률 제어회로에 터빈 회전수(1,824rpm) 연동논리 누락",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "operator",
+      "description": "터빈속도 가속률 검출회로에 기존 아날로그 회로에 적용되지 않았던 절대함수(ABS) 선택기능을 추가하여 감속 시에도 신호가 불필요하게 검출",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "설계단계에서 원공급사(알스톰)의 설계자료를 충분히 확보하지 못하여 기존 아날로그 설비에 대한 상세한 분석이 미흡",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "level": "contributing",
+      "analyst": "kins",
+      "description": "소프트웨어 설계단계에서 원전운영자가 설계자에게 연동논리와 절대함수 적용에 관한 상세자료를 적절하게 검토하고 전달하지 않음",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "term": "short",
+      "description": "순간적인 터빈속도 증가에 의한 불필요한 가속률 보호신호 발생 방지를 위해 터빈속도 가속률 제어회로에 시간지연 필터(50msec) 추가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "가속률 보호신호가 100msec 이상 지속 시 500msec의 추가적인 터빈제어밸브 닫힘시간을 제공하는 회로에 터빈 회전수(1,824rpm) 연동기능 추가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "터빈속도 감속 시 가속률 보호신호가 발생하지 않도록 터빈속도 가속률 제어회로의 절대값(ABS) 선택기능 제거",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "가속률 보호신호 소멸 시 급격한 출력증발을 제한하기 위해 터빈 기준출력값(Load reference)을 5%로 조정하는 회로 추가",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "현재까지의 운전과정에서 실증되지 않은 것으로 추정되는 부하감발회로 등 10개 프로그램에 대해 설계자 및 사내·외 전문가 검토팀을 구성하여 추가검토 수행",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "term": "short",
+      "description": "안전주입에 따른 원자로용기 건전성평가와 피로평가를 수행하고 보고서를 제출",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가, 3.3 구조건전성 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 9,
+          "section": "3.3 안전주입에 따른 구조건전성 평가"
+        }
+      ]
+    },
+    {
+      "term": "long",
+      "description": "울진 2호기 터빈제어계통 설비개선 시 단기대책 검토 및 반영",
+      "due_text": null,
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "text": "신호가 잘못 나온 것 같아도 안전주입이 작동하면 절차서로 안전기능부터 확인해요.",
+      "cause_tags": [
+        "비상조치"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        }
+      ]
+    },
+    {
+      "text": "안전주입을 끝낸 뒤에는 물을 내보낸 탱크가 기술지침서 요건을 만족하는지 확인해요.",
+      "cause_tags": [
+        "절차 준수"
+      ],
+      "job_modes": [
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 7,
+          "section": "3.1.2 안전주입 발생 및 원자로 자동정지 원인, 3.2 계통·기기 거동 및 운전조치 평가"
+        },
+        {
+          "document": "investigation",
+          "page": 8,
+          "section": "3.2 계통·기기 거동 및 운전조치 평가, 3.3 구조건전성 평가"
+        }
+      ]
+    },
+    {
+      "text": "제어설비를 바꿀 때는 설정치만이 아니라 응답시간도 기존 설비와 비교해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "같은 과도에서 다르게 움직인 호기가 있으면, 두 호기의 기록과 설비 차이를 나란히 놓고 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "maintenance",
+        "operator"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 4,
+          "section": "2.2 사건 전개과정, 3.1.1 터빈제어계통 작동 원인"
+        },
+        {
+          "document": "investigation",
+          "page": 5,
+          "section": "3.1.1 터빈제어계통 작동 원인"
+        }
+      ]
+    },
+    {
+      "text": "설비를 바꾸기 전에 기존 회로의 논리를 자료로 확보해 설계자와 함께 맞춰 봐요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "고친 부분만 보지 말고, 운전 중에 아직 실증되지 않은 프로그램까지 검토해요.",
+      "cause_tags": [
+        "확인 수단"
+      ],
+      "job_modes": [
+        "other",
+        "maintenance"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 6,
+          "section": "3.1.1 터빈제어계통 작동 원인, 3.1.2 안전주입 발생 및 원자로 자동정지 원인"
+        }
+      ]
+    },
+    {
+      "text": "한 호기에서 찾은 설계미흡 사항은 같은 설비로 바꿀 호기의 계획에 반영해요.",
+      "cause_tags": [
+        "운전경험(OE) 활용"
+      ],
+      "job_modes": [
+        "other"
+      ],
+      "citations": [
+        {
+          "document": "investigation",
+          "page": 10,
+          "section": "3.4 후속조치사항 적절성 평가, 4. 보완요구사항, 5. 결론"
+        }
+      ]
+    }
+  ]
+}
