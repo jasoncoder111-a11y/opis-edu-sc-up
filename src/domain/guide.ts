@@ -58,6 +58,15 @@ export function markDone(g: GuideState, action: GuideAction): GuideState {
   return g.done.includes(action) ? g : { ...g, done: [...g.done, action] };
 }
 
+/**
+ * "처음 안내 다시 보기" (09 G4, T9.6): 첫 실행 표시·본 안내(G2 말풍선, G3 카드 숨김·완료 안내)·해 본 동작(G3 ③④⑤)을 모두 처음으로.
+ * 가이드 기록만 되돌린다 — XP·완료·도감·노트·직무 같은 학습 기록은 진도의 다른 칸이라 그대로다.
+ * 그래서 5단계 ①직무 ②시나리오 완료는 다시 봐도 체크된 채로 보인다.
+ */
+export function resetGuide(): GuideState {
+  return { firstRunDone: false, seen: [], done: [] };
+}
+
 export type FirstRunStep = "job" | "trial" | "done";
 
 /** 첫 실행 흐름에서 지금 할 단계: 직무 고르기 → 체험 시나리오 → 끝 */

@@ -391,7 +391,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/collection` | 도감: 사건 카드, 배지, 원인유형 진척 |
 | `/me` | 나: 오답·함정 노트, 판단 리포트(P2) |
 | `/me/settings` | 설정: 직무 모드, 글자 크기, 다크 모드, 알림, 정보 |
-| `/me/settings/guide` | 사용법(09 G4, T9.6 일부): 학습 순서·처음 안내 다시 보기(`guide.firstRunDone = false`)·자주 묻는 것 |
+| `/me/settings/guide` | 사용법(09 G4, T9.6 일부): 학습 순서·처음 안내 다시 보기(`resetGuide()` — `guide` 칸 전체를 처음으로: `firstRunDone = false`·`seen`·`done` 비움, T9.6)·자주 묻는 것 |
 | `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필: 카드 목록·추가·고치기·켜기/끄기·연결 테스트, 관리자만 (T6.4, 8절) |

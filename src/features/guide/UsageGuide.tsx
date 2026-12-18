@@ -51,7 +51,9 @@ export function UsageGuide() {
       </Card>
       <Card>
         <h2 className="mb-2 font-semibold">처음 안내</h2>
-        <p className="mb-3 text-ink-sub">직무 고르기와 3분 체험을 다시 해 볼 수 있어요. 학습 기록은 그대로예요.</p>
+        <p className="mb-3 text-ink-sub">
+          직무 고르기와 3분 체험을 다시 해 볼 수 있어요. 화면별 안내와 홈 &lsquo;처음 5단계&rsquo;도 다시 보여요. 학습 기록은 그대로예요.
+        </p>
         <ReplayFirstRun />
       </Card>
       <Card>

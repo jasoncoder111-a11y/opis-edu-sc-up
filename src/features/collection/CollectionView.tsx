@@ -8,6 +8,7 @@ import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { BadgeStrip } from "@/features/gamification/BadgeProgress";
 import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
 import { useProgress } from "@/features/progress/useProgress";
+import { ButtonLink, EmptyState } from "@/features/ui";
 import { CardArt } from "./CardArt";
 import {
   markCollectionSeen,
@@ -53,10 +54,18 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
       </p>
       {owned === 0 && (
         // 빼꼼: 웅찌가 붙잡은 기둥을 카드 왼쪽 테두리에 맞춰, 카드 가장자리에서 고개를 내민 것처럼 보인다
-        <div className="mb-4 flex items-center gap-2 overflow-hidden rounded-card border border-dashed border-line p-3">
-          <MascotSlot placement={mascotFor({ screen: "collection", owned })} className="-my-2 -ml-9 block" />
-          <p className="text-ink-sub">첫 시나리오를 끝내면 카드가 생겨요</p>
-        </div>
+        // 빈 화면 안내 (09 G5): 채우는 방법 한 줄 + 바로 가기
+        <EmptyState
+          className="mb-4"
+          mascot={<MascotSlot placement={mascotFor({ screen: "collection", owned })} className="-my-2 -ml-9 block" />}
+          action={
+            <ButtonLink href="/events" variant="ghost">
+              사건 둘러보기
+            </ButtonLink>
+          }
+        >
+          첫 시나리오를 끝내면 카드가 생겨요
+        </EmptyState>
       )}
       <ul className="grid grid-cols-3 gap-3" data-guide="collection-cards">
         {events.map((e) => {

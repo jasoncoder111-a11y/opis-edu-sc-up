@@ -7,7 +7,7 @@ import { REACTORS, plantChoices, reactorOf, type ReactorKey } from "@/domain/pla
 import { choicesWithEvents, focusReactor } from "@/domain/plantFocus";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { useProgress } from "@/features/progress/useProgress";
-import { EventChips, formatDate } from "@/features/ui";
+import { EmptyState, EmptyStateButton, EventChips, formatDate } from "@/features/ui";
 
 type ChipKey = "all" | "grade1" | "culture" | "todo";
 const CHIPS: { key: ChipKey; label: string }[] = [
@@ -172,20 +172,13 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
         ))}
       </ul>
       {list.length === 0 && (
-        <div className="flex flex-col items-center gap-2 py-10 text-center text-ink-sub">
-          <MascotSlot placement={mascotFor({ screen: "library", resultCount: 0 })} />
-          <p>조건에 맞는 사건이 없어요</p>
-          <p className="text-caption">조건을 바꿔 다시 찾아볼까요?</p>
-          {mineOn && (
-            <button
-              type="button"
-              onClick={showAllReactors}
-              className="mt-2 min-h-12 rounded-button border border-line bg-surface px-4 font-semibold text-primary"
-            >
-              노형 전체 보기
-            </button>
-          )}
-        </div>
+        // 빈 화면 안내 (09 G5): 다른 빈 화면과 같은 모양. 웅찌 관찰하기(05_UXUI 6-1)
+        <EmptyState
+          mascot={<MascotSlot placement={mascotFor({ screen: "library", resultCount: 0 })} />}
+          action={mineOn && <EmptyStateButton onClick={showAllReactors}>노형 전체 보기</EmptyStateButton>}
+        >
+          조건에 맞는 사건이 없어요. 조건을 바꿔 다시 찾아볼까요?
+        </EmptyState>
       )}
     </div>
   );

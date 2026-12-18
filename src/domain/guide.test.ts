@@ -8,6 +8,7 @@ import {
   markSeen,
   normalizeGuide,
   pickTrialScenario,
+  resetGuide,
   tipsToShow,
   type GuideState,
 } from "./guide";
@@ -136,5 +137,40 @@ describe("체험 시나리오 고르기", () => {
   });
   it("후보가 없으면 undefined", () => {
     expect(pickTrialScenario([], "operator")).toBeUndefined();
+  });
+});
+
+describe("처음 안내 다시 보기 (09 G4, T9.6)", () => {
+  const used = {
+    ...emptyProgress,
+    jobMode: "operator" as const,
+    xp: 120,
+    completedScenarios: ["s1"],
+    collection: { e1: "2026-12-01" },
+    notes: [{ id: "n1", scenarioId: "s1", body: "놓친 장면" }],
+    guide: { firstRunDone: true, seen: ["home", "event", "sim", "result", "collection", "me", "checklist"], done: ["openedReport", "askedAi", "retriedNote"] },
+  } as unknown as typeof emptyProgress;
+  const replayed = { ...used, guide: resetGuide() };
+
+  it("첫 실행·본 안내(G2)·5단계 숨김·해 본 동작(G3)을 모두 되돌린다", () => {
+    expect(resetGuide()).toEqual(emptyGuide);
+    expect(firstRunStep(replayed)).toBe("trial");
+  });
+  it("학습 기록(XP·완료·도감·노트·직무)은 그대로", () => {
+    expect({ ...replayed, guide: null }).toEqual({ ...used, guide: null });
+  });
+  it("저장했다 다시 읽어도 되돌린 상태가 유지된다 (옛 기록 규칙으로 '끝냄'이 되지 않음)", () => {
+    expect(normalizeProgress(JSON.parse(JSON.stringify(replayed))).guide).toEqual(emptyGuide);
+  });
+  it("첫 실행을 다시 끝내면 말풍선이 화면마다 다시 뜨고, 5단계 카드는 ①② 체크된 채 다시 보인다", () => {
+    const after = { ...replayed, guide: { ...replayed.guide, firstRunDone: true } };
+    expect(tipsToShow(after.guide, "home", ["a", "b"])).toEqual(["a", "b"]);
+    expect(tipsToShow(after.guide, "me", ["a"])).toEqual(["a"]);
+    const view = checklistView(after);
+    expect(view.kind).toBe("steps");
+    if (view.kind === "steps") {
+      expect(view.count).toBe(2);
+      expect(view.next).toBe("report");
+    }
   });
 });
