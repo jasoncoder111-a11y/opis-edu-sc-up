@@ -135,3 +135,43 @@ export function ProgressBar({
     </div>
   );
 }
+
+/**
+ * 빈 화면 안내 (09 G5, T9.6): "무엇을 하면 채워지는지" 한 줄 + 바로 가기. 노트·도감·팀·라이브러리 검색 결과가 같은 모양을 쓴다.
+ * 웅찌는 배치표(05_UXUI 6-1)가 허락한 자리에서만 화면이 `mascot`으로 넘긴다 — 못 불러오면 사라져도 문구만으로 성립한다.
+ * 바로 가기는 `action`(링크면 `ButtonLink variant="ghost"`, 화면 안 동작이면 같은 모양의 버튼).
+ */
+export function EmptyState({
+  children,
+  mascot,
+  action,
+  className = "",
+}: {
+  children: ReactNode;
+  mascot?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`overflow-hidden rounded-card border border-dashed border-line p-3 ${className}`}>
+      <div className="flex items-center gap-2">
+        {mascot}
+        <p className="min-w-0 text-ink-sub">{children}</p>
+      </div>
+      {action && <div className="mt-3 flex justify-end">{action}</div>}
+    </div>
+  );
+}
+
+/** 빈 화면 안내의 화면 안 동작 버튼 (ButtonLink ghost와 같은 모양) */
+export function EmptyStateButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-button border border-line bg-surface px-5 font-semibold text-ink"
+    >
+      {children}
+    </button>
+  );
+}

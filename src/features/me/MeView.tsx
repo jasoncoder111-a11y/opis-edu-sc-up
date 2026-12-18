@@ -11,7 +11,7 @@ import { DecisionRadar } from "@/features/gamification/DecisionRadar";
 import { LevelCard } from "@/features/gamification/Level";
 import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
 import { updateGuide, useProgress } from "@/features/progress/useProgress";
-import { Card } from "@/features/ui";
+import { ButtonLink, Card, EmptyState } from "@/features/ui";
 
 export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
   const [progress, save] = useProgress();
@@ -48,7 +48,16 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
           </div>
         </div>
         {progress.notes.length === 0 ? (
-          <p className="text-ink-sub">아직 없어요. 시뮬레이션에서 놓친 장면이 여기에 모여요.</p>
+          // 빈 화면 안내 (09 G5). 웅찌(엄지 척)는 노트 제목 옆에 이미 있어 여기엔 두지 않는다(한 화면 하나)
+          <EmptyState
+            action={
+              <ButtonLink href="/events" variant="ghost">
+                사건 둘러보기
+              </ButtonLink>
+            }
+          >
+            아직 없어요. 시뮬레이션에서 놓친 장면이 여기에 모여요.
+          </EmptyState>
         ) : (
           <ul className="space-y-2">
             {progress.notes.map((n) => (

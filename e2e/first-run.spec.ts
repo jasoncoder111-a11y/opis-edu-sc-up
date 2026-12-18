@@ -201,3 +201,23 @@ test("체험은 나중에 할 수 있고, 사용법 화면에서 처음 안내�
   await page.getByRole("button", { name: "나중에 고를게요" }).click();
   await expect(page).toHaveURL(/\/onboarding\/trial$/);
 });
+
+test("처음 안내 다시 보기: 말풍선·처음 5단계 기록까지 되돌리고 학습 기록은 그대로 (T9.6)", async ({ page }) => {
+  await seedProgress(page, {
+    jobMode: "operator",
+    xp: 70,
+    completedScenarios: [SAMPLE],
+    guide: {
+      firstRunDone: true,
+      seen: ["home", "event", "sim", "result", "collection", "me", "checklist"],
+      done: ["openedReport", "askedAi", "retriedNote"],
+    },
+  });
+  await page.goto("/me/settings/guide");
+  await page.getByRole("button", { name: "처음 안내 다시 보기" }).click();
+  await expect(page).toHaveURL(/\/onboarding$/);
+  const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), PROGRESS_KEY);
+  expect(saved.guide).toEqual({ firstRunDone: false, seen: [], done: [] });
+  expect(saved.xp).toBe(70);
+  expect(saved.completedScenarios).toEqual([SAMPLE]);
+});

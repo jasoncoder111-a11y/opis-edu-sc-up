@@ -16,7 +16,7 @@ import {
 import { mascotFor } from "@/domain/mascot";
 import type { TeamLeagueState, TeamWeekSummary } from "@/ports/teamLeague";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
-import { ButtonLink, Card, Chip, ProgressBar } from "@/features/ui";
+import { ButtonLink, Card, Chip, EmptyState, ProgressBar } from "@/features/ui";
 import { DisplayNameForm, LeagueOptInToggle } from "./LeagueSettingsForms";
 
 async function loadState(): Promise<TeamLeagueState | "error"> {
@@ -149,7 +149,8 @@ export async function TeamPanel() {
       <>
         <Card>
           <h2 className="font-semibold">이번 주 팀 목표</h2>
-          <p className="mt-2 text-ink-sub">{NO_TEAM}</p>
+          {/* 빈 화면 안내 (09 G5). 팀은 관리자가 정해 학습자가 할 바로 가기가 없다. 웅찌는 팀 배치표에 없는 상황이라 두지 않는다 */}
+          <EmptyState className="mt-2">{NO_TEAM}</EmptyState>
         </Card>
         <HowItWorks />
       </>
@@ -229,7 +230,7 @@ export async function TeamPanel() {
               ))}
             </ol>
           ) : (
-            <p className="mt-3 text-ink-sub">아직 이름을 공개한 팀원이 없어요.</p>
+            <EmptyState className="mt-3">아직 이름을 공개한 팀원이 없어요.</EmptyState>
           )}
           {ranking.othersCount > 0 && (
             <p className="mt-2 text-caption text-ink-sub">다른 팀원 {ranking.othersCount}명도 팀 목표에 함께하고 있어요.</p>
