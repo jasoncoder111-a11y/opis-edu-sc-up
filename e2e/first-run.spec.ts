@@ -8,6 +8,10 @@ const EVENT = "2025-09-19_월성2호기";
 const SAMPLE = "wolseong2-2025-maintenance-sample";
 const tipBubble = (page: Page) => page.getByRole("dialog", { name: "처음 안내" });
 
+/** 저장된 진도의 가이드 "해 본 동작" (기록은 하이드레이션 뒤 effect에서 남으므로 기다려 확인한다) */
+const guideDone = (page: Page) =>
+  page.evaluate((k) => (JSON.parse(localStorage.getItem(k) ?? "null")?.guide?.done ?? []) as string[], PROGRESS_KEY);
+
 /** 로컬 모드 진도를 심고 새로 읽는다 */
 async function seedProgress(page: Page, progress: unknown) {
   await page.goto("/login");
@@ -131,6 +135,8 @@ test("처음 5단계: 해 보면 저절로 체크되고, 다 하면 완료 안�
   // ③ 원문 보기
   await page.goto(`/events/${EVENT}/report/investigation`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // 제목은 서버에서 그려 하이드레이션 전에 보인다 → 기록이 남을 때까지 기다린 뒤 떠난다
+  await expect.poll(() => guideDone(page)).toContain("openedReport");
   // ④ AI 조사관에게 묻기 (답변은 모의)
   await page.route("**/api/rag", (route) =>
     route.fulfill({
@@ -152,6 +158,7 @@ test("처음 5단계: 해 보면 저절로 체크되고, 다 하면 완료 안�
   await page.goto("/me");
   await page.getByRole("link", { name: "다시 풀기" }).click();
   await expect(page).toHaveURL(new RegExp(`/sim/${SAMPLE}$`));
+  await expect.poll(() => guideDone(page)).toContain("retriedNote");
 
   await page.goto("/");
   await expect(checklist).toHaveCount(0);
