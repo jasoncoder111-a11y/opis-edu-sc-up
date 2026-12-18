@@ -108,11 +108,37 @@ export interface PushSubscriptionInput {
 
 const B64URL = /^[A-Za-z0-9_-]+={0,2}$/;
 
-/** 클라이언트가 보낸 구독 → 검증된 값, 아니면 null (https 주소, 키는 base64url, 길이 제한은 DB 검사와 같다) */
+/**
+ * 받는 푸시 서비스 (브라우저가 정하는 구독 주소의 호스트). 서버가 아무 주소로나 요청을 보내지 않게 이 목록만 받는다.
+ * DB save_push_subscription(마이그레이션 033)도 같은 목록으로 검사한다 — 바꿀 때는 둘 다 바꾼다.
+ * - Chrome·Edge(안드로이드 포함)·삼성 인터넷: fcm.googleapis.com
+ * - Firefox: updates.push.services.mozilla.com
+ * - Safari(macOS·iOS 홈 화면 앱): *.push.apple.com
+ * - Windows의 Edge(WNS): *.notify.windows.com
+ */
+export const PUSH_HOSTS_EXACT: readonly string[] = ["fcm.googleapis.com", "updates.push.services.mozilla.com"];
+export const PUSH_HOST_SUFFIXES: readonly string[] = [".push.apple.com", ".notify.windows.com"];
+
+/** 구독 주소가 알려진 푸시 서비스인지: https, 사용자 정보·포트 없음, 호스트 정확히/접미사 일치 */
+export function isKnownPushEndpoint(endpoint: string): boolean {
+  // DB 검사와 같은 겉모양: 소문자 호스트 글자만, 바로 뒤에 경로
+  if (endpoint.length > 1024 || !/^https:\/\/[a-z0-9.-]+\/[^\s]*$/.test(endpoint)) return false;
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
+  const host = url.hostname;
+  return PUSH_HOSTS_EXACT.includes(host) || PUSH_HOST_SUFFIXES.some((suf) => host.endsWith(suf) && host.length > suf.length);
+}
+
+/** 클라이언트가 보낸 구독 → 검증된 값, 아니면 null (알려진 푸시 서비스 주소, 키는 base64url, 길이 제한은 DB 검사와 같다) */
 export function parsePushSubscription(raw: unknown): PushSubscriptionInput | null {
   if (typeof raw !== "object" || raw === null) return null;
   const { endpoint, keys } = raw as { endpoint?: unknown; keys?: unknown };
-  if (typeof endpoint !== "string" || endpoint.length > 1024 || !/^https:\/\/[^\s]+$/.test(endpoint)) return null;
+  if (typeof endpoint !== "string" || !isKnownPushEndpoint(endpoint)) return null;
   if (typeof keys !== "object" || keys === null) return null;
   const { p256dh, auth } = keys as { p256dh?: unknown; auth?: unknown };
   if (typeof p256dh !== "string" || p256dh.length < 1 || p256dh.length > 200 || !B64URL.test(p256dh)) return null;

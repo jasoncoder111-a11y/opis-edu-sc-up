@@ -10,7 +10,7 @@ export function webPushSender(vapid: VapidEnv) {
       const res = await sendNotification(
         { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
         JSON.stringify(message),
-        { vapidDetails: vapid, TTL: PUSH_TTL_SECONDS, urgency: "normal", topic: "daily", timeout: 10_000 },
+        { vapidDetails: vapid, TTL: PUSH_TTL_SECONDS, urgency: "normal", topic: "daily", timeout: 5_000 },
       );
       return res.statusCode;
     } catch (e) {

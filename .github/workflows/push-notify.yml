@@ -4,8 +4,10 @@ name: push-notify (하루 한 번 알림)
 # 하루 한 번은 DB(claim_daily_push)가 지킨다: 같은 시에 두 번 불려도 두 번째는 0건이다.
 # 이 작업은 DB 주소·VAPID 키를 갖지 않는다. 라우트를 부를 시크릿 하나만 쓴다.
 #   - secrets.PUSH_CRON_SECRET  (Environment `push-notify`) Vercel 환경변수 PUSH_CRON_SECRET과 같은 값
-#   - vars.SITE_URL              (Environment `push-notify` 또는 저장소 Variables) 운영 주소, 예: https://<운영 도메인>
-# 둘 중 하나라도 없으면 "준비 중"으로 성공 종료한다 (매시 실패 알림을 만들지 않음).
+#   - vars.SITE_URL              (Environment `push-notify`에만 둔다) 운영 주소, https:// 로 시작, 예: https://<운영 도메인>
+#     저장소 Variables에는 같은 이름을 만들지 않는다 (그러면 환경 값이 없을 때 저장소 값이 쓰여 시크릿이 그 주소로 간다).
+#   - Environment `push-notify`는 Deployment branches를 main만으로 제한한다 (다른 브랜치의 워크플로가 시크릿을 못 쓰게).
+# 둘 중 하나라도 없으면 "준비 중"으로 성공 종료한다 (매시 실패 알림을 만들지 않음). SITE_URL이 https://가 아니면 실패.
 # 주의: 예약 실행은 main에 있는 파일로만 돈다. PR에서는 돌지 않는다.
 #       공개 저장소는 60일 동안 활동이 없으면 GitHub가 예약 실행을 멈춘다 (keepalive.yml과 같음).
 on:
@@ -36,7 +38,12 @@ jobs:
             echo "::notice::알림 준비 중: Environment push-notify에 SITE_URL·PUSH_CRON_SECRET이 없습니다 (docs/04_TRD 6-2절)."
             exit 0
           fi
-          code=$(curl -sS -o body.json -w '%{http_code}' -X POST \
+          case "$SITE_URL" in
+            https://*) ;;
+            *) echo "::error::SITE_URL은 https:// 로 시작해야 합니다 (시크릿을 평문으로 보내지 않음)."; exit 1 ;;
+          esac
+          code=$(curl --proto '=https' --proto-redir '=https' \
+            -sS -o body.json -w '%{http_code}' -X POST \
             --max-time 90 --retry 2 --retry-delay 20 \
             -H "Authorization: Bearer ${PUSH_CRON_SECRET}" \
             "${SITE_URL%/}/api/push/send") || code=000

@@ -20,6 +20,8 @@ export interface NotificationSettingsStore {
   /** 끈다. 이 기기 구독이 있으면 지운다 */
   disable(endpoint: string | null): Promise<boolean>;
   setHour(hour: number): Promise<boolean>;
+  /** 로그아웃할 때: 이 기기 구독만 지운다 (설정·다른 기기는 그대로) */
+  forgetDevice(endpoint: string): Promise<boolean>;
 }
 
 /** 지금 시에 받을 사람의 기기 (이미 "오늘 보냄"으로 표시된 뒤) */
@@ -28,8 +30,8 @@ export interface DuePush extends PushSubscriptionInput {
 }
 
 export interface DailyPushDeps {
-  /** 오늘(서울)·지금 시에 받을 사람을 보낸 것으로 표시하고 기기 목록을 돌려준다 (DB claim_daily_push) */
-  claim(day: string, hour: number): Promise<DuePush[]>;
+  /** 오늘(서울)·지금 시에 받을 사람을 최대 limit명 보낸 것으로 표시하고 그 기기 목록을 돌려준다 (DB claim_daily_push) */
+  claim(day: string, hour: number, limit: number): Promise<DuePush[]>;
   /** 푸시 서비스 응답 코드 (네트워크 오류면 undefined) */
   send(sub: PushSubscriptionInput, message: PushMessage): Promise<number | undefined>;
   /** 끝난 구독(404·410) 지우기 */

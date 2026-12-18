@@ -59,9 +59,19 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   v_uid uuid := auth.uid();
+  v_host text;
 begin
   if v_uid is null then
     raise exception '로그인이 필요해요' using errcode = '42501';
+  end if;
+  -- 알려진 푸시 서비스 주소만 (앱 domain/notification.ts isKnownPushEndpoint와 같은 목록). 서버가 아무 주소로나 보내지 않게 한다.
+  -- 겉모양: https://<소문자 호스트>/<경로> — 사용자 정보(@)·포트(:)가 끼면 여기서 걸린다
+  v_host := substring(p_endpoint from '^https://([a-z0-9.-]+)/');
+  if v_host is null or char_length(p_endpoint) > 1024 or not (
+       v_host in ('fcm.googleapis.com', 'updates.push.services.mozilla.com')
+       or v_host like '%_.push.apple.com'
+       or v_host like '%_.notify.windows.com') then
+    raise exception '알 수 없는 푸시 서비스 주소' using errcode = '22023';
   end if;
   if p_hour is null or p_hour not between 0 and 23 then
     raise exception '알림 시각은 0~23시' using errcode = '22023';
@@ -84,7 +94,8 @@ revoke execute on function public.save_push_subscription(text, text, text, int) 
 grant execute on function public.save_push_subscription(text, text, text, int) to authenticated;
 
 -- 4) 보내기: 지금 시에 받을 사람을 오늘 보낸 것으로 표시하고 구독을 돌려준다 (서비스 롤만) ----
-create function public.claim_daily_push(p_day date, p_hour int, p_limit int default 1000)
+--    한 번에 최대 p_limit명(기본 200, 최대 1000). 라우트가 0명이 될 때까지(또는 시간 예산까지) 되풀이해 부른다.
+create function public.claim_daily_push(p_day date, p_hour int, p_limit int default 200)
 returns table (user_id uuid, job_mode text, endpoint text, p256dh text, auth text)
 language plpgsql security definer set search_path = ''
 as $$
@@ -103,7 +114,7 @@ begin
           and (n.last_sent_on is null or n.last_sent_on < p_day)
           and exists (select 1 from public.push_subscriptions x where x.user_id = n.user_id)
         order by n.user_id
-        limit greatest(least(coalesce(p_limit, 1000), 5000), 1)
+        limit greatest(least(coalesce(p_limit, 200), 1000), 1)
         for update skip locked)
       -- 잠금을 기다린 뒤에도 다시 확인한다 (동시에 두 번 실행돼도 한 번만)
       and s.enabled and s.send_hour = p_hour

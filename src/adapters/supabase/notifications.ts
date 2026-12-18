@@ -64,6 +64,12 @@ export const supabaseNotificationSettings: NotificationSettingsStore = {
       .select("user_id");
     return !error && (data?.length ?? 0) > 0;
   },
+  async forgetDevice(endpoint) {
+    const s = await session();
+    if (!s) return false;
+    const { error } = await s.supabase.from("push_subscriptions").delete().eq("endpoint", endpoint).eq("user_id", s.userId);
+    return !error;
+  },
 };
 
 const JOB_MODES: readonly string[] = ["operator", "maintenance", "other"] satisfies JobMode[];
@@ -77,8 +83,8 @@ export function supabaseDailyPushDb(
   if (!pub || !serviceKey) return null;
   const db = createClient(pub.url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   return {
-    async claim(day, hour) {
-      const { data, error } = await db.rpc("claim_daily_push", { p_day: day, p_hour: hour });
+    async claim(day, hour, limit) {
+      const { data, error } = await db.rpc("claim_daily_push", { p_day: day, p_hour: hour, p_limit: limit });
       if (error) throw new Error("받을 사람을 불러오지 못했어요");
       return ((data as Record<string, unknown>[] | null) ?? []).map(
         (r): DuePush => ({

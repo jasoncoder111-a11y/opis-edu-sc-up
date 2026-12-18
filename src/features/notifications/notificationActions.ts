@@ -30,3 +30,9 @@ export async function setNotificationHour(hour: unknown): Promise<boolean> {
   if (ok) refresh();
   return ok;
 }
+
+/** 로그아웃 직전: 이 기기 구독만 지운다 (설정과 다른 기기는 그대로). 실패해도 로그아웃은 막지 않는다 */
+export async function forgetThisDevice(endpoint: unknown): Promise<boolean> {
+  if (!notificationSettings || typeof endpoint !== "string" || endpoint.length > 1024) return false;
+  return notificationSettings.forgetDevice(endpoint);
+}

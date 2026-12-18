@@ -5,6 +5,7 @@ import {
   hourLabel,
   isCalmWording,
   isDue,
+  isKnownPushEndpoint,
   NOTIFY_URL,
   parseNotifyHour,
   parsePushSubscription,
@@ -89,13 +90,37 @@ describe("구독 검증", () => {
   const ok = { endpoint: "https://fcm.googleapis.com/fcm/send/abc", keys: { p256dh: "BPx_-1", auth: "a-b_c" } };
   it("https 주소와 base64url 키만", () => {
     expect(parsePushSubscription(ok)).toEqual({ endpoint: ok.endpoint, p256dh: "BPx_-1", auth: "a-b_c" });
-    expect(parsePushSubscription({ ...ok, endpoint: "http://x" })).toBeNull();
-    expect(parsePushSubscription({ ...ok, endpoint: `https://x/${"a".repeat(1100)}` })).toBeNull();
+    expect(parsePushSubscription({ ...ok, endpoint: "http://fcm.googleapis.com/fcm/send/abc" })).toBeNull();
+    expect(parsePushSubscription({ ...ok, endpoint: `https://fcm.googleapis.com/${"a".repeat(1100)}` })).toBeNull();
     expect(parsePushSubscription({ ...ok, keys: { p256dh: "a b", auth: "x" } })).toBeNull();
     expect(parsePushSubscription({ ...ok, keys: { p256dh: "a", auth: "" } })).toBeNull();
     expect(parsePushSubscription({ endpoint: ok.endpoint })).toBeNull();
     expect(parsePushSubscription(null)).toBeNull();
   });
+});
+
+describe("알려진 푸시 서비스 주소만", () => {
+  it.each([
+    "https://fcm.googleapis.com/fcm/send/abc:def",
+    "https://updates.push.services.mozilla.com/wpush/v2/gAAA",
+    "https://web.push.apple.com/QGx_abc",
+    "https://wns2-par02p.notify.windows.com/w/?token=abc",
+  ])("받음: %s", (u) => expect(isKnownPushEndpoint(u)).toBe(true));
+  it.each([
+    "https://evil.example/x",
+    "https://fcm.googleapis.com.evil.com/x",
+    "https://evilfcm.googleapis.com/x",
+    "https://push.apple.com.evil.com/x",
+    "https://evilpush.apple.com/x",
+    "https://.push.apple.com/x",
+    "https://fcm.googleapis.com@evil.com/x",
+    "https://user:pw@fcm.googleapis.com/x",
+    "https://fcm.googleapis.com:8443/x",
+    "https://FCM.googleapis.com/x",
+    "https://fcm.googleapis.com",
+    "http://fcm.googleapis.com/x",
+    "https://127.0.0.1/x",
+  ])("거절: %s", (u) => expect(isKnownPushEndpoint(u)).toBe(false));
 });
 
 describe("푸시 응답", () => {

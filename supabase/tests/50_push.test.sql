@@ -20,8 +20,8 @@ update public.profiles set job_mode = 'maintenance' where id = '00000000-0000-00
 -- 학습자 -------------------------------------------------------------
 set local role authenticated;
 select pg_temp.login('00000000-0000-0000-0000-0000000005a1');
-select public.save_push_subscription('https://push.example/p1-phone', 'k1', 'a1', 8);
-select public.save_push_subscription('https://push.example/p1-pc', 'k2', 'a2', 8);
+select public.save_push_subscription('https://fcm.googleapis.com/fcm/send/p1-phone', 'k1', 'a1', 8);
+select public.save_push_subscription('https://updates.push.services.mozilla.com/wpush/v2/p1-pc', 'k2', 'a2', 8);
 select pg_temp.assert((select enabled and send_hour = 8 and last_sent_on is null from public.notification_settings), '켜면 설정 1행');
 select pg_temp.assert((select count(*) from public.push_subscriptions) = 2, '본인 기기 2개');
 -- 보낸 날은 학습자가 못 쓴다 (열 권한)
@@ -32,7 +32,7 @@ exception when insufficient_privilege then null; end $$;
 -- 구독은 함수로만 저장한다 (직접 insert 없음)
 do $$ begin
   insert into public.push_subscriptions (endpoint, user_id, p256dh, auth)
-    values ('https://push.example/direct', auth.uid(), 'k', 'a');
+    values ('https://fcm.googleapis.com/fcm/send/direct', auth.uid(), 'k', 'a');
   raise exception '알림 테스트 실패: 구독을 직접 넣으면 안 된다';
 exception when insufficient_privilege then null; end $$;
 -- 보내기 함수는 못 부른다
@@ -42,20 +42,38 @@ do $$ begin
 exception when insufficient_privilege then null; end $$;
 -- 잘못된 시·주소
 do $$ begin
-  perform public.save_push_subscription('https://push.example/x', 'k', 'a', 24);
+  perform public.save_push_subscription('https://fcm.googleapis.com/fcm/send/x', 'k', 'a', 24);
   raise exception '알림 테스트 실패: 24시는 안 된다';
 exception when invalid_parameter_value then null; end $$;
-do $$ begin
-  perform public.save_push_subscription('http://push.example/x', 'k', 'a', 8);
-  raise exception '알림 테스트 실패: https가 아닌 주소는 안 된다';
-exception when check_violation then null; end $$;
+-- 알려진 푸시 서비스 주소만 (서버가 아무 주소로나 요청을 보내지 않게)
+do $$
+declare u text;
+begin
+  foreach u in array array[
+    'http://fcm.googleapis.com/fcm/send/x',
+    'https://evil.example/x',
+    'https://fcm.googleapis.com.evil.com/x',
+    'https://evilfcm.googleapis.com/x',
+    'https://evilpush.apple.com/x',
+    'https://.push.apple.com/x',
+    'https://fcm.googleapis.com@evil.com/x',
+    'https://fcm.googleapis.com:8443/x',
+    'https://FCM.googleapis.com/x',
+    'https://fcm.googleapis.com'] loop
+    begin
+      perform public.save_push_subscription(u, 'k', 'a', 8);
+      raise exception '알림 테스트 실패: 받으면 안 되는 주소 %', u;
+    exception when invalid_parameter_value then null;
+    end;
+  end loop;
+end $$;
 
 select pg_temp.login('00000000-0000-0000-0000-0000000005a2');
 select pg_temp.assert((select count(*) from public.notification_settings) = 0, '남의 설정은 안 보인다');
 select pg_temp.assert((select count(*) from public.push_subscriptions) = 0, '남의 구독은 안 보인다');
-delete from public.push_subscriptions where endpoint = 'https://push.example/p1-phone';  -- RLS: 0행
+delete from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/p1-phone';  -- RLS: 0행
 update public.notification_settings set enabled = false where user_id = '00000000-0000-0000-0000-0000000005a1';  -- RLS: 0행
-select public.save_push_subscription('https://push.example/p2', 'k3', 'a3', 21);
+select public.save_push_subscription('https://web.push.apple.com/p2', 'k3', 'a3', 21);
 
 select pg_temp.login('00000000-0000-0000-0000-0000000005a3');
 select pg_temp.assert((select count(*) from public.notification_settings) = 0, '켜기 전에는 설정 없음 (기본 꺼짐)');
@@ -82,7 +100,7 @@ select pg_temp.assert((select bool_and(job_mode = 'maintenance') from claimed), 
 select pg_temp.assert((select count(*) from public.claim_daily_push('2026-12-18', 8)) = 0, '같은 날 두 번째 실행은 0건');
 select pg_temp.assert((select count(*) from public.claim_daily_push('2026-12-18', 9)) = 0, '다른 시는 0건');
 -- 만료된 구독 지우기
-delete from public.push_subscriptions where endpoint = 'https://push.example/p1-pc';
+delete from public.push_subscriptions where endpoint = 'https://updates.push.services.mozilla.com/wpush/v2/p1-pc';
 reset role;
 
 select pg_temp.assert((select last_sent_on from public.notification_settings
@@ -112,14 +130,14 @@ reset role;
 -- 같은 브라우저를 다른 계정이 쓰면 구독을 옮긴다 (한 기기 = 한 계정)
 set local role authenticated;
 select pg_temp.login('00000000-0000-0000-0000-0000000005a3');
-select public.save_push_subscription('https://push.example/p1-phone', 'k9', 'a9', 7);
+select public.save_push_subscription('https://fcm.googleapis.com/fcm/send/p1-phone', 'k9', 'a9', 7);
 reset role;
-select pg_temp.assert((select user_id from public.push_subscriptions where endpoint = 'https://push.example/p1-phone')
+select pg_temp.assert((select user_id from public.push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/p1-phone')
   = '00000000-0000-0000-0000-0000000005a3', '구독을 새 계정으로 옮긴다');
 
 -- 한 사람 최대 5기기
 set local role authenticated;
-select public.save_push_subscription('https://push.example/p3-' || g, 'k', 'a', 7) from generate_series(1, 7) g;
+select public.save_push_subscription('https://wns2-par02p.notify.windows.com/w/?token=p3-' || g, 'k', 'a', 7) from generate_series(1, 7) g;
 select pg_temp.assert((select count(*) from public.push_subscriptions) = 5, '기기는 최대 5개');
 reset role;
 
