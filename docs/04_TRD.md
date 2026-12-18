@@ -135,6 +135,8 @@ badges(id, code, name, cause_tag, rule jsonb); user_badges(user_id, badge_id, ea
 xp_ledger(id, user_id, amount, reason, ref_id, created_at)
 streaks(user_id, current int, best int, last_active date, rest_tokens int)
 seasons(id, name, starts_on, ends_on); season_progress(user_id, season_id, progress int)
+-- ↑ 현재(T5.4·T5.5) 시즌·주간 보스는 코드의 시즌 정의(분기, 시즌 1 · 겨울 = 2026-12-01 시작)와 learner_progress 스냅샷
+--   (collection.acquiredAt·completedScenarios)에서 계산만 하고 DB에 쓰지 않는다 (src/domain/gamification/season.ts). 두 표는 나중 정규화용
 recommendations(id, from_user, to_user, event_id, message, created_at)
 
 -- AI 설정
@@ -384,7 +386,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/login` | 매직링크 로그인 |
 | `/onboarding` | 직무 모드 선택. 첫 실행(`domain/guide.ts` `firstRunStep`이 `done`이 아님)이면 다음은 `/onboarding/trial`, 설정에서 다시 고른 것이면 홈 |
 | `/onboarding/trial` | 첫 실행 3분 체험 시나리오 안내(09 G1, T9.3). 후보는 저장소 예시 + 게시 시나리오(`learnerContent`, 세션을 읽으므로 Suspense 안), 고르기는 `pickTrialScenario`. [체험 시작]·[나중에 하기]가 진도 스냅샷 `guide.firstRunDone = true`를 저장한다(새 표 없음, `learner_progress` jsonb·로컬은 localStorage) |
-| `/` | 홈: 오늘의 사건, 이어하기, 연속일·시즌(P2) |
+| `/` | 홈: 오늘의 사건, 이어하기, 연속일·시즌(P2). 시즌 진행바·이번 주 보스(T5.4·T5.5)는 `learnerContent`를 읽으므로 Suspense 안(`SeasonBar`). 보스 후보는 `bossPool`: Supabase 모드는 게시 시나리오만, 로컬 모드는 예시. 새 표·마이그레이션 없음 |
 | `/events`, `/events/[id]` | 사건 라이브러리·상세(요약, 타임라인, 원인, 그림, 원문) |
 | `/events/[id]/report/[doc]?page=N` | 앱 안 원문 보고서 보기. `doc`은 `investigation`(사건조사보고서)·`grade`(등급평가), 그 사건에 없는 종류·없는 사건은 404. 사건 상세 원문 탭·AI 조사관 출처 칩·ⓘ 근거 쪽이 모두 여기로 연다(`reportViewerHref`). pdf.js(`pdfjs-dist` legacy 빌드, 이 화면에서만 동적 import)로 모든 쪽을 화면 너비 캔버스로 위→아래 이어 그리고, 화면 가까운 쪽만 그린다(멀어지면 비움, 화면 배율 최대 2배). `page`로 바로 이동, "N / 총 M쪽", 2배 보기 토글, 브라우저 확대 허용. 작업자·wasm 디코더는 `scripts/copy-pdfjs.mjs`가 빌드 전에 `public/pdfjs/`로 복사(커밋 안 함). **원본 주소는 `reportSourceUrl()` 한 곳**: 지금은 공개 저장소 `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(CORS `*`), 5절 권한표의 계획(documents Storage, 게시된 사건만 서명 URL)으로 옮기면 이 함수만 바꾼다. 텍스트 선택 층은 없다 |
 | `/sim/[scenarioId]` | 시뮬레이션 진행 |
