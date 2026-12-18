@@ -2,7 +2,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseServer } from "@/adapters/supabase/server";
-import { describeAuthError } from "@/domain/authError";
+import { describeAuthError, logSafeOtpType } from "@/domain/authError";
 import { safeNextPath } from "@/domain/safeRedirect";
 
 /** 메일 링크 도착 지점. 매직링크(code)와 초대·확인 링크(token_hash) 둘 다 받는다. */
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
         : { error: new Error("missing") };
     if (!error) return NextResponse.redirect(new URL(next, url.origin));
     // 화면은 한 문구("만료됐거나 이미 쓰였어요")뿐이라 원인은 서버 로그로만 남긴다. 코드·토큰 값은 남기지 않는다.
-    const flow = code ? "code" : tokenHash && type ? `token_hash type=${type}` : "missing";
+    const flow = code ? "code" : tokenHash && type ? `token_hash type=${logSafeOtpType(type)}` : "missing";
     console.error(`[auth/callback] 로그인 실패 flow=${flow} ${describeAuthError(error)}`);
   } else {
     console.error("[auth/callback] 로그인 실패: Supabase 서버 연결 없음");
