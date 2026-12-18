@@ -40,6 +40,18 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
   await expect(page.getByText("+110 XP")).toBeVisible();
   await expect(page.getByText("새 도감 카드!")).toBeVisible();
 
+  // 동료에게 추천 (T5.6): 공유 창이 없는 브라우저면 사건 상세 링크만 복사한다 (점수·선택은 보내지 않음)
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (t: string) => void ((window as unknown as { __copied: string }).__copied = t) },
+      configurable: true,
+    });
+  });
+  await page.getByRole("button", { name: "동료에게 추천" }).click();
+  await expect(page.getByText("링크를 복사했어요")).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __copied: string }).__copied)).toMatch(/\/events\/[^/]+$/);
+
   await page.getByRole("link", { name: "노트 보기" }).click();
   await expect(page.getByText(/18:10/)).toBeVisible();
 
