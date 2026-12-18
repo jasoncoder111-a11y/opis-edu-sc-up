@@ -6,6 +6,7 @@ import {
   figureReviewHref,
   figureStatusPatch,
   isFigureReviewed,
+  aiCaptionLabel,
   pageCount,
   pageRange,
   parseFigureFilter,
@@ -139,5 +140,13 @@ describe("bulkPublishCount", () => {
     expect(bulkPublishCount({ draft: 3, review: 2, published: 8 }, 5)).toBe(10);
     expect(bulkPublishCount({ draft: 0, review: 0, published: 8 }, 0)).toBe(0);
     expect(bulkPublishCount({ draft: 1, review: 0, published: 0 }, -1)).toBe(1);
+  });
+});
+
+describe("aiCaptionLabel", () => {
+  it("게시·검수 전에는 검수 전, 게시 후에는 관리자 게시", () => {
+    expect(aiCaptionLabel("draft", false)).toBe("AI 생성 · 검수 전");
+    expect(aiCaptionLabel("published", false)).toBe("AI 생성 · 검수 전");
+    expect(aiCaptionLabel("published", true)).toBe("AI 생성 · 관리자 게시");
   });
 });

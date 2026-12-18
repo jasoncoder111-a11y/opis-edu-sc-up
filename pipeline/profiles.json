@@ -18,6 +18,8 @@
     { "name": "generate-primary", "purposes": ["generate"], "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "priority": 1 },
     { "name": "generate-fallback", "purposes": ["generate"], "model": "google/gemma-4-31b-it:free", "priority": 2 },
     { "name": "evaluate-primary", "purposes": ["evaluate"], "model": "meta/muse-ember-1.1:free", "priority": 1 },
-    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "nvidia/nemotron-3.5-super-vl:free", "priority": 2, "_comment": "후보 시험(T2.5): gemma-4-26b는 429만 반복(run 49212593834·49428085382), flint는 420초 상한 초과. 이 모델은 두 평가 모두 약 75초·형식 정상(run 49235606269). 생성 모델(nemotron-3-ultra)과 같은 제공사지만 다른 모델" }
+    { "name": "evaluate-fallback", "purposes": ["evaluate"], "model": "nvidia/nemotron-3.5-super-vl:free", "priority": 2, "_comment": "후보 시험(T2.5): gemma-4-26b는 429만 반복(run 49212593834·49428085382), flint는 420초 상한 초과. 이 모델은 두 평가 모두 약 75초·형식 정상(run 49235606269). 생성 모델(nemotron-3-ultra)과 같은 제공사지만 다른 모델" },
+    { "name": "vision-primary", "purposes": ["vision"], "model": "nvidia/nemotron-3.5-super-vl:free", "priority": 1, "_comment": "T2.10 그림 캡션. 그림 입력(image_url)을 받는 모델만. 실행 전 openrouter.ai/models에서 입력 형식에 image가 있는지 확인" },
+    { "name": "vision-fallback", "purposes": ["vision"], "model": "google/gemma-4-31b-it:free", "priority": 2 }
   ]
 }

@@ -26,6 +26,15 @@ def _retry_after(headers: httpx.Headers) -> float | None:
         return None
 
 
+def _user_content(req: GenerateRequest) -> object:
+    """그림이 있으면 OpenAI 호환 멀티모달 형식(text + image_url 조각), 없으면 글자 그대로."""
+    if not req.images:
+        return req.prompt
+    parts: list[dict[str, object]] = [{"type": "text", "text": req.prompt}]
+    parts += [{"type": "image_url", "image_url": {"url": url}} for url in req.images]
+    return parts
+
+
 class OpenAICompatibleGenerator:
     def __init__(
         self,
@@ -53,7 +62,7 @@ class OpenAICompatibleGenerator:
             "model": self.model,
             "messages": [
                 {"role": "system", "content": req.system},
-                {"role": "user", "content": req.prompt},
+                {"role": "user", "content": _user_content(req)},
             ],
             "temperature": req.temperature,
         }

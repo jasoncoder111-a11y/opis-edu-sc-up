@@ -27,7 +27,7 @@ export async function EventFigures({ opisEventSeqn, eventId }: { opisEventSeqn: 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={f.url}
-                alt={f.caption ?? `보고서 ${f.page ?? ""}쪽 그림`}
+                alt={f.alt}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-contain"
                 style={f.rotation ? { transform: `rotate(${f.rotation}deg)` } : undefined}

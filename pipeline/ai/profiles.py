@@ -16,11 +16,12 @@ class ConfigError(Exception):
 
 
 def fake_router() -> Router:
-    """결정적 가짜 프로필 2개 (생성·평가 모델이 서로 다름). 한도·캐시·스로틀 없음."""
+    """결정적 가짜 프로필 3개 (생성·평가·그림 캡션 모델이 서로 다름). 한도·캐시·스로틀 없음."""
     return Router(
         profiles=[
             Profile("fake-generate", ("generate",), "fake/generator-v1", 1, FakeGenerator("fake/generator-v1")),
             Profile("fake-evaluate", ("evaluate",), "fake/evaluator-v1", 1, FakeGenerator("fake/evaluator-v1")),
+            Profile("fake-vision", ("vision",), "fake/vision-v1", 1, FakeGenerator("fake/vision-v1")),
         ],
         sleep=lambda _s: None,
     )

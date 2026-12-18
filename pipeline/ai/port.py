@@ -13,7 +13,11 @@ ErrorCode = Literal["rate_limit", "timeout", "bad_output", "unavailable"]
 
 @dataclass(frozen=True)
 class GenerateRequest:
-    """task: 프롬프트 이름(structure_timeline 등). payload: 프롬프트에 넣은 입력(가짜 어댑터가 읽는다)."""
+    """task: 프롬프트 이름(structure_timeline 등). payload: 프롬프트에 넣은 입력(가짜 어댑터가 읽는다).
+
+    images: 사용자 메시지에 붙일 그림(`data:image/...;base64,...` URL). vision 용도(T2.10)만 쓴다.
+    서명 URL 대신 바이트를 보내 비공개 버킷 주소가 외부 제공자에게 넘어가지 않게 한다.
+    """
 
     task: str
     system: str
@@ -21,6 +25,7 @@ class GenerateRequest:
     payload: dict[str, Any] = field(default_factory=dict, compare=False)
     temperature: float = 0.2
     json_mode: bool = True
+    images: tuple[str, ...] = field(default=(), compare=False, repr=False)
 
 
 @dataclass(frozen=True)

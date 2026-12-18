@@ -337,7 +337,17 @@ def fake_refine(payload: dict[str, Any]) -> Any:
     return payload.get("draft", {})
 
 
+def fake_figure_caption(payload: dict[str, Any]) -> dict[str, Any]:
+    """그림 캡션(T2.10) 가짜 응답: 그림을 보지 않고 쪽 번호와 OCR 첫 줄만 옮긴다. 결정적."""
+    first = next((ln.strip() for ln in str(payload.get("ocr_text") or "").splitlines() if ln.strip()), "")
+    page = payload.get("page")
+    where = f"보고서 {page}쪽 그림" if page else "보고서 그림"
+    caption = f"{where}: {first[:30]}" if first else where
+    return {"caption": caption, "alt": f"{where}. 글자: {first[:60]}" if first else f"{where}. 읽을 수 있는 글자 없음"}
+
+
 DEFAULT_RESPONDERS: dict[str, Responder] = {
+    "figure_caption": fake_figure_caption,
     "structure_timeline": fake_structure_timeline,
     "structure_analysis": fake_structure_analysis,
     "author_outline": fake_author_outline,

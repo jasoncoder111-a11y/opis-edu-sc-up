@@ -18,6 +18,8 @@ interface ReviewRow {
   page: number | null;
   figure_no: string | null;
   caption: string | null;
+  ai_caption: string | null;
+  ai_description: string | null;
   storage_path: string | null;
   rotation: number | null;
   status: string;
@@ -66,7 +68,7 @@ export const supabaseFigureReview: FigureReviewAdmin = {
 
     let q = supabase
       .from("figures")
-      .select("id, event_id, page, figure_no, caption, storage_path, rotation, status, qa_status")
+      .select("id, event_id, page, figure_no, caption, ai_caption, ai_description, storage_path, rotation, status, qa_status")
       .order("event_id", { ascending: true })
       .order("page", { ascending: true, nullsFirst: false })
       .order("id", { ascending: true })
@@ -93,6 +95,8 @@ export const supabaseFigureReview: FigureReviewAdmin = {
         page: r.page,
         figureNo: r.figure_no,
         caption: r.caption,
+        aiCaption: r.ai_caption,
+        aiAlt: r.ai_description,
         status: parseFigureStatus(r.status) ?? "draft",
         qaPassed: r.qa_status === "passed",
         rotation: toRotation(r.rotation),

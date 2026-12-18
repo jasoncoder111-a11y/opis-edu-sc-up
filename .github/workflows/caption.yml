@@ -1,0 +1,113 @@
+name: caption (그림 캡션·대체 텍스트 초안)
+
+# T2.10 (04_TRD 6절 ⑤ "그림 캡션(vision 프로필)"): 게시 전 그림에 AI 캡션·대체 텍스트 초안을 쓴다 (pipeline/caption.py). 수동 실행.
+# - 운영 DB·비공개 버킷을 읽으므로 Environment `production`(Review deployments 승인)에서만 돈다. 미리보기도 승인 뒤 실행된다.
+# - dry_run(기본 켬): 대상 그림 목록만 DB에서 읽는다. AI 호출·그림 받기·DB 쓰기 없음.
+# - 끄면: 그림을 서명 URL로 받아(data URL로 AI에 보냄) vision 프로필로 캡션을 만들고 figures.ai_caption·ai_description·
+#   ai_captioned_at + ai_provenance 1행을 쓴다. 게시 상태는 바꾸지 않는다. 게시는 관리자가 /admin/figures에서 보고 한다.
+# - 요약·로그에는 그림 id·쪽·개수·모델만 남고 캡션 본문은 남지 않는다(공개 저장소 로그).
+# - 필요한 Secret(production): SUPABASE_DB_URL, SUPABASE_SERVICE_ROLE_KEY, OPENROUTER_API_KEY. Variable: SUPABASE_URL(없으면 기본 주소)
+# - 마이그레이션 20261212000035(figures.ai_caption·ai_captioned_at)가 운영 DB에 적용된 뒤에 실행한다.
+on:
+  workflow_dispatch:
+    inputs:
+      event:
+        description: "사건 ID (index.csv 폴더명, 예: 2025-09-19_월성2호기). 비우면 전체 사건"
+        type: string
+        default: ""
+      limit:
+        description: "이번 실행에서 처리할 그림 수 상한"
+        type: number
+        default: 20
+      dry_run:
+        description: "대상 목록만 확인 (AI 호출·DB 쓰기 없음). 끄면 캡션 초안을 쓴다"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: caption
+  cancel-in-progress: false
+
+jobs:
+  caption:
+    runs-on: ubuntu-latest
+    environment: production
+    # 무료 한도: 분당 15회. 그림 20장은 재시도를 넣어도 30분 안. 더 많이 돌리면 limit에 맞춰 늘린다
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - run: python -m pip install -r pipeline/requirements.txt
+
+      - name: 테스트 (가짜 모델, 호출 없음)
+        run: python -m pytest pipeline -q
+
+      # 일일 한도에 걸려 멈춘 실행을 이어가기 위한 체크포인트(응답 캐시·호출 수). 쓴 그림은 DB(ai_captioned_at)가 기억한다
+      - name: 체크포인트 복원
+        if: ${{ !inputs.dry_run }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            pipeline/out/_state
+            pipeline/out/_caption
+          key: caption-ckpt-${{ github.run_id }}
+          restore-keys: caption-ckpt-
+
+      - name: 대상 확인 (dry-run, AI 호출·쓰기 없음)
+        if: ${{ inputs.dry_run }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          EVENT_ID: ${{ inputs.event }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          bash scripts/check-db-url.sh
+          args=(--dry-run --limit "$LIMIT")
+          if [ -n "$EVENT_ID" ]; then args+=(--event "$EVENT_ID"); fi
+          { echo "### 그림 캡션 대상 (dry-run)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python -m pipeline.caption "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: 캡션 초안 쓰기 (게시 안 함)
+        if: ${{ !inputs.dry_run }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://wgiaktonmvdsegkciyuz.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EVENT_ID: ${{ inputs.event }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          bash scripts/check-db-url.sh
+          args=(--apply --model openrouter --limit "$LIMIT")
+          if [ -n "$EVENT_ID" ]; then args+=(--event "$EVENT_ID"); fi
+          { echo "### 그림 캡션 초안"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python -m pipeline.caption "${args[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          code=${PIPESTATUS[0]}
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" = "3" ]; then
+            echo "::warning::일일 AI 호출 한도에 도달했습니다. 다시 실행하면 남은 그림부터 이어서 처리합니다."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: 체크포인트 저장
+        if: ${{ always() && !inputs.dry_run }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            pipeline/out/_state
+            pipeline/out/_caption
+          key: caption-ckpt-${{ github.run_id }}
