@@ -67,6 +67,34 @@ test("사건 라이브러리 필터가 동작한다", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /감속재정화계통/ })).toBeVisible();
 });
 
+test("사건 라이브러리 '내 직무' 칩은 내 직무 시나리오가 있는 사건만, 없으면 빈 상태 (T3.4)", async ({ page }) => {
+  // 로컬 모드 시나리오는 월성2호기 정비원 예시 하나
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("job-set")) {
+      localStorage.setItem("opis-edu:progress:v1", JSON.stringify({ jobMode: "maintenance" }));
+      sessionStorage.setItem("job-set", "1");
+    }
+  });
+  await page.goto("/events");
+  const myJob = page.getByRole("button", { name: "내 직무" });
+  await expect(async () => {
+    await myJob.click();
+    await expect(myJob).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
+  await expect(page.getByText("1건", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /중수누설/ })).toBeVisible();
+
+  // 운전원이면 이 예시가 없으니 0건 → 기존 빈 상태
+  await page.evaluate(() => localStorage.setItem("opis-edu:progress:v1", JSON.stringify({ jobMode: "operator" })));
+  await page.reload();
+  await expect(async () => {
+    await myJob.click();
+    await expect(myJob).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
+  await expect(page.getByText("0건", { exact: true })).toBeVisible();
+  await expect(page.getByText("조건에 맞는 사건이 없어요")).toBeVisible();
+});
+
 test("사건 라이브러리 노형 필터는 다른 필터와 함께 걸리고, 0건이면 빈 상태를 보여 준다", async ({ page }) => {
   // 가압중수로(CANDU) = 월성1~4호기 (신월성은 OPR1000)
   const events = JSON.parse(readFileSync("src/generated/events.json", "utf8")) as { unit: string }[];
