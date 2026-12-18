@@ -18,7 +18,7 @@ port = 28329
 [studio]
 port = 28323
 
-[inbucket]
+[local_smtp]
 port = 28324
 
 [analytics]
