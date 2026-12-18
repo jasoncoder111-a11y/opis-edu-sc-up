@@ -161,6 +161,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 ```
 
 - 집계: `scene_choice_stats(scene_id)` 함수(동료 선택 비율, 로그인 사용자만), `user_mastery` 뷰(원인유형별 진척)
+- 동료 통계(T3.7, 028 `20261212000028_peer_choice_stats.sql` — 운영 적용은 KO, 시험 `96_peer_stats.test.sql`): 원천은 기존 `attempts`·`answers`. 결과 시트에서 선택하면 서버 액션이 `record_scene_answer(choice)`(security definer·`search_path=''`, 비로그인 실행 불가)를 부른다 — 게시 시나리오의 게시 장면·선택지만, 사용자·장면마다 **첫 선택 1건만** 남긴다(다시 풀기는 이미 해설을 본 뒤라 넣지 않음, 같은 사용자·장면은 advisory lock으로 한 번만). 시나리오 시도(`attempts`)는 사용자·시나리오마다 처음 1행을 쓴다. `scene_choice_stats`는 028에서 다시 만들어 (1) 사람마다 그 장면의 첫 응답 1건만 세고(직접 넣은 행이 여러 개여도 1표) (2) 부른 본인은 빼고 (3) 응답한 동료가 **5명 미만이면 아무 행도 돌려주지 않는다**(문서에 최소 표본 수가 없어 5로 정함, 앱 `domain/peerStats.ts`도 같은 값). 반환은 선택지 id·수·비율뿐(사용자 id 없음). 앱은 수로 비율을 다시 계산한다(반올림, 고른 동료가 있으면 1~99%로). 로컬 모드·로그인 전·예시 시나리오(uuid 아님)는 기록·표시 없음. 028 적용 전 DB면 기록 함수가 없어 기록되지 않고(서버 기록만 남김) 통계는 표본 부족으로 보이지 않는다
 - 팀 리그(T5.6, 013): `my_team_week()`(내 팀 이번 주 합계 + 내 값, 팀원 개인 값 없음), `my_team_ranking()`(이름 공개한 내 팀원 중 이번 주 XP>0만: 이름·XP·is_me), `set_member_team(user, team)`(관리자만). 셋 다 security definer·`search_path=''`, 비로그인 실행 불가.
   원천 선택: 진도 스냅샷(jsonb)에는 주별 시각이 없어 함수로 다시 계산할 수 없다 → 저장 트리거 `record_weekly_activity()`가 직전 스냅샷과의 증가분만 사용자·주 1행에 더한다(별도 이벤트 로그 없음, 클라이언트 코드 변경 없음). 스냅샷은 클라이언트가 쓰므로 위조 가능 — 저장 1회 상한(XP 500·시나리오 10)으로 사고 피해만 줄이고, 학습 기록을 서버가 쓰는 정규 표로 옮길 때 원천을 바꾼다. 집계 실패는 진도 저장을 막지 않는다(경고만).
 - 콘텐츠 테이블(scenarios, scenes, choices, lessons, figures 등) 공통 컬럼: `status`(draft/review/published), `qa_status`, `qa_iterations` (6-1절)

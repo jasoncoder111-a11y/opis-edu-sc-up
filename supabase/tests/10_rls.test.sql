@@ -101,8 +101,8 @@ do $$ begin
     values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'approve');
   raise exception 'RLS 테스트 실패: learner가 검수할 수 있으면 안 된다';
 exception when insufficient_privilege then null; end $$;
--- 동료 통계는 집계만 보인다
-select pg_temp.assert((select count(*) from public.scene_choice_stats('30000000-0000-0000-0000-000000000001')) = 1, '동료 통계 함수 읽기');
+-- 동료 통계는 집계만 보인다. 응답한 동료가 5명 미만이면 행이 없다 (028, 자세한 시험은 96_peer_stats)
+select pg_temp.assert((select count(*) from public.scene_choice_stats('30000000-0000-0000-0000-000000000001')) = 0, '동료 통계 함수 읽기(표본 부족이면 빈 결과)');
 reset role;
 
 -- 다른 learner는 앞 사용자의 기록을 못 본다
