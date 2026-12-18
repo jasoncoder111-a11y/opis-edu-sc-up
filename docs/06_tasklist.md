@@ -110,7 +110,7 @@
 | T6.4 | [x] AI 프로필 CRUD(외부/사내망, 용도 generate·evaluate·rag·embedding·vision), Vault 키 저장, 연결 테스트 _(12-15: `/admin/ai-profiles`(관리자만) 카드 목록·추가·고치기·켜기/끄기, `POST /api/ai/test`. 마이그레이션 024: 키는 Vault에만 — `set_ai_profile_key`(관리자, 반환 없음)·`ai_profile_key`(service_role만), `vault_secret_id` 열 직접 쓰기 금지, 삭제 시 비밀도 삭제. 테스트 `supabase/tests/80_ai_profiles.test.sql`·`src/domain/aiProfile.test.ts`·`src/adapters/llm/connectionTest.test.ts`·`e2e/admin-ai-profiles.spec.ts`. 운영 적용은 KO 확인 후. 후속: RAG(`ragDeps`)·파이프라인(`profiles.json`)이 DB 프로필을 읽는 라우팅 — 지금은 환경변수·파일이 원천)_ | P1 | M | T1.4 | 키 클라이언트 비노출 |
 | T6.5 | [ ] AI 호출 로그·한도 대시보드 | P2 | S | T6.4 | |
 | T6.6 | [x] 사용자 초대·역할 관리 _(`/admin/invites`에서 초대 추가(역할 선택)·대기 초대 삭제·허용 도메인 추가/삭제. `/admin/users`에서 가입한 사용자 역할 변경: DB 함수 `set_user_role`(관리자만, 마지막 관리자 보호, 016). 목록에 이메일 표시: DB 함수 `admin_list_users`(관리자만, id·이메일·표시 이름·역할·가입일만, 018 — 운영 적용은 담당자 확인 후). 관리자 메뉴·나 화면에 관리자만 링크)_ | P1 | S | T1.7 | |
-| T6.7 | [ ] 학습 통계(완료율, 장면 정답률, 신고) + 재검토 자동 등록(주1, `review-signals.yml`) | P2 | M | T3.7 | |
+| T6.7 | [~] 학습 통계(완료율, 장면 정답률, 신고) + 재검토 자동 등록(주1, `review-signals.yml`) _(진행 12-18 `feat/T6.7-learning-stats`, #273·#293 위: 관리자 `/admin/stats`(읽기 전용, 집계만, 5명 미만 비율 숨김) + 마이그레이션 032 `admin_learning_stats()`·`flag_review_signals()` + `97_learning_stats.test.sql`·`domain/learningStats.ts` 단위 테스트 + `review-signals.yml`(주 1회, Environment `production`, 기본 목록만·수동 `apply`로 장면 `needs_attention` 등록). 남은 것: #273·#293 병합, 운영 DB 027·028·032 적용(KO), 예약 실행 자동 등록 여부 결정(KO), 재검토 대기 해제 화면)_ | P2 | M | T3.7 | 집계만, 개인 기록 없음 |
 
 ## M7. 콘텐츠 제작·검수 (5~8주차, 사람 작업 포함)
 | ID | 작업 | 우선 | 크기 | 의존 | 완료 기준 |

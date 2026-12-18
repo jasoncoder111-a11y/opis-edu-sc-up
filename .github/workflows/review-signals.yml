@@ -1,0 +1,76 @@
+name: review-signals (학습자 신호 → 재검토 대기)
+
+# 04_TRD 6-1절 학습자 신호·6-2절 (T6.7, P2): 주 1회, 게시 장면 중 신호가 있는 장면을 찾는다.
+#   신호 = 응답 5명 이상에서 최선 선택 10% 미만 또는 95% 초과, 또는 신고 3건 이상 (DB 함수 flag_review_signals, 마이그레이션 032)
+# 기본은 목록만(DB를 바꾸지 않음). 예약 실행도 목록만이다.
+# 수동 실행에서 apply를 켜면 신호 장면의 scenes.qa_status를 needs_attention(재검토 대기)으로 바꾼다.
+#   게시 상태·시나리오·선택지는 바꾸지 않는다. 이미 대기인 장면은 그대로(멱등). AI 호출 없음.
+# 시크릿은 Environment production에서만 읽는다(load-passed.yml과 같음). 승인 규칙이 있으면 실행마다 승인을 기다린다.
+# 공개 저장소라 요약에는 사건·시나리오 제목·장면 순서·신호 종류만 적는다(응답 수·비율·신고 수·사용자 정보 없음, 자세한 숫자는 /admin/stats).
+# 주의: 예약 실행(schedule)은 기본 브랜치(main)에 있는 파일로만 돈다. 032가 운영 DB에 적용되기 전에는 함수가 없어 실패한다.
+on:
+  schedule:
+    - cron: "30 0 * * 1" # 매주 월요일 00:30 UTC (09:30 KST)
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "신호 장면을 재검토 대기로 등록 (끄면 목록만)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-signals
+  cancel-in-progress: false
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: 연결 문자열 확인
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          bash scripts/check-db-url.sh
+          pw=$(printf '%s' "$SUPABASE_DB_URL" | sed -nE 's#^[a-z]+://[^:/@]+:([^@]*)@.*#\1#p')
+          if [ -n "$pw" ]; then echo "::add-mask::${pw}"; fi
+
+      - name: 신호 장면 (apply가 켜졌을 때만 등록)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          {
+            if [ "$APPLY" = "true" ]; then echo "## 학습자 신호 → 재검토 대기 등록"; else echo "## 학습자 신호 (목록만, DB 변경 없음)"; fi
+            echo
+            echo "| 사건 | 시나리오 | 장면 | 신호 | 상태 |"
+            echo "|---|---|---|---|---|"
+          } > summary.md
+          psql "$SUPABASE_DB_URL" -X -q -t -A -v ON_ERROR_STOP=1 -v apply="$APPLY" >> summary.md <<'SQL'
+          select format('| %s | %s | %s | %s | %s |',
+                        coalesce(event_folder, '-'),
+                        replace(scenario_title, '|', '/'),
+                        scene_seq,
+                        array_to_string(array(
+                          select case s when 'low_best' then '정답률 10% 미만'
+                                        when 'high_best' then '정답률 95% 초과'
+                                        when 'reports' then '신고 3건 이상' else s end
+                          from unnest(signals) s), ', '),
+                        case when newly_flagged and :'apply'::boolean then '새로 등록'
+                             when newly_flagged then '등록 대상'
+                             else '이미 재검토 대기' end)
+          from public.flag_review_signals(:'apply'::boolean);
+          SQL
+          rows=$(($(wc -l < summary.md) - 4))
+          if [ "$rows" -le 0 ]; then echo "신호가 있는 장면이 없어요." >> summary.md; fi
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "신호 장면 ${rows}개 (apply=$APPLY)"
