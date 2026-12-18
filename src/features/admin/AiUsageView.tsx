@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { aiSettingsSummary, aiUsageReader } from "@/composition.server";
 import {
+  cacheHitTotals,
   callsPerDay,
   callTotals,
   fillRagDays,
@@ -88,6 +89,7 @@ function UsageCards({ usage }: { usage: AiUsageSnapshot }) {
   const { byPurpose, all } = callTotals(usage.callDays);
   const perDay = callsPerDay(usage.today, usage.callDays);
   const empty = isEmptyUsage(usage);
+  const cache = usage.cacheDays ? cacheHitTotals(usage.cacheDays) : null;
 
   return (
     <>
@@ -138,9 +140,23 @@ function UsageCards({ usage }: { usage: AiUsageSnapshot }) {
       <Card>
         <h2 className="mb-1 font-semibold">답변 캐시</h2>
         <p className="mb-2 text-caption text-ink-sub">
-          캐시에서 꺼내 쓴 횟수는 기록하지 않아 적중률은 아직 볼 수 없어요. 저장된 답 수만 보여요.
+          {cache
+            ? "적중률은 최근 7일 동안 저장된 답을 찾아본 질문 중 바로 답한 비율이에요. 서버 키가 없어 캐시 없이 답한 질문은 세지 않아요."
+            : "적중 기록 표가 아직 DB에 없어 적중률은 볼 수 없어요 (마이그레이션 034 적용 후 보여요). 저장된 답 수만 보여요."}
         </p>
         <dl className="divide-y divide-line text-caption">
+          {cache && (
+            <>
+              <Row label="적중률 (7일)">
+                <span className="tabular-nums">{formatOrDash(cache.hitRate, "%")}</span>
+              </Row>
+              <Row label="저장된 답으로 답함 / 새로 답함">
+                <span className="tabular-nums">
+                  {formatCount(cache.hits)}회 / {formatCount(cache.misses)}회
+                </span>
+              </Row>
+            </>
+          )}
           <Row label="저장된 답">
             <span className="tabular-nums">{formatCount(usage.cacheEntries)}개</span>
           </Row>
@@ -152,7 +168,7 @@ function UsageCards({ usage }: { usage: AiUsageSnapshot }) {
 
       <Card>
         <h2 className="mb-1 font-semibold">AI 호출 기록</h2>
-        <p className="mb-3 text-caption text-ink-sub">호출 기록 표(ai_call_logs)에 남은 호출만 세요. 성공률은 오류가 없는 호출의 비율이에요.</p>
+        <p className="mb-3 text-caption text-ink-sub">AI 조사관이 부른 모델 호출(질문 임베딩·답변)을 세요. 서버 키가 없으면 기록되지 않고, 사전 생성 파이프라인은 아직 기록하지 않아요. 성공률은 오류가 없는 호출의 비율이에요 (답은 왔지만 인용 검증에 떨어진 호출 bad_citation도 오류로 세요).</p>
         {all.calls === 0 ? (
           <p className="text-caption text-ink-sub">최근 7일 호출 기록이 없어요.</p>
         ) : (

@@ -145,6 +145,13 @@ ai_profiles(id, name, provider_type text check in ('external','internal'), base_
   --   set_ai_profile_key(profile, key) 관리자만·반환 없음 / ai_profile_key(profile) service_role만(키 반환) / 프로필 삭제 시 트리거가 Vault 비밀도 삭제
 ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
   -- 관리자 읽기 정책(005). 화면은 admin_ai_usage()로 모아 센 값만 읽는다(030)
+  -- 034(T6.5): log_ai_calls(p_rows jsonb) — service_role만, security definer. RAG 라우트가 모델 호출 1회 = 1행으로 쓴다(한 번에 1~10행).
+  --   purpose 'rag'(답변)|'embedding'(질문 임베딩), status 'ok'|'error', latency_ms 0~600000, tokens_in·tokens_out(응답 usage, 없으면 null,
+  --   임베딩은 tokens_out null), error = 짧은 코드 rate_limit|timeout|unavailable|bad_output|bad_citation(답은 왔지만 인용 검증 실패)만, ok면 null.
+  --   다른 키(질문 등)가 있으면 거절. profile_id는 null(RAG 모델은 아직 환경변수, 8절 라우팅 후속). 질문·답변·사용자 id·이메일·키는 받을 칸이 없다
+rag_cache_stats(day date PK(서울), hits int, misses int, updated_at)
+  -- 034(T6.5): 답변 캐시를 찾은 요청의 적중·빗나감 수(날짜별 합만, 질문·사용자·사건 없음). 정책 없음 + 권한 회수.
+  --   rag_cache_count(p_hits, p_misses) service_role만(각 0~10)으로 오늘 행에 더한다. 7일 지난 행은 지운다. 캐시가 없으면(서버 키 없음) 세지 않는다
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
   -- 키 unique nulls not distinct (question_hash, event_id) — 사건 없이 물은 질문도 캐시 (015). service_role만:
   -- rag_cache_get·rag_cache_put 함수로 읽고 쓴다. question_hash = sha256(공백 정리·소문자 질문), citations = 답변 문장 배열(인용마다 사건·문서·쪽, 017)
@@ -154,6 +161,7 @@ rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- 030(T6.5): admin_ai_usage() — 관리자만(아니면 42501, 비로그인 실행 불가), security definer·search_path=''. 표 권한은 그대로.
   --   최근 7일(서울) rag_usage 날짜별 질문 수·사람 수·한도 다 쓴 사람 수, 오늘 사람별 횟수(누구인지 없이), rag_cache 저장 수·7일 새로 저장 수,
   --   ai_call_logs 날짜·용도별 호출·오류(error 있음)·지연 합/행 수·토큰 합, 최근 오류 10건(200자). 사용자 id·이메일·질문·답변은 내보내지 않는다
+  --   034: 같은 함수에 cache_days(최근 7일 rag_cache_stats 날짜별 hits·misses)를 더했다(나머지는 030과 같음)
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
 reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit'),
@@ -335,7 +343,10 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
   - (후속) 이 규칙은 아직 DB 프로필로 동작하지 않는다. RAG는 환경변수(`RAG_MODEL`·`RAG_FALLBACK_MODEL`·`OPENROUTER_API_KEY`), 파이프라인은 `pipeline/profiles.json`+GitHub Secrets가 그대로 원천이고, DB 프로필은 관리용 등록부다. 연결 시 RAG 임베딩 모델은 저장 벡터와 같은 모델이어야 한다(7절)
 - 호출 로그: 성공률, 지연, 토큰, 오류 (관리자 대시보드)
   - 구현(T6.5): 화면 `/admin/ai-usage`(관리자만, 읽기만). DB 함수 `admin_ai_usage()`(030)를 관리자 세션으로 부른다(서비스 롤 키 없음). 설정은 서버 환경변수에서 모델 ID(`RAG_MODEL`·`RAG_FALLBACK_MODEL`, 고정 임베딩 모델)와 `OPENROUTER_API_KEY`·`SUPABASE_SERVICE_ROLE_KEY`의 설정 여부만 보이고, 없으면 "미설정". 로컬 모드는 안내만(숫자 없음), 030 적용 전 DB는 "집계 함수 없음" 안내
-  - 한계: ① 지금 `ai_call_logs`에 쓰는 코드가 없다(RAG 라우트·파이프라인 모두 미기록, 파이프라인은 T2.5에서 DB 연동 제외) → 호출 기록 칸은 비어 있다. ② 캐시 적중은 기록하지 않아 적중률은 보이지 않고 저장된 답 수만 보인다. `rag_usage`는 한도를 쓴 질문(캐시로 답한 질문 제외)만 센다
+  - 기록(T6.5 후속, 034): `POST /api/rag`가 요청 동안 메모리에 모은 기록을 **응답을 보낸 뒤** `after()`(next/server)로 한 번에 저장한다 — 답변을 늦추지 않고, 저장이 실패해도 답변에 영향이 없다(예외를 삼키고 서버 로그에 오류 코드만). 쓰기는 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 `log_ai_calls`·`rag_cache_count`(service_role만)를 부른다: 학습자 세션에는 `ai_call_logs` 쓰기 권한이 없고, 학습자에게 쓰기 함수를 열면 기록을 지어 넣을 수 있어서다(답변 캐시와 같은 방식). 키가 없으면 기록하지 않는다
+    - 호출 행: 질문 임베딩 1회(`embedding`), 답변 모델 호출마다(`rag`, 인용 검증 재시도·대체 모델 포함 최대 4회). 지연은 그 호출만 잰 ms, 토큰은 응답 `usage.prompt_tokens`·`completion_tokens`. 인용 검증에 떨어진 호출은 `error`, `bad_citation`으로 적어 성공률에서 빠진다. 근거 0건·캐시 적중·로그인 전·한도 초과는 모델을 부르지 않아 행이 없다. 기록하는 값은 허용 목록(`src/domain/aiCallLog.ts` `toCallLogRows`)과 DB 함수 검사로 두 번 거른다
+    - 캐시: 캐시가 있을 때 찾을 때마다 적중·빗나감 1을 센다(날짜별 합만). 화면은 7일 적중률 = 적중 ÷ (적중+빗나감)
+  - 한계: ① 파이프라인(사전 생성·평가·임베딩 적재)은 여전히 `ai_call_logs`에 쓰지 않는다(T2.5에서 DB 연동 제외) → 호출 기록은 AI 조사관 것만. ② 모델 ID 열이 없고 RAG는 DB 프로필이 아니라 `profile_id`가 비어 있어, 답변 모델과 대체 모델을 행으로 나눠 볼 수 없다. ③ `rag_usage`는 한도를 쓴 질문(캐시로 답한 질문 제외)만 센다. ④ 034 적용 전 DB는 적중률 대신 "034 적용 후" 안내
 - 프롬프트는 저장소 `prompts/*.md`로 버전 관리
 
 ## 9. 배포 환경

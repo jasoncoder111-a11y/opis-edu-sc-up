@@ -19,9 +19,19 @@ describe("toAiUsage (admin_ai_usage 결과)", () => {
       ragTodayCounts: [20, 3],
       cacheEntries: 2,
       cacheNew7d: 1,
+      cacheDays: null,
       callDays: [{ day: "2026-12-18", purpose: "rag", calls: 3, errors: 1, latencyMsSum: 400, latencyN: 2, tokensIn: 30, tokensOut: 20 }],
       recentErrors: [{ at: "2026-12-18T01:00:00+00:00", purpose: "rag", status: null, error: "rate_limit 429" }],
     });
+  });
+  it("cache_days(034)가 있으면 날짜별 적중, 없으면 null", () => {
+    expect(toAiUsage({ ...db, cache_days: [{ day: "2026-12-18", hits: 3, misses: 1 }] })?.cacheDays).toEqual([
+      { day: "2026-12-18", hits: 3, misses: 1 },
+    ]);
+    expect(toAiUsage({ ...db, cache_days: [] })?.cacheDays).toEqual([]);
+    expect(toAiUsage(db)?.cacheDays).toBeNull();
+    expect(toAiUsage({ ...db, cache_days: [{ day: "2026-12-18", hits: -1, misses: 0 }] })).toBeNull();
+    expect(toAiUsage({ ...db, cache_days: {} })).toBeNull();
   });
   it("빈 표는 빈 목록·0", () => {
     const u = toAiUsage({ ...db, rag_days: [], rag_today_counts: [], cache_entries: 0, cache_new_7d: 0, call_days: [], recent_errors: [] });

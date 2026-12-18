@@ -2,7 +2,7 @@
  * AI 호출 로그·한도 대시보드 (T6.5): DB 함수 admin_ai_usage (마이그레이션 030, security definer, 관리자만, 모아 센 값만).
  * 관리자 세션으로 부른다 (서비스 롤 키 없음). 사용자 id·질문·답변은 DB 함수가 내보내지 않는다.
  */
-import type { AiCallDay, AiCallError, AiUsageSnapshot, RagUsageDay } from "@/domain/aiUsage";
+import type { AiCallDay, AiCallError, AiUsageSnapshot, CacheDay, RagUsageDay } from "@/domain/aiUsage";
 import { adminSession } from "./adminSession";
 
 /** denied: 관리자 아님·로그인 전, notReady: 030이 아직 적용되지 않음 */
@@ -50,6 +50,18 @@ export function toAiUsage(value: unknown): AiUsageSnapshot | null {
     if (calls === null || errors === null || latencyMsSum === null || latencyN === null || tokensIn === null || tokensOut === null) return null;
     callDays.push({ day: r.day, purpose: r.purpose, calls, errors, latencyMsSum, latencyN, tokensIn, tokensOut });
   }
+  // cache_days는 034에서 더했다. 키가 없으면(030만 적용) null, 있는데 모양이 다르면 전체를 읽지 못함
+  let cacheDays: CacheDay[] | null = null;
+  if (v.cache_days !== undefined) {
+    const cacheRows = rows(v.cache_days);
+    if (!cacheRows) return null;
+    cacheDays = [];
+    for (const r of cacheRows) {
+      const hits = num(r.hits), misses = num(r.misses);
+      if (typeof r.day !== "string" || !ISO_DAY.test(r.day) || hits === null || misses === null) return null;
+      cacheDays.push({ day: r.day, hits, misses });
+    }
+  }
   const recentErrors: AiCallError[] = [];
   for (const r of errorRows) {
     if (typeof r.at !== "string" || typeof r.error !== "string") return null;
@@ -60,7 +72,7 @@ export function toAiUsage(value: unknown): AiUsageSnapshot | null {
       error: r.error,
     });
   }
-  return { today: v.today, ragDays, ragTodayCounts: counts as number[], cacheEntries, cacheNew7d, callDays, recentErrors };
+  return { today: v.today, ragDays, ragTodayCounts: counts as number[], cacheEntries, cacheNew7d, cacheDays, callDays, recentErrors };
 }
 
 export const supabaseAiUsage = {

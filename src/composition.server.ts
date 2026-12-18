@@ -19,6 +19,7 @@ import { supabaseAiProfileAdmin } from "@/adapters/supabase/aiProfiles";
 import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supabase/chunkSearch";
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
+import { supabaseAiUsageWriter, type AiUsageWriter } from "@/adapters/supabase/aiCallLog";
 import { readMascotImage } from "@/adapters/supabase/mascot";
 import { ragAiEnv, ragAiSettings, type RagAiSettings } from "@/adapters/llm/env";
 import { supabaseAiUsage } from "@/adapters/supabase/aiUsage";
@@ -131,4 +132,12 @@ export const ragQuota: RagQuota | null = serverMode === "supabase" ? supabaseRag
 /** RAG 답변 캐시 (T4.4). 서버 전용 키 SUPABASE_SERVICE_ROLE_KEY가 없으면 null → 캐시 없이 답한다 */
 export function ragCache(): RagCache | null {
   return serverMode === "supabase" ? supabaseRagCache() : null;
+}
+
+/**
+ * RAG 호출 기록·캐시 적중 저장 (T6.5, DB 함수 log_ai_calls·rag_cache_count, 034). 서버 전용 키가 없거나 로컬 모드면 null → 기록 없이 답한다.
+ * 구현이 하나뿐이라 포트 없이 어댑터 타입을 그대로 쓴다 (04_TRD 14.5)
+ */
+export function aiUsageWriter(): AiUsageWriter | null {
+  return serverMode === "supabase" ? supabaseAiUsageWriter() : null;
 }

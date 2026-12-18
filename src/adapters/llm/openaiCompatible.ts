@@ -3,6 +3,7 @@
  * 서버(라우트)에서만 쓴다. 키는 호출하는 쪽이 넘기고, 오류 메시지·로그에 키와 응답 본문을 남기지 않는다.
  * 실패는 throw 대신 Result로 돌려준다 (파이프라인 pipeline/ai/openai_compat.py와 같은 분류).
  */
+import { usageFrom } from "@/domain/aiCallLog";
 import { err, ok, type Result } from "@/domain/result";
 import type { TextGenerator } from "@/ports/llm";
 
@@ -82,7 +83,8 @@ export function openAICompatibleGenerator(opts: OpenAICompatibleOptions): TextGe
       if (typeof text !== "string") return err("bad_output", "choices가 없는 응답");
       if (text.trim() === "") return err("bad_output", "빈 응답");
       const model = isRecord(data) && typeof data.model === "string" && data.model ? data.model : opts.model;
-      return ok({ text, model });
+      // 토큰 수(usage)가 있으면 호출 기록(ai_call_logs)에 쓴다. 응답 본문은 넘기지 않는다
+      return ok({ text, model, usage: usageFrom(data) });
     },
   };
 }
