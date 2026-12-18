@@ -18,6 +18,10 @@ export interface FigureReviewItem {
   page: number | null;
   figureNo: string | null;
   caption: string | null;
+  /** AI 캡션 초안 (T2.10). 없으면 null */
+  aiCaption: string | null;
+  /** AI 대체 텍스트 초안 (figures.ai_description). 없으면 null */
+  aiAlt: string | null;
   status: FigureStatus;
   /** 검수 통과(qa_status=passed)했는지. 게시 + 검수 통과여야 학습자 화면에 "미검수" 표시가 없다 */
   qaPassed: boolean;

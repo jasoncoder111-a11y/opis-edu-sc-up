@@ -32,7 +32,7 @@ export const supabaseFigureReader: FigureReader = {
 
     const { data: rows, error } = await supabase
       .from("figures")
-      .select("id, page, figure_no, caption, storage_path, rotation, status, qa_status")
+      .select("id, page, figure_no, caption, storage_path, rotation, status, qa_status, ai_description")
       .eq("event_id", event.id)
       .not("storage_path", "is", null)
       .order("page", { ascending: true });

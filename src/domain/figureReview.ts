@@ -100,6 +100,14 @@ export function isFigureReviewed(status: FigureStatus, qaStatus: string | null):
   return status === "published" && qaStatus === "passed";
 }
 
+/**
+ * 관리자 그림 카드의 AI 캡션 라벨 (T2.10). 게시(관리자 육안 검수)하면 캡션·대체 텍스트도 함께 본 것으로 보고,
+ * 학습자 갤러리는 그때부터 AI 대체 텍스트를 img alt로 쓴다 (domain/figure.ts figureAlt).
+ */
+export function aiCaptionLabel(status: FigureStatus, qaPassed: boolean): string {
+  return isFigureReviewed(status, qaPassed ? "passed" : null) ? "AI 생성 · 관리자 게시" : "AI 생성 · 검수 전";
+}
+
 export type FigureStatusCounts = Record<FigureStatus, number>;
 
 export function totalCount(counts: FigureStatusCounts): number {

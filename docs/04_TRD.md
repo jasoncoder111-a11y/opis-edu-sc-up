@@ -108,6 +108,10 @@ documents(id, event_id FK, kind text check in ('investigation','grade'), storage
 chunks(id, document_id FK, page int, section text, content text, embedding vector(1024), embedding_model text, tsv tsvector)
 figures(id, event_id FK, document_id FK, page int, figure_no text, caption text, storage_path,
         equipment_tags text[], ai_description text)
+  -- 007: source_name·rotation·ocr_text. 035(T2.10): ai_caption text(1~60자), ai_captioned_at timestamptz, ai_description 1~200자.
+  --   caption = 사람(원문) 캡션, ai_caption = AI 캡션 초안, ai_description = AI 대체 텍스트 초안. pipeline/caption.py가 게시 전 그림에만 쓰고
+  --   출처는 ai_provenance(target_type 'figure', purpose 'vision') 1행. 학습자 갤러리는 게시·검수(status=published, qa_status=passed) 그림에서만
+  --   ai_description을 img alt로 쓴다(src/domain/figure.ts figureAlt). 관리자 /admin/figures 카드에 "AI 생성 · 검수 전" 라벨과 함께 보인다
 
 -- 구조화 콘텐츠
 timeline_items(id, event_id, seq, occurred_at timestamptz, actor, description, is_decision_point bool, source_page)
@@ -225,6 +229,12 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 >   게시 중인 항목도 고칠 수 있고 학습자에게 바로 반영된다(화면에서 한 번 더 확인). 주의: 게시 승인 이력이 없는 미게시 시나리오는 재적재 때 제자리 교체되므로 고친 내용이 새 초안으로 덮인다(고친 기록은 남음).
 > - 열 추가(012): `scenarios.cause_chain·lessons·reviewed_at`, `choices.seq·evidence`, `qa_runs.generator_model·evaluator_model·rule_problems·warnings·details`, `ai_provenance.profile_name·models_used`.
 
+> **구현 메모 (2026-12-18, T2.10 그림 캡션)**: ⑤의 "그림 캡션(vision 프로필)"은 `python -m pipeline.caption`(워크플로 `caption.yml`, 수동·`production` 승인).
+> 기본 미리보기(대상 목록만), `--apply`일 때 게시 전 그림을 서명 URL(service_role, 60초)로 받아 **data URL로** vision 프로필에 보내고(서명 URL은 외부에 안 보냄),
+> OCR 글자·그 쪽 본문을 근거로 캡션(60자)·대체 텍스트(200자)를 만든다. 규칙 검사(길이·비난 표현·근거에 없는 숫자) 통과분만 `figures.ai_caption·ai_description·ai_captioned_at`
+> + `ai_provenance` 1행을 한 트랜잭션으로 쓴다. 상태는 바꾸지 않고 게시는 관리자가 `/admin/figures`에서 한다. 로그에 캡션 본문을 남기지 않는다. 체크포인트 = `ai_captioned_at` + 라우터 응답 캐시·일일 호출 수.
+> **배포 순서**: `/admin/figures`가 새 열 `ai_caption`을 읽으므로 **035를 운영 DB에 먼저 적용한 뒤** 앱을 배포한다(적용 전 배포 시 관리자 그림 화면 오류). 학습자 갤러리는 001부터 있던 `ai_description`만 읽어 영향 없음.
+
 > **직접 작성 경로 (2026-12-15, KO 결정)**: 무료 모델 생성(④⑤⑤') 대신 Claude(Claude Code)가 보고서 PDF를 읽고 구조화·시나리오를 **직접 작성**할 수 있다.
 > 원본은 `content/authored/<사건>/`(`structured.json` = StructuredEvent, `scenarios/<직무>.json` = AuthorDraft: 장면 `asOfSeq`·선택지 `evidence` 포함, 선택 `author.json`의 `model`)에 커밋한다.
 > `python -m pipeline.authored <사건>`이 ②parse 후 run.py와 **같은 규칙·경고**(`qa/rules.py`, 원천 메타 일치 포함)로 검사하고, 규칙 문제가 있으면 아무것도 쓰지 않는다(`--strict`면 경고도 실패).
@@ -282,6 +292,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | 수동 (Environment `production` 승인) | 운영 DB에 없는 `supabase/migrations` 파일을 번호 순서대로 적용(T0.11). 입력 `dry_run`(기본 켬: 대기 파일 이름·사전 점검만)·`target`(이 버전까지)·`assume_applied_through`(기록 없이 손으로 적용한 마지막 버전). 적용 여부는 `supabase_migrations.schema_migrations`(CLI와 같은 기록 표, 버전 또는 이름)로 판단, 기록 없는 파일은 `assume_applied_through` 이하만 적용됨으로 본다. 순서 어긋남·기록 없는데 표가 있으면 멈춤. 실제 적용 전 `backup.yml`을 먼저 부르고, 파일마다 한 트랜잭션(적용+기록 1행), 첫 실패에서 멈춤. 스크립트 `scripts/migrate.sh`, CI `db` 작업이 로컬 Postgres로 두 번 실행해 멱등 확인(`scripts/migrate-test.sh`). main push 자동 적용은 운영 DB 변경이 KO 확인 대상이라 하지 않는다(9-1절 옵션 B에서 다시 검토) |
+| `caption.yml` | 수동 (Environment `production` 승인) | ⑤ 그림 캡션·대체 텍스트 초안(T2.10, `pipeline/caption.py`). 입력 `event`(비우면 전체)·`limit`(기본 20)·`dry_run`(기본 켬: 대상 목록만, AI·쓰기 없음). Secret `SUPABASE_DB_URL`·`SUPABASE_SERVICE_ROLE_KEY`·`OPENROUTER_API_KEY`. 게시하지 않는다. 마이그레이션 035 적용 후 |
 | `load-passed.yml` | 수동 (Environment `production` 승인 1번) | 교차 검수(`content/crosscheck/`) 판정이 `통과`인 시나리오만 일괄 ⑥ 적재(T7.3, `pipeline/load_passed.py`). 입력 `events`(비우면 전부)·`dry_run`(기본 켬). 미리보기 작업이 목록을 보여 준 뒤 승인을 기다린다. 검수 뒤 바뀐 파일·규칙 문제가 있는 사건은 빼고, DB 최신 버전과 같은 파일이면 건너뛴다. 구조화는 바꾸지 않고 게시도 하지 않는다 |
 | `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
 

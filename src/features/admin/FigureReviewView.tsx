@@ -2,6 +2,7 @@ import Link from "next/link";
 import { setFigureStatus } from "./figureActions";
 import { figureReview } from "@/composition.server";
 import {
+  aiCaptionLabel,
   bulkPublishCount,
   FIGURE_ACTION_LABEL,
   FIGURE_STATUS_LABEL,
@@ -148,7 +149,7 @@ export async function FigureReviewView({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={f.url}
-                      alt={f.caption ?? `보고서 ${name}`}
+                      alt={f.aiAlt ?? f.caption ?? `보고서 ${name}`}
                       loading="lazy"
                       className="aspect-[4/3] w-full object-contain"
                       style={f.rotation ? { transform: `rotate(${f.rotation}deg)` } : undefined}
@@ -163,7 +164,18 @@ export async function FigureReviewView({
                     {f.status === "published" && !f.qaPassed && <Chip tone="caution">미검수</Chip>}
                     <span>{name}</span>
                   </p>
-                  <p className="line-clamp-2 text-caption">{f.caption ?? <span className="text-ink-sub">캡션 없음</span>}</p>
+                  {f.caption ? (
+                    <p className="line-clamp-2 text-caption">{f.caption}</p>
+                  ) : !f.aiCaption ? (
+                    <p className="text-caption text-ink-sub">캡션 없음</p>
+                  ) : null}
+                  {(f.aiCaption || f.aiAlt) && (
+                    <div className="space-y-0.5 rounded-button bg-bg p-1.5 text-caption">
+                      <p className="text-ink-sub">🤖 {aiCaptionLabel(f.status, f.qaPassed)}</p>
+                      {f.aiCaption && <p className="line-clamp-2">{f.aiCaption}</p>}
+                      {f.aiAlt && <p className="line-clamp-3 text-ink-sub">대체 텍스트: {f.aiAlt}</p>}
+                    </div>
+                  )}
                   {ev && !selected && <p className="truncate text-caption text-ink-sub">{eventLabel(ev)}</p>}
                   <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
                     {figureActions(f.status, f.qaPassed).map((to) => (

@@ -16,6 +16,7 @@ AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 
 | 검수루프 | T2.11 | `qa/rules.py`, `qa/loop.py` | 규칙 검사 → 평가(생성과 다른 모델, `rubrics.json`) → 개선, 최대 3회 → 미달이면 `needs_attention` |
 | 출처 | T2.12 | `provenance.py` | 생성물 1건당 1행: 모델·프로필·근거 쪽·프롬프트 버전·회차·점수 |
 | 적재 | T2.14 | `load.py` | 실행 결과 → DB 초안(시나리오·장면·선택지·구조화·`qa_runs`·`ai_provenance`). `SUPABASE_DB_URL` 필요 |
+| 그림 캡션 | T2.10 | `caption.py` | 게시 전 그림에 vision 프로필로 짧은 캡션·대체 텍스트 초안 (아래 "그림 캡션"). 게시는 관리자(`/admin/figures`) |
 | 직접 작성 | T2.9 | `authored.py` | Claude가 직접 쓴 콘텐츠(`content/authored/<사건>/`)를 같은 규칙으로 검사 → load용 출력 (아래 "직접 작성 콘텐츠") |
 
 ```
@@ -76,6 +77,25 @@ python3 -m pipeline.chunk --all --dry-run                            # index.csv
 - Secret `SUPABASE_DB_URL`이 없으면 적재를 건너뛰고 청크 수만 확인한다. `OPENROUTER_API_KEY`가 없으면 적재하지 않고 멈춘다(임베딩 없이 다시 넣으면 이미 넣은 임베딩이 비워지기 때문).
 - DB에 사건·문서 행이 없는 문서는 건너뛴다(요약에 `건너뜀`). 임베딩 호출은 사건당 3회 안팎, `all`(35건, 청크 약 2,400개)은 약 90회다.
 - 임베딩 모델은 `profiles.json`의 `embedding`으로 고정이다(04_TRD 7절). `process.yml`에는 연결하지 않았다(별도 워크플로).
+
+### 그림 캡션·대체 텍스트 (T2.10, vision 프로필)
+
+```bash
+SUPABASE_DB_URL=... python3 -m pipeline.caption --limit 20                       # 기본 미리보기: 대상 목록만 (AI·그림 받기·쓰기 없음)
+SUPABASE_DB_URL=... python3 -m pipeline.caption --event 2025-09-19_월성2호기 --dry-run
+SUPABASE_DB_URL=... SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... OPENROUTER_API_KEY=... \
+  python3 -m pipeline.caption --apply --limit 20                                  # 캡션 초안 쓰기 (게시 안 함)
+```
+
+- 대상: `ai_captioned_at`이 비어 있고 **게시 전**(`status <> 'published'`)이며 그림 파일이 있는 `figures` 행. 최신 사건부터 `--limit`개.
+- 그림은 비공개 `figures` 버킷에서 service_role 키로 60초 서명 URL을 받아 내려받고, **바이트를 data URL로** vision 프로필에 보낸다(서명 URL은 외부 제공자에게 보내지 않는다). 5MB보다 크면 건너뛴다.
+- 근거: `ocr_text`(최대 1,500자)와 그 그림이 실린 보고서 쪽 본문(②parse, 최대 1,500자), 회전값. 프롬프트 `prompts/figure_caption.md`.
+- 규칙 검사(쓰기 전): 캡션 60자·대체 텍스트 200자 이내, 줄바꿈 없음, 비난 표현 없음, 근거(OCR·쪽 본문·쪽 번호)에 없는 숫자 없음. 어기면 오류를 붙여 다시 요청(최대 2번), 그래도 어기면 그 그림은 쓰지 않고 실패로 센다.
+- 쓰기(한 트랜잭션): `figures.ai_caption`·`ai_description`(대체 텍스트)·`ai_captioned_at` + `ai_provenance` 1행(`target_type='figure'`, `purpose='vision'`, 모델·프로필·근거 쪽·프롬프트 버전). `status`·`qa_status`·사람 캡션(`caption`)은 바꾸지 않는다. 그 사이 게시된 그림은 쓰지 않는다.
+- 체크포인트: 쓴 그림은 `ai_captioned_at`으로 다음 실행에서 빠진다. 응답 캐시 `out/_caption/calls.jsonl`·호출 수 `out/_state`는 다른 단계와 같은 라우터 기능. 일일 예산을 다 쓰면 멈추고 종료 코드 3(다시 실행하면 이어서).
+- 출력에는 그림 id·사건·쪽·개수·모델만 찍고 **캡션 본문은 찍지 않는다**(공개 저장소 Actions 로그). 캡션은 `/admin/figures` 그림 카드에서 `🤖 AI 생성 · 검수 전` 라벨과 함께 본다. 관리자가 게시하면 학습자 갤러리가 그 대체 텍스트를 `img alt`로 쓴다(게시·검수 전에는 쓰지 않음).
+- 종료 코드: 0 완료 · 1 DB 오류 · 2 설정 오류(호출 안 함, 가짜 모델로 `--apply` 포함) · 3 일일 한도 · 4 일부 그림 실패.
+- **Actions (`caption.yml`, 수동, Environment `production` 승인)**: 입력 `event`(비우면 전체)·`limit`(기본 20)·`dry_run`(기본 켬). 먼저 `dry_run`으로 대상 목록을 확인하고, 담당자(KO) 확인 뒤 끄고 실행한다. 필요: Secret `SUPABASE_DB_URL`·`SUPABASE_SERVICE_ROLE_KEY`·`OPENROUTER_API_KEY`(production), Variable `SUPABASE_URL`(없으면 기본 주소), 마이그레이션 035 적용.
 
 `--model fake`는 프롬프트 입력을 정규식으로 읽어 그럴듯한 JSON을 만드는 **결정적 가짜**입니다. 흐름·스키마·규칙 검증용이며 AI 생성물이 아닙니다(출처에 `fake/*`로 남음).
 
@@ -238,6 +258,8 @@ python3 -m pipeline.load pipeline/out/2025-09-19_월성2호기 --dry-run   # DB 
 | `generate-fallback` | 〃 대체 | `google/gemma-4-31b-it:free` | 다른 제공자, 다국어(한국어) 강점 |
 | `evaluate-primary` | 검수루프 평가 | `meta/muse-ember-1.1:free` | 생성 모델과 다른 계열(자기평가 편향 방지, 03_PRD 14절) |
 | `evaluate-fallback` | 〃 대체 | `google/gemma-4-26b-a4b-it:free` | 또 다른 계열 |
+| `vision-primary` | 그림 캡션(T2.10) | `nvidia/nemotron-3.5-super-vl:free` | 그림 입력(image_url)을 받는 VL 모델. 실행 전 openrouter.ai/models에서 입력에 image가 있는지 확인 |
+| `vision-fallback` | 〃 대체 | `google/gemma-4-31b-it:free` | 다른 제공자, 멀티모달(확인 필요) |
 
 - 라우터는 평가 때 **그 초안을 만든 모델을 후보에서 뺍니다** (`exclude_models`). 생성·평가 프로필이 같은 모델로 설정돼도 자기평가가 되지 않습니다.
 - 공통: Base URL `https://openrouter.ai/api/v1`, 키는 `OPENROUTER_API_KEY` 환경변수, `response_format: json_object`, temperature 0.2.

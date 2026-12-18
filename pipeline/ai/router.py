@@ -131,6 +131,9 @@ class ResponseCache:
         for part in (model, req.task, req.system, req.prompt, str(req.temperature), str(req.json_mode)):
             h.update(part.encode("utf-8"))
             h.update(b"\x00")
+        for image in req.images:  # 그림이 없으면 예전 키와 같다 (기존 캐시 유지)
+            h.update(hashlib.sha256(image.encode("utf-8")).digest())
+            h.update(b"\x01")
         return h.hexdigest()
 
     def get(self, key: str) -> dict[str, str] | None:
