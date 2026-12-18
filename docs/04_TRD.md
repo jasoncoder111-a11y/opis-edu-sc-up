@@ -1,6 +1,6 @@
 # 04. TRD: OPIS-EDU 기술 요구사항
 
-- 버전: v0.12 (2026-12-16, 첫 실행 흐름 `/onboarding/trial`·사용법 `/me/settings/guide`, 진도 스냅샷 `guide`) · v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
+- 버전: v0.13 (2026-12-18, PWA 서비스 워커·오프라인 저장·끄기 스위치 — T3.12, 10·11절) · v0.12 (2026-12-16, 첫 실행 흐름 `/onboarding/trial`·사용법 `/me/settings/guide`, 진도 스냅샷 `guide`) · v0.11 (2026-12-16, 노형/발전소 선택 열 마이그레이션 025 — T3.16) · v0.10 (2026-12-16, 발전소 기준표·노형/발전소 선택 저장 설계 — 13_노형별학습)
 - 근거: 03_PRD.md v0.6
 - 하위 문서: 05_UXUI.md v0.2, 06_tasklist.md v0.5
 - 전제: GitHub + Supabase + Vercel, **무료 플랜 우선**, 파일럿 약 20명, 인터넷 환경 우선(사내망 AI 엔드포인트도 등록 가능)
@@ -34,7 +34,7 @@
 |---|---|---|
 | 프론트/서버 | Next.js (App Router) + TypeScript | Vercel 최적, 서버 라우트로 AI 키 보호 |
 | UI | Tailwind CSS + shadcn/ui | 모바일 우선 반응형, 빠른 개발 |
-| PWA | next-pwa(또는 Serwist) | 홈화면 설치, 최근 콘텐츠 오프라인 캐시 |
+| PWA | 손으로 쓴 서비스 워커 `public/sw.js` (플러그인 없음, T3.12) | 홈화면 설치, 최근 콘텐츠 오프라인 캐시. 저장 대상이 화면 2종뿐이라 next-pwa·Serwist 대신 작은 파일 하나로 둔다(14.5 오버엔지니어링 금지) |
 | 상태/데이터 | TanStack Query + supabase-js | 캐시, 낙관적 업데이트 |
 | DB | Supabase Postgres + pgvector + pg_trgm | 관계형 + 벡터·키워드 하이브리드 검색 |
 | 인증 | Supabase Auth (매직링크) | 무료, 비밀번호 관리 불필요 |
@@ -402,13 +402,21 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). 얇은 스트리밍 프록시: `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 원본 주소는 사건 목록의 파일 이름으로만 만들어(요청 글자로 경로를 만들지 않음) `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(기준 주소는 `domain/reportViewer.ts` `REPORTS_RAW_BASE` 한 곳)을 서버에서 받아 본문을 그대로 흘려보낸다: `application/pdf`·`inline`·`Cache-Control: private, max-age=3600`. GitHub 주소를 직접 iframe에 넣을 수 없어서(`X-Frame-Options: deny`) 같은 출처로 내준다. 배포 함수에 PDF를 싣지 않는다. Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 목록 밖·권한 없음·원본 404는 본문 없는 404, 원본 오류는 502. 나중에 PDF를 Supabase Storage(비공개 버킷)+서명 URL로 옮기면 `REPORTS_RAW_BASE`·`reportRawUrl`만 바꾼다 |
 | `/api/mascot/[name]` | 웅찌 이미지(T10.3). `name`은 정해진 40개(`po_01`~`po_20`·`fe_01`~`fe_10`·`ds_01`~`ds_10`)만. 로그인 사용자 세션으로 비공개 버킷 `mascot`에서 `<name>.webp`를 읽어 `image/webp`·`Cache-Control: private, max-age=86400`로 내준다. 목록 밖·비로그인·로컬 모드·파일 없음은 본문 없는 404 (서비스 롤 키 안 씀) |
 | `/icon.svg`, `/favicon.ico`, `/apple-icon.png`, `/icons/*.png` | 앱 아이콘(12_브랜딩 4절). `app/icon.svg`(라이트·다크) 원본에서 `npm run gen:icons`로 PNG·ICO 생성. 로고는 시안 A 잠정 |
-| `/manifest.webmanifest` | `app/manifest.ts`: 이름·아이콘·색만. 서비스 워커·오프라인 캐시는 T3.12(P2) |
+| `/manifest.webmanifest` | `app/manifest.ts`: 이름·아이콘·색(홈 화면 설치) |
+| `/sw.js` | 서비스 워커(T3.12, `public/sw.js`). 응답 헤더 `Cache-Control: no-cache, no-store, must-revalidate`·`Content-Security-Policy: default-src 'self'; script-src 'self'`(`next.config.ts`). 등록은 `features/pwa/ServiceWorkerRegistrar`가 **운영 빌드에서만**(`scope` `/`, `updateViaCache: 'none'`). 규칙은 11절 오프라인 |
 | `/opengraph-image`, `/twitter-image`, `/events/[id]/opengraph-image`, `/events/[id]/twitter-image` | 공유 미리보기 그림 1200×630(next/og, Pretendard, 빌드 때 생성). 사건별은 OPIS 공개 사실(제목·날짜·호기·INES 등급·안전문화 결여 상향)만. 로그인 화면은 기본 그림. `metadataBase`는 `NEXT_PUBLIC_SITE_URL` → Vercel 운영 주소 → Vercel 배포 주소 → localhost (12_브랜딩 5절) |
 
 ## 11. 비기능 요구사항
 
 - 성능: 모바일 LCP 3초 이내, 시뮬레이션 장면 전환 300ms 이내(다음 장면 미리 로드)
-- 오프라인: 최근 학습한 사건 3개와 진행 중 시나리오 캐시
+- 오프라인: 최근 학습한 사건 3개와 진행 중 시나리오 캐시 (T3.12, `public/sw.js`)
+  - 저장: 사건 화면 `/events/<id>` 최근 3개, 시뮬레이션 화면 `/sim/<id>` 최근 3개의 HTML(쿼리 없는 주소만, 같은 출처 200 HTML만). "진행 중 시나리오"는 따로 표시가 없어 **최근 연 시뮬레이션 3개**로 본다. 그 화면이 쓰는 `/_next/static` 파일·아이콘은 정적 저장소(최대 120개)에 둔다
+  - 화면 요청은 **네트워크 먼저**, 실패할 때만 저장본. 저장본도 없으면 오프라인 안내(배너 문구 + 저장된 사건·시뮬레이션 링크, 503). 클라이언트 화면 이동(RSC)은 워커가 보지 못하므로 화면이 경로를 알려 주면(`postMessage({type:"visit"})`) 워커가 사건·시뮬레이션 주소만 골라 HTML을 받아 둔다(1분 안에 저장했으면 생략)
+  - 손대지 않는 요청: GET 아님, 다른 출처(Supabase Storage·서명 URL·GitHub), `/api/*`(`/api/rag` 포함), `/admin*`, `/auth/*`, RSC·프리페치·서버 액션 요청, 쿼리에 토큰·서명이 붙은 주소, `/_next/image`, 보고서 보기 `/events/<id>/report/*`
+  - 저장하는 HTML에서 Storage 서명 URL 토큰은 `token=redacted`로 지운다(그림 파일은 다른 출처라 저장하지 않음)
+  - 로그아웃(`POST /auth/signout`)·로그인 화면 이동·로그인으로 돌려보내진 응답이 보이면 저장한 화면을 모두 지운다(다른 사람이 같은 기기를 쓸 때)
+  - 판단 함수는 워커 파일 안의 순수 함수이고 `features/pwa/sw.test.ts`가 파일을 그대로 읽어 시험한다. E2E는 `serviceWorkers: "block"`(워커 요청은 `page.route`를 거치지 않음)이라 배너·헤더만 본다
+  - **끄기 스위치·되돌리기**: Vercel 환경변수 `NEXT_PUBLIC_SW_DISABLED=1`로 다시 배포 → 등록 코드가 이 출처의 워커를 모두 해제하고 `naramyeon-*` 저장본을 지운다(온라인으로 한 번 열면). 워커 코드는 이 PR만 되돌리면 이미 깔린 워커가 남으므로(`/sw.js` 404는 기존 워커를 지우지 않음) 먼저 스위치를 켠 배포로 해제한 뒤 되돌린다. 저장 규칙을 바꾸면 `SW_VERSION`을 올린다(이전 판 저장본은 활성화 때 지움)
 - 접근성: WCAG 2.1 AA 목표, 글자 크기 조절
 - 로깅: 학습 이벤트(시작·선택·완료) 테이블 기록, 개인 식별 최소화
 - 백업: 무료 플랜은 자동 백업 제한 → GitHub Actions로 주 1회 `pg_dump`(public 스키마 구조+데이터, auth·storage 제외). 공개 저장소 아티팩트는 로그인한 누구나 내려받을 수 있어 `BACKUP_PASSPHRASE`로 gpg 대칭 암호화한 파일만 30일 보관
