@@ -22,6 +22,7 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
   { href: "/admin/events", label: "사건 관리", access: "admin" },
   { href: "/admin/figures", label: "그림 검수", access: "admin" },
   { href: "/admin/ai-profiles", label: "AI 프로필", access: "admin" },
+  { href: "/admin/ai-usage", label: "AI 사용량", access: "admin" },
   { href: "/admin/scenarios", label: "시나리오 검수", access: "staff" },
   { href: "/admin/structure", label: "사건 분석 검수", access: "staff" },
 ];

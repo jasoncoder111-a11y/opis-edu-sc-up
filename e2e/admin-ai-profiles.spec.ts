@@ -21,3 +21,12 @@ test("로컬 모드에서 연결 테스트 라우트는 404이고 키를 돌려�
   expect(body.ok).toBe(false);
   expect(Object.keys(body).sort()).toEqual(["code", "message", "ok"]);
 });
+
+// AI 사용량 화면 (T6.5): 로컬 모드에서는 안내만, 지어낸 숫자·설정 표가 없다
+test("로컬 모드에서 AI 사용량 화면은 서버 연결 안내만 보여준다", async ({ page }) => {
+  await page.goto("/admin/ai-usage");
+  await expect(page.getByRole("heading", { level: 1, name: "AI 사용량" })).toBeVisible();
+  await expect(page.getByText("관리자 기능은 서버(Supabase) 연결 후에 열려요")).toBeVisible();
+  await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.getByText(/RAG_MODEL|OpenRouter 키/)).toHaveCount(0);
+});

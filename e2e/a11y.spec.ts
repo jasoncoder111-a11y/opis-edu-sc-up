@@ -66,7 +66,7 @@ for (const scheme of SCHEMES) {
     });
 
     // 관리자 화면은 로컬 모드에서 데이터 없이 안내만 열린다 (admin-*.spec.ts와 같은 방식). 공통 레이아웃·제목·안내 카드를 본다.
-    test("관리자 화면: 시나리오·사건 분석·사건·그림·초대·사용자·AI 프로필 (로컬 모드 안내)", async ({ page }) => {
+    test("관리자 화면: 시나리오·사건 분석·사건·그림·초대·사용자·AI 프로필·AI 사용량 (로컬 모드 안내)", async ({ page }) => {
       const screens = [
         { path: "/admin/scenarios", title: "시나리오 검수" },
         { path: "/admin/structure", title: "사건 분석 검수" },
@@ -75,6 +75,7 @@ for (const scheme of SCHEMES) {
         { path: "/admin/invites", title: "초대 관리" },
         { path: "/admin/users", title: "사용자 역할" },
         { path: "/admin/ai-profiles", title: "AI 프로필" },
+        { path: "/admin/ai-usage", title: "AI 사용량" },
       ];
       for (const s of screens) {
         await page.goto(s.path);
