@@ -18,6 +18,7 @@ import {
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { BadgeToast } from "@/features/gamification/BadgeToast";
+import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
 import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
 import type { Provenance } from "@/domain/provenance";
@@ -159,7 +160,7 @@ export function SimPlayer({
         <TopBar index={state.sceneIndex} total={total} />
         <p className="text-caption tabular-nums text-ink-sub">{scene.clockLabel}</p>
         <p className="text-title">{scene.narrative}</p>
-        <div>
+        <div data-guide="sim-info">
           <p className="mb-2 text-caption text-ink-sub">지금 알 수 있는 정보</p>
           <ul className="space-y-2">
             {scene.visibleInfo.map((info) => (
@@ -170,16 +171,19 @@ export function SimPlayer({
           </ul>
         </div>
         <h2 className="pt-2 font-semibold">{scene.question}</h2>
-        <ChoiceList
-          choices={scene.choices}
-          chosen={state.phase === "feedback" ? (choice ?? null) : null}
-          onChoose={(c) => dispatch({ type: "choose", choiceId: c.id })}
-        />
+        <div data-guide="sim-choices">
+          <ChoiceList
+            choices={scene.choices}
+            chosen={state.phase === "feedback" ? (choice ?? null) : null}
+            onChoose={(c) => dispatch({ type: "choose", choiceId: c.id })}
+          />
+        </div>
 
         {/* 라이브 영역은 장면 화면 내내 두고, 고른 뒤에 결과 시트를 채운다 (처음부터 있어야 읽힌다) */}
         <div aria-live="polite">
           {state.phase === "feedback" && choice && (
             <section
+              data-guide="result-explain"
               className="animate-reward-rise rounded-card border border-line bg-surface p-4 shadow-card"
               style={{ animationDelay: "150ms" }}
             >
@@ -195,6 +199,13 @@ export function SimPlayer({
             </section>
           )}
         </div>
+
+        {/* 화면별 첫 방문 안내 (09 G2): 장면은 정보·고르기만, 결과 시트는 해설·출처만. 결과를 미리 알리는 문구 없음 */}
+        <FirstVisitTips
+          key={state.phase === "feedback" ? "result" : "sim"}
+          screen={state.phase === "feedback" ? "result" : "sim"}
+          aboveNav={false}
+        />
       </div>
     );
   }

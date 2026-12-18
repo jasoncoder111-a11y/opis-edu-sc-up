@@ -302,3 +302,9 @@ body {
     animation: none;
   }
 }
+
+/* 첫 방문 안내(09 G2): 말풍선이 가리키는 요소. 색은 토큰만, 모양은 바깥 테두리선만(요소를 옮기거나 키우지 않는다) */
+[data-guide-active] {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}

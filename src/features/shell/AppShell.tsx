@@ -39,6 +39,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li key={t.href}>
                 <Link
                   href={t.href}
+                  // 첫 방문 안내(09 G2)가 가리키는 자리
+                  data-guide={t.href === "/events" ? "nav-events" : undefined}
                   aria-current={active(t.href) ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center text-caption ${
                     active(t.href) ? "text-primary" : "text-ink-sub"

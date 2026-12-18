@@ -66,6 +66,7 @@ export function ProvenanceSheet({
         type="button"
         aria-haspopup="dialog"
         aria-label="출처 정보 보기"
+        data-guide="provenance"
         onClick={() => dialog.current?.showModal()}
         className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-chip text-ink-sub"
       >

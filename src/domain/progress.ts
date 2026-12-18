@@ -39,7 +39,7 @@ export interface Progress {
   notes: Note[];
   /** 하루 3분 도전·주간 테마·기억 카드 복습 상태 (gamification/daily) */
   challenge: ChallengeState;
-  /** 첫 사용 가이드 진행 (09 6절, 파일럿 전에는 첫 실행 흐름만) */
+  /** 첫 사용 가이드 진행 (09 6절): 첫 실행·본 안내·해 본 동작 */
   guide: GuideState;
 }
 
@@ -173,6 +173,8 @@ export function isEmptyProgress(p: Progress): boolean {
     p.completedScenarios.length === 0 &&
     Object.keys(p.collection).length === 0 &&
     p.notes.length === 0 &&
-    !p.guide.firstRunDone
+    !p.guide.firstRunDone &&
+    p.guide.seen.length === 0 &&
+    p.guide.done.length === 0
   );
 }

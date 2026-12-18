@@ -3,12 +3,14 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import type { OpisEvent } from "@/domain/event";
 import { pickTodaysEvent } from "@/domain/focusOrder";
-import { firstRunStep } from "@/domain/guide";
+import { checklistView, firstRunStep } from "@/domain/guide";
 import type { Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
 import { LevelChip } from "@/features/gamification/Level";
+import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
+import { GuideChecklist } from "@/features/guide/GuideChecklist";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
-import { localToday, useProgress } from "@/features/progress/useProgress";
+import { localToday, useProgress, useProgressReady } from "@/features/progress/useProgress";
 import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
 
 const noop = () => () => {};
@@ -29,6 +31,7 @@ export function HomeView({
   team?: ReactNode;
 }) {
   const [progress] = useProgress();
+  const ready = useProgressReady();
   // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
   const today = useSyncExternalStore(noop, localToday, () => null);
   // 인사 웅찌: 기기 시간 기준 (밤 교대에는 앉아있기)
@@ -43,12 +46,16 @@ export function HomeView({
   const notDone = scenarios.filter((s) => !progress.completedScenarios.includes(s.id));
   const collected = Object.keys(progress.collection).length;
   const firstRun = firstRunStep(progress);
+  // 처음 5단계 (09 G3): 진도를 다 불러온 뒤에만 (로그인 사용자 진도는 늦게 온다)
+  const checklist = ready ? checklistView(progress) : ({ kind: "hidden" } as const);
+  // 웅찌는 한 화면에 하나: 5단계 완료 안내가 보이는 동안은 인사 대신 그 카드에
+  const mascot = hour === null ? null : mascotFor({ screen: "home", hour, guideComplete: checklist.kind === "complete" });
 
   return (
     <div className="space-y-5">
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          {hour !== null && <MascotSlot placement={mascotFor({ screen: "home", hour })} />}
+          {checklist.kind !== "complete" && <MascotSlot placement={mascot} />}
           <div className="min-w-0">
           <h1 className="text-title">안녕하세요{progress.jobMode ? `, ${JOB_LABEL[progress.jobMode]}님` : ""}</h1>
           <p className="text-ink-sub">오늘도 3분이면 충분해요</p>
@@ -71,13 +78,17 @@ export function HomeView({
           </ButtonLink>
         </Card>
       ) : (
-        !progress.jobMode && (
+        // 5단계 카드가 보이면 ① 직무 고르기가 그 안에 있다
+        !progress.jobMode &&
+        checklist.kind !== "steps" && (
           <Card className="flex items-center justify-between gap-3">
             <p>직무를 고르면 맞춤 시나리오를 준비해요</p>
             <ButtonLink href="/onboarding">고르기</ButtonLink>
           </Card>
         )
       )}
+
+      <GuideChecklist view={checklist} mascot={checklist.kind === "complete" ? mascot : null} />
 
       <Card>
         <p className="text-caption text-ink-sub">
@@ -97,7 +108,7 @@ export function HomeView({
                 내 노형 시나리오는 준비 중이에요. 다른 노형 사건도 배울 점이 많아요
               </p>
             )}
-            <div className="mt-4 flex justify-end">
+            <div className="mt-4 flex justify-end" data-guide="home-today">
               <ButtonLink href={todaysScenario ? `/sim/${todaysScenario.id}` : `/events/${todays.id}`}>
                 {todaysScenario ? "시작 →" : "살펴보기 →"}
               </ButtonLink>
@@ -139,6 +150,9 @@ export function HomeView({
           도감 보기
         </ButtonLink>
       </Card>
+
+      {/* 화면별 첫 방문 안내 (09 G2) */}
+      <FirstVisitTips screen="home" />
     </div>
   );
 }
