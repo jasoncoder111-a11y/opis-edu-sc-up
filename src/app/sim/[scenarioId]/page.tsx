@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { contentReader } from "@/composition";
-import { learnerContent, learnerEvents, provenanceReader } from "@/composition.server";
+import { contentReporter, learnerContent, learnerEvents, provenanceReader } from "@/composition.server";
 import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { ragEventFiles } from "@/features/rag/ragView";
 import { SimPlayer } from "@/features/sim/SimPlayer";
@@ -29,6 +29,7 @@ async function PublishedSim({ id }: { id: string }) {
       badgeScenarios={badgeScenarios}
       provenance={provenance}
       ragEvents={ragEvents}
+      reportable={contentReporter !== null}
     />
   );
 }
@@ -44,7 +45,14 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
     const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
     const ragEvents = ragEventFiles(await contentReader.listEvents());
     return (
-      <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} provenance={null} ragEvents={ragEvents} />
+      <SimPlayer
+        scenario={local}
+        event={event}
+        badgeScenarios={badgeScenarios}
+        provenance={null}
+        ragEvents={ragEvents}
+        reportable={false}
+      />
     );
   }
   return (
