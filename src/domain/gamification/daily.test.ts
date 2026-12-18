@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sample from "../../../data/samples/wolseong2-2025-maintenance.json";
 import sampleTags from "../../../data/samples/wolseong2-2025-maintenance.cause-tags.json";
 import { withSceneCauseTags, type Scenario } from "../scenario";
-import { applyDailyAnswer, emptyProgress, normalizeProgress, type Progress } from "../progress";
+import { applyCompletion, applyDailyAnswer, emptyProgress, normalizeProgress, type Progress } from "../progress";
 import { XP_RULES, xpForDailyCard, xpForDailyTotal } from "./xp";
 import {
   DAILY_SIZE,
@@ -289,6 +289,25 @@ describe("XP·연속일 (진도 반영)", () => {
     expect(r.completedNow).toBe(true);
     expect(r.usedRestToken).toBe(true);
     expect(r.progress.streak).toMatchObject({ current: 5, lastActive: DATE, restTokens: 0 });
+  });
+  it("시뮬레이션 완료와 3분 도전은 같은 학습일(서울 날짜)로 연속일을 센다 (T8.5)", () => {
+    // 서울 12-13 00:30 = UTC 12-12 15:30. 기기 시간대가 UTC여도 둘 다 서울 날짜 하나로 센다
+    const now = new Date("2026-12-12T15:30:00Z");
+    const today = seoulDate(now);
+    expect(today).toBe("2026-12-13");
+    const start: Progress = { ...emptyProgress, streak: { current: 2, best: 2, lastActive: "2026-12-12", restTokens: 0 } };
+    const sim = applyCompletion(start, {
+      scenarioId: "sc1",
+      event: { id: "e1", inesGrade: 0, safetyCultureUpgrade: false },
+      bestChoices: 0,
+      mistakes: [],
+      today,
+      now: now.toISOString(),
+    }).progress;
+    expect(sim.streak).toMatchObject({ current: 3, lastActive: "2026-12-13" });
+    let p = sim;
+    for (const id of ids) p = apply(p, id, today).progress;
+    expect(p.streak).toMatchObject({ current: 3, lastActive: "2026-12-13" });
   });
   it("진도 스냅샷에 저장했다 읽어도 도전 상태가 남는다", () => {
     const p = apply(emptyProgress, "a").progress;
