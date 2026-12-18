@@ -100,6 +100,9 @@ test.describe("모바일 학습자 기본 흐름", () => {
     await expect(page.getByText("4개 장면 중 3개를 짚었어요")).toBeVisible();
     await expect(page.getByText("+110 XP")).toBeVisible();
     await expect(page.getByText("새 도감 카드!")).toBeVisible();
+    // 레벨업 알림 1회 (0 → 110 XP, 견습 1 → 견습 2)
+    await expect(page.getByRole("status").filter({ hasText: "레벨이 올랐어요" })).toContainText("견습 2");
+    await expect(page.getByText("Lv.2 견습 2")).toBeVisible();
     // 배지 획득 토스트 1회 (s1은 놓치고 s2~s4를 짚어 세 유형이 브론즈)
     const toast = page.getByRole("status").filter({ hasText: "배지를 얻었어요" });
     await expect(toast).toContainText("절차 준수 · 브론즈");

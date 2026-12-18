@@ -47,5 +47,8 @@ describe("레벨업 판정", () => {
     expect(levelUp(110, 120)).toBeNull();
     expect(levelUp(0, 250)?.name).toBe("견습 3");
     expect(levelUp(300, 200)).toBeNull();
+    // 여러 단계를 한 번에 넘으면 가장 높은 레벨 하나만
+    expect(levelUp(0, 3100)?.name).toBe("마스터");
+    expect(levelUp(3000, 9999)).toBeNull();
   });
 });
