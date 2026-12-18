@@ -124,7 +124,7 @@ export const REPORT_DOC_TITLE: Record<ReportDocument, string> = { investigation:
 /**
  * 원문 PDF를 실제로 내려받는 주소 (보고서 보기가 pdf.js로 읽고, "원본 PDF 내려받기"가 가리킨다).
  * 지금은 공개 저장소 main의 data/reports를 raw.githubusercontent.com(CORS `*`)에서 읽는다.
- * 04_TRD 5절 권한표의 계획(documents Storage, 게시된 사건만 서명 URL)으로 옮기면 이 함수 하나만 바꾼다.
+ * 서버 모드는 비공개 버킷 documents의 서명 URL을 먼저 쓰고(T1.8, domain/reportSource), 이 주소는 그 대체다.
  */
 const REPORTS_RAW = "https://raw.githubusercontent.com/jasoncoder111-a11y/opis-edu-sc-up/main/data/reports";
 
