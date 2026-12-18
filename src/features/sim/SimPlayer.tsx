@@ -7,6 +7,7 @@ import { mascotFor } from "@/domain/mascot";
 import { unitBasisNote } from "@/domain/unitInfo";
 import { applyCompletion, type CompletionOutcome } from "@/domain/progress";
 import { newlyEarnedTiers, type EarnedTier, type TaggedScenario } from "@/domain/gamification/badges";
+import { levelUp, type LevelInfo } from "@/domain/gamification/level";
 import {
   bestCount,
   currentScene,
@@ -18,7 +19,9 @@ import {
 } from "@/content-types/simulation/engine";
 import { localToday, useProgress } from "@/features/progress/useProgress";
 import { BadgeToast } from "@/features/gamification/BadgeToast";
+import { LevelUpNotice } from "@/features/gamification/LevelUpNotice";
 import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
+import { takeUnseenLevel } from "@/features/reward/levelUpSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
 import type { Provenance } from "@/domain/provenance";
 import { Card } from "@/features/ui";
@@ -63,6 +66,7 @@ export function SimPlayer({
   const basisNote = unitBasisNote(event.unit, progress.plantFocus);
   const [outcome, setOutcome] = useState<CompletionOutcome | null>(null);
   const [earnedBadges, setEarnedBadges] = useState<EarnedTier[]>([]);
+  const [newLevel, setNewLevel] = useState<LevelInfo | null>(null);
   const scene = currentScene(scenario, state);
   const choice = lastChoice(scenario, state);
   const total = scenario.scenes.length;
@@ -96,6 +100,8 @@ export function SimPlayer({
     setOutcome(r);
     // 저장 전·후 진도 스냅샷을 비교해 새로 오른 배지 등급만, 이 기기에서 아직 알리지 않은 것만 토스트로
     setEarnedBadges(takeUnseenTiers(newlyEarnedTiers(progress, r.progress, badgeScenarios)));
+    // 레벨도 같은 방식: 전·후 XP를 비교해 오른 가장 높은 레벨 하나만, 이 기기에서 아직 알리지 않았을 때만
+    setNewLevel(takeUnseenLevel(levelUp(progress.xp, r.progress.xp)));
     rewardFeedback("complete");
     // 보상 순간이 화면 위에서 시작하도록 (결과 보기 버튼은 화면 아래쪽에 있다)
     window.scrollTo({ top: 0 });
@@ -142,6 +148,7 @@ export function SimPlayer({
           total={total}
           found={bestCount(state)}
           outcome={outcome}
+          levelUp={newLevel && <LevelUpNotice level={newLevel} />}
           rare={progress.collection[event.id]?.rarity === "rare"}
           mascot={mascotFor({ screen: "sim", phase: "done", rare: progress.collection[event.id]?.rarity === "rare" })}
           card={event}

@@ -47,8 +47,8 @@ export function CompletionScreen({
   /** AI 라벨("사람 검수"/"예시 · 미검수") + ⓘ 출처 패널. 없으면 "예시 · 미검수" */
   label?: ReactNode;
   /**
-   * [레벨업 슬롯] 레벨·배지(domain/gamification)가 붙으면 여기에 레벨업 알림을 넘긴다.
-   * XP 바로 아래에 그대로 렌더링만 한다. 지금은 비어 있음.
+   * 레벨업 알림(`LevelUpNotice`). 레벨이 올랐을 때만 SimPlayer가 넘긴다.
+   * XP 바로 아래에 그대로 렌더링만 한다.
    */
   levelUp?: ReactNode;
   /** AI 조사관에게 묻기 (F-RAG-01). 시뮬레이션을 마친 뒤에만 둔다 (장면 중에는 사후편향 방지) */
