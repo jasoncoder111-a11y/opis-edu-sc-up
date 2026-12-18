@@ -27,6 +27,7 @@ import { reportLinks } from "@/domain/reportViewer";
 import type { ReviewChoice } from "@/ports/scenarioReview";
 import { EditableField } from "./EditableField";
 import { EditWarnings } from "./EditWarnings";
+import { ReviewChecklistPanel } from "./ReviewChecklistPanel";
 import { ReviewHistoryList } from "./ReviewHistoryList";
 import { CitationJump, ReportSplit } from "./ReportViewer";
 import { ScenarioReviewActions } from "./ScenarioReviewActions";
@@ -221,6 +222,7 @@ async function ScenarioReviewDetail({ rawId }: { rawId: string }) {
       <Link href={scenarioReviewHref(d.status)} className="text-caption text-ink-sub">
         ← {REVIEW_STATUS_LABEL[d.status]} 목록
       </Link>
+      <ReviewChecklistPanel kind="scenario" />
       <Card>
         <p className="text-caption text-ink-sub">{eventLabel(d.event)}</p>
         <h2 className="mt-1 text-title">

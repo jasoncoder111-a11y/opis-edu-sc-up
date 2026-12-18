@@ -21,3 +21,12 @@ test("사건 상세의 예시 시나리오에는 미검수 표시가 붙는다",
   await expect(page.getByText("예시 · 미검수").first()).toBeVisible();
   await expect(page.getByText("사람 검수를 거쳐")).toHaveCount(0);
 });
+
+// T9.7: 검수 첫 사용 안내는 검수자·관리자에게만 보인다. 로컬 체험 모드는 역할이 없어 보이지 않는다
+// (역할이 필요한 안내·체크리스트 화면은 서버 연결 환경이 있어야 열려 단위 테스트(domain/reviewGuide)로 고정한다)
+test("로컬 모드에서는 검수 첫 사용 안내와 체크리스트가 보이지 않는다", async ({ page }) => {
+  await page.goto("/admin/scenarios");
+  await expect(page.getByRole("heading", { name: "시나리오 검수" })).toBeVisible();
+  await expect(page.getByTestId("admin-first-guide")).toHaveCount(0);
+  await expect(page.getByTestId("review-checklist")).toHaveCount(0);
+});

@@ -14,6 +14,7 @@ import type { StructureEditRow } from "@/domain/structureReview";
 import { EditableField } from "./EditableField";
 import { EditWarnings } from "./EditWarnings";
 import { CitationJump, ReportSplit } from "./ReportViewer";
+import { ReviewChecklistPanel } from "./ReviewChecklistPanel";
 import { ReviewHistoryList } from "./ReviewHistoryList";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -99,6 +100,7 @@ async function Detail({ eventId }: { eventId: string }) {
   const { event, pending, published } = d;
   return (
     <div className="space-y-4">
+      <ReviewChecklistPanel kind="structure" />
       <Card>
         <Link href={structureReviewHref()} className="text-caption text-ink-sub">
           ← 목록
