@@ -39,7 +39,8 @@ export interface Scene {
   choices: Choice[];
   /**
    * 이 장면의 판단이 연습시키는 원인유형 (배지 진척 근거, 선택).
-   * TODO: 파이프라인 author 단계가 채워야 한다. 지금은 예시 시나리오만 사이드카 파일로 보충한다.
+   * DB 시나리오는 읽을 때 사건의 게시된 원인 행에서 계산한다 (`deriveSceneCauseTags`, 04_TRD 4절).
+   * 저장소 예시 시나리오는 사이드카 파일로 보충한다.
    */
   causeTags?: CauseTag[];
 }
