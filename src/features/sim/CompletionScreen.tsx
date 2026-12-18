@@ -34,6 +34,7 @@ export function CompletionScreen({
   label,
   levelUp,
   ask,
+  recommend,
   mascot = null,
 }: {
   total: number;
@@ -53,6 +54,8 @@ export function CompletionScreen({
   levelUp?: ReactNode;
   /** AI 조사관에게 묻기 (F-RAG-01). 시뮬레이션을 마친 뒤에만 둔다 (장면 중에는 사후편향 방지) */
   ask?: ReactNode;
+  /** 동료에게 추천 (T5.6, `RecommendButton`). 노트·홈 버튼 바로 위 */
+  recommend?: ReactNode;
   /** 웅찌 (점프하기, 희귀 카드는 감동). XP·카드 연출과 겹치지 않게 맨 위 축하 자리에 */
   mascot?: MascotPlacement | null;
 }) {
@@ -97,6 +100,7 @@ export function CompletionScreen({
       </Card>
       <div className="flex justify-center">{label ?? <SampleLabel />}</div>
       {ask}
+      {recommend}
       <div className="flex gap-3">
         <Link
           href="/me"

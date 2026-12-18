@@ -27,6 +27,7 @@ import { RagSheet } from "@/features/rag/RagSheet";
 import type { RagEventFiles } from "@/features/rag/ragView";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
+import { RecommendButton } from "@/features/share/RecommendButton";
 
 export function SimPlayer({
   scenario,
@@ -149,6 +150,7 @@ export function SimPlayer({
           lessons={scenario.lessons}
           label={label(true)}
           ask={<RagSheet eventId={event.id} events={ragEvents} loginNext={`/sim/${encodeURIComponent(scenario.id)}`} />}
+          recommend={<RecommendButton event={event} />}
         />
       );
     }
