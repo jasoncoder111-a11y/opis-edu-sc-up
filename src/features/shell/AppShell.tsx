@@ -3,6 +3,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { OfflineBanner } from "@/features/pwa/OfflineBanner";
+import { ServiceWorkerRegistrar } from "@/features/pwa/ServiceWorkerRegistrar";
 import { TopBar } from "./TopBar";
 
 const WebFont = dynamic(() => import("./WebFont"), { ssr: false });
@@ -17,6 +19,7 @@ const TABS = [
 /**
  * 상단 바 + 하단 탭 4개. 시뮬레이션·온보딩·하루 3분 도전은 집중 모드라 둘 다 숨긴다 (UX 3·5.0·5.3절).
  * 관리자 화면은 자기 메뉴(좌측 사이드바)를 쓰므로 상단 바를 두지 않는다.
+ * 오프라인 배너는 모든 화면 맨 위에 둔다(집중 모드 포함, 05_UXUI 7절·T3.12).
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -27,6 +30,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? "max-w-7xl" : "max-w-xl"}`}>
       <WebFont />
+      <ServiceWorkerRegistrar />
+      <OfflineBanner />
       {!focus && !wide && <TopBar />}
       <main className={`flex-1 px-4 ${focus || wide ? "pt-6" : "pt-2"} ${focus ? "pb-6" : "pb-24"}`}>{children}</main>
       {!focus && (

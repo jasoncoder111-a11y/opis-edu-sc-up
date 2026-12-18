@@ -8,6 +8,7 @@ import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
 import { MyPlantBadge } from "@/features/library/MyPlantBadge";
 import { UnitInfoCard } from "@/features/library/UnitInfoCard";
+import { SessionMarker } from "@/features/pwa/SessionMarker";
 import { RagSheet } from "@/features/rag/RagSheet";
 import { ragEventFiles } from "@/features/rag/ragView";
 import { REPORT_DOC_TITLE, reportDocumentOf, reportViewerHref } from "@/domain/event";
@@ -112,6 +113,10 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
             </Card>
           }
         />
+      </Suspense>
+      {/* 오프라인 저장(T3.12) 세션 표시: 서비스 워커가 로그인 세션이 있는 화면만 저장한다 */}
+      <Suspense fallback={null}>
+        <SessionMarker />
       </Suspense>
     </div>
   );
