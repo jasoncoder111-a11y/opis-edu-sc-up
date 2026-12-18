@@ -190,6 +190,8 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
   - 구현(T6.4, 024): 키 넣기·바꾸기는 `set_ai_profile_key(p_profile_id, p_key)`(security definer·`search_path=''`, 관리자 아니면 42501, 빈 값·공백·500자 초과 22023, 없는 프로필 P0002, 반환 void). 같은 프로필의 키를 바꾸면 같은 Vault 비밀을 갱신한다. 키 읽기는 `ai_profile_key(p_profile_id)`(definer, **service_role만** 실행 — 관리자 포함 로그인 사용자·비로그인 불가). 로그인 사용자는 `vault_secret_id` 열에 insert·update 권한이 없다(다른 Vault 비밀 id를 끼워 넣어 연결 테스트로 내보내는 것을 막음). 화면은 "API 키 설정됨/없음"만 보이고 입력란은 password·미리 채우지 않음(쓰기 전용, 비우면 그대로). 시험: `supabase/tests/80_ai_profiles.test.sql`(Vault는 `00_supabase_stub.sql`의 평문 대역)
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)
+- 키 노출 점검(T8.4, 12-18): 서버 전용 키(`SUPABASE_SERVICE_ROLE_KEY`·`OPENROUTER_API_KEY`·`SUPABASE_DB_URL`·`BACKUP_PASSPHRASE`)는 `NEXT_PUBLIC_`을 붙이지 않고 `adapters`·`app/api`에서만 읽는다. 공개 설정은 `NEXT_PUBLIC_SUPABASE_URL`·`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`(또는 `_ANON_KEY`)·`NEXT_PUBLIC_SITE_URL` 셋뿐이다. 두 겹으로 막는다: ① `src/architecture.test.ts`가 `"use client"` 파일의 import 그래프가 서버 전용 모듈(목록 + 서버 전용 키를 읽는 모든 파일)에 닿으면 실패, ② CI `app` 작업이 빌드 뒤 `scripts/check-client-bundle.mjs .next/static`으로 브라우저 번들에 서버 전용 키 이름·키 모양(`sb_secret_`·`sk-or-v1-`·비밀번호가 든 Postgres 주소·GitHub 토큰)이 있으면 실패(찾은 값은 출력하지 않음). 서버 기록·오류 메시지에는 키·토큰·응답 본문을 남기지 않는다(`adapters/llm/openaiCompatible.ts`, `auth/callback`). 워크플로는 모두 `permissions:`를 두고, 비밀은 `env:`로만 넘기며 `run:` 안에 `${{ github.event.* }}`·입력값을 직접 넣지 않는다. `.env*`는 커밋하지 않고 값 없는 `.env.example`만 둔다
+- 그림 서명 URL(T8.4, 12-18): 서버가 사용자 세션으로만 만든다(`adapters/supabase/figures.ts` `signFigureUrls`, 서비스 롤 키 미사용). Storage 정책 `figures_objects_read`가 같은 경로의 `figures` 행이 보일 때만 서명을 허락하므로 학습자는 게시 사건의 게시 그림만 받는다(스태프는 전체 — 사건 상세에서 미검수 그림은 `예시 · 미검수` 표시). 유효 시간은 1시간이고, 받은 URL은 그 시간 동안 로그인 없이 열린다(새 탭 열기·공유 포함). 사건 상세의 그림 영역은 세션을 읽는 Suspense 안이라 정적 셸·캐시에 들어가지 않고, OG·공유 그림(`opengraph-image`)에는 그림·서명 URL을 쓰지 않는다
 
 ## 6. 콘텐츠 파이프라인 (GitHub Actions)
 
@@ -483,7 +485,7 @@ interface ContentType<T> { kind: 'simulation'|'microcard'|'tutor'|string; genera
 - 포트별 **가짜 구현(fake)** 으로 유스케이스 단위 테스트 (네트워크·무료 한도 소모 없음)
 - 어댑터 계약 테스트: 같은 테스트 묶음을 OpenRouter·사내망 어댑터에 실행
 - 새 ContentType 추가 시 기존 테스트 무변경 통과가 OCP 준수 기준
-- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)를 `app/api`·`adapters` 밖에서 읽는지)
+- 계층 규칙 자동 검사 (T8.5): `eslint.config.mjs`의 `no-restricted-imports`(domain·ports·content-types·adapters·features가 금지된 계층을 import하면 lint 실패), `src/architecture.test.ts`(`"use client"` 파일이 서버 전용 모듈을 거쳐 import하는지, 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)를 `app/api`·`adapters` 밖에서 읽는지. 서버 전용 키를 읽는 파일은 목록에 없어도 서버 전용으로 본다), 빌드 뒤 `scripts/check-client-bundle.mjs`(CI만, 5절 키 노출 점검)
 
 ### 14.5 과설계 방지 (실용 기준)
 - 구현이 1개뿐이고 교체 계획이 없으면 포트를 만들지 않는다 (예: Storage는 Supabase 직접 사용)

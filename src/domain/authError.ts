@@ -19,3 +19,9 @@ function redact(text: string): string {
     .replace(/[^\s@]+@[^\s@]+/g, "<email>")
     .replace(/[A-Za-z0-9_-]{24,}/g, "<token>");
 }
+
+/** 주소에서 온 로그인 링크 종류(type)를 서버 로그용으로. 짧은 영문 소문자만 남긴다 (줄바꿈 등으로 기록 줄을 꾸며 넣지 못하게, T8.4) */
+export function logSafeOtpType(type: string | null): string {
+  if (!type) return "none";
+  return /^[a-z_]{1,20}$/.test(type) ? type : "invalid";
+}
