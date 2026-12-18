@@ -27,6 +27,7 @@ import { RagSheet } from "@/features/rag/RagSheet";
 import type { RagEventFiles } from "@/features/rag/ragView";
 import { ChoiceExplanation, ChoiceList } from "./ChoiceFeedback";
 import { CompletionScreen } from "./CompletionScreen";
+import { PeerStatLine } from "./PeerStatLine";
 
 export function SimPlayer({
   scenario,
@@ -184,6 +185,7 @@ export function SimPlayer({
               style={{ animationDelay: "150ms" }}
             >
               <ChoiceExplanation choice={choice} />
+              <PeerStatLine key={`${scene.id}:${choice.id}`} sceneId={scene.id} choiceId={choice.id} />
               <div className="mt-2">{label(false)}</div>
               <button
                 type="button"
