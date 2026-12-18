@@ -5,7 +5,7 @@
 import { expect, test } from "@playwright/test";
 
 const EMAIL = process.env.E2E_LOGIN_EMAIL ?? "e2e-learner@example.com";
-const MAIL_URL = (process.env.E2E_MAIL_URL ?? "http://127.0.0.1:54324").replace(/\/$/, "");
+const MAIL_URL = (process.env.E2E_MAIL_URL ?? "http://127.0.0.1:28324").replace(/\/$/, "");
 const SIM = "/sim/wolseong2-2025-maintenance-sample";
 const PICKS = ["덮개 볼트를 풀기 시작한다", "작업을 멈추고 보고한 뒤", "해빙까지 감시할 담당", "수위 감소를 근거로"];
 

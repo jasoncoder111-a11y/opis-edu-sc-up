@@ -40,6 +40,8 @@ jobs:
     timeout-minutes: 30
     env:
       E2E_LOGIN_EMAIL: e2e-learner@example.com
+      # 로컬 메일 수신함(Mailpit) 주소: supabase/config.toml [inbucket] port
+      E2E_MAIL_URL: http://127.0.0.1:28324
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,15 +55,16 @@ jobs:
           version: latest
       - run: npm ci
       - name: 로컬 Supabase 시작 (supabase/config.toml, 마이그레이션·seed.sql 적용)
-        # 이 시험에 필요 없는 서비스는 띄우지 않는다
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta
+        # 이 시험에 필요 없는 서비스는 띄우지 않는다. 이미지 저장소 한도 등 일시 실패에 대비해 한 번 더 시도
+        run: |
+          EXCLUDE=studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta
+          supabase start -x "$EXCLUDE" || { supabase stop --no-backup; sleep 30; supabase start -x "$EXCLUDE"; }
       - name: 로컬 주소·기본 키를 환경변수로, 시험 메일 초대 1행
         run: |
           eval "$(supabase status -o env)"
           {
             echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
             echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
-            echo "E2E_MAIL_URL=${MAILPIT_URL:-${INBUCKET_URL:-http://127.0.0.1:54324}}"
           } >> "$GITHUB_ENV"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "insert into public.invitations (email) values ('$E2E_LOGIN_EMAIL');"
       - run: npm run build

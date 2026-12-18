@@ -3,6 +3,27 @@
 # 적지 않은 값은 CLI 기본값을 쓴다. 메일은 밖으로 나가지 않고 로컬 메일 수신함(Mailpit)에만 쌓인다.
 project_id = "opis-edu-local"
 
+# 포트: CI 러너의 임시 포트 범위(32768~60999)와 겹치면 기본값(5432x)이 "address already in use"로
+# 가끔 실패한다 → 그 범위 아래(2832x)로 옮긴다. E2E_MAIL_URL(ci.yml)도 이 값을 따른다.
+[api]
+port = 28321
+
+[db]
+port = 28322
+shadow_port = 28320
+
+[db.pooler]
+port = 28329
+
+[studio]
+port = 28323
+
+[inbucket]
+port = 28324
+
+[analytics]
+port = 28327
+
 [auth]
 # E2E는 `next start -p 3100`(playwright.config.ts)에 붙는다
 site_url = "http://localhost:3100"
