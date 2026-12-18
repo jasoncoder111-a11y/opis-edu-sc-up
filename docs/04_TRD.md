@@ -179,7 +179,10 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | mascot Storage (웅찌, 022) | 로그인 사용자 읽기만(`/api/mascot/[name]`이 사용자 세션으로 내려받음). 비로그인 불가 | 같음 | 같음 (업로드는 담당자가 대시보드에서, 쓰기 정책 없음) |
 | ai_provenance (AI 출처, 020) | 게시 대상(게시 시나리오·게시 구조화가 있는 게시 사건)의 출처만 읽기 | 전체 읽기 | 전체 읽기 (쓰기는 적재·service_role만) |
 | figures (그림 검수, 020) | 게시 사건의 게시 그림만 읽기 | 전체 읽기, 쓰기 불가 | 전체 읽기, 상태 변경(`/admin/figures`). 넣기·지우기는 가져오기(service_role)만 |
+| content_reports (학습자 신고, 027) | 본인 신고만 읽기. 넣기는 `report_scene()`으로만(직접 쓰기 불가) | 전체 읽기, 넣기는 같음 | 전체 읽기, 넣기는 같음 |
 
+- 장면 신고(T3.7, 027 `20261212000027_content_report.sql` — 운영 적용은 KO, 시험 `95_content_report.test.sql`): 결과 시트 "이 문제 이상해요"는 `report_scene(p_scene_id, p_reason)`(security definer·`search_path=''`, 비로그인 실행 불가)만 부른다. 본인 이름(`auth.uid()`)으로, 게시된 장면만(아니면 P0002), 글 300자까지(22023), 장면당 한 사람 한 번(`duplicate`), 서울 날짜로 하루 20건까지(`limit`). 로그인 사용자의 표 직접 insert·update·delete 권한은 거둔다. 027 적용 전 DB에서는 함수가 없어 신고만 실패 안내로 끝나고 학습은 그대로다. 서버 기록에는 오류 코드만 남긴다(쓴 글은 남기지 않음). 로컬 모드·예시 시나리오는 신고 링크를 숨긴다. 신고를 모아 보는 화면은 T6.7(학습 통계)에서 만든다
+- 학습 통계·학습자 신호(T6.7, 032 `20261212000032_learning_stats.sql` — 027·028 뒤, 운영 적용은 KO, 시험 `97_learning_stats.test.sql`): 원천은 028의 `attempts`·`answers`(사람마다 장면 첫 선택 1건)와 027의 `content_reports`, 게시 사건·시나리오·장면만. `admin_learning_stats()`(security definer·`search_path=''`, **관리자만**, 아니면 42501)는 게시 장면마다 1행: 시나리오(제목·직무·사건 폴더·날짜·호기)·시작(한 장면이라도 답한 사람)·완료(게시 장면 모두에 답한 사람)·완료율·장면 순서·응답 수·최선 선택 비율·신고 수·신호·재검토 대기 여부. **사용자 id·신고 글은 돌려주지 않는다.** 시작·응답이 **5명 미만이면 비율은 null**(028과 같은 최소 표본, 정수 %). 신호 규칙은 `learning_signals()` 한 곳(아래 6-1절 기준). `flag_review_signals(p_apply default false)`는 `review-signals.yml` 전용(로그인 사용자·anon·service_role 실행 불가, DB 소유자 연결만): 신호 장면 목록(사건 폴더·시나리오 제목·장면 순서·신호·새 등록 여부)을 돌려주고, `p_apply`일 때만 그 장면의 `scenes.qa_status`를 `needs_attention`으로 바꾼다(이미 대기면 그대로, 게시 상태·시나리오 `qa_status`는 바꾸지 않음 — 학습자 ⓘ 패널·검수 배지 뜻이 바뀌지 않게). 재검토 대기 해제(다시 `passed`)는 아직 화면이 없다
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
 - 노형/발전소 선택 열(T3.16, 025 `20261212000025_plant_focus.sql` — 운영 적용은 KO, 시험 `90_plant_focus.test.sql`): `plant_focus_kind`·`plant_focus_key`를 학습자 열 권한에 더한다(본인 행만, 기존 `profiles_read_own`·`profiles_update_own` 정책 그대로). 두 열은 함께 null이거나 함께 값(check), 키는 `^[a-z0-9:,가-힣-]{1,80}$` 길이·글자 제한만 DB에서, 기준표에 있는 키인지는 앱(`domain/plant.ts`)이 검사한다(발전소 표가 바뀌어도 마이그레이션 없음). 원천은 `learner_progress.data.plantFocus`이고 `profiles`는 `job_mode`처럼 저장 때 같이 쓰는 사본(관리자 통계·팀 기본값용). 앱은 진도 저장 뒤 `job_mode`와 두 열을 한 번에 쓰고, 025 적용 전 DB라 실패하면 서버에 기록을 남기고 `job_mode`만 다시 쓴다(선택은 진도에 있어 동작 그대로)
@@ -266,10 +269,11 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
           scores jsonb, feedback text, passed bool, created_at,
           generator_model, evaluator_model, rule_problems jsonb, warnings jsonb, details jsonb)  -- 뒤 5개는 012
   -- 콘텐츠 테이블 공통 컬럼: qa_status text check in ('pending','passed','needs_attention'), qa_iterations int
-  content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고
+  content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고 (T3.7: target_type='scene', reason은 선택·300자, 사용자·대상당 1행 — 027)
   ```
 - 반려 사유는 `reviews.reason_code`·`comment`(4절)에서 읽어 refine 입력으로 사용
 - **학습자 신호** (P2): 장면 정답률 10% 미만 또는 95% 초과, 신고 3건 이상 → `needs_attention`으로 재검토 대기열 등록 (주 1회 Actions)
+  - 구현(T6.7, 032): 장면 정답률 = 사람마다 첫 선택 중 최선 선택(`is_best`) 비율, 응답 5명 이상일 때만 판정(문서에 최소 표본이 없어 028과 같은 5). 신고는 장면 신고 건수(사람·장면당 1건, 027). 등록 대상은 장면(`scenes.qa_status`)이고, 대기열은 `/admin/stats`의 "재검토 대기" 표시로 본다
 - **검수 화면**: 회차별 점수 변화, 마지막 평가 피드백, 원문 대조 하이라이트 표시
 
 ### 6-2. 워크플로·운영 규칙
@@ -284,7 +288,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | 수동 (Environment `production` 승인) | 운영 DB에 없는 `supabase/migrations` 파일을 번호 순서대로 적용(T0.11). 입력 `dry_run`(기본 켬: 대기 파일 이름·사전 점검만)·`target`(이 버전까지)·`assume_applied_through`(기록 없이 손으로 적용한 마지막 버전). 적용 여부는 `supabase_migrations.schema_migrations`(CLI와 같은 기록 표, 버전 또는 이름)로 판단, 기록 없는 파일은 `assume_applied_through` 이하만 적용됨으로 본다. 순서 어긋남·기록 없는데 표가 있으면 멈춤. 실제 적용 전 `backup.yml`을 먼저 부르고, 파일마다 한 트랜잭션(적용+기록 1행), 첫 실패에서 멈춤. 스크립트 `scripts/migrate.sh`, CI `db` 작업이 로컬 Postgres로 두 번 실행해 멱등 확인(`scripts/migrate-test.sh`). main push 자동 적용은 운영 DB 변경이 KO 확인 대상이라 하지 않는다(9-1절 옵션 B에서 다시 검토) |
 | `load-passed.yml` | 수동 (Environment `production` 승인 1번) | 교차 검수(`content/crosscheck/`) 판정이 `통과`인 시나리오만 일괄 ⑥ 적재(T7.3, `pipeline/load_passed.py`). 입력 `events`(비우면 전부)·`dry_run`(기본 켬). 미리보기 작업이 목록을 보여 준 뒤 승인을 기다린다. 검수 뒤 바뀐 파일·규칙 문제가 있는 사건은 빼고, DB 최신 버전과 같은 파일이면 건너뛴다. 구조화는 바꾸지 않고 게시도 하지 않는다 |
-| `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
+| `review-signals.yml` | 주 1회 (월 09:30 KST) + 수동 (Environment `production`) | 학습자 신호 → 재검토 대기열(T6.7, `flag_review_signals`). **기본은 목록만**: 예약 실행도 DB를 바꾸지 않고, 수동 실행에서 `apply`를 켤 때만 신호 장면을 `needs_attention`으로 등록한다. 요약에는 사건·시나리오 제목·장면 순서·신호 종류만(공개 저장소라 응답 수·비율·신고 수 없음, 숫자는 `/admin/stats`). 032 운영 적용 전에는 함수가 없어 실패한다 |
 
 - OPIS 접근: `--http1.1`, 요청 간 1~2초 간격, 재시도 3~4회 (서버 응답 느림 확인)
 - 실패해도 재실행 가능하도록 단계별 멱등성(sha256, opis_event_seqn 기준)
@@ -397,7 +401,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필: 카드 목록·추가·고치기·켜기/끄기·연결 테스트, 관리자만 (T6.4, 8절) |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
-| `/admin/stats` | 학습 통계 |
+| `/admin/stats` | 학습 통계(T6.7, 관리자만, 읽기 전용): 게시 시나리오별 완료율(완료/시작)·장면별 최선 선택 비율·신고 수·신호·재검토 대기. DB 함수 `admin_learning_stats()`(032)를 사용자 세션으로 읽는다(서비스 롤 키 없음). 5명 미만은 비율 대신 "— (5명 미만)". 로컬 모드는 안내만 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |
 | `/api/rag`, `/api/ai/test`, `/api/provenance/[type]/[id]` | 서버 라우트. `/api/ai/test`는 AI 프로필 연결 테스트(T6.4, 관리자만, 8절) |
 | `/api/reports/[folder]/[doc]` | 검수 화면 원문 PDF(T6.3). 얇은 스트리밍 프록시: `folder`는 저장소 사건 폴더(`YYYY-MM-DD_호기`, `src/generated/events.json`에 있는 것만), `doc`은 `investigation`·`grade`. 원본 주소는 사건 목록의 파일 이름으로만 만들어(요청 글자로 경로를 만들지 않음) `raw.githubusercontent.com/.../main/data/reports/<연도>/<폴더>/<파일>`(기준 주소는 `domain/reportViewer.ts` `REPORTS_RAW_BASE` 한 곳)을 서버에서 받아 본문을 그대로 흘려보낸다: `application/pdf`·`inline`·`Cache-Control: private, max-age=3600`. GitHub 주소를 직접 iframe에 넣을 수 없어서(`X-Frame-Options: deny`) 같은 출처로 내준다. 배포 함수에 PDF를 싣지 않는다. Supabase 모드는 스태프만, 로컬 모드는 누구나(공개 저장소 파일). 목록 밖·권한 없음·원본 404는 본문 없는 404, 원본 오류는 502. 나중에 PDF를 Supabase Storage(비공개 버킷)+서명 URL로 옮기면 `REPORTS_RAW_BASE`·`reportRawUrl`만 바꾼다 |

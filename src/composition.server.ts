@@ -16,6 +16,7 @@ import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
 import { supabaseUserRoleAdmin } from "@/adapters/supabase/userRoles";
+import { supabaseLearningStats } from "@/adapters/supabase/learningStats";
 import { supabaseAiProfileAdmin } from "@/adapters/supabase/aiProfiles";
 import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supabase/chunkSearch";
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
@@ -35,6 +36,8 @@ import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import { supabaseContentEditor } from "@/adapters/supabase/contentEdit";
 import type { ContentEditor } from "@/ports/contentEdit";
+import { supabaseContentReporter } from "@/adapters/supabase/contentReport";
+import type { ContentReporter } from "@/ports/contentReport";
 import type { EventStructureReader } from "@/ports/eventStructure";
 import type { StructureReviewAdmin } from "@/ports/structureReview";
 import type { EventAdmin } from "@/ports/eventAdmin";
@@ -47,6 +50,7 @@ import type { PeerChoiceStats } from "@/ports/peerStats";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
 import type { UserRoleAdmin } from "@/ports/userRoles";
+import type { LearningStatsReader } from "@/ports/learningStats";
 import type { AiProfileAdmin } from "@/ports/aiProfiles";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
@@ -61,12 +65,16 @@ export const provenanceReader: ProvenanceReader | null = serverMode === "supabas
 export const structureReview: StructureReviewAdmin | null = serverMode === "supabase" ? supabaseStructureReview : null;
 /** 검수 화면 내용 고치기 (T6.3, 스태프, DB 함수 edit_content). 로컬 모드는 null */
 export const contentEditor: ContentEditor | null = serverMode === "supabase" ? supabaseContentEditor : null;
+/** 결과 시트의 장면 신고 (T3.7, DB 함수 report_scene). 로컬 모드는 null → 신고 링크를 숨긴다 */
+export const contentReporter: ContentReporter | null = serverMode === "supabase" ? supabaseContentReporter : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
 /** 결과 시트 동료 통계 (T3.7, DB 함수 record_scene_answer·scene_choice_stats). 로컬 모드는 null → 표시 없음 (지어낸 숫자 없음) */
 export const peerChoiceStats: PeerChoiceStats | null = serverMode === "supabase" ? supabasePeerChoiceStats : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 /** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
 export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? supabaseUserRoleAdmin : null;
+/** 학습 통계 (T6.7, 관리자, DB 함수 admin_learning_stats). 로컬 모드는 null (지어낸 숫자 없음) */
+export const learningStats: LearningStatsReader | null = serverMode === "supabase" ? supabaseLearningStats : null;
 /**
  * AI 프로필 관리·연결 테스트 (T6.4, 관리자). 키는 Vault에만, 연결 테스트만 서버 전용 키로 읽는다.
  * 지금은 관리 목록이다: RAG(ragDeps)·파이프라인(pipeline/profiles.json)은 아직 환경변수·파일을 읽는다 (DB 라우팅은 후속).

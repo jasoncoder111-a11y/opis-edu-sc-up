@@ -30,6 +30,8 @@ test("학습자가 시뮬레이션을 끝까지 마친다", async ({ page }) => 
   for (const [i, label] of picks.entries()) {
     await page.getByRole("button", { name: new RegExp(label) }).click();
     await expect(page.getByText("실제로는…")).toBeVisible();
+    // 예시 시나리오·로컬 모드는 신고를 받을 곳이 없어 링크를 숨긴다 (T3.7)
+    await expect(page.getByRole("button", { name: "이 문제 이상해요" })).toHaveCount(0);
     // 최선이 아닌 선택이면 더 나은 선택을 차분하게 짚어 준다 (05_UXUI 7-2)
     await expect(page.getByText("더 나은 선택")).toHaveCount(i === 0 ? 1 : 0);
     await expect(page.getByText("좋은 판단이에요")).toHaveCount(i === 0 ? 0 : 1);
