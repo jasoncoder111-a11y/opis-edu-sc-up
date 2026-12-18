@@ -32,7 +32,7 @@ export function TopBar() {
       </Link>
       <p className="min-w-0 flex-1 text-caption leading-snug text-ink-sub">{SITE_SUBTITLE}</p>
       {/* 로고 "?!"과 헷갈리지 않게 물음표 대신 글자 칩. 링크 이름 = 보이는 글자 "사용법" */}
-      <Link href="/me/settings/guide" className="flex min-h-12 min-w-12 shrink-0 items-center justify-center">
+      <Link href="/me/settings/guide" data-guide="usage" className="flex min-h-12 min-w-12 shrink-0 items-center justify-center">
         <span className="rounded-full border border-line px-3 py-1 text-caption font-semibold text-ink-sub">사용법</span>
       </Link>
     </header>

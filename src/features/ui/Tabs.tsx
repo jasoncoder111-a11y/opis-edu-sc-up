@@ -6,6 +6,8 @@ export interface TabItem {
   id: string;
   label: string;
   content: ReactNode;
+  /** 첫 방문 안내(09 G2)가 이 탭을 가리킬 때 data-guide 값 */
+  guide?: string;
 }
 
 /**
@@ -45,6 +47,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: TabItem[] }) {
               }}
               type="button"
               role="tab"
+              data-guide={t.guide}
               id={`${base}-tab-${t.id}`}
               aria-selected={selected}
               aria-controls={`${base}-panel-${t.id}`}

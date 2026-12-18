@@ -29,6 +29,7 @@ export const POSE = {
   observe: "po_08", // 관찰
   board: "po_09", // 폼보드
   hug: "po_11", // 허그
+  energy: "po_13", // 에너지 폭발
   thumbsUp: "po_14", // 엄지 척
   bow: "po_15", // 고개숙여 인사
   peek: "po_16", // 빼꼼
@@ -53,7 +54,7 @@ export interface MascotPlacement {
 }
 
 export type MascotSituation =
-  | { screen: "home"; hour: number }
+  | { screen: "home"; hour: number; guideComplete?: boolean }
   | { screen: "onboarding"; step?: "trial" }
   | { screen: "library"; resultCount: number }
   | { screen: "eventSummary" }
@@ -76,6 +77,8 @@ export function isNightShift(hour: number): boolean {
 export function mascotFor(s: MascotSituation): MascotPlacement | null {
   switch (s.screen) {
     case "home":
+      // "처음 5단계"를 다 끝낸 완료 안내(09 G3)가 보이는 동안은 인사 대신 그 카드에 에너지 폭발 하나만
+      if (s.guideComplete) return { pose: POSE.energy, size: "M" };
       return { pose: isNightShift(s.hour) ? POSE.sit : POSE.wave, size: "S" };
     case "onboarding":
       // 체험 시나리오 시작 전(09 G1)은 고개숙여 인사, 직무·노형 고르기는 참여를 유도하는 자세

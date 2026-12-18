@@ -6,6 +6,7 @@ import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges
 import { mascotFor } from "@/domain/mascot";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { BadgeStrip } from "@/features/gamification/BadgeProgress";
+import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
 import { useProgress } from "@/features/progress/useProgress";
 import { CardArt } from "./CardArt";
 import {
@@ -36,7 +37,7 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
   const badges = badgeStatuses(progress, scenarios);
   return (
     <div>
-      <section aria-labelledby="badge-heading" className="mb-5 rounded-card border border-line bg-surface p-4">
+      <section aria-labelledby="badge-heading" data-guide="collection-badges" className="mb-5 rounded-card border border-line bg-surface p-4">
         <div className="mb-3 flex items-baseline justify-between">
           <h2 id="badge-heading" className="font-semibold">
             배지
@@ -57,7 +58,7 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
           <p className="text-ink-sub">첫 시나리오를 끝내면 카드가 생겨요</p>
         </div>
       )}
-      <ul className="grid grid-cols-3 gap-3">
+      <ul className="grid grid-cols-3 gap-3" data-guide="collection-cards">
         {events.map((e) => {
           const got = !!progress.collection[e.id];
           const rare = cardRarity(e) === "rare";
@@ -103,6 +104,8 @@ export function CollectionView({ events, scenarios }: { events: OpisEvent[]; sce
         })}
       </ul>
       <p className="mt-4 text-caption text-ink-sub">희귀 카드(보라 테두리·은박 빛) = 1등급 또는 안전문화 결여로 등급 상향된 사건. 그림은 부지·호기·연도로 만든 상징이에요(보고서 그림 아님).</p>
+      {/* 화면별 첫 방문 안내 (09 G2) */}
+      <FirstVisitTips screen="collection" />
     </div>
   );
 }

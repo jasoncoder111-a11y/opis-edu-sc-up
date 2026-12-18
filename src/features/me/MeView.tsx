@@ -3,12 +3,14 @@ import Link from "next/link";
 import { badgeStatuses, type TaggedScenario } from "@/domain/gamification/badges";
 import { decisionProfile } from "@/domain/gamification/profile";
 import { mascotFor } from "@/domain/mascot";
+import { markDone } from "@/domain/guide";
 import { removeNote } from "@/domain/progress";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { BadgeList } from "@/features/gamification/BadgeProgress";
 import { DecisionRadar } from "@/features/gamification/DecisionRadar";
 import { LevelCard } from "@/features/gamification/Level";
-import { useProgress } from "@/features/progress/useProgress";
+import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
+import { updateGuide, useProgress } from "@/features/progress/useProgress";
 import { Card } from "@/features/ui";
 
 export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
@@ -37,7 +39,7 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
         <p className="mb-2 text-caption text-ink-sub">원인유형별로 짚은 장면 수예요. 다시 풀어도 쌓여요.</p>
         <BadgeList badges={badges} />
       </section>
-      <section>
+      <section data-guide="me-notes">
         <div className="mb-2 flex items-center gap-3">
           <MascotSlot placement={mascotFor({ screen: "me", notes: progress.notes.length })} />
           <div className="min-w-0">
@@ -53,7 +55,12 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
               <li key={n.id} className="rounded-card border border-line bg-surface p-3">
                 <p>{n.body}</p>
                 <div className="mt-2 flex gap-3 text-caption">
-                  <Link href={`/sim/${n.scenarioId}`} className="text-primary">
+                  <Link
+                    href={`/sim/${n.scenarioId}`}
+                    // 처음 5단계 ⑤ "오답 노트에서 다시 풀기" (09 G3)
+                    onClick={() => void updateGuide((g) => markDone(g, "retriedNote"))}
+                    className="text-primary"
+                  >
                     다시 풀기
                   </Link>
                   <button type="button" className="text-ink-sub" onClick={() => save(removeNote(progress, n.id))}>
@@ -65,9 +72,11 @@ export function MeView({ scenarios }: { scenarios: TaggedScenario[] }) {
           </ul>
         )}
       </section>
-      <Link href="/me/settings" className="block rounded-card border border-line bg-surface p-4">
+      <Link href="/me/settings" data-guide="me-settings" className="block rounded-card border border-line bg-surface p-4">
         설정 · 정보 →
       </Link>
+      {/* 화면별 첫 방문 안내 (09 G2) */}
+      <FirstVisitTips screen="me" />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   type OpisEvent,
   type ReportDocument,
 } from "@/domain/event";
+import { RecordGuideAction } from "@/features/guide/RecordGuideAction";
 import { formatDate } from "@/features/ui";
 import { ReportViewerSkeleton } from "./ReportViewer";
 import { ReportViewerFromQuery } from "./ReportViewerFromQuery";
@@ -23,6 +24,8 @@ export function ReportScreen({
   const src = reportSourceUrl(event, file);
   return (
     <div className="space-y-3">
+      {/* 처음 5단계 ③ "사건 상세에서 원문 보기" (09 G3) */}
+      <RecordGuideAction action="openedReport" />
       <Link href={`/events/${encodeURIComponent(event.id)}`} className="inline-flex min-h-11 items-center text-caption text-ink-sub">
         ← 사건으로 돌아가기
       </Link>
