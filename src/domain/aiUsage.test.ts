@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  cacheHitTotals,
   callsPerDay,
   callTotals,
   fillRagDays,
@@ -109,9 +110,16 @@ describe("표시", () => {
     expect(formatOrDash(1234, "ms")).toBe("1,234ms");
   });
   it("모든 값이 비었는지", () => {
-    const empty = { today: "2026-12-18", ragDays: [], ragTodayCounts: [], cacheEntries: 0, cacheNew7d: 0, callDays: [], recentErrors: [] };
+    const empty = { today: "2026-12-18", ragDays: [], ragTodayCounts: [], cacheEntries: 0, cacheNew7d: 0, cacheDays: null, callDays: [], recentErrors: [] };
     expect(isEmptyUsage(empty)).toBe(true);
+    expect(isEmptyUsage({ ...empty, cacheDays: [] })).toBe(true);
     expect(isEmptyUsage({ ...empty, cacheEntries: 1 })).toBe(false);
+    expect(isEmptyUsage({ ...empty, cacheDays: [{ day: "2026-12-18", hits: 1, misses: 0 }] })).toBe(false);
+  });
+  it("캐시 적중률: 7일 합, 찾은 질문이 없으면 null", () => {
+    expect(cacheHitTotals([{ day: "2026-12-17", hits: 1, misses: 2 }, { day: "2026-12-18", hits: 2, misses: 1 }])).toEqual({ hits: 3, misses: 3, hitRate: 50 });
+    expect(cacheHitTotals([{ day: "2026-12-18", hits: 1, misses: 2 }]).hitRate).toBe(33);
+    expect(cacheHitTotals([])).toEqual({ hits: 0, misses: 0, hitRate: null });
   });
 });
 

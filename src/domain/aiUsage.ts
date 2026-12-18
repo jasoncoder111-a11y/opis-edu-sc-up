@@ -37,6 +37,13 @@ export interface AiCallError {
   error: string;
 }
 
+/** 답변 캐시 적중(rag_cache_stats, 034): 그날 캐시를 찾은 요청 중 맞은 수·빗나간 수 */
+export interface CacheDay {
+  day: string;
+  hits: number;
+  misses: number;
+}
+
 export interface AiUsageSnapshot {
   today: string;
   ragDays: RagUsageDay[];
@@ -44,6 +51,8 @@ export interface AiUsageSnapshot {
   ragTodayCounts: number[];
   cacheEntries: number;
   cacheNew7d: number;
+  /** 날짜별 캐시 적중. 034 적용 전 DB면 null (적중률을 셀 수 없음) */
+  cacheDays: CacheDay[] | null;
   callDays: AiCallDay[];
   recentErrors: AiCallError[];
 }
@@ -146,6 +155,14 @@ export function purposeName(purpose: string | null): string {
   return PURPOSE_NAME[purpose] ?? purpose;
 }
 
+/** 7일 캐시 적중 합과 적중률(%, 정수 반올림). 찾은 요청이 없으면 적중률 null */
+export function cacheHitTotals(days: CacheDay[]): { hits: number; misses: number; hitRate: number | null } {
+  const hits = days.reduce((s, d) => s + d.hits, 0);
+  const misses = days.reduce((s, d) => s + d.misses, 0);
+  const lookups = hits + misses;
+  return { hits, misses, hitRate: lookups > 0 ? Math.round((hits / lookups) * 100) : null };
+}
+
 /** 숫자 표시 (천 단위 쉼표) */
 export function formatCount(n: number): string {
   return n.toLocaleString("ko-KR");
@@ -158,7 +175,7 @@ export function formatOrDash(value: number | null, unit: string): string {
 
 /** 모든 수가 0인지 (빈 화면 안내용) */
 export function isEmptyUsage(u: AiUsageSnapshot): boolean {
-  return u.ragDays.length === 0 && u.ragTodayCounts.length === 0 && u.cacheEntries === 0 && u.callDays.length === 0 && u.recentErrors.length === 0;
+  return u.ragDays.length === 0 && u.ragTodayCounts.length === 0 && u.cacheEntries === 0 && (u.cacheDays ?? []).length === 0 && u.callDays.length === 0 && u.recentErrors.length === 0;
 }
 
 /** 기록 시각(ISO) → 서울 "MM.DD HH:mm". 읽지 못하면 원문 그대로 */

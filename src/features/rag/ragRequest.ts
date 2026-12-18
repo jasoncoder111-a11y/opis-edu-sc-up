@@ -8,8 +8,11 @@
  * - 같은 질문(같은 사건)의 저장된 답은 한도를 쓰지 않고 돌려준다. 근거를 못 찾은 답·키워드만으로 찾은 답은 저장하지 않는다
  *   (청크가 적재·임베딩되면 더 나은 답이 나올 수 있어서).
  * - 모델을 부르기 전에 한 번 쓴다(하루 20회, 서울 날짜). 답변이 실패해도 되돌리지 않는다.
+ * 사용 기록(T6.5): log가 있으면 캐시를 찾을 때 적중·빗나감을 세고(캐시가 있을 때만), 모델 호출마다 한 줄 남긴다.
+ * 저장은 라우트가 응답을 보낸 뒤 한다. 질문·답변·사용자는 기록에 들어가지 않는다.
  */
 import { normalizeQuestion, RAG_DAILY_LIMIT, RAG_UNAVAILABLE_MESSAGE, sourceLabel, type RagCitation, type RagEventRef, type RagSentence } from "@/domain/rag";
+import type { AiUsageLog } from "@/domain/aiCallLog";
 import type { ErrorCode } from "@/domain/result";
 import type { AuthReader } from "@/ports/auth";
 import type { EventIdResolver } from "@/ports/chunkSearch";
@@ -55,6 +58,8 @@ export interface RagRequestDeps {
   cache: RagCache | null;
   /** 앱 사건 id(폴더명) → DB id. 없으면 폴더명으로 온 사건은 사건 우선 없이 답한다 */
   resolveEvent?: EventIdResolver | null;
+  /** 이 요청의 사용 기록 (메모리). 없으면 세지 않는다 */
+  log?: AiUsageLog;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -136,6 +141,10 @@ export async function handleRagRequest(deps: RagRequestDeps, body: unknown): Pro
     const input = { question: parsed.question, eventId };
 
     const hit = deps.cache ? await deps.cache.get(input) : null;
+    if (deps.cache && deps.log) {
+      if (hit) deps.log.cacheHits++;
+      else deps.log.cacheMisses++;
+    }
     if (hit) {
       const left = await deps.quota.remaining();
       return {
@@ -158,7 +167,7 @@ export async function handleRagRequest(deps: RagRequestDeps, body: unknown): Pro
     if (!used.value.allowed) return fail(429, "daily_limit", RAG_DAILY_LIMIT_MESSAGE, 0);
     const { remaining } = used.value;
 
-    const r = await runRag(deps.rag, input);
+    const r = await runRag(deps.rag, input, deps.log);
     if (!r.ok) return fail(503, r.code, FAILURE_MESSAGE[r.code], remaining);
     const { answer, keywordOnly, model } = r.value;
     if (deps.cache && !answer.notFound && !keywordOnly) {

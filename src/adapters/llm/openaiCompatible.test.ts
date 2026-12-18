@@ -30,7 +30,7 @@ describe("생성 어댑터", () => {
     const seen: { url?: string; init?: RequestInit } = {};
     const g = openAICompatibleGenerator({ model: "m", apiKey: KEY, baseUrl: "https://llm.internal/v1/", fetch: respond(200, chat("ok"), seen) });
     const r = await g.generate({ system: "s", prompt: "p", jsonSchema: {} });
-    expect(r).toEqual({ ok: true, value: { text: "ok", model: "served/model" } });
+    expect(r).toEqual({ ok: true, value: { text: "ok", model: "served/model", usage: { tokensIn: null, tokensOut: null } } });
     expect(seen.url).toBe("https://llm.internal/v1/chat/completions");
     expect(new Headers(seen.init?.headers).get("authorization")).toBe(`Bearer ${KEY}`);
     const body = JSON.parse(String(seen.init?.body));
@@ -52,6 +52,12 @@ describe("생성 어댑터", () => {
     expect(r).toMatchObject({ ok: false, code });
     expect(JSON.stringify(r)).not.toContain(KEY); // 키·응답 본문을 오류에 남기지 않는다
   });
+  it("토큰 수(usage)만 꺼낸다: 정수가 아니면 null (호출 기록용)", async () => {
+    const r = await gen(respond(200, { ...chat("ok"), usage: { prompt_tokens: 321, completion_tokens: 45, total_tokens: 366 } })).generate({ system: "s", prompt: "p" });
+    expect(r.ok && r.value.usage).toEqual({ tokensIn: 321, tokensOut: 45 });
+    const odd = await gen(respond(200, { ...chat("ok"), usage: { prompt_tokens: "많음", completion_tokens: -1 } })).generate({ system: "s", prompt: "p" });
+    expect(odd.ok && odd.value.usage).toEqual({ tokensIn: null, tokensOut: null });
+  });
   it("시간 초과와 연결 실패를 구분한다", async () => {
     const hang = ((_u: RequestInfo | URL, init?: RequestInit) =>
       new Promise((_res, rej) => init?.signal?.addEventListener("abort", () => rej(init.signal?.reason)))) as typeof fetch;
@@ -71,6 +77,10 @@ describe("임베딩 어댑터", () => {
     expect(r.ok && r.value.dim).toBe(EMBED_DIM);
     expect(r.ok && r.value.vectors[0][0]).toBe(1);
     expect(r.ok && r.value.vectors[1][1]).toBe(1);
+  });
+  it("입력 토큰 수가 있으면 담는다 (출력 토큰은 없음)", async () => {
+    const r = await emb(respond(200, { data: [{ index: 0, embedding: vec(2048) }], usage: { prompt_tokens: 9, total_tokens: 9 } })).embed(["가"]);
+    expect(r.ok && r.value.usage).toEqual({ tokensIn: 9, tokensOut: null });
   });
   it("입력이 없으면 호출하지 않는다", async () => {
     const never = (async () => { throw new Error("호출되면 안 된다"); }) as typeof fetch;
