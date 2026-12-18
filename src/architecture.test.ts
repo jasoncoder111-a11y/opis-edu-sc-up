@@ -3,7 +3,9 @@
  * 여기서는 lint로 보기 어려운 두 가지를 본다.
  * 1. `"use client"` 파일이 (다른 파일을 거쳐서라도) 서버 전용 모듈을 import하지 않는다 → 키·세션 코드가 클라이언트 번들에 들어가지 않는다.
  *    `"use server"` 파일(서버 액션)은 클라이언트에 참조만 넘어가므로 그 너머는 따라가지 않는다.
+ *    서버 전용 키를 읽는 파일은 SERVER_ONLY 목록에 없어도 서버 전용으로 본다 (T8.4).
  * 2. 서버 전용 키(서비스 롤·AI 키·DB 주소·토큰)는 `app/api`·`adapters`에서만 읽는다.
+ * 빌드 결과(.next/static)에 키 이름·키 모양이 남았는지는 CI에서 scripts/check-client-bundle.mjs가 한 번 더 본다.
  *    공개해도 되는 설정값(NEXT_PUBLIC_*, VERCEL_URL 등)은 어디서 읽어도 된다.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -52,6 +54,11 @@ function resolveSpec(from: string, spec: string): string | null {
 
 const directive = (src: string, d: string) => new RegExp(`^\\s*(?:\\/\\/[^\\n]*\\n|\\/\\*[\\s\\S]*?\\*\\/\\s*)*["']${d}["']`).test(src);
 
+/** 서버 전용 키 이름 (서비스 롤·AI 키·DB 주소·토큰·암호). 주석을 뺀 코드에서 찾는다 */
+const SERVER_KEY = /SERVICE_ROLE|_API_KEY|SECRET|_TOKEN\b|PASSWORD|PASSPHRASE|_DB_URL/;
+const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+const readsServerKey = (f: string) => SERVER_KEY.test(stripComments(text.get(f) ?? ""));
+
 /** 클라이언트에 들어가면 안 되는 모듈 (세션 쿠키·서비스 롤·AI 키·서버 조립) */
 const SERVER_ONLY = [
   /^next\/headers$/,
@@ -59,9 +66,11 @@ const SERVER_ONLY = [
   /^@\/adapters\/supabase\/(server|adminSession|ragCache|proxySession)$/,
   /^@\/adapters\/(llm|embedder)\//,
 ];
+/** 목록에 없어도 서버 전용 키를 읽는 파일은 서버 전용이다 (T8.4: 키를 읽는 어댑터가 새로 생겨도 자동으로 막는다) */
 const isServerOnly = (spec: string, resolved: string | null) =>
   SERVER_ONLY.some((r) => r.test(spec)) ||
-  (resolved !== null && SERVER_ONLY.some((r) => r.test(`@/${rel(resolved).replace(/\.tsx?$/, "")}`)));
+  (resolved !== null &&
+    (SERVER_ONLY.some((r) => r.test(`@/${rel(resolved).replace(/\.tsx?$/, "")}`)) || readsServerKey(resolved)));
 
 describe("구조 규칙 (T8.5)", () => {
   it('"use client" 파일은 서버 전용 모듈에 닿지 않는다', () => {
@@ -88,14 +97,22 @@ describe("구조 규칙 (T8.5)", () => {
 
   it("서버 전용 키는 app/api·adapters에서만 읽는다", () => {
     const allowed = (f: string) => /^(adapters|app\/api)\//.test(rel(f));
-    const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-    const problems = files
-      .filter((f) => !allowed(f))
-      .filter((f) => {
-        const code = stripComments(text.get(f)!);
-        return /SERVICE_ROLE|_API_KEY|SECRET|_TOKEN\b|PASSWORD|_DB_URL/.test(code);
-      })
-      .map(rel);
+    const problems = files.filter((f) => !allowed(f)).filter(readsServerKey).map(rel);
     expect(problems).toEqual([]);
+  });
+
+  it("서버 전용 키를 읽는 파일은 위 검사에서 서버 전용으로 잡힌다 (검사 자체 확인)", () => {
+    const keyReaders = files.filter(readsServerKey).map(rel);
+    // 서비스 롤 키를 직접 읽는 어댑터 (12-18 기준). 목록이 비면 정규식이 깨진 것이다
+    expect(keyReaders).toEqual(
+      expect.arrayContaining([
+        "adapters/supabase/aiProfiles.ts",
+        "adapters/supabase/eventCorrections.ts",
+        "adapters/supabase/ragCache.ts",
+        "adapters/llm/env.ts",
+      ]),
+    );
+    for (const f of keyReaders) expect(isServerOnly("./x", join(SRC, f))).toBe(true);
+    expect(isServerOnly("@/domain/result", join(SRC, "domain/result.ts"))).toBe(false);
   });
 });
