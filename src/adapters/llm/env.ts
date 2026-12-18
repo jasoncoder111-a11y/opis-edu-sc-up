@@ -23,3 +23,27 @@ export function ragAiEnv(env: Record<string, string | undefined> = process.env):
   const fallback = env.RAG_FALLBACK_MODEL?.trim();
   return { apiKey, model, fallbackModel: fallback && fallback !== model ? fallback : null, embeddingModel: RAG_EMBEDDING_MODEL };
 }
+
+/**
+ * 관리자 AI 사용량 화면(T6.5)에 보일 설정 요약. 모델 ID와 "설정됨/미설정"만 돌려준다 — 키 값은 담지 않는다.
+ *   SUPABASE_SERVICE_ROLE_KEY  없으면 RAG 답변 캐시를 쓰지 않는다 (04_TRD 7절)
+ */
+export interface RagAiSettings {
+  apiKeySet: boolean;
+  model: string | null;
+  fallbackModel: string | null;
+  embeddingModel: string;
+  cacheKeySet: boolean;
+}
+
+export function ragAiSettings(env: Record<string, string | undefined> = process.env): RagAiSettings {
+  const model = env.RAG_MODEL?.trim() || null;
+  const fallback = env.RAG_FALLBACK_MODEL?.trim() || null;
+  return {
+    apiKeySet: Boolean(env.OPENROUTER_API_KEY?.trim()),
+    model,
+    fallbackModel: fallback && fallback !== model ? fallback : null,
+    embeddingModel: RAG_EMBEDDING_MODEL,
+    cacheKeySet: Boolean(env.SUPABASE_SERVICE_ROLE_KEY?.trim()),
+  };
+}
