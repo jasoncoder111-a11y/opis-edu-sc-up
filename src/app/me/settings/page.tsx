@@ -7,6 +7,7 @@ import { mascotFor } from "@/domain/mascot";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { FontSizePicker } from "@/features/settings/FontSizePicker";
 import { MascotToggle } from "@/features/settings/MascotToggle";
+import { NotificationCard } from "@/features/notifications/NotificationCard";
 import { PlantFocusCard } from "@/features/settings/PlantFocusCard";
 import { LeagueSettingsCard } from "@/features/team/TeamViews";
 import { Card, PageTitle } from "@/features/ui";
@@ -57,6 +58,16 @@ export default function SettingsPage() {
         }
       >
         <LeagueSettingsCard />
+      </Suspense>
+      <Suspense
+        fallback={
+          <Card>
+            <h2 className="mb-2 font-semibold">알림</h2>
+            <p className="text-ink-sub">불러오는 중…</p>
+          </Card>
+        }
+      >
+        <NotificationCard />
       </Suspense>
       <Card>
         <div className="mb-2 flex items-center gap-3">
