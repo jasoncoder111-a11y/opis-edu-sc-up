@@ -46,6 +46,9 @@ import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
 import type { UserRoleAdmin } from "@/ports/userRoles";
 import type { AiProfileAdmin } from "@/ports/aiProfiles";
+import { vapidEnv } from "@/adapters/push/env";
+import { supabaseDailyPushDb, supabaseNotificationSettings } from "@/adapters/supabase/notifications";
+import type { DailyPushDeps, NotificationSettingsStore } from "@/ports/notifications";
 
 export const serverMode: "supabase" | "local" = supabasePublicEnv() ? "supabase" : "local";
 
@@ -121,4 +124,32 @@ export const ragQuota: RagQuota | null = serverMode === "supabase" ? supabaseRag
 /** RAG 답변 캐시 (T4.4). 서버 전용 키 SUPABASE_SERVICE_ROLE_KEY가 없으면 null → 캐시 없이 답한다 */
 export function ragCache(): RagCache | null {
   return serverMode === "supabase" ? supabaseRagCache() : null;
+}
+
+/** 하루 한 번 알림 설정 (T5.7, 본인 세션). 로컬 모드는 null → "로그인하면 알림을 켤 수 있어요" */
+export const notificationSettings: NotificationSettingsStore | null =
+  serverMode === "supabase" ? supabaseNotificationSettings : null;
+
+/**
+ * 알림 보내기 준비 (T5.7): Supabase 모드 + 서버 전용 키 + VAPID 키 3개가 모두 있을 때만.
+ * 하나라도 없으면 null → 설정 화면은 "준비 중", /api/push/send는 아무것도 하지 않는다. 요청마다 환경변수를 읽는다.
+ */
+function pushReady() {
+  if (serverMode !== "supabase") return null;
+  const vapid = vapidEnv();
+  const db = vapid ? supabaseDailyPushDb() : null;
+  return vapid && db ? { vapid, db } : null;
+}
+
+/** 브라우저 구독에 쓰는 VAPID 공개 키 (공개값). 준비 안 됐으면 null */
+export function pushPublicKey(): string | null {
+  return pushReady()?.vapid.publicKey ?? null;
+}
+
+/** 보내기 의존성. web-push는 이 라우트에서만 불러온다 (다른 화면 번들에 넣지 않음) */
+export async function dailyPushDeps(): Promise<DailyPushDeps | null> {
+  const ready = pushReady();
+  if (!ready) return null;
+  const { webPushSender } = await import("@/adapters/push/webPush");
+  return { ...ready.db, send: webPushSender(ready.vapid) };
 }

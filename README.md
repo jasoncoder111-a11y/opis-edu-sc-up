@@ -79,6 +79,32 @@ psql "<복원할 DB의 연결 문자열>" -v ON_ERROR_STOP=1 --single-transactio
 - `schema "public" already exists` 오류가 나면 `dump.sql`의 `CREATE SCHEMA public;` 줄을 지우고 다시 실행합니다.
 - 운영 DB 복원은 KO 확인 후 진행합니다.
 
+## 운영: 하루 한 번 알림 (T5.7, Web Push)
+
+값이 하나라도 없으면 설정 화면은 "하루 한 번 알림은 준비 중이에요."만 보이고, 보내기는 아무것도 하지 않습니다. 순서대로 등록합니다.
+
+1. **마이그레이션 033 적용**: Actions → `migrate` → dry run으로 `20261212000033_push_notifications.sql`이 대기 목록에 있는지 본 뒤 실제 적용.
+2. **VAPID 키 만들기** (내 PC에서 한 번만, 저장소 폴더 밖에서):
+   ```bash
+   npx web-push generate-vapid-keys --json
+   ```
+   나온 `publicKey`·`privateKey`를 비밀번호 관리자에 보관합니다. **파일로 저장하거나 커밋하지 마세요.** 비공개 키를 바꾸면 기존 구독이 모두 무효가 되어 사용자가 다시 켜야 합니다.
+3. **보내기 시크릿 만들기**: 긴 임의 문자열 하나 (예: `openssl rand -hex 32`).
+4. **Vercel 환경변수** (Project → Settings → Environment Variables, Production): `VAPID_PUBLIC_KEY`(=publicKey), `VAPID_PRIVATE_KEY`(=privateKey), `VAPID_SUBJECT`(연락용 `mailto:<운영 메일>` 또는 `https://<운영 주소>`, localhost 금지), `PUSH_CRON_SECRET`(3번 값). `SUPABASE_SERVICE_ROLE_KEY`도 있어야 합니다. 등록 뒤 재배포.
+5. **GitHub Environment** (Settings → Environments → New environment `push-notify`):
+   - Required reviewers는 **켜지 않습니다**(매시 실행이 승인 대기로 멈춤).
+   - **Deployment branches and tags → Selected branches → `main`만** (꼭 제한하세요: 다른 브랜치의 워크플로가 시크릿을 쓰지 못하게).
+   - Environment secret `PUSH_CRON_SECRET`(3번과 같은 값), Environment variable `SITE_URL`(운영 주소, `https://`로 시작, 예: `https://<운영 도메인>`).
+   - `SITE_URL`·`PUSH_CRON_SECRET`은 **이 환경에만** 둡니다. 저장소 Variables/Secrets에 같은 이름을 만들지 마세요.
+6. **확인**: Actions → `push-notify` → Run workflow. 로그에 `HTTP 200 {"ready":true,...,"devices":0,...}`가 나오면 연결 완료. 실제 수신은 휴대폰에서 설정 → 알림을 켜고 받을 시각을 다음 정시로 골라 확인합니다 (iPhone은 Safari "홈 화면에 추가"한 앱에서만 받습니다).
+
+| 워크플로 | 주기 | 하는 일 | 필요한 값 |
+|---|---|---|---|
+| `.github/workflows/push-notify.yml` | 매시 7분 UTC + 수동 | 운영 `/api/push/send` 호출 → 그 시를 고른 사람에게 하루 한 번 알림 | Environment `push-notify`(main만): Secret `PUSH_CRON_SECRET`, Variable `SITE_URL` |
+
+- 한 번 실행은 45초까지 보냅니다(200명씩 묶음). 그 안에 못 보낸 사람은 그날 건너뜁니다 — 수백 명 이상으로 늘면 다시 봅니다.
+- 받는 주소는 알려진 푸시 서비스(Chrome·Edge의 FCM, Firefox, Safari, Windows WNS)만 저장합니다.
+
 ## 운영: DB 마이그레이션 (`migrate.yml`)
 
 `supabase/migrations` 중 운영 DB에 아직 없는 파일을 번호 순서대로 적용합니다. 수동 실행만 하고, 운영 DB 변경이라 실행마다 담당자 승인을 받습니다.
