@@ -1,5 +1,6 @@
 /** 사건 원천 데이터 (TRD 4절 events). 순수 타입·규칙만 둔다. */
 import { resolveUnit, type ReactorKey } from "./plant";
+import type { JobMode, Scenario } from "./scenario";
 
 export type ContentStatus = "draft" | "review" | "published";
 
@@ -81,6 +82,24 @@ export function filterEvents(events: OpisEvent[], f: EventFilter): OpisEvent[] {
       (!f.plant || inPlantChoice(e.unit, f.plant)) &&
       (!q || e.title.toLowerCase().includes(q) || e.unit.toLowerCase().includes(q)),
   );
+}
+
+/** 사건 id → 학습자가 볼 수 있는 시나리오의 직무들 (라이브러리 "내 직무" 칩, T3.4). 서버에서 만들어 화면에 넘긴다 */
+export type EventJobs = Record<string, JobMode[]>;
+
+/** 학습자에게 보이는 시나리오(저장소 예시 + 게시본)에서 사건별 직무를 모은다. 게시 여부는 읽는 쪽(ContentReader)이 이미 거른다 */
+export function eventJobsOf(scenarios: Pick<Scenario, "eventId" | "jobMode">[]): EventJobs {
+  const jobs: EventJobs = {};
+  for (const s of scenarios) {
+    const list = (jobs[s.eventId] ??= []);
+    if (!list.includes(s.jobMode)) list.push(s.jobMode);
+  }
+  return jobs;
+}
+
+/** "내 직무": 그 직무 시나리오가 있는 사건만 (05_UXUI 5.6, 03_PRD F-LIB-02 직무 관련성) */
+export function filterByJob<E extends Pick<OpisEvent, "id">>(events: E[], jobs: EventJobs, job: JobMode): E[] {
+  return events.filter((e) => jobs[e.id]?.includes(job));
 }
 
 /** 최신 사건이 먼저 오도록 정렬 */
