@@ -76,8 +76,13 @@ select pg_temp.assert((select count(*) from public.profiles) = 1, 'learner는 �
 select pg_temp.assert((select role from public.profiles) = 'learner', '기본 역할은 learner');
 
 -- 본인 학습 기록 쓰기는 되고, 남의 이름으로는 안 된다
-insert into public.attempts (user_id, scenario_id)
-  values ('00000000-0000-0000-0000-00000000000a', '20000000-0000-0000-0000-000000000001');
+-- 시도·응답은 직접 못 쓰고 record_scene_answer로만 남긴다 (028)
+do $$ begin
+  insert into public.attempts (user_id, scenario_id)
+    values ('00000000-0000-0000-0000-00000000000a', '20000000-0000-0000-0000-000000000001');
+  raise exception 'RLS 테스트 실패: 시도를 직접 쓸 수 있으면 안 된다';
+exception when insufficient_privilege then null; end $$;
+select public.record_scene_answer('40000000-0000-0000-0000-000000000001');
 insert into public.notes (user_id, kind, body) values ('00000000-0000-0000-0000-00000000000a', 'memo', '메모');
 do $$ begin
   insert into public.notes (user_id, kind, body) values ('00000000-0000-0000-0000-00000000000d', 'memo', 'x');
@@ -101,7 +106,7 @@ do $$ begin
     values ('scenario', '20000000-0000-0000-0000-000000000002', auth.uid(), 'approve');
   raise exception 'RLS 테스트 실패: learner가 검수할 수 있으면 안 된다';
 exception when insufficient_privilege then null; end $$;
--- 동료 통계는 집계만 보인다. 응답한 동료가 5명 미만이면 행이 없다 (028, 자세한 시험은 96_peer_stats)
+-- 동료 통계는 내 선택 비율만, 응답한 동료가 5명 미만이면 행이 없다 (028, 자세한 시험은 96_peer_stats)
 select pg_temp.assert((select count(*) from public.scene_choice_stats('30000000-0000-0000-0000-000000000001')) = 0, '동료 통계 함수 읽기(표본 부족이면 빈 결과)');
 reset role;
 

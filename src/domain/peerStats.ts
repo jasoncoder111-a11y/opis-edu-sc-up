@@ -1,46 +1,33 @@
 /**
  * 결과 시트 "동료 통계" (T3.7, 03_PRD F-SIM-05, 05_UXUI 5.4 "동료 62%도 A를 골랐어요").
- * DB 함수 scene_choice_stats가 동료(나 제외)의 장면 첫 선택 수만 돌려주고, 여기서 표시 여부·비율을 정한다.
+ * 개인 선택을 짐작하지 못하게 집계는 DB 함수 scene_choice_stats(마이그레이션 028)가 모두 한다:
+ * 내가 이미 답한 장면에서, 응답한 동료(나 제외)가 5명 이상일 때만, 내 첫 선택과 같은 동료 비율을 10% 단위로 1행.
+ * 여기서는 그 값이 내 지금 선택과 맞는지 확인하고 문구만 만든다.
  */
 
-/**
- * 응답한 동료가 이보다 적으면 보이지 않는다 (몇 명 안 될 때 누가 무엇을 골랐는지 짐작되는 것을 막는다).
- * 문서에 최소 표본 수가 없어 5로 정했다. DB 함수(마이그레이션 028)도 같은 값으로 아무 행도 돌려주지 않는다.
- */
+/** 응답한 동료가 이보다 적으면 DB가 아무 행도 돌려주지 않는다 (문서에 값이 없어 5로 정함) */
 export const PEER_STATS_MIN_SAMPLE = 5;
 
-/** 선택지별 동료 선택 수 (DB 함수 한 행) */
-export interface ChoicePicks {
+/** DB 함수 한 행: 내 첫 선택과 같은 선택을 한 동료 비율 (0·10·…·90·100) */
+export interface PeerShare {
   choiceId: string;
-  picks: number;
+  sharePct: number;
 }
-
-export interface PeerStat {
-  /** 이 장면에 답한 동료 수 */
-  total: number;
-  /** 내 선택과 같은 선택을 한 동료 비율 (0~100 정수) */
-  pct: number;
-}
-
-const count = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
 
 /**
- * 내가 고른 선택지의 동료 비율. 표본이 모자라거나 선택지가 목록에 없으면 null (아무것도 보이지 않음).
- * 반올림하되 고른 동료가 있으면 0%, 다른 선택이 있으면 100%로 보이지 않게 1~99로 묶는다.
+ * 표시할 비율. 행이 없거나(표본 부족·아직 안 답함), 다시 풀어 지금 고른 선택이 첫 선택과 다르거나,
+ * 값이 10% 단위가 아니면 null (아무것도 보이지 않음).
  */
-export function peerStatFor(rows: readonly ChoicePicks[], choiceId: string): PeerStat | null {
-  const total = rows.reduce((s, r) => s + count(r.picks), 0);
-  if (total < PEER_STATS_MIN_SAMPLE) return null;
+export function peerShareFor(rows: readonly PeerShare[], choiceId: string): number | null {
   const mine = rows.find((r) => r.choiceId === choiceId);
   if (!mine) return null;
-  const picks = count(mine.picks);
-  const raw = Math.round((100 * picks) / total);
-  const pct = picks > 0 && picks < total ? Math.min(99, Math.max(1, raw)) : raw;
-  return { total, pct };
+  const p = mine.sharePct;
+  return Number.isInteger(p) && p >= 0 && p <= 100 && p % 10 === 0 ? p : null;
 }
 
-/** 결과 시트 한 줄 (개인 이름 없음, 비난 없는 문구) */
-export function peerStatText(s: PeerStat): string {
-  const head = s.pct > 0 ? `동료 ${s.pct}%도 같은 선택을 했어요` : "같은 선택을 한 동료는 아직 없어요";
-  return `${head} (동료 ${s.total}명 응답)`;
+/** 결과 시트 한 줄 (개인 이름·인원 수 없음, 비난 없는 문구) */
+export function peerShareText(pct: number): string {
+  if (pct <= 0) return "같은 선택을 한 동료는 아직 없어요";
+  if (pct >= 100) return "동료 모두 같은 선택을 했어요";
+  return `동료 약 ${pct}%도 같은 선택을 했어요`;
 }

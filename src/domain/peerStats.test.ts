@@ -1,48 +1,35 @@
 import { describe, expect, it } from "vitest";
-import { PEER_STATS_MIN_SAMPLE, peerStatFor, peerStatText } from "./peerStats";
+import { PEER_STATS_MIN_SAMPLE, peerShareFor, peerShareText } from "./peerStats";
 
-const rows = (...picks: number[]) => picks.map((p, i) => ({ choiceId: `c${i}`, picks: p }));
-
-describe("동료 통계 (peerStatFor)", () => {
-  it("최소 표본은 5명", () => {
+describe("동료 통계 (peerShareFor)", () => {
+  it("최소 표본은 5명 (DB 함수와 같은 값)", () => {
     expect(PEER_STATS_MIN_SAMPLE).toBe(5);
   });
-  it("응답한 동료가 5명 미만이면 보이지 않는다", () => {
-    expect(peerStatFor(rows(2, 2), "c0")).toBeNull();
-    expect(peerStatFor(rows(), "c0")).toBeNull();
-    expect(peerStatFor(rows(4, 0, 0), "c0")).toBeNull();
+  it("행이 없으면(표본 부족·아직 안 답함) 보이지 않는다", () => {
+    expect(peerShareFor([], "a")).toBeNull();
   });
-  it("5명부터 내 선택과 같은 동료 비율을 보인다", () => {
-    expect(peerStatFor(rows(3, 2), "c0")).toEqual({ total: 5, pct: 60 });
-    expect(peerStatFor(rows(3, 2), "c1")).toEqual({ total: 5, pct: 40 });
+  it("지금 고른 선택이 첫 선택과 같을 때만 비율을 보인다", () => {
+    expect(peerShareFor([{ choiceId: "a", sharePct: 60 }], "a")).toBe(60);
+    expect(peerShareFor([{ choiceId: "a", sharePct: 60 }], "b")).toBeNull();
   });
-  it("반올림한다", () => {
-    expect(peerStatFor(rows(1, 1, 1, 1, 1, 1), "c0")).toEqual({ total: 6, pct: 17 });
-    expect(peerStatFor(rows(2, 1), "c0")).toBeNull();
-    expect(peerStatFor(rows(5, 3), "c0")).toEqual({ total: 8, pct: 63 });
+  it("0·100도 그대로", () => {
+    expect(peerShareFor([{ choiceId: "a", sharePct: 0 }], "a")).toBe(0);
+    expect(peerShareFor([{ choiceId: "a", sharePct: 100 }], "a")).toBe(100);
   });
-  it("고른 동료가 있으면 0%로, 다른 선택이 있으면 100%로 보이지 않는다", () => {
-    expect(peerStatFor(rows(1, 299), "c0")).toEqual({ total: 300, pct: 1 });
-    expect(peerStatFor(rows(299, 1), "c0")).toEqual({ total: 300, pct: 99 });
-  });
-  it("아무도 안 고른 선택은 0%, 모두 고른 선택은 100%", () => {
-    expect(peerStatFor(rows(0, 5), "c0")).toEqual({ total: 5, pct: 0 });
-    expect(peerStatFor(rows(5, 0), "c0")).toEqual({ total: 5, pct: 100 });
-  });
-  it("목록에 없는 선택지는 null, 이상한 수는 0으로 본다", () => {
-    expect(peerStatFor(rows(3, 3), "zz")).toBeNull();
-    expect(peerStatFor([...rows(5), { choiceId: "x", picks: -3 }, { choiceId: "y", picks: Number.NaN }], "c0")).toEqual({
-      total: 5,
-      pct: 100,
-    });
+  it("10% 단위가 아닌 값·범위 밖은 보이지 않는다", () => {
+    for (const p of [62, -10, 110, Number.NaN, 4.5]) {
+      expect(peerShareFor([{ choiceId: "a", sharePct: p }], "a")).toBeNull();
+    }
   });
 });
 
-describe("동료 통계 문구 (peerStatText)", () => {
-  it("비율과 응답 수", () => {
-    expect(peerStatText({ total: 13, pct: 62 })).toBe("동료 62%도 같은 선택을 했어요 (동료 13명 응답)");
+describe("동료 통계 문구 (peerShareText)", () => {
+  it("대략 비율, 인원 수 없음", () => {
+    expect(peerShareText(60)).toBe("동료 약 60%도 같은 선택을 했어요");
+    expect(peerShareText(10)).toBe("동료 약 10%도 같은 선택을 했어요");
   });
-  it("0%는 차분하게", () => {
-    expect(peerStatText({ total: 5, pct: 0 })).toBe("같은 선택을 한 동료는 아직 없어요 (동료 5명 응답)");
+  it("0과 100은 차분하게", () => {
+    expect(peerShareText(0)).toBe("같은 선택을 한 동료는 아직 없어요");
+    expect(peerShareText(100)).toBe("동료 모두 같은 선택을 했어요");
   });
 });
