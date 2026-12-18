@@ -1,6 +1,6 @@
 // 모바일 기본 흐름 (S1.6 / T0.6 / T8.1 일부): 비로그인(로컬 모드)으로 홈 → 시뮬레이션 완료 →
 // XP·진행 반영 → 새로고침 후 유지 → 하단 탭·/me·/login. 화면마다 가로 넘침·터치 영역·기본 접근성을 함께 본다.
-// 로그인은 매직링크라 CI에서 끝까지 할 수 없고, 로컬 모드에서는 안내 문구만 확인한다 (실제 Supabase 호출 없음).
+// 여기서는 로컬 모드 로그인 안내 문구만 확인한다 (실제 Supabase 호출 없음). 매직링크 로그인 완료는 supabase-login.spec.ts.
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
