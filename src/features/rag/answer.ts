@@ -12,6 +12,7 @@ import {
   type RagAnswer,
   type RagSource,
 } from "@/domain/rag";
+import { groundCheck } from "@/domain/ragGrounding";
 import type { TextGenerator } from "@/ports/llm";
 
 export interface RagReply {
@@ -36,7 +37,7 @@ export async function answerWithCitations(
   for (let attempt = 1; attempt <= 2; attempt++) {
     const r = await generator.generate(buildRagPrompt(q, sources, problems));
     if (!r.ok) return r;
-    const check = checkAnswer(r.value.text, sources);
+    const check = groundCheck(checkAnswer(r.value.text, sources), sources);
     if (check.ok) return ok({ answer: check.answer, model: r.value.model, attempts: attempt });
     problems = check.problems;
   }

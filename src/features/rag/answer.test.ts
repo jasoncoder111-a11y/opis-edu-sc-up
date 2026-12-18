@@ -68,3 +68,16 @@ describe("인용 검증을 거친 답변", () => {
     expect(prompts).toHaveLength(0);
   });
 });
+
+describe("근거 대조를 거친 답변 (T4.3)", () => {
+  it("인용 번호는 맞아도 근거에 없는 수치를 쓰면 문제를 알려 다시 묻는다", async () => {
+    const { generator, prompts } = scripted(["펌프를 정지하고 30분 뒤 수위 감소가 멈췄습니다 [1].", "펌프를 정지하자 수위 감소가 멈췄습니다 [1]."]);
+    const r = await answerWithCitations(generator, "펌프를 정지한 뒤 어떻게 됐나요?", sources);
+    expect(r.ok && r.value.attempts).toBe(2);
+    expect(prompts[1]).toContain("없는 수치(30)");
+  });
+  it("두 번 모두 근거와 맞지 않으면 버린다", async () => {
+    const { generator } = scripted(["원인은 밸브 누설과 배관 균열입니다 [1].", "화재가 일어나 소방대가 출동했습니다 [1]."]);
+    expect(await answerWithCitations(generator, "원인은?", sources)).toMatchObject({ ok: false, code: "bad_output" });
+  });
+});
