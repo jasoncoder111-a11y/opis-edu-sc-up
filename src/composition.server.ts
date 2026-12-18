@@ -34,6 +34,8 @@ import type { RagCache, RagQuota } from "@/ports/ragLimits";
 import { supabaseStructureReview } from "@/adapters/supabase/structureReview";
 import { supabaseContentEditor } from "@/adapters/supabase/contentEdit";
 import type { ContentEditor } from "@/ports/contentEdit";
+import { supabaseContentReporter } from "@/adapters/supabase/contentReport";
+import type { ContentReporter } from "@/ports/contentReport";
 import type { EventStructureReader } from "@/ports/eventStructure";
 import type { StructureReviewAdmin } from "@/ports/structureReview";
 import type { EventAdmin } from "@/ports/eventAdmin";
@@ -59,6 +61,8 @@ export const provenanceReader: ProvenanceReader | null = serverMode === "supabas
 export const structureReview: StructureReviewAdmin | null = serverMode === "supabase" ? supabaseStructureReview : null;
 /** 검수 화면 내용 고치기 (T6.3, 스태프, DB 함수 edit_content). 로컬 모드는 null */
 export const contentEditor: ContentEditor | null = serverMode === "supabase" ? supabaseContentEditor : null;
+/** 결과 시트의 장면 신고 (T3.7, DB 함수 report_scene). 로컬 모드는 null → 신고 링크를 숨긴다 */
+export const contentReporter: ContentReporter | null = serverMode === "supabase" ? supabaseContentReporter : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 /** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
