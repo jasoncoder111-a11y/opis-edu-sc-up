@@ -20,6 +20,7 @@ import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supab
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
 import { readMascotImage } from "@/adapters/supabase/mascot";
+import { signReportDocument } from "@/adapters/supabase/documents";
 import { ragAiEnv } from "@/adapters/llm/env";
 import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
 import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
@@ -77,6 +78,12 @@ export const teamLeague: TeamLeague | null = serverMode === "supabase" ? supabas
 
 /** 웅찌 이미지 (T10.3, 비공개 버킷 mascot). 로컬 모드는 null → 라우트가 404 (화면은 문구만) */
 export const mascotImage: typeof readMascotImage | null = serverMode === "supabase" ? readMascotImage : null;
+
+/**
+ * 원문 PDF 서명 URL (T1.8, 비공개 버킷 documents, 게시 사건만·스태프는 전체). 로컬 모드는 null → 저장소 원본으로 연다.
+ * 보고서 보기(/api/documents/...)와 검수 화면 PDF(/api/reports/...)가 쓴다.
+ */
+export const reportDocumentSigner: typeof signReportDocument | null = serverMode === "supabase" ? signReportDocument : null;
 
 /**
  * 학습자 콘텐츠: 저장소(사건·예시) + 서버에 사람이 게시한 시나리오. 로컬 모드는 저장소만.

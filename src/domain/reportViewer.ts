@@ -28,7 +28,7 @@ export function reportFileSegments(e: Pick<OpisEvent, "id" | "eventDate">, file:
 
 /**
  * 원문 PDF 원본(raw) 주소의 유일한 정의. 서버 라우트만 쓴다.
- * 04_TRD 계획: 나중에 PDF를 Supabase Storage(비공개 버킷)에 두고 서명 URL로 바꾼다 → 이 상수·reportRawUrl만 바꾸면 된다.
+ * T1.8: 비공개 버킷 documents에 파일이 있으면 라우트가 서명 URL을 먼저 쓰고(domain/reportSource), 이 주소는 그 대체다.
  */
 export const REPORTS_RAW_BASE = "https://raw.githubusercontent.com/jasoncoder111-a11y/opis-edu-sc-up/main/data/reports";
 
