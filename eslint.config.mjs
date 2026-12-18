@@ -4,7 +4,7 @@ import nextTs from "eslint-config-next/typescript";
 
 
 /**
- * 계층 규칙 (04_TRD 14절, T8.5): domain(순수) ← ports ← adapters, 조립은 composition.ts·composition.server.ts.
+ * 계층 규칙 (04_TRD 14절, T8.5): domain(순수) ← ports ← adapters, 조립은 composition.ts·composition.server.ts·composition.client.ts(브라우저).
  * 금지된 방향의 import를 lint 단계에서 막는다. 테스트 파일은 fake 어댑터·원천 JSON을 쓸 수 있어 features만 예외로 둔다.
  */
 const layer = (files, group, message, ignores = []) => ({
@@ -38,7 +38,7 @@ const layering = [
   layer(
     ["src/features/**"],
     ["@/adapters/*", "@supabase/*", "@/app/*"],
-    "features는 어댑터·app을 직접 쓰지 않는다. 포트 구현은 composition.ts·composition.server.ts에서, 서버 액션은 features의 \"use server\" 모듈이나 app 페이지가 넘긴 props로 쓴다.",
+    "features는 어댑터·app을 직접 쓰지 않는다. 포트 구현은 composition.ts·composition.server.ts·composition.client.ts에서, 서버 액션은 features의 \"use server\" 모듈이나 app 페이지가 넘긴 props로 쓴다.",
     ["src/features/**/*.test.ts"],
   ),
 ];

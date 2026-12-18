@@ -8,7 +8,8 @@ import type { Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
 import { LevelChip } from "@/features/gamification/Level";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
-import { localToday, useProgress } from "@/features/progress/useProgress";
+import { useSeoulToday } from "@/features/daily/today";
+import { useProgress } from "@/features/progress/useProgress";
 import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
 
 const noop = () => () => {};
@@ -29,8 +30,8 @@ export function HomeView({
   team?: ReactNode;
 }) {
   const [progress] = useProgress();
-  // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
-  const today = useSyncExternalStore(noop, localToday, () => null);
+  // 서버 렌더링에서는 날짜를 정하지 않고 브라우저에서 정한다. 3분 도전·연속일과 같은 서울 기준
+  const today = useSeoulToday();
   // 인사 웅찌: 기기 시간 기준 (밤 교대에는 앉아있기)
   const hour = useSyncExternalStore(noop, localHour, () => null);
 

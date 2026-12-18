@@ -5,7 +5,11 @@ import type { Progress } from "@/domain/progress";
 import type { Scenario } from "@/domain/scenario";
 
 const noop = () => () => {};
-const seoulToday = () => seoulDate(new Date());
+/**
+ * 학습일 = 서울 기준 오늘 (YYYY-MM-DD). 연속일(시뮬레이션 완료·3분 도전)·3분 도전 카드·오늘의 사건이
+ * 모두 이 날짜를 쓴다 (T8.5: 예전에는 시뮬레이션 연속일만 기기 시간대였다).
+ */
+export const seoulToday = () => seoulDate(new Date());
 
 /** 서울 기준 오늘 (YYYY-MM-DD). 서버 렌더링에서는 null, 브라우저에서 정한다 */
 export function useSeoulToday(): string | null {
