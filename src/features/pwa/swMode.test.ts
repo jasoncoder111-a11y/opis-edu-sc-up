@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readOnline, subscribeOnline } from "./onlineStatus";
-import { swMode } from "./swMode";
+import { sessionMarkerValue, swMode } from "./swMode";
 
 describe("서비스 워커 등록 여부", () => {
   it("운영 빌드에서만 등록한다", () => {
@@ -39,5 +39,13 @@ describe("온라인 상태", () => {
     expect(calls).toBe(2);
     off();
     expect(on.size).toBe(0);
+  });
+});
+
+describe("세션 표시 값", () => {
+  it("로컬 모드·로그인·비로그인", () => {
+    expect(sessionMarkerValue(false, false)).toBe("local");
+    expect(sessionMarkerValue(true, true)).toBe("1");
+    expect(sessionMarkerValue(true, false)).toBe("0");
   });
 });

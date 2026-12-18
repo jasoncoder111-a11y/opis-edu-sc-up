@@ -410,13 +410,32 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 
 - 성능: 모바일 LCP 3초 이내, 시뮬레이션 장면 전환 300ms 이내(다음 장면 미리 로드)
 - 오프라인: 최근 학습한 사건 3개와 진행 중 시나리오 캐시 (T3.12, `public/sw.js`)
-  - 저장: 사건 화면 `/events/<id>` 최근 3개, 시뮬레이션 화면 `/sim/<id>` 최근 3개의 HTML(쿼리 없는 주소만, 같은 출처 200 HTML만). "진행 중 시나리오"는 따로 표시가 없어 **최근 연 시뮬레이션 3개**로 본다. 그 화면이 쓰는 `/_next/static` 파일·아이콘은 정적 저장소(최대 120개)에 둔다
-  - 화면 요청은 **네트워크 먼저**, 실패할 때만 저장본. 저장본도 없으면 오프라인 안내(배너 문구 + 저장된 사건·시뮬레이션 링크, 503). 클라이언트 화면 이동(RSC)은 워커가 보지 못하므로 화면이 경로를 알려 주면(`postMessage({type:"visit"})`) 워커가 사건·시뮬레이션 주소만 골라 HTML을 받아 둔다(1분 안에 저장했으면 생략)
+  - 저장: 사건 화면 `/events/<id>` 최근 3개, 시뮬레이션 화면 `/sim/<id>` 최근 3개의 HTML(쿼리 없는 주소만, 같은 출처 200 HTML만). "진행 중 시나리오"는 따로 표시가 없어 **최근 연 시뮬레이션 3개**로 본다. 그 화면이 쓰는 `/_next/static` 파일·아이콘은 정적 저장소(최대 120개)에 둔다. 120개를 넘으면 저장한 화면이 쓰지 않는 파일부터 오래된 순으로 지운다. `/_next/static`(해시 이름)은 저장본 그대로, 아이콘은 저장본을 먼저 주고 뒤에서 새로 받는다(stale-while-revalidate)
+  - 화면 요청은 **네트워크 먼저**, 실패할 때만 저장본. 저장본도 없으면 오프라인 안내(배너 문구 + 저장된 사건·시뮬레이션 링크, 503). 클라이언트 화면 이동(RSC)은 워커가 보지 못하므로 화면이 경로를 알려 주면(`postMessage({type:"visit"})`) 워커가 사건·시뮬레이션 주소만 골라 HTML을 받아 둔다(1분 안에 저장했으면 생략). 메시지는 이 워커의 같은 출처 창에서 온 것만 받고, 경로는 같은 출처로 풀리는 것만 쓴다(`//evil`·`/\evil` 거름)
+  - **보관 기한**: 저장한 지 7일이 지난 저장본은 쓰지 않고 지운다(저장 시각 헤더 `x-naramyeon-cached-at`, 모르거나 미래 시각이면 버림). 온라인에서 받은 화면이 404·410이면(게시 내림·삭제) 그 저장본을 바로 지운다. 서버 오류(5xx)는 저장본을 그대로 둔다
   - 손대지 않는 요청: GET 아님, 다른 출처(Supabase Storage·서명 URL·GitHub), `/api/*`(`/api/rag` 포함), `/admin*`, `/auth/*`, RSC·프리페치·서버 액션 요청, 쿼리에 토큰·서명이 붙은 주소, `/_next/image`, 보고서 보기 `/events/<id>/report/*`
-  - 저장하는 HTML에서 Storage 서명 URL 토큰은 `token=redacted`로 지운다(그림 파일은 다른 출처라 저장하지 않음)
-  - 로그아웃(`POST /auth/signout`)·로그인 화면 이동·로그인으로 돌려보내진 응답이 보이면 저장한 화면을 모두 지운다(다른 사람이 같은 기기를 쓸 때)
+  - 저장하는 HTML에서 `token` 값은 어느 꼴이든(`?token=`·`&token=`·`&amp;token=`·`\u0026token=`·`%3Ftoken%3D` 등, sign·render/image 주소 모두) `redacted`로 지운다(그림 파일은 다른 출처라 저장하지 않음)
+  - **세션이 끊기면 지움**: 사건·시뮬레이션 화면은 서버가 세션 표시 `<span hidden data-naramyeon-session="1|0|local">`(`features/pwa/SessionMarker`)를 그린다. 워커는 받은 화면의 표시가 `1`(로그인)·`local`(로컬 모드, 사용자별 내용 없음)일 때만 저장하고, `0`(비로그인 — 세션 만료 포함)이거나 표시가 없으면 저장한 화면을 모두 지우고 저장하지 않는다. 앱은 세션이 끝나도 `/login`으로 돌려보내지 않으므로(학습 화면은 비로그인도 열림) 이 표시로 판단한다. 그 밖에 로그아웃(`POST /auth/signout`)·`/login` 화면 이동·`/auth/callback` 문서 요청(메일 링크로 계정을 바꿀 때)도 저장한 화면을 모두 지운다(요청은 그대로 서버로)
+  - 지우기와 저장이 겹치면: 지울 때마다 세대 번호를 올리고, 받기 시작한 뒤 세대가 바뀐 응답은 저장하지 않는다(로그아웃 직전에 받던 화면이 다시 들어오지 않게)
   - 판단 함수는 워커 파일 안의 순수 함수이고 `features/pwa/sw.test.ts`가 파일을 그대로 읽어 시험한다. E2E는 `serviceWorkers: "block"`(워커 요청은 `page.route`를 거치지 않음)이라 배너·헤더만 본다
-  - **끄기 스위치·되돌리기**: Vercel 환경변수 `NEXT_PUBLIC_SW_DISABLED=1`로 다시 배포 → 등록 코드가 이 출처의 워커를 모두 해제하고 `naramyeon-*` 저장본을 지운다(온라인으로 한 번 열면). 워커 코드는 이 PR만 되돌리면 이미 깔린 워커가 남으므로(`/sw.js` 404는 기존 워커를 지우지 않음) 먼저 스위치를 켠 배포로 해제한 뒤 되돌린다. 저장 규칙을 바꾸면 `SW_VERSION`을 올린다(이전 판 저장본은 활성화 때 지움)
+  - 로그아웃은 기기 `localStorage`의 체험 진도(`opis-edu:progress:v1`)는 지우지 않는다(이 작업 범위 밖, 로그인 사용자 진도는 서버에 있음)
+  - 저장 규칙을 바꾸면 `SW_VERSION`을 올린다(이전 판 저장본은 활성화 때 지움)
+  - **되돌리기**(워커가 문제를 일으킬 때). `/sw.js` 404는 이미 깔린 워커를 지우지 않으므로 PR만 되돌리면 안 된다.
+    1. **먼저** `public/sw.js`를 아래 자기 해제 워커로 바꿔 배포한다. 브라우저는 화면을 열 때마다 `/sw.js`를 새로 확인하므로(`no-store`·`updateViaCache: 'none'`) 다음 방문에 이 워커가 깔리고, 저장본을 지우고 스스로 해제한 뒤 열린 창을 새로 고친다. 등록 코드가 남아 있어도 이 파일이 다시 깔릴 뿐 아무것도 저장하지 않는다
+       ```js
+       self.addEventListener("install", () => self.skipWaiting());
+       self.addEventListener("activate", (event) => {
+         event.waitUntil((async () => {
+           const names = await caches.keys();
+           await Promise.all(names.filter((n) => n.startsWith("naramyeon-")).map((n) => caches.delete(n)));
+           await self.registration.unregister();
+           const wins = await self.clients.matchAll({ type: "window" });
+           wins.forEach((c) => c.navigate(c.url));
+         })());
+       });
+       ```
+    2. 보조: Vercel 환경변수 `NEXT_PUBLIC_SW_DISABLED=1`로 다시 배포하면 등록 코드(`ServiceWorkerRegistrar`)가 이 출처의 워커를 모두 해제하고 `naramyeon-*` 저장본을 지운다(온라인으로 화면을 한 번 열면). 1이 어려울 때나 1과 함께 쓴다
+    3. 대부분 사용자가 한 번씩 연 뒤(며칠) 서비스 워커 코드를 되돌린다
 - 접근성: WCAG 2.1 AA 목표, 글자 크기 조절
 - 로깅: 학습 이벤트(시작·선택·완료) 테이블 기록, 개인 식별 최소화
 - 백업: 무료 플랜은 자동 백업 제한 → GitHub Actions로 주 1회 `pg_dump`(public 스키마 구조+데이터, auth·storage 제외). 공개 저장소 아티팩트는 로그인한 누구나 내려받을 수 있어 `BACKUP_PASSPHRASE`로 gpg 대칭 암호화한 파일만 30일 보관

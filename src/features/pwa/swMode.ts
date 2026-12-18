@@ -15,3 +15,12 @@ export function swMode(env: { nodeEnv: string | undefined; disabled: string | un
   if (flag === "1" || flag === "true") return "unregister";
   return env.nodeEnv === "production" ? "register" : "off";
 }
+
+/** 화면 HTML의 세션 표시 속성 (public/sw.js SESSION_ATTR와 같아야 한다, sw.test.ts가 확인) */
+export const SESSION_MARKER_ATTR = "data-naramyeon-session";
+
+/** "local" 로컬 모드(사용자별 내용 없음) · "1" 로그인 · "0" 비로그인 */
+export function sessionMarkerValue(supabaseMode: boolean, signedIn: boolean): "local" | "1" | "0" {
+  if (!supabaseMode) return "local";
+  return signedIn ? "1" : "0";
+}

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
-import { SW_CACHE_PREFIX } from "./swMode";
+import { SESSION_MARKER_ATTR, SW_CACHE_PREFIX } from "./swMode";
 import { OFFLINE_BANNER_TEXT } from "./onlineStatus";
 
 const code = readFileSync(resolve(__dirname, "../../../public/sw.js"), "utf8");
@@ -43,7 +43,7 @@ describe("서비스 워커 요청 분류", () => {
   });
 
   it("API·관리자·인증·다른 출처·GET 아닌 요청은 손대지 않는다", () => {
-    for (const url of ["/api/rag", "/api/mascot/po_01", "/api/reports/x/investigation", "/admin", "/admin/review", "/auth/callback?code=1"]) {
+    for (const url of ["/api/rag", "/api/mascot/po_01", "/api/reports/x/investigation", "/admin", "/admin/review", "/auth/other?code=1"]) {
       expect(classify({ url })).toBe("bypass");
       expect(classify({ url, mode: "cors" })).toBe("bypass");
     }
@@ -70,11 +70,14 @@ describe("서비스 워커 요청 분류", () => {
     expect(classify({ url: "/_next/image?url=x", mode: "no-cors" })).toBe("bypass");
   });
 
-  it("로그아웃·로그인 화면은 저장본 지우기 신호", () => {
-    expect(classify({ url: "/auth/signout", method: "POST" })).toBe("signout");
-    expect(classify({ url: "/login" })).toBe("login");
-    expect(classify({ url: "/login?next=/me" })).toBe("login");
+  it("로그아웃·로그인 화면·메일 링크 도착은 저장본 지우기 신호", () => {
+    expect(classify({ url: "/auth/signout", method: "POST" })).toBe("clear");
+    expect(classify({ url: "/login" })).toBe("clear");
+    expect(classify({ url: "/login?next=/me" })).toBe("clear");
     expect(classify({ url: "/login", mode: "cors" })).toBe("bypass");
+    expect(classify({ url: "/auth/callback?code=abc" })).toBe("clear");
+    expect(classify({ url: "/auth/callback?token_hash=x&type=invite" })).toBe("clear");
+    expect(classify({ url: "/auth/callback?code=abc", mode: "cors" })).toBe("bypass");
   });
 });
 
@@ -110,11 +113,38 @@ describe("저장 규칙", () => {
     expect(ok(null)).toBe(false);
   });
 
-  it("로그인으로 돌려보내진 응답을 알아본다", () => {
-    const landed = sw("landedOnLogin");
-    expect(landed({ redirected: true, url: `${ORIGIN}/login?next=/me` })).toBe(true);
-    expect(landed({ redirected: false, url: `${ORIGIN}/login` })).toBe(false);
-    expect(landed({ redirected: true, url: `${ORIGIN}/events/a` })).toBe(false);
+  it("게시를 내린 화면(404·410)은 지우기 대상", () => {
+    const gone = sw("isGone");
+    expect(gone({ status: 404 })).toBe(true);
+    expect(gone({ status: 410 })).toBe(true);
+    expect(gone({ status: 200 })).toBe(false);
+    expect(gone({ status: 500 })).toBe(false); // 서버 오류는 저장본을 지우지 않는다
+    expect(gone(null)).toBe(false);
+  });
+
+  it("세션 표시가 로그인·로컬 모드일 때만 저장한다", () => {
+    const marker = sw("sessionMarkerOf");
+    const allows = sw("sessionAllowsStore");
+    expect(marker(`<span hidden="" ${SESSION_MARKER_ATTR}="1"></span>`)).toBe("1");
+    expect(marker(`<span ${SESSION_MARKER_ATTR}="local"></span>`)).toBe("local");
+    expect(marker(`<span ${SESSION_MARKER_ATTR}="0"></span>`)).toBe("0");
+    expect(marker("<p>표시 없음</p>")).toBe(null);
+    expect(allows("1")).toBe(true);
+    expect(allows("local")).toBe(true);
+    expect(allows("0")).toBe(false);
+    expect(allows(null)).toBe(false);
+  });
+
+  it("7일 지난 저장본은 쓰지 않는다", () => {
+    const expired = sw("isExpired");
+    const day = 24 * 60 * 60 * 1000;
+    const now = 100 * day;
+    expect(expired(String(now - day), now)).toBe(false);
+    expect(expired(String(now - 7 * day + 1000), now)).toBe(false);
+    expect(expired(String(now - 8 * day), now)).toBe(true);
+    expect(expired(null, now)).toBe(true);
+    expect(expired("abc", now)).toBe(true);
+    expect(expired(String(now + day), now)).toBe(true); // 미래 시각
   });
 
   it("방금 저장한 화면은 다시 받지 않는다", () => {
@@ -132,15 +162,53 @@ describe("저장 규칙", () => {
     expect(sw("extractStaticAssets")(html)).toEqual(["/_next/static/css/a.css", "/_next/static/chunks/b.js"]);
   });
 
-  it("서명 URL 토큰은 저장본에서 지운다", () => {
-    const html = `<img src="https://abc.supabase.co/storage/v1/object/sign/figures/2025/a.png?token=eyJhbGci.OiJ.IUz-I1_NiIs"/>
-      <script>self.__next_f.push([1,"{\\"src\\":\\"https://abc.supabase.co/storage/v1/object/sign/figures/b.png?token=eyJ.abc\\"}"])</script>`;
-    const out: string = sw("redactSignedUrls")(html);
-    expect(out).not.toContain("eyJ");
-    expect(out).toContain("/storage/v1/object/sign/figures/2025/a.png?token=redacted");
-    expect(out).toContain("/storage/v1/object/sign/figures/b.png?token=redacted");
-    // 공개 주소는 그대로
-    expect(sw("redactSignedUrls")("/storage/v1/object/public/a.png")).toBe("/storage/v1/object/public/a.png");
+  it("토큰 값은 어느 꼴이든 저장본에서 지운다", () => {
+    const redact = (h: string): string => sw("redactTokens")(h);
+    const forms = [
+      "https://abc.supabase.co/storage/v1/object/sign/figures/2025/a.png?token=eyJhbGci.OiJ.IUz-I1_NiIs",
+      "https://abc.supabase.co/storage/v1/render/image/sign/figures/a.png?token=eyJ.abc&width=300",
+      "https://abc.supabase.co/storage/v1/object/sign/a.png?download=1&token=eyJ.abc",
+      "/x?download=1&amp;token=eyJ.abc",
+      "/x?download=1\\u0026token=eyJ.abc",
+      "/_next/image?url=https%3A%2F%2Fabc.supabase.co%2Fstorage%2Fv1%2Fobject%2Fsign%2Fa.png%3Ftoken%3DeyJ.abc&w=640",
+      "/x?a=1%26token%3DeyJ.abc",
+      "/x?TOKEN=eyJ.abc",
+    ];
+    for (const f of forms) {
+      const out = redact(f);
+      expect(out, f).not.toContain("eyJ");
+      expect(out, f).toMatch(/token(=|%3D)redacted/i);
+    }
+    // RSC 데이터 안(JSON 문자열)도
+    const rsc = `self.__next_f.push([1,"{\\"src\\":\\"https://abc.supabase.co/storage/v1/object/sign/figures/b.png?token=eyJ.abc\\"}"])`;
+    expect(redact(rsc)).not.toContain("eyJ");
+    // 다른 매개변수·공개 주소는 그대로
+    expect(redact("/storage/v1/object/public/a.png?width=3")).toBe("/storage/v1/object/public/a.png?width=3");
+    expect(redact("/x?mytoken=abc")).toBe("/x?mytoken=abc");
+    expect(redact("/x?width=1&w=2")).toBe("/x?width=1&w=2");
+  });
+
+  it("화면이 알려 준 경로는 같은 출처 사건·시뮬레이션만", () => {
+    const target = (p: unknown) => sw("visitTarget")(p, ORIGIN);
+    expect(target("/events/abc")).toEqual({ kind: "event", key: `${ORIGIN}/events/abc` });
+    expect(target("/sim/s-1/")).toEqual({ kind: "sim", key: `${ORIGIN}/sim/s-1` });
+    for (const bad of ["//evil.example/events/a", "/\\evil.example/events/a", "/\\/evil.example/sim/a", "https://evil.example/events/a",
+      "events/a", "/events/a?x=1", "/admin", "/api/rag", "/events/a/report/investigation", 42, null, undefined]) {
+      expect(target(bad), String(bad)).toBe(null);
+    }
+  });
+
+  it("정적 파일 정리: 저장한 화면이 쓰는 파일은 남긴다", () => {
+    const evict = sw("staticKeysToEvict");
+    const k = (n: string) => `${ORIGIN}/_next/static/chunks/${n}.js`;
+    const keys = ["a", "b", "c", "d", "e"].map(k);
+    expect(evict(keys, new Set(), 5)).toEqual([]);
+    expect(evict(keys, new Set(), 3)).toEqual([k("a"), k("b")]);
+    expect(evict(keys, new Set(["/_next/static/chunks/a.js"]), 3)).toEqual([k("b"), k("c")]);
+    // 전부 보호되면 아무것도 지우지 않는다
+    expect(evict(keys, new Set(["a", "b", "c", "d", "e"].map((n) => `/_next/static/chunks/${n}.js`)), 3)).toEqual([]);
+    expect(sw("isImmutableStatic")("/_next/static/chunks/a.js")).toBe(true);
+    expect(sw("isImmutableStatic")("/icons/icon-192.png")).toBe(false);
   });
 });
 
@@ -177,5 +245,6 @@ describe("캐시 이름", () => {
     expect(sw("CACHE_PREFIX")).toBe(SW_CACHE_PREFIX);
     const names: string[] = [...Object.values(sw("PAGE_CACHE") as Record<string, string>), sw("STATIC_CACHE")];
     for (const n of names) expect(n.startsWith(SW_CACHE_PREFIX)).toBe(true);
+    expect(sw("SESSION_ATTR")).toBe(SESSION_MARKER_ATTR);
   });
 });
