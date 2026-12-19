@@ -1,0 +1,94 @@
+{
+  "event": "2012-10-02_신고리1호기",
+  "model": "GPT-6",
+  "reviewNotes": [
+    "시나리오 열람 전에 조사보고서 1~12쪽과 등급평가 1~8쪽을 전부 읽고 경과·원인을 정리했다. 등급평가는 추출문에서 숫자가 빠져 8쪽 전체를 이미지로 확인했다.",
+    "정답 표시 확인 전 독립 선택: 운전원 b·c·a·b, 정비원 c·a·b·c, 기타 a·c·b·a. 모든 장면·선택지의 결과·해설·인용을 대조한 뒤 누적 검수지적 3절의 이 사건 항목을 읽었다.",
+    "누적 지적 재확인: 운전원 s4의 전달은 교육용 구성이고 실제 전달 사실을 주장하지 않는다. 경보 5초 차이 분석은 원문에 있다. 정비원 s1의 차단기 상태와 s3의 카드 특성은 점검 단계에서 확인 가능한 설비 정보이며, s4는 복구 범위 회의라 정지 유발 특성 제시가 시간상 모순되지 않는다. 운전원 s2의 고온대기는 제시된 안정 상태에 한정한 판단으로 읽었다. 기타 s3c는 완료 조치·안전 영향을 함께 평가한 원문의 재가동 판단에 비추어 최선이 아니다. 장기조치는 계획으로 구분되어 있다.",
+    "누적 지적의 문서 간 상업운전일·SCR 점검 주체·고장전류 표 오기·광격리카드 변색 등은 이 시나리오가 주장하지 않는 사항이다. 다른 사건과의 중복, 구조화 원인·조치·타임라인·등급 적재값, 그림은 이번 검수 범위 밖이다.",
+    "원문에 없는 가상 선택의 실제 결과는 확인할 수 없으며, 판정 이유는 보고서의 실제 경과·평가와의 비교다. 정확한 점검 일시와 경보 전달 행위의 실재는 확인하지 못했다. 이를 실제 기록으로 확정한 문구는 없어 추가 지적하지 않았다. 사람 확인 필요 사항 없음. 높음·보통·낮음 지적 없음."
+  ],
+  "scenarios": [
+    {
+      "mode": "operator",
+      "blob": "16ef1602247cd77929c04266006c622a63efb847",
+      "verdict": "통과",
+      "scenes": [
+        {"id":"s1","choices":[
+          {"id":"s1a","reason":"오답 판정에 동의한다. 정지 직후에는 위치편차 해소보다 보고서가 적절하다고 확인한 트립 후 안전기능 확인이 우선이다.","document":"investigation","page":9,"quote":"발전소의안전상태유지를위한필요조치를적절하게수행하였음을확인","fromImage":false},
+          {"id":"s1b","reason":"독립 선택도 이 항목이다. 원문이 해당 비상운전절차 수행과 안전기능 유지를 직접 확인한다.","document":"investigation","page":9,"quote":"원자로자동정지에따라운전원은비상운전절차서우선-01","fromImage":false},
+          {"id":"s1c","reason":"오답 판정에 동의한다. 고장 전원 복구를 우선하는 선택은 정지 후 필수 안전기능 확인을 빠뜨린다. 결과문도 이 가상 선택의 실제 결과라고 단정하지 않는다.","document":"investigation","page":9,"quote":"노심냉각능력등의안전기능과","fromImage":false}
+        ],"issues":[]},
+        {"id":"s2","choices":[
+          {"id":"s2a","reason":"이 장면의 최선으로 삼지 않은 데 동의한다. 원문은 안정된 고온대기를 확인하며 즉각 상온정지가 필요했다는 근거는 없다. 모든 상황에서 냉각을 금지한다는 문구도 아니다.","document":"investigation","page":9,"quote":"고온대기조건에서안정적으로유지되었음을확인하였다","fromImage":false},
+          {"id":"s2b","reason":"방사선 경보만 보는 선택은 부족하다. 원문은 냉각재와 증기발생기 주요 변수까지 확인하므로 오답 판정이 타당하다.","document":"investigation","page":9,"quote":"원자로냉각재온도/압력, 증기발생기수위/압력","fromImage":false},
+          {"id":"s2c","reason":"독립 선택도 이 항목이다. 자동 제어가 작동하고 방사선 이상이 없는 제시 상황에서 원문이 확인한 고온대기 안정 유지와 일치한다.","document":"investigation","page":9,"quote":"1차및2차계통의주요운전변수가고온대기조건에서안정적으로유지","fromImage":false}
+        ],"issues":[]},
+        {"id":"s3","choices":[
+          {"id":"s3a","reason":"독립 선택도 기록과 경보 대조이다. 원문도 이 자료로 제어봉 낙하와 위치편차에 따른 보호신호 발생을 확인했다.","document":"investigation","page":4,"quote":"사건전개기록지(Sequence of Event Report), 경보목록등을확인","fromImage":false},
+          {"id":"s3b","reason":"오답 판정에 동의한다. 원문은 연산기 오산이 아니라 위치편차에 따른 페널티 반영으로 설명한다.","document":"investigation","page":4,"quote":"DNBR 계산에서페널티1.33이부가됨에따라","fromImage":false},
+          {"id":"s3c","reason":"압력과 온도만으로 범위를 제한하면 동시 발생한 위치편차를 놓친다. 원문이 확인한 직접 경로와 비교해 오답 판정이 타당하다.","document":"investigation","page":4,"quote":"다른3개제어봉집합체(#9, 11, 13)와위치편차가발생","fromImage":false}
+        ],"issues":[]},
+        {"id":"s4","choices":[
+          {"id":"s4a","reason":"오답 판정에 동의한다. 두 경보의 발생 조건과 시각 차이가 분석에 쓰였으므로 하나로 축약하면 단서를 잃는다.","document":"investigation","page":7,"quote":"경보발생의시간차이와관련하여원전운영자는","fromImage":false},
+          {"id":"s4b","reason":"독립 선택도 번호와 시각 차이를 보존하는 항목이다. 전달 행위 자체는 교육용 구성이지만, 결과문은 실제 전달을 주장하지 않고 원문에 있는 5초 차이 분석만 설명한다.","document":"investigation","page":7,"quote":"5초경과후Upper Gripper 구동코일의A상SCR이완전통전되면서","fromImage":false},
+          {"id":"s4c","reason":"오답 판정에 동의한다. 정지신호뿐 아니라 선행 Trouble과 뒤이은 Abnormal의 차이가 고장 전개를 설명한다.","document":"investigation","page":7,"quote":"퓨즈가용단되고Abnormal 경보가발생한것으로평가하였다","fromImage":false}
+        ],"issues":[]}
+      ]
+    },
+    {
+      "mode":"maintenance",
+      "blob":"9b4b52cc8b10f347382bff435817e4936e7e88dd",
+      "verdict":"통과",
+      "scenes":[
+        {"id":"s1","choices":[
+          {"id":"s1a","reason":"오답 판정에 동의한다. 원문은 퓨즈 용단 확인에 그치지 않고 원인이 되는 구동회로를 점검해 SCR 손상을 확인했다.","document":"investigation","page":5,"quote":"구동전원상실원인을규명하기위해구동코일","fromImage":false},
+          {"id":"s1b","reason":"우선 점검 대상으로 삼지 않은 데 동의한다. 낙하한 #7의 전력함 회로에서 원인을 확인한 원문과 달리 공통 전원으로 범위를 넓히는 선택이다.","document":"investigation","page":4,"quote":"제어봉집합체#7의구동코일에전원을공급하는회로를점검하였다","fromImage":false},
+          {"id":"s1c","reason":"독립 선택도 이 항목이다. 구동코일·SCR·절연 점검은 원문에서 원인 식별에 사용한 점검 범위이다.","document":"investigation","page":5,"quote":"실리콘제어정류소자(Silicon Controlled Rectifier : SCR), 절연상태등구동회로의건전성","fromImage":false}
+        ],"issues":[]},
+        {"id":"s2","choices":[
+          {"id":"s2a","reason":"독립 선택도 이 항목이다. A상만 낮은 저항을 보이는 측정값과 A·C상 퓨즈 용단을 원문의 단락 경로가 함께 설명한다.","document":"investigation","page":5,"quote":"A상과C상간단락에의한과도한고장전류가발생","fromImage":false},
+          {"id":"s2b","reason":"오답 판정에 동의한다. C상 퓨즈 용단이 C상 SCR 손상을 뜻하지 않으며 원문은 C상 SCR의 정상 Gate 입력을 설명한다.","document":"investigation","page":5,"quote":"C상SCR에정상적으로Gate 신호가부가되는순간","fromImage":false},
+          {"id":"s2c","reason":"오답 판정에 동의한다. 제시된 측정과 원문은 구동코일 자체보다 A상 SCR의 통전 손상을 지목한다.","document":"investigation","page":5,"quote":"양극-음극이통전상태에있는것으로확인하였다","fromImage":false}
+        ],"issues":[]},
+        {"id":"s3","choices":[
+          {"id":"s3a","reason":"교체만으로 영향 평가를 생략하는 것은 오답으로 타당하다. 원문은 조사팀 요구에 따라 타 부품으로부터의 고장 파급 가능성을 평가했다.","document":"investigation","page":7,"quote":"타부품영향에의한SCR 소자손상가능성이있는지평가","fromImage":false},
+          {"id":"s3b","reason":"독립 선택도 이 항목이다. 공통 신호를 받는 제어봉과 개별 광격리카드 기능을 함께 검토한 원문에 부합한다.","document":"investigation","page":8,"quote":"제어봉집합체#7 광격리카드의기능은정상인것으로확인","fromImage":false},
+          {"id":"s3c","reason":"오답 판정에 동의한다. ZCD 고장이면 네 제어봉에 같은 영향을 준다는 원문의 배제 근거와 어긋난다.","document":"investigation","page":8,"quote":"4개제어봉집합체모두에동일한영향을미치기때문","fromImage":false}
+        ],"issues":[]},
+        {"id":"s4","choices":[
+          {"id":"s4a","reason":"오답 판정에 동의한다. 근본원인 미규명 상태에서 원문이 적절하다고 평가한 조치는 고장 소자 하나의 교체보다 넓다.","document":"investigation","page":10,"quote":"고장전력함#3 신품교체(광격리카드1개, SCR 48개및전력회로소자전량교체)","fromImage":false},
+          {"id":"s4b","reason":"전력함 하나만 교체하는 선택은 원문의 확대 조치에 못 미친다. 정지 유발 제어봉 관련 다른 전력함의 SCR도 교체했다.","document":"investigation","page":10,"quote":"관련7개전력함(#1, #2, #5, #6, #7, #9, #10)","fromImage":false},
+          {"id":"s4c","reason":"독립 선택도 이 항목이다. 영향에 따라 교체와 정밀점검을 나누고 전량 시험한 조치가 원문에 있다. 복구 범위 회의에서 설비의 정지 유발 특성을 제시하는 데 시간상 모순은 없다.","document":"investigation","page":11,"quote":"원전운영자가현재조건에서취할수있는최선의조치를취한것으로판단한다","fromImage":false}
+        ],"issues":[]}
+      ]
+    },
+    {
+      "mode":"other",
+      "blob":"a1d3419a8d471e12896d0939c23b9813d8351804",
+      "verdict":"통과",
+      "scenes":[
+        {"id":"s1","choices":[
+          {"id":"s1a","reason":"독립 선택도 이 항목이다. 원문은 고장전류의 상대적 크기와 두 보호장치 특성을 함께 고려한 분석을 타당하다고 평가한다.","document":"investigation","page":6,"quote":"상대적차이와퓨즈및차단기의동작특성을고려","fromImage":false},
+          {"id":"s1b","reason":"오답 판정에 동의한다. 퓨즈가 먼저 용단되어 차단기가 열리지 않은 원문 분석과 다르게 차단기 고장으로 단정한다.","document":"investigation","page":6,"quote":"차단기가개방되기전에퓨즈용단이먼저발생","fromImage":false},
+          {"id":"s1c","reason":"오답 판정에 동의한다. 보호장치 동작 차이를 분석해도 두 사건은 같은 SCR 고장 파급 유형으로 판단되었다.","document":"investigation","page":8,"quote":"두사건모두SCR 고장에따른파급영향으로발생","fromImage":false}
+        ],"issues":[]},
+        {"id":"s2","choices":[
+          {"id":"s2a","reason":"오답 판정에 동의한다. 건수가 적다는 이유로 비교를 생략하는 것과 달리 원문은 두 건에 주목해 호기 차이 분석을 요구했다.","document":"investigation","page":8,"quote":"타호기와의차이점을분석을평가할것을원전운영자에게요구","fromImage":false},
+          {"id":"s2b","reason":"오답 판정에 동의한다. 원문은 21건의 부품별 이력에서 SCR 손상 두 건을 구분하며 전부 같은 원인이라고 하지 않는다.","document":"investigation","page":8,"quote":"관련사건총21건에대한부품별고장이력에근거","fromImage":false},
+          {"id":"s2c","reason":"독립 선택도 이 항목이다. 설계·변경·온습도 환경을 비교한 원문의 평가 범위와 일치한다.","document":"investigation","page":8,"quote":"캐비넷운전환경(온도, 습도등)이차이가없음","fromImage":false}
+        ],"issues":[]},
+        {"id":"s3","choices":[
+          {"id":"s3a","reason":"오답 판정에 동의한다. 교체 완료를 근본원인 해소로 확대하면 원문이 남겨 둔 재발 가능성을 지운다.","document":"investigation","page":12,"quote":"장기조치완료시까지동일유형사건의재발가능성을완전히배제할수는없","fromImage":false},
+          {"id":"s3b","reason":"독립 선택도 이 항목이다. 재발 가능성을 남기면서 완료 조치와 고장안전 설계를 근거로 안전 영향·재가동을 평가한 원문에 부합한다.","document":"investigation","page":12,"quote":"동일유형사건이재발한다하여도원전안전성에미치는영향은미미","fromImage":false},
+          {"id":"s3c","reason":"이 사례의 최선으로 삼지 않은 데 동의한다. 원문은 근본원인이 규명 중이어도 완료 조치와 안전 영향을 종합하여 재가동 가능하다고 판단했다. 보수적 평가 일반을 잘못이라고 단정하는 내용은 아니다.","document":"investigation","page":12,"quote":"기술적측면에서발전소재가동에는문제가없는것으로판단한다","fromImage":false}
+        ],"issues":[]},
+        {"id":"s4","choices":[
+          {"id":"s4a","reason":"독립 선택도 이 항목이다. 두 개선책을 병행하는 장기계획과 각각의 적용 예정 시기가 원문에 명시되어 있다.","document":"investigation","page":11,"quote":"CEDMCS 디지털이중화제어설비로의전면개선과단일제어봉집합체낙하시원자로정지발생을방지하기위한설계변경계획","fromImage":false},
+          {"id":"s4b","reason":"오답 판정에 동의한다. 단기 교체만으로 종료하는 것은 원문이 수립한 장기 개선계획을 누락한다.","document":"investigation","page":10,"quote":"제어봉구동장치제어계통을디지털이중화제어설비로전면개선","fromImage":false},
+          {"id":"s4c","reason":"오답 판정에 동의한다. 원문은 정지 방지 설계변경을 전면 개선보다 앞선 시기에 적용하도록 계획했으며 이를 기다리게 하지 않았다.","document":"investigation","page":10,"quote":"1호기2013년4월, 2호기2014년8월적용예정","fromImage":false}
+        ],"issues":[]}
+      ]
+    }
+  ]
+}
