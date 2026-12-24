@@ -26,6 +26,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # 브라우저로 내려가는 번들에 서버 전용 키 이름·키 모양이 없는지 (T8.4)
+      - run: node scripts/check-client-bundle.mjs .next/static
       # 모바일 E2E: Pixel 7(Chromium) 전체 + iPhone 14(WebKit) 기본 흐름 (S1.6)
       # 외부 패키지 저장소가 가끔 403을 낸다 (12-14 main CI 실패) → 한 번 더 시도
       - run: npx playwright install --with-deps chromium webkit || (sleep 30 && npx playwright install --with-deps chromium webkit)
