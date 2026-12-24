@@ -30,6 +30,7 @@ PASS, FIX, ASK = "통과", "수정 필요", "사람 확인 필요"
 VERDICTS = (PASS, FIX, ASK)
 SERIOUS = ("높음", "보통")
 MIN_QUOTE = 10  # 공백을 뺀 인용문 최소 글자 수
+VENDORS = {"anthropic": ("anthropic", "claude"), "openai": ("openai", "gpt"), "google": ("google", "gemini"), "xai": ("xai", "grok")}
 
 
 def scenario_file(event: str, mode: str) -> Path:
@@ -40,6 +41,17 @@ def blob(event: str, mode: str) -> str:
     """git이 저장하는 내용의 지문. 줄바꿈 설정이 다른 컴퓨터에서도 같다."""
     r = subprocess.run(["git", "hash-object", str(scenario_file(event, mode))], cwd=REPO_ROOT, capture_output=True, text=True, check=True)
     return r.stdout.strip()
+
+
+def vendors(model: str) -> set[str]:
+    """모델 이름에 들어 있는 회사들 (모르는 이름이면 빈 집합)"""
+    return {v for v, words in VENDORS.items() if any(w in model.lower() for w in words)}
+
+
+def reviewer_models(event: str) -> dict[str, str]:
+    """직무별 검수 모델. 한 직무만 다른 AI가 다시 검수했으면 그 항목의 model이 파일 맨 위 model보다 우선한다."""
+    data = json.loads((RESULT_DIR / f"{event}.json").read_text(encoding="utf-8"))
+    return {str(s.get("mode")): str(s.get("model") or data.get("model") or "") for s in data["scenarios"]}
 
 
 def choice_problems(where: str, choice: dict[str, Any], got: dict[str, Any] | None, index: PageIndex) -> list[str]:

@@ -231,7 +231,7 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 > 통과하면 run.py와 같은 모양의 `pipeline/out/<사건>/`을 써서 ⑥ `pipeline.load`가 그대로 적재한다. 입력은 고치지 않는다(정규화·인용 보정 없음).
 > `qa_status=passed`는 "규칙 검사 통과, 평가 모델 없음"을 뜻하고 `qa_runs.feedback`에 그렇게 적는다. 출처(`ai_provenance.model`·`qa_runs.generator_model`)는 작성 모델(기본 `anthropic/claude-opus-5-5 (Claude Code)`), `profile_name`은 `authored`, `prompt_version`은 원본 파일 해시.
 > 화면 구분(12-15): `qa_status` 값은 늘리지 않는다(마이그레이션 없음). 검수 화면은 마지막 `qa_runs` 회차의 `details.generator_profile = 'authored'`이고 `evaluator_model`이 비어 있으면 `qa_status=passed`를 "AI 검수 통과" 대신 **"Claude 작성 · 규칙 통과"**로 표시한다(`domain/scenarioReview.ts` `qaBadge`). `--second-opinion`으로 평가 모델이 채점했으면 `qa_status` 그대로. 학습자 ⓘ 패널은 `ai_provenance.profile_name = 'authored'`로 같은 구분을 한다. 학습자 "사람 검수" 표시(`reviewed_at`)·적재 상태(`review`)는 무료 모델 경로와 같다.
-> AI 작성물이므로 적재는 `status='review'`까지이고 게시는 사람만 한다. `--second-opinion fake|openrouter`(기본 끔, CI 미사용)는 기존 평가 프롬프트·루브릭으로 1회 채점해 미달이면 `needs_attention`.
+> AI 작성물이므로 적재는 `status='review'`까지이고 게시는 사람만 한다(교차 검수 통과분은 `load-passed.yml` 승인 1번으로 일괄 게시, 12-24). `--second-opinion fake|openrouter`(기본 끔, CI 미사용)는 기존 평가 프롬프트·루브릭으로 1회 채점해 미달이면 `needs_attention`.
 > 워크플로 `load-authored.yml`(수동, `event`·`dry_run` 기본 켬).
 
 ### 6-1. AI 검수루프
@@ -282,7 +282,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 | `keepalive.yml` | 매일 | Supabase 휴면 방지 핑 (운영·스테이징) |
 | `backup.yml` | 주 1회 | `pg_dump`(public 스키마) → gpg 암호화 아티팩트 30일 보관 (11절) |
 | `migrate.yml` | 수동 (Environment `production` 승인) | 운영 DB에 없는 `supabase/migrations` 파일을 번호 순서대로 적용(T0.11). 입력 `dry_run`(기본 켬: 대기 파일 이름·사전 점검만)·`target`(이 버전까지)·`assume_applied_through`(기록 없이 손으로 적용한 마지막 버전). 적용 여부는 `supabase_migrations.schema_migrations`(CLI와 같은 기록 표, 버전 또는 이름)로 판단, 기록 없는 파일은 `assume_applied_through` 이하만 적용됨으로 본다. 순서 어긋남·기록 없는데 표가 있으면 멈춤. 실제 적용 전 `backup.yml`을 먼저 부르고, 파일마다 한 트랜잭션(적용+기록 1행), 첫 실패에서 멈춤. 스크립트 `scripts/migrate.sh`, CI `db` 작업이 로컬 Postgres로 두 번 실행해 멱등 확인(`scripts/migrate-test.sh`). main push 자동 적용은 운영 DB 변경이 KO 확인 대상이라 하지 않는다(9-1절 옵션 B에서 다시 검토) |
-| `load-passed.yml` | 수동 (Environment `production` 승인 1번) | 교차 검수(`content/crosscheck/`) 판정이 `통과`인 시나리오만 일괄 ⑥ 적재(T7.3, `pipeline/load_passed.py`). 입력 `events`(비우면 전부)·`dry_run`(기본 켬). 미리보기 작업이 목록을 보여 준 뒤 승인을 기다린다. 검수 뒤 바뀐 파일·규칙 문제가 있는 사건은 빼고, DB 최신 버전과 같은 파일이면 건너뛴다. 구조화는 바꾸지 않고 게시도 하지 않는다 |
+| `load-passed.yml` | 수동 (Environment `production` 승인 1번) | 교차 검수(`content/crosscheck/`) 판정이 `통과`인 시나리오만 일괄 ⑥ 적재하고 게시(T7.3, `pipeline/load_passed.py`). 입력 `events`(비우면 전부)·`dry_run`(기본 켬)·`publish`(기본 켬, 끄면 적재만). 미리보기 작업이 목록을 보여 준 뒤 승인을 기다린다. 검수 뒤 바뀐 파일·규칙 문제가 있는 사건은 빼고, DB 최신 버전과 같은 파일이면 건너뛴다. 구조화는 바꾸지 않는다. 게시는 관리 화면과 같은 `review_scenario` 함수로 하고(기록 `reviews`, 게시자 = 하나뿐인 관리자 또는 Secrets `PUBLISHER_ID`), 검수한 AI가 작성한 AI와 같은 회사이거나 적재 뒤 사람이 고침·반려·내림 한 시나리오는 게시하지 않는다 |
 | `review-signals.yml` | 주 1회 (P2) | 학습자 신호 → 재검토 대기열 |
 
 - OPIS 접근: `--http1.1`, 요청 간 1~2초 간격, 재시도 3~4회 (서버 응답 느림 확인)
