@@ -178,7 +178,9 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 | mascot Storage (웅찌, 022) | 로그인 사용자 읽기만(`/api/mascot/[name]`이 사용자 세션으로 내려받음). 비로그인 불가 | 같음 | 같음 (업로드는 담당자가 대시보드에서, 쓰기 정책 없음) |
 | ai_provenance (AI 출처, 020) | 게시 대상(게시 시나리오·게시 구조화가 있는 게시 사건)의 출처만 읽기 | 전체 읽기 | 전체 읽기 (쓰기는 적재·service_role만) |
 | figures (그림 검수, 020) | 게시 사건의 게시 그림만 읽기 | 전체 읽기, 쓰기 불가 | 전체 읽기, 상태 변경(`/admin/figures`). 넣기·지우기는 가져오기(service_role)만 |
+| content_reports (학습자 신고, 027) | 본인 신고만 읽기. 넣기는 `report_scene()`으로만(직접 쓰기 불가) | 전체 읽기, 넣기는 같음 | 전체 읽기, 넣기는 같음 |
 
+- 장면 신고(T3.7, 027 `20261212000027_content_report.sql` — 운영 적용은 KO, 시험 `95_content_report.test.sql`): 결과 시트 "이 문제 이상해요"는 `report_scene(p_scene_id, p_reason)`(security definer·`search_path=''`, 비로그인 실행 불가)만 부른다. 본인 이름(`auth.uid()`)으로, 게시된 장면만(아니면 P0002), 글 300자까지(22023), 장면당 한 사람 한 번(`duplicate`), 서울 날짜로 하루 20건까지(`limit`). 로그인 사용자의 표 직접 insert·update·delete 권한은 거둔다. 027 적용 전 DB에서는 함수가 없어 신고만 실패 안내로 끝나고 학습은 그대로다. 서버 기록에는 오류 코드만 남긴다(쓴 글은 남기지 않음). 로컬 모드·예시 시나리오는 신고 링크를 숨긴다. 신고를 모아 보는 화면은 T6.7(학습 통계)에서 만든다
 - 가입: 관리자 초대 + 허용 도메인 검사(Auth Hook 또는 가입 트리거) → auth.users BEFORE INSERT 트리거 `check_signup_allowed()`로 구현: 초대 메일(`invitations`) 또는 허용 도메인(`allowed_email_domains`)일 때만 계정 생성, `handle_new_user()`가 초대 역할을 profiles에 넣고 `accepted_at` 기록. 두 표는 admin만 읽고 쓴다(RLS). 로그인 화면은 막힌 가입·없는 계정을 구분해 알리지 않는다
 - 프로필 열 권한(013): 학습자는 `display_name`·`job_mode`·`league_opt_in`만 바꾼다. `team_id`는 관리자(`set_member_team`)·서버만 — 아무 팀에나 들어가 이름을 보는 것을 막는다. 팀이 바뀌면 트리거가 `league_opt_in`을 끈다
 - 노형/발전소 선택 열(T3.16, 025 `20261212000025_plant_focus.sql` — 운영 적용은 KO, 시험 `90_plant_focus.test.sql`): `plant_focus_kind`·`plant_focus_key`를 학습자 열 권한에 더한다(본인 행만, 기존 `profiles_read_own`·`profiles_update_own` 정책 그대로). 두 열은 함께 null이거나 함께 값(check), 키는 `^[a-z0-9:,가-힣-]{1,80}$` 길이·글자 제한만 DB에서, 기준표에 있는 키인지는 앱(`domain/plant.ts`)이 검사한다(발전소 표가 바뀌어도 마이그레이션 없음). 원천은 `learner_progress.data.plantFocus`이고 `profiles`는 `job_mode`처럼 저장 때 같이 쓰는 사본(관리자 통계·팀 기본값용). 앱은 진도 저장 뒤 `job_mode`와 두 열을 한 번에 쓰고, 025 적용 전 DB라 실패하면 서버에 기록을 남기고 `job_mode`만 다시 쓴다(선택은 진도에 있어 동작 그대로)
@@ -265,7 +267,7 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
           scores jsonb, feedback text, passed bool, created_at,
           generator_model, evaluator_model, rule_problems jsonb, warnings jsonb, details jsonb)  -- 뒤 5개는 012
   -- 콘텐츠 테이블 공통 컬럼: qa_status text check in ('pending','passed','needs_attention'), qa_iterations int
-  content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고
+  content_reports(id, user_id, target_type, target_id, reason, created_at)                 -- 학습자 신고 (T3.7: target_type='scene', reason은 선택·300자, 사용자·대상당 1행 — 027)
   ```
 - 반려 사유는 `reviews.reason_code`·`comment`(4절)에서 읽어 refine 입력으로 사용
 - **학습자 신호** (P2): 장면 정답률 10% 미만 또는 95% 초과, 신고 3건 이상 → `needs_attention`으로 재검토 대기열 등록 (주 1회 Actions)
