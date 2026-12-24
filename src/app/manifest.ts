@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { BRAND } from "@/features/brand/colors";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_SUBTITLE } from "@/features/brand/site";
 
-/** 웹 앱 매니페스트: 홈 화면 추가용 이름·아이콘만 (서비스 워커·오프라인 캐시는 T3.12, P2) */
+/** 웹 앱 매니페스트: 홈 화면 설치용 이름·아이콘·색. 오프라인 저장은 public/sw.js (T3.12) */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_NAME} — ${SITE_SUBTITLE}`,

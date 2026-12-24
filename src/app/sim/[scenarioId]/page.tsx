@@ -4,6 +4,7 @@ import { contentReader } from "@/composition";
 import { learnerContent, learnerEvents, provenanceReader } from "@/composition.server";
 import { toTaggedScenarios } from "@/domain/gamification/badges";
 import { ragEventFiles } from "@/features/rag/ragView";
+import { SessionMarker } from "@/features/pwa/SessionMarker";
 import { SimPlayer } from "@/features/sim/SimPlayer";
 import { Card } from "@/features/ui";
 
@@ -44,7 +45,12 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
     const badgeScenarios = toTaggedScenarios(await contentReader.listScenarios());
     const ragEvents = ragEventFiles(await contentReader.listEvents());
     return (
-      <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} provenance={null} ragEvents={ragEvents} />
+      <>
+        <SimPlayer scenario={local} event={event} badgeScenarios={badgeScenarios} provenance={null} ragEvents={ragEvents} />
+        <Suspense fallback={null}>
+          <SessionMarker />
+        </Suspense>
+      </>
     );
   }
   return (
@@ -56,6 +62,8 @@ export default async function SimPage({ params }: PageProps<"/sim/[scenarioId]">
       }
     >
       <PublishedSim id={id} />
+      {/* 오프라인 저장(T3.12) 세션 표시: 서비스 워커가 로그인 세션이 있는 화면만 저장한다 */}
+      <SessionMarker />
     </Suspense>
   );
 }
