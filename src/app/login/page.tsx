@@ -15,7 +15,7 @@ async function LoginFormWithNext({ searchParams }: { searchParams: PageProps<"/l
   return (
     <>
       {failed && (
-        <p role="alert" className="mb-3 text-caption text-danger">
+        <p role="alert" className="mb-3 text-caption text-red-700 dark:text-danger">
           링크가 만료됐거나 이미 쓰였어요. 새 링크를 받아 주세요.
         </p>
       )}
