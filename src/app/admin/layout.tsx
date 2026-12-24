@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AdminGuide } from "@/features/admin/AdminGuide";
 import { AdminNav } from "@/features/admin/AdminNav";
 
 /**
@@ -18,7 +19,12 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <AdminNav />
         </Suspense>
       </aside>
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1">
+        <Suspense fallback={null}>
+          <AdminGuide />
+        </Suspense>
+        {children}
+      </div>
     </div>
   );
 }
