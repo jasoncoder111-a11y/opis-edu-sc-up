@@ -132,6 +132,7 @@ collection(user_id, event_id, card_rarity text, acquired_at)                    
 badges(id, code, name, cause_tag, rule jsonb); user_badges(user_id, badge_id, earned_at)
 -- ↑ 현재(T5.3) 레벨·배지는 learner_progress 스냅샷(completedScenarios·missedScenes)과 장면 causeTags에서
 --   계산만 하고 DB에 쓰지 않는다 (src/domain/gamification/level.ts·badges.ts). 두 표는 나중 정규화용으로 남겨 둔다.
+--   장면 causeTags는 scenes 표에 열이 없고, 읽을 때 사건의 게시된 causes에서 계산한다 (아래 "장면 원인유형 태그")
 xp_ledger(id, user_id, amount, reason, ref_id, created_at)
 streaks(user_id, current int, best int, last_active date, rest_tokens int)
 seasons(id, name, starts_on, ends_on); season_progress(user_id, season_id, progress int)
@@ -187,6 +188,18 @@ reviews(id, target_type, target_id, reviewer_id, decision text check in ('approv
 - 웅찌 버킷(022, T10.3): 캐릭터 이미지는 공개 저장소에 두지 않는다(공식 페이지 "무단 복제·배포 불가"). 비공개 Storage 버킷 `mascot`(public=false, webp만, 1MB 이하)에 `storage.objects` SELECT 정책 `mascot_objects_read`(authenticated, `bucket_id='mascot'`)만 둔다. 넣기·바꾸기·지우기 정책이 없어 앱에서는 못 쓰고, 담당자가 Supabase 대시보드로 올린다
 - 게시 상태 가드(021, T8.4): `*_staff_write` 갱신 정책은 스태프에게 행 전체 갱신을 허용해, 검수자가 `update scenarios set status='published'`처럼 검수 함수(`reviews` 기록)를 건너뛰고 게시할 수 있었다. 021부터 여덟 표(events·scenarios·scenes·choices·timeline_items·causes·actions·lessons)의 BEFORE UPDATE 트리거 `guard_status_change()`가 로그인 사용자 역할(`authenticated`·`anon`)로 `status`(scenarios는 `reviewed_at`도)를 바꾸면 거절한다(42501). 검수 함수 `review_scenario`(021부터 security definer)·`review_structure`(019, definer) 안의 갱신은 함수 소유자 역할이라 통과하고, 적재(DB 소유자)·서버(service_role)도 통과한다. 표시값(`set_config`) 대신 `current_user`로 가르는 것은 API 요청이 역할을 바꿀 수 없어서다. 사건 상태는 검수 함수가 없어 관리자만 직접 바꾸고, 바꿀 때마다 `reviews`에 1행(`target_type='event'`, 게시 approve·내림 unpublish·그 밖 request_changes)을 남긴다. 상태가 아닌 열의 스태프 편집은 그대로다. 같은 마이그레이션에서 009가 준 `insert`·`delete` 표 권한을 이 여덟 표에서 거뒀다(정책이 없어 원래도 RLS가 막음, 한 겹 더). 적재(`pipeline/load.py`)는 구조화 게시 행을 세기 전에 그 사건의 네 표 행을 `review_structure`와 같은 순서로 `for update` 잠가, 세고 지우는 사이에 끼어든 게시가 지워지지 않게 한다
 - 학습자 사건 메타데이터(T3.4·T6.2): 사건 목록·상세·홈·도감·시뮬레이션의 사건 값은 저장소 `data/index.csv`(빌드 때 `src/generated/events.json`) 위에, Supabase 모드에서 `events` 표의 관리자 보정 값(`safety_culture_upgrade`)을 덮어쓴다(`withEventCorrections`, 조립 `learnerEvents`). 보정 대상은 안전문화 결여 상향 여부 하나이고 제목·등급 등 원천 값은 index.csv 그대로다. 고장원인(`failureCause`, index.csv 마지막 열 `고장원인` = OPIS 목록 원인 칸 그대로, 12-16)도 index.csv에서만 오고 DB `events` 표에는 열이 없다(학습자 화면이 저장소 값을 쓰므로 마이그레이션 없음, 관리자 사건 목록은 DB라 고장원인 칩이 없다). 사건 하나에 값 하나인 고장원인은 구조화 원인마다 붙는 원인유형 태그(CAUSE_TAGS)와 다른 개념이다. 사건 목록 자체는 저장소 그대로라 학습자에게 보이는 사건은 바뀌지 않는다(DB에 없거나 게시 전인 사건도 저장소 값으로 계속 보임). 읽는 것은 `status='published'` 행의 `source_folder`·`safety_culture_upgrade` 두 열뿐(학습자 RLS `events_read` 범위와 같음)이고, 쿠키 없이 서버 전용 키 `SUPABASE_SERVICE_ROLE_KEY`로 읽어 `use cache`(태그 `learner-events`, 기본 수명: 15분 재검증)로 캐시한다 — 사건 화면이 정적 셸 그대로라 홈 LCP(T8.3)에 영향이 없다. `/admin/events`에서 안전문화 보정·사건 상태를 바꾸면 서버 액션이 `updateTag('learner-events')`로 바로 비운다. 키가 없거나 읽기에 실패하면 저장소 값만 쓴다(로컬 모드도 같음)
+- 장면 원인유형 태그(T5.3, 배지·레이더·3분 도전 주간 테마의 근거): 콘텐츠 파일(`content/authored/**`)·`scenes` 표에는 장면 태그가 없다. 게시 시나리오를 읽을 때(`adapters/supabase/scenarios.ts`) 그 사건의 **게시된** `causes` 행(`cause_tags`·`source_page`, 학습자 RLS 범위)을 한 번 더 읽어 순수 함수 `domain/sceneCauseTags.ts` `deriveSceneCauseTags`로 붙인다. 규칙: 장면의 **최선 선택지**가 인용한 **조사보고서 쪽**이 어떤 원인 행의 근거 쪽(`source_page` = 원인의 첫 인용 쪽)과 같으면 그 원인의 태그를 장면 태그로 합친다. 이미 태그가 있는 장면(저장소 예시의 사이드카 `data/samples/*.cause-tags.json`)은 그대로 둔다. 원인을 읽지 못하면 태그 없이 시나리오만 보인다(학습은 그대로). 구조화가 게시되지 않은 사건의 장면은 태그가 없어 배지에 세지 않는다. 관리자가 `/admin/events`에서 원인 태그를 고치면(T6.2) 다음 읽기부터 반영된다. 원인 태그 값이 곧 배지 원인유형이라 대응표는 아래 하나뿐이다.
+
+  | 원인 행 `cause_tags` 값 | 배지 (`badges.ts` code) |
+  |---|---|
+  | 절차 준수 | `procedure` 절차 준수 |
+  | 운전경험(OE) 활용 | `oe` OE 활용 |
+  | 비상조치 | `emergency` 비상조치 |
+  | 확인 수단 | `verification` 확인 수단 |
+  | CAP | `cap` CAP |
+  | 기타 | 없음 (장면 태그에서 뺀다) |
+
+  index.csv `고장원인`(외부 영향·인적오류 등 OPIS 목록 원인 칸, 사건 하나에 값 하나)은 배지 원인유형과 다른 분류라 쓰지 않는다. 사건 전체 원인을 모든 장면에 붙이면 시나리오 하나로 여러 배지가 한꺼번에 오르므로 장면이 인용한 쪽으로 좁혔다. 12-18 저장소 작성본(128건·384개·1545장면)에 이 규칙을 적용하면 565장면(37%)·254개 시나리오에 태그가 붙는다(확인 수단 350·절차 준수 278·OE 86·CAP 60·비상조치 55). 한계: DB `source_page`에는 문서 종류가 없어, 원인의 첫 인용이 등급평가 문서(작성본 원인 777개 중 38개)면 같은 번호의 조사보고서 쪽과 겹칠 수 있다.
 - AI 키: Supabase Vault 저장, Next.js 서버 라우트에서 service role로만 조회
   - 구현(T6.4, 024): 키 넣기·바꾸기는 `set_ai_profile_key(p_profile_id, p_key)`(security definer·`search_path=''`, 관리자 아니면 42501, 빈 값·공백·500자 초과 22023, 없는 프로필 P0002, 반환 void). 같은 프로필의 키를 바꾸면 같은 Vault 비밀을 갱신한다. 키 읽기는 `ai_profile_key(p_profile_id)`(definer, **service_role만** 실행 — 관리자 포함 로그인 사용자·비로그인 불가). 로그인 사용자는 `vault_secret_id` 열에 insert·update 권한이 없다(다른 Vault 비밀 id를 끼워 넣어 연결 테스트로 내보내는 것을 막음). 화면은 "API 키 설정됨/없음"만 보이고 입력란은 password·미리 채우지 않음(쓰기 전용, 비우면 그대로). 시험: `supabase/tests/80_ai_profiles.test.sql`(Vault는 `00_supabase_stub.sql`의 평문 대역)
 - 사내망 엔드포인트: Vercel(인터넷)에서는 접근 불가 → 사내망 배포 시에만 사용(아래 9절)

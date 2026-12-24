@@ -35,8 +35,8 @@ export interface ScenarioRow {
   reviewed_at: string | null;
   cause_chain: string[] | null;
   lessons: string[] | null;
-  /** 앱 사건 id = events.source_folder */
-  events: { source_folder: string | null } | null;
+  /** 앱 사건 id = events.source_folder. id(DB uuid)는 원인 행을 찾을 때만 쓴다 (장면 원인유형 태그) */
+  events: { id?: string; source_folder: string | null } | null;
   scenes: SceneRow[] | null;
 }
 
