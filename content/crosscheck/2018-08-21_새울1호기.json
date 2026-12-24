@@ -1,103 +1,424 @@
 {
-  "event":"2018-08-21_새울1호기",
-  "model":"GPT-6",
-  "reviewNotes":[
+  "event": "2018-08-21_새울1호기",
+  "model": "GPT-6",
+  "reviewNotes": [
     "시나리오 열람 전에 조사보고서 1~30쪽과 등급평가 1~9쪽을 전부 읽고, 서버 정지·선택정보 잔존·시험 중 오동작·편차 대응·자동정지·대책의 순서를 정리했다. 텍스트에 담기지 않는 신호 흐름도·선택 패턴 그림·오동작 그래프·삽입 메커니즘·운전변수 그래프와 등급평가 순서도는 이미지로도 확인했다.",
     "정답 표시 확인 전 독립 선택: 운전원 b·b·c·d, 정비원 c·a·b·d, 기타 a·c·b·d. 운전원 s2a는 개선안으로 타당하지만 당시 절차 준수인 s2b를 오답으로 볼 수 없다고 먼저 판단했다. 전체 선택지의 해설과 근거를 대조한 뒤 누적 검수지적 3절의 이 사건 항목을 읽고 재확인했다.",
     "누적 지적 재확인: 운전원 s3c는 정지로 이어졌어도 원문이 당시 절차에 따른 조치로 평가하므로 최선 판정에 동의한다. s1의 모드 선택과 서버 정지가 연결되는 사후 경과도 결과문에서 구분된다. 펄스 카운터의 요구값 특성과 MTP 기록 기능은 당시 설비 특성으로 읽었으며, 특정 서버 고장을 미리 알았다고 쓰지는 않는다. 정비원 s1c는 사후 개정 절차에서 가져온 교육용 제안임을 결과문이 명시한다. 반면 운전원 s2b의 오답 판정은 H2로 남겼다.",
     "시험 착수 시각은 두 문서가 10:15와 10:05경으로 다르며 조사보고서 기준 사용은 허용했다. UEL 확인의 정확한 시각, 중요작업전회의의 정확한 시각, 사건 후 개별 점검의 날짜는 확인하지 못했다. 날짜를 모른다는 이유만으로 제시된 단계 순서를 오류라고 단정하지 않았다. 구조화 내용·다른 사건과의 중복·그림은 범위 밖이다.",
     "제작사 반출 완료와 향후 원인규명 결과는 원문에서 확인할 수 없어 각각 H3·H4로 남겼다. 가상 오답의 실제 결과는 원문에 없으며 실제 경과와 비교했다. 사람 확인 필요 사항 없음. 높음 3건·보통 0건·낮음 0건."
   ],
-  "scenarios":[
+  "scenarios": [
     {
-      "mode":"operator",
-      "blob":"81c330f845a7584664cf8853f3df8c244b666f88",
-      "verdict":"수정 필요",
-      "scenes":[
-        {"id":"s1","choices":[
-          {"id":"s1a","reason":"즉시 인출보다 상태를 재확인하는 선택을 우선한 데 동의한다. 원문에서 상태등이 정상으로 유지되어 실제 인출은 하지 않았다.","document":"investigation","page":13,"quote":"실제 제어봉을 인출하지는 않은 것을 확인","fromImage":false},
-          {"id":"s1b","reason":"독립 선택도 이 항목이다. 정상 지시 확인 후 인출하지 않고 자동연속으로 복귀한 실제 경과와 일치하며, 이후 서버 고장이 드러났다는 점도 결과문이 구분한다.","document":"investigation","page":13,"quote":"운전원이 제어봉 운전모드를 자동연속 모드로 전환하였으나","fromImage":false},
-          {"id":"s1c","reason":"오답 판정에 동의한다. 정상 표시를 유지하지 못하는 상태를 확인 없이 무시하는 선택보다 원문에 있는 상태 확인이 우선이다.","document":"investigation","page":13,"quote":"녹색과 회색(미점등 상태)으로 교차 점등됨을 운전원","fromImage":false}
-        ],"issues":[]},
-        {"id":"s2","choices":[
-          {"id":"s2a","reason":"사건 후 개선책으로는 원문에 부합한다. 다만 독립 판단에서 당시 절차에 따른 s2b도 적절하므로 시험 전 시점의 유일한 최선으로 두는 구성에는 동의하지 않는다.","document":"investigation","page":17,"quote":"막대그래프 화면을 감시하도록 시험절차서를 개선할 것을 요구","fromImage":false},
-          {"id":"s2b","reason":"오답 판정에 동의하지 않는다. 원문은 당시 운전원이 교육받은 내용과 절차서에 따라 판단했고, 경보가 없어 오동작을 예상할 수 없었다고 평가한다.","document":"investigation","page":17,"quote":"운전원은 DRCS 계통에 대해 교육받은 바와 같이 인지하고 절차서에 따라 판단하였으며","fromImage":false},
-          {"id":"s2c","reason":"오답 판정에 동의한다. 경보에 감시를 맡기는 것은 동시 이동 시 편차 경보가 발생하지 않는 실제 고장 양상을 탐지하지 못한다.","document":"grade","page":5,"quote":"4개 모두가 비정상적으로 동시에 삽입/인출되어 위치편차 경보는 발생되지 않음","fromImage":false}
-        ],"issues":[
-          {"code":"H2","severity":"높음","where":"s2b isBest 및 s2 question·s2a correctAction","problem":"시험 전 장면에서 당시 절차서대로 감시하는 실제 조치를 오답으로 판정한다. 원문은 운전원이 교육·절차에 따라 판단했고 오동작을 예상할 수 없었다고 평가하며, 막대그래프 감시는 사건 후 절차 개선 요구다. 결과문에 당시 한계를 설명해도 오답 판정 자체의 충돌은 남는다.","source":"investigation 17쪽: 운전원은 DRCS 계통에 대해 교육받은 바와 같이 인지하고 절차서에 따라 판단하였으며 … 운전원은 DRCS의 오동작을 예상할 수 없었던 상황인 것으로 판단함.","suggestion":"장면을 사건 후 감시절차 개선 회의로 옮겨 기존 방식의 한계와 개선안을 비교하게 하거나, 당시 절차 준수를 오답으로 처리하지 않는 구성으로 바꾼다."}
-        ]},
-        {"id":"s3","choices":[
-          {"id":"s3a","reason":"오답 판정에 동의한다. 경보 후 남은 시험을 계속하지 않고 중단한 원문의 실제 대응과 다르다.","document":"investigation","page":7,"quote":"제어봉 편차 경보 발생 이후, 운전원은 시험을 중지하고","fromImage":false},
-          {"id":"s3b","reason":"오답 판정에 동의한다. 요구값 지시만으로 실제 위치편차 경보를 무시할 수 없으며 원문도 경보절차에 따른 확인을 기록한다.","document":"investigation","page":16,"quote":"경보절차서에 따라 제어봉위치지시값을 확인하고","fromImage":false},
-          {"id":"s3c","reason":"독립 선택도 이 항목이다. 결과적으로 정지했더라도 원문이 당시 역할·절차에 따른 대응으로 확인한 조치이며, 결과문은 미인지 고장 때문에 조작과 다르게 삽입된 경과를 구분한다.","document":"investigation","page":17,"quote":"운전원은 DRCS의 오동작을 예상할 수 없었던 상황인 것으로 판단함","fromImage":false}
-        ],"issues":[]},
-        {"id":"s4","choices":[
-          {"id":"s4a","reason":"오답 판정에 동의한다. 원인 점검을 절차 수행보다 앞세우기보다 원문처럼 정지 직후 비상절차로 안전기능을 확인해야 한다.","document":"investigation","page":4,"quote":"원자로가 자동으로 정지됨에 따라 운전원은 비상운전절차서","fromImage":false},
-          {"id":"s4b","reason":"오답 판정에 동의한다. 이미 정지한 뒤 제어봉 편차 해소를 계속하는 것보다 필수안전기능 확인이 우선이다.","document":"investigation","page":16,"quote":"반응도제어, 원자로냉각재계통 재고량 및 압력제어 등","fromImage":false},
-          {"id":"s4c","reason":"오답 판정에 동의한다. 방사선 경보가 없다는 것만으로 터빈 복구를 우선할 근거가 없고, 원문은 비상절차 수행을 확인한다.","document":"investigation","page":16,"quote":"비상운전절차서(우선-01 : 원자로 트립후 조치, 우선-02 : 사고진단 및 비상-01 : 원자로 트립)","fromImage":false},
-          {"id":"s4d","reason":"독립 선택도 이 항목이다. 정지 직후 세 비상운전절차를 수행해 필수안전기능을 유지한 원문의 평가와 일치한다.","document":"investigation","page":4,"quote":"발전소 필수안전기능은 적절히 유지되었음을 확인하였다","fromImage":false}
-        ],"issues":[]}
+      "mode": "operator",
+      "blob": "d92d55017d0f8f7cc0c56b2c669ae2f1150e46b9",
+      "verdict": "통과",
+      "scenes": [
+        {
+          "id": "s1",
+          "choices": [
+            {
+              "id": "s1a",
+              "reason": "오답이다. 정상 지시 회복을 확인하지 않고 즉시 인출하는 것은 기록된 조치보다 불필요한 조작을 더한다.",
+              "document": "investigation",
+              "page": 13,
+              "quote": "실제 제어봉을 인출하지는 않은 것을 확인",
+              "fromImage": false
+            },
+            {
+              "id": "s1b",
+              "reason": "최선이다. 당시 실제 조치이며 고장 경보 부재와 사후 선택정보 고착 분석을 함께 설명해 개인 과실로 돌리지 않는다.",
+              "document": "investigation",
+              "page": 13,
+              "quote": "UEL 상태등이 녹색으로 정상 지시가 유지됨에 따라 실제 제어봉을 인출하지는 않은 것을 확인",
+              "fromImage": false
+            },
+            {
+              "id": "s1c",
+              "reason": "오답이다. 인출한계 상태 표시의 이상을 확인 없이 방치하는 선택은 실제 확인 조치와 다르다.",
+              "document": "investigation",
+              "page": 13,
+              "quote": "UEL(Upper Electrical Limit : 상부전기적제한치",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s2",
+          "choices": [
+            {
+              "id": "s2a",
+              "reason": "오답이다. 남은 시험 완료보다 경보절차에 따른 확인이 먼저였음을 기록이 뒷받침한다.",
+              "document": "investigation",
+              "page": 7,
+              "quote": "제어봉 편차 경보 발생 이후, 운전원은 시험을 중지하고",
+              "fromImage": false
+            },
+            {
+              "id": "s2b",
+              "reason": "오답이다. 요구값 지시만으로 실제 위치 편차 경보를 오경보로 단정할 수 없다.",
+              "document": "investigation",
+              "page": 17,
+              "quote": "펄스 카운터 위치지시기는 운전원이 조작 명령하는 요구값을 계산한 제어봉 위치 지시값",
+              "fromImage": false
+            },
+            {
+              "id": "s2c",
+              "reason": "최선이다. 당시 역할과 절차에 부합한 실제 대응이다. 뒤이은 정지는 이 대응의 부적절성을 뜻하지 않는다고 해설한다.",
+              "document": "investigation",
+              "page": 16,
+              "quote": "경보절차서에 따라 제어봉위치지시값을 확인하고 제어봉 편차를 줄이기 위한 조치를 취한 것으로",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s3",
+          "choices": [
+            {
+              "id": "s3a",
+              "reason": "오답이다. 원인 조사 때문에 정지 후 필수안전기능 확인을 늦추는 선택은 실제 절차 수행 순서와 맞지 않는다.",
+              "document": "investigation",
+              "page": 16,
+              "quote": "우선-01 : 원자로 트립후 조치",
+              "fromImage": false
+            },
+            {
+              "id": "s3b",
+              "reason": "오답이다. 정지 후에는 편차를 맞추려 인출하기보다 반응도제어 등 필수안전기능을 확인했다.",
+              "document": "investigation",
+              "page": 16,
+              "quote": "반응도제어, 원자로냉각재계통 재고량 및 압력제어 등 발전소 필수안전기능은 적절히 유지됨",
+              "fromImage": false
+            },
+            {
+              "id": "s3c",
+              "reason": "오답이다. 방사선 확인만으로 터빈 복구를 우선할 수 없고 비상운전절차 수행이 우선이다.",
+              "document": "investigation",
+              "page": 16,
+              "quote": "비상운전절차서(우선-01 : 원자로 트립후 조치, 우선-02 : 사고진단 및 비상-01 : 원자로 트립)",
+              "fromImage": false
+            },
+            {
+              "id": "s3d",
+              "reason": "최선이다. 실제 수행한 비상운전절차와 안전기능 유지 평가에 일치한다.",
+              "document": "investigation",
+              "page": 16,
+              "quote": "원자로가 자동으로 정지됨에 따라 비상운전절차서",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s4",
+          "choices": [
+            {
+              "id": "s4a",
+              "reason": "최선이다. 사건 후 절차 개선 장면으로 명시되어 당시 절차에 따른 감시를 잘못으로 가르치지 않는다.",
+              "document": "investigation",
+              "page": 17,
+              "quote": "막대그래프 화면을 감시하도록 시험절차서를 개선할 것을 요구",
+              "fromImage": false
+            },
+            {
+              "id": "s4b",
+              "reason": "오답이다. 요구값을 더 자주 읽는 것만으로 실제 위치 관측의 한계를 없앨 수 없다.",
+              "document": "investigation",
+              "page": 17,
+              "quote": "원자로차장과 발전팀장은 실제 제어봉 위치의 이상여부를 인지할 수 없었음.",
+              "fromImage": false
+            },
+            {
+              "id": "s4c",
+              "reason": "오답이다. 동시 이동을 놓치는 편차 경보만으로 감시를 대신할 수 없다.",
+              "document": "grade",
+              "page": 5,
+              "quote": "제어봉집합체 4개 모두가 비정상적으로 동시에 삽입/인출되어 위치편차 경보는 발생되지 않음",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        }
       ]
     },
     {
-      "mode":"maintenance",
-      "blob":"1bdb017de04d1d3d3b93627a2fe8e524b49f84d4",
-      "verdict":"수정 필요",
-      "scenes":[
-        {"id":"s1","choices":[
-          {"id":"s1a","reason":"경보 부재만으로 확인을 생략하는 선택보다 기록 확인을 우선한 데 동의한다. 원문은 서버 고장에 대한 인지 경보가 없었다는 설계 한계를 확인한다.","document":"investigation","page":8,"quote":"운전원이 인지할 수 있도록 하는 경보가 설계되어 있지 않음","fromImage":false},
-          {"id":"s1b","reason":"오답 판정에 동의한다. 결선 상태만으로는 MTP 고장 이력에 남은 서버 정지를 확인하지 못한다.","document":"investigation","page":8,"quote":"MTP 내부 데이터링크 서버에 ‘18년 6월 29일 08시 20분부터 연속적인 이상 상태","fromImage":false},
-          {"id":"s1c","reason":"독립 선택도 이 항목이다. MTP의 기록 기능은 당시 존재했고 서버 이상 확인은 원문의 개선 방향에 부합한다. 결과문이 실제 시험 전 수행 기록은 없고 사후 개정 사항임을 명시해 당시의 의무 위반으로 단정하지 않는다.","document":"investigation","page":19,"quote":"제어봉 조작 전에 데이터링크 서버 이상 여부 확인","fromImage":false}
-        ],"issues":[]},
-        {"id":"s2","choices":[
-          {"id":"s2a","reason":"독립 선택도 이 항목이다. 원문은 작업 영향과 선행 보호신호를 배제하고 위치 이력과 명령을 대조해 DRCS 오동작을 확인했다.","document":"investigation","page":6,"quote":"운전원이 입력한 제어신호와 상이하게 동작하였음을 확인함","fromImage":false},
-          {"id":"s2b","reason":"오답 판정에 동의한다. 64번 하나로 범위를 제한하면 앞선 부그룹과 다른 제어봉의 오동작 이력을 놓친다.","document":"investigation","page":7,"quote":"나머지 3개 제어봉이 모두 동일하게 2 step 삽입·인출되는 동작","fromImage":false},
-          {"id":"s2c","reason":"오답 판정에 동의한다. 선행 보호신호가 없다는 것만으로 일시 오류로 종결할 수 없고 DRCS 상세 원인 점검이 요구되었다.","document":"investigation","page":8,"quote":"오동작이 발생된 상세 원인과 사건 발생 당시의 제어봉 오동작간의 연계성","fromImage":false}
-        ],"issues":[]},
-        {"id":"s3","choices":[
-          {"id":"s3a","reason":"오답 판정에 동의한다. 점검에서 결함이 검출되지 않았다는 사실은 고장 서버를 계속 사용해도 된다는 뜻이 아니며 원문에는 이미 재시작 실패 이력이 있다.","document":"investigation","page":26,"quote":"재시작 1회 시도 : 실패","fromImage":false},
-          {"id":"s3b","reason":"독립 선택도 이 항목이다. 서버 교체·정상 동작 확인과 제작사 정밀분석 계획을 나누는 것이 원문의 적합성 평가에 부합한다.","document":"investigation","page":18,"quote":"상세원인을 분석하기 위해 교체한 것으로써 적합한 재발방지대책","fromImage":false},
-          {"id":"s3c","reason":"현장 점검만 계속하는 선택을 최선으로 삼지 않은 데 동의한다. 다만 결과문은 원문의 반출 예정 상태를 반출 완료로 바꾸어 서술한다.","document":"investigation","page":27,"quote":"제작사인 웨스팅하우스로 반출하여 정밀 원인 분석할 예정임","fromImage":false}
-        ],"issues":[
-          {"code":"H3","severity":"높음","where":"s3c outcomeText","problem":"‘서버는 교체 후 제작사로 반출됐어요’라고 반출 완료를 확정한다. 보고서는 서버 교체·정상 동작 확인은 완료로 쓰지만 제작사 반출·정밀분석은 예정 또는 계획으로만 기록한다.","source":"investigation 8쪽: 추후 제작사인 웨스팅하우스에 반출하여 정밀 원인분석을 수행할 예정임을 제시하였다. 27쪽: 제작사인 웨스팅하우스로 반출하여 정밀 원인 분석할 예정임.","suggestion":"교체 완료와 제작사 반출·원인분석 계획을 구분해 ‘서버를 교체했고, 고장 서버는 제작사로 반출해 분석할 예정이었어요’로 고친다."}
-        ]},
-        {"id":"s4","choices":[
-          {"id":"s4a","reason":"오답 판정에 동의한다. 원문은 기술검토에 더해 실제 오동작의 재분석과 재현시험으로 인과관계를 확인했다.","document":"investigation","page":16,"quote":"재현시험을 통해 데이터링크 서버 고장이 DRCS 오작동을 발생시킨 직접적인 원인","fromImage":false},
-          {"id":"s4b","reason":"오답 판정에 동의한다. 저장 정보를 지우기보다 실제 저장 패턴을 확인해 오동작 경로를 분석하는 것이 이 장면의 목적에 맞는다.","document":"investigation","page":11,"quote":"각 제어기에 저장된 제어봉 선택 정보를 확인하였다","fromImage":false},
-          {"id":"s4c","reason":"오답 판정에 동의한다. 확인된 명령·저장 정보 불일치를 두고 기계 고착만 먼저 조사하기보다 신호 조건으로 재현하는 원문의 경로가 적절하다.","document":"investigation","page":15,"quote":"Moving Cabinet의 UL, LL의 동작 신호가 없음에 따라 중력에 의해","fromImage":false},
-          {"id":"s4d","reason":"독립 선택도 이 항목이다. 같은 조건을 모사해 동일 오동작이 재현되었고 조사팀도 직접 원인 확인으로 평가했다.","document":"investigation","page":15,"quote":"기록된 제어봉 오동작과 동일한 오동작이 재현됨을 확인함","fromImage":false}
-        ],"issues":[]}
+      "mode": "maintenance",
+      "blob": "8eeecf17a21fea3b2e60add5adc2b3c8a7802f38",
+      "verdict": "통과",
+      "scenes": [
+        {
+          "id": "s1",
+          "choices": [
+            {
+              "id": "s1a",
+              "reason": "오답이다. 주제어실 무경보는 내부 서버의 정상 증거가 아니며 당시 고장 기록은 별도로 남았다.",
+              "document": "investigation",
+              "page": 8,
+              "quote": "이를 운전원이 인지할 수 있도록 하는 경보가 설계되어 있지 않음을 확인",
+              "fromImage": false
+            },
+            {
+              "id": "s1b",
+              "reason": "오답이다. 결선 육안 점검만으로 내부 통신서버 상태까지 확인했다고 볼 수 없다.",
+              "document": "investigation",
+              "page": 8,
+              "quote": "캐비닛 내부 결선 상태 점검, 논리 캐비닛 기능 점검, MTP 고장 기록 검토",
+              "fromImage": false
+            },
+            {
+              "id": "s1c",
+              "reason": "최선이다. 사후 절차 개선을 근거로 제안한 예방 행동이며 당시 실시 기록 부재를 명시해 역사적 사실과 구별한다.",
+              "document": "investigation",
+              "page": 19,
+              "quote": "제어봉 조작 전에 데이터링크 서버 이상 여부 확인",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s2",
+          "choices": [
+            {
+              "id": "s2a",
+              "reason": "최선이다. 작업·보호신호 배제와 명령 대 위치 이력 비교는 실제 원인 점검과 일치한다.",
+              "document": "investigation",
+              "page": 6,
+              "quote": "운전원이 입력한 제어신호와 상이하게 동작하였음을 확인함.",
+              "fromImage": false
+            },
+            {
+              "id": "s2b",
+              "reason": "오답이다. 마지막 64번에 국한하면 여러 부그룹에 걸친 오동작을 놓친다.",
+              "document": "investigation",
+              "page": 6,
+              "quote": "정지그룹 A의 부그룹 2, 3, 16의 개별 제어봉",
+              "fromImage": false
+            },
+            {
+              "id": "s2c",
+              "reason": "오답이다. 선행 보호신호가 없었다는 이유만으로 일시 오류라 결론낼 수 없고 상세 원인 분석이 요구됐다.",
+              "document": "investigation",
+              "page": 8,
+              "quote": "DRCS에 기록된 고장 이력 검토, DRCS 기능 건전성 점검",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s3",
+          "choices": [
+            {
+              "id": "s3a",
+              "reason": "오답이다. 이미 실패 이력이 있고 고장 원인도 미도출이므로 단순 재시작 후 계속 사용은 근거가 부족하다.",
+              "document": "investigation",
+              "page": 26,
+              "quote": "프로그램 재시작 시도 (재시작 1회 시도 : 실패)",
+              "fromImage": false
+            },
+            {
+              "id": "s3b",
+              "reason": "최선이다. 교체 완료와 고장 서버 제작사 분석 계획을 구별하여 적절히 표현했다.",
+              "document": "investigation",
+              "page": 18,
+              "quote": "MTP 데이터링크 서버를 교체하고 정상 동작을 확인",
+              "fromImage": false
+            },
+            {
+              "id": "s3c",
+              "reason": "오답이다. 현장 분석의 한계가 확인되어 교체와 제작사 분석을 병행한 방안이 타당하다. 반출을 완료로 쓰지 않았다.",
+              "document": "investigation",
+              "page": 27,
+              "quote": "프로그램소스코드 적절성 확인 자체분석 불가",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s4",
+          "choices": [
+            {
+              "id": "s4a",
+              "reason": "오답이다. 기술검토만으로 종결하지 않고 실제 재현과 비교해 인과관계를 검증했다.",
+              "document": "investigation",
+              "page": 15,
+              "quote": "금번 원자로 자동정지 직전에 수행된 제어봉집합체 운전가능성 시험에서 기록된 제어봉 오동작과 동일한 오동작이 재현됨을 확인함.",
+              "fromImage": false
+            },
+            {
+              "id": "s4b",
+              "reason": "오답이다. 저장정보가 원인 분석의 증거인데 이를 지우는 교체부터 하는 것은 확인 순서에 맞지 않는다.",
+              "document": "investigation",
+              "page": 11,
+              "quote": "Selecting Cabinet과 Moving Cabinet의 각 제어기에 저장된 제어봉 선택 정보를 확인하였다.",
+              "fromImage": false
+            },
+            {
+              "id": "s4c",
+              "reason": "오답이다. 확보한 패턴과 코일 동작 분석을 재현으로 확인하는 것이 기계 분해 우선보다 해당 증거에 맞는다.",
+              "document": "investigation",
+              "page": 15,
+              "quote": "Moving Cabinet의 UL, LL의 동작 신호가 없음에 따라 중력에 의해",
+              "fromImage": false
+            },
+            {
+              "id": "s4d",
+              "reason": "최선이다. 기록된 오동작의 재현으로 서버 고장과 제어봉 동작의 연계를 검증한 실제 조사다.",
+              "document": "investigation",
+              "page": 15,
+              "quote": "개별 제어봉을 선택한 이후 데이터링크 서버 고장을 모사하여",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        }
       ]
     },
     {
-      "mode":"other",
-      "blob":"d8c0891508e9d92949651b0ffc13ef519dc89de3",
-      "verdict":"수정 필요",
-      "scenes":[
-        {"id":"s1","choices":[
-          {"id":"s1a","reason":"독립 선택도 이 항목이다. 원문은 두 경보 신설뿐 아니라 유사 설비 확대점검을 수행해 CPM 두 설비의 경보도 개선했다.","document":"investigation","page":19,"quote":"총 66개 설비 중 주제어실, 원격정지실의 CPM","fromImage":false},
-          {"id":"s1b","reason":"서버 경보만으로 범위를 제한하는 선택을 최선으로 삼지 않은 데 동의한다. 원문은 고장을 인지할 수 없는 유사 사례까지 확인했다.","document":"investigation","page":19,"quote":"설비 내부의 고장 발생 시 운전원이 확인할 수 있는 경보가 없는 유사 사례","fromImage":false},
-          {"id":"s1c","reason":"오답 판정에 동의한다. 기록을 남기는 구조만으로 고장을 인지하지 못했던 사건이므로 원문은 경보 신설을 적합한 설계개선으로 평가한다.","document":"investigation","page":18,"quote":"경보 신설은 금번 사건의 직접적인 원인에 대한 개선 조치","fromImage":false}
-        ],"issues":[]},
-        {"id":"s2","choices":[
-          {"id":"s2a","reason":"오답 판정에 동의한다. 교육받고 절차를 따른 근무조의 재교육만으로 끝내면 원문이 지적한 인지 수단과 절차의 한계를 고치지 못한다. 해설은 개인 귀책을 부인한다.","document":"investigation","page":17,"quote":"절차서에 따라 판단하였으며, 데이터링크 서버 오류로 인한 DRCS 이상 상태에 대한 경보가 없음","fromImage":false},
-          {"id":"s2b","reason":"오답 판정에 동의한다. 편차 경보 조정만으로는 여러 제어봉의 동시 이동을 탐지할 수 없다.","document":"grade","page":5,"quote":"부그룹내 제어봉집합체 4개 모두가 비정상적으로 동시에 삽입/인출","fromImage":false},
-          {"id":"s2c","reason":"독립 선택도 이 항목이다. 감시화면 명확화와 조작 전후 확인을 절차에 넣은 원문의 개선 내용과 일치한다.","document":"investigation","page":19,"quote":"제어봉 위치 감시를 위한 운전원 감시화면 명확화를 반영하여 시험절차서를 개정","fromImage":false}
-        ],"issues":[]},
-        {"id":"s3","choices":[
-          {"id":"s3a","reason":"오답 판정에 동의한다. 교체만으로 재발 영향을 평가하지 않는 것과 달리 원문은 재발 시 안전·제어기능 분석을 요구했다.","document":"investigation","page":17,"quote":"데이터링크의 고장 재발 시에도 DRCS에 요구되는 안전기능 수행","fromImage":false},
-          {"id":"s3b","reason":"독립 선택도 이 항목이다. 원문은 재발 시 안전정지·급감발과 출력조절 기능의 영향을 설계 자료로 확인했다.","document":"investigation","page":18,"quote":"안전신호에 의해 제어봉이 정상적으로 삽입되는 원자로정지 안전기능","fromImage":false},
-          {"id":"s3c","reason":"이 장면의 최선으로 삼지 않은 데 동의한다. 원문은 근본원인분석을 장기로 두면서 재발 영향과 대책을 평가해 재가동에 문제가 없다고 판단했다.","document":"investigation","page":21,"quote":"기술적 측면에서 신고리 3호기 재가동은 문제가 없는 것으로 판단한다","fromImage":false}
-        ],"issues":[
-          {"code":"H4","severity":"높음","where":"s3 narrative 첫 문장","problem":"‘직접적인 원인은 서버를 제작사로 반출해 분석한 뒤에야 나와요’는 향후 분석에서 원인이 규명된다는 사실을 확정한다. 원문은 직접 원인을 도출하지 못했고 반출·분석할 계획이라는 데 그쳐 분석 결과를 보장하지 않는다.","source":"investigation 8쪽: 데이터링크 서버 고장의 직접적인 원인은 도출하지 못하였으며 … 추후 제작사인 웨스팅하우스에 반출하여 정밀 원인분석을 수행할 예정임을 제시하였다.","suggestion":"‘직접적인 원인은 아직 도출하지 못했고, 서버를 제작사로 반출해 정밀 원인분석을 수행할 예정이에요’로 현재의 미확인 상태와 계획만 적는다."}
-        ]},
-        {"id":"s4","choices":[
-          {"id":"s4a","reason":"오답 판정에 동의한다. 서버 고장 경보만으로 끝내지 않고 DRCS의 다른 이상도 확인할 논리를 추가한 원문에 못 미친다.","document":"investigation","page":20,"quote":"데이터링크 서버 고장 외에도 MTP를 포함한 DRCS의 이상 동작","fromImage":false},
-          {"id":"s4b","reason":"이중화만 검토하는 선택보다 정보 불일치 확인을 우선한 데 동의한다. 이중화 자체가 부적절하다는 원문 평가는 없지만 제시된 단독 대책은 원문의 이상 탐지 개선을 포함하지 않는다.","document":"investigation","page":20,"quote":"제어봉 선택 정보를 비교하는 논리 추가 반영","fromImage":false},
-          {"id":"s4c","reason":"오답 판정에 동의한다. 원문에 있는 운영기술지침서상 운전가능성 확인 시험을 줄이는 것은 확인된 제어 논리 문제를 고치는 방안이 아니다.","document":"investigation","page":3,"quote":"각 제어봉의 운전가능성을 확인하는 시험(주기: 3개월)","fromImage":false},
-          {"id":"s4d","reason":"독립 선택도 이 항목이다. 생성 정보와 저장 정보를 비교해 DRCS 이상을 확인하는 장기계획을 원문이 적합하다고 평가한다.","document":"investigation","page":20,"quote":"이상 동작 시 이를 확인할 수 있도록 동작 논리를 개선하는 방안","fromImage":false}
-        ],"issues":[]}
+      "mode": "other",
+      "blob": "f3f0aae957289877b91f15cbf8c38ff65324c933",
+      "verdict": "통과",
+      "scenes": [
+        {
+          "id": "s1",
+          "choices": [
+            {
+              "id": "s1a",
+              "reason": "최선이다. 서버뿐 아니라 유사한 무경보 고장 구조를 확대 점검한 실제 개선과 일치한다.",
+              "document": "investigation",
+              "page": 19,
+              "quote": "총 66개 설비 중 주제어실, 원격정지실의 CPM(Control Panel Multiplexer) 설비(2개)",
+              "fromImage": false
+            },
+            {
+              "id": "s1b",
+              "reason": "오답이다. 데이터링크 서버 하나에만 범위를 제한하면 MTP와 유사 설비의 인지 공백을 남긴다.",
+              "document": "investigation",
+              "page": 18,
+              "quote": "MTP와 데이터링크 서버 고장 발생 시 운전원이 이를 인지할 수 있도록 경보를 각각 신설.",
+              "fromImage": false
+            },
+            {
+              "id": "s1c",
+              "reason": "오답이다. 기록 열람 안내만으로 당시 드러난 운전원 경보 공백을 직접 개선하지 못한다.",
+              "document": "investigation",
+              "page": 26,
+              "quote": "MMIS 경보서버에서 해당 고장에 대한 운전원 경보 설계 없음",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s2",
+          "choices": [
+            {
+              "id": "s2a",
+              "reason": "오답이다. 당시 절차와 인지 수단의 한계가 확인됐으므로 근무조 재교육만으로 종결할 근거가 없다.",
+              "document": "investigation",
+              "page": 17,
+              "quote": "교육받은 바와 같이 인지하고 절차서에 따라 판단하였으며",
+              "fromImage": false
+            },
+            {
+              "id": "s2b",
+              "reason": "오답이다. 함께 움직이는 경우 경보가 없었으므로 경보 설정만으로 감시 개선을 대신할 수 없다.",
+              "document": "grade",
+              "page": 5,
+              "quote": "위치편차 경보는 발생되지 않음",
+              "fromImage": false
+            },
+            {
+              "id": "s2c",
+              "reason": "최선이다. 화면과 조작 전후 확인을 절차에 반영한 실제 개선에 맞는다.",
+              "document": "investigation",
+              "page": 19,
+              "quote": "제어봉 위치 감시를 위한 운전원 감시화면 명확화를 반영하여 시험절차서를 개정함.",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s3",
+          "choices": [
+            {
+              "id": "s3a",
+              "reason": "오답이다. 원인이 미확정인 이상 교체 사실만으로 재발 영향 검토를 생략할 수 없다.",
+              "document": "investigation",
+              "page": 17,
+              "quote": "데이터링크의 고장 재발 시에도 DRCS에 요구되는 안전기능 수행을 위한 작동을 포함한 제어기능",
+              "fromImage": false
+            },
+            {
+              "id": "s3b",
+              "reason": "최선이다. 재발 때 안전정지와 제어기능 유지 여부를 설계 분석으로 확인한 원문에 부합한다.",
+              "document": "investigation",
+              "page": 18,
+              "quote": "안전신호에 의해 제어봉이 정상적으로 삽입되는 원자로정지 안전기능을 적절히 수행",
+              "fromImage": false
+            },
+            {
+              "id": "s3c",
+              "reason": "오답이다. 분석은 장기 계획으로 계속하되 재발 영향·단기조치 평가에 근거한 기술적 재가동 판단과 구별했다.",
+              "document": "investigation",
+              "page": 19,
+              "quote": "데이터링크 서버 반출(웨스팅하우스) 후 고장 원인에 대한 정밀 원인분석",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "s4",
+          "choices": [
+            {
+              "id": "s4a",
+              "reason": "오답이다. 서버 경보 신설 외의 DRCS 이상까지 확인하는 논리 보강이 장기 대책이었다.",
+              "document": "investigation",
+              "page": 20,
+              "quote": "MTP를 포함한 DRCS의 이상 동작 시 이를 확인할 수 있도록 동작 논리를 개선",
+              "fromImage": false
+            },
+            {
+              "id": "s4b",
+              "reason": "오답이다. 원문에 없는 이중화만으로 대신하지 않고 선택정보 불일치를 확인하는 개선이 요구된다.",
+              "document": "investigation",
+              "page": 20,
+              "quote": "제어봉 선택 정보를 비교하는 논리 추가 반영",
+              "fromImage": false
+            },
+            {
+              "id": "s4c",
+              "reason": "오답이다. 요구된 점검 주기를 줄이는 것은 제어정보 전달 실패의 원인 개선과 다르다.",
+              "document": "investigation",
+              "page": 3,
+              "quote": "각 제어봉의 운전가능성을 확인하는 시험(주기: 3개월)",
+              "fromImage": false
+            },
+            {
+              "id": "s4d",
+              "reason": "최선이다. 선택정보 비교 논리는 실제 장기 계획으로 제시됐으며 이미 설치 완료했다고 주장하지 않는다.",
+              "document": "investigation",
+              "page": 20,
+              "quote": "데이터링크 서버 고장 외에도 MTP를 포함한 DRCS의 이상 동작 시 이를 확인",
+              "fromImage": false
+            }
+          ],
+          "issues": []
+        }
       ]
     }
+  ],
+  "recheck04Notes": [
+    "04차 operator: 원문 조사1~30쪽·등급1~9쪽을 먼저 읽고 선택 전 정보만 별도 출력하여 b/c/d/a 선택 후 정답키·해설을 대조했다. 6월 서버정지·기존 선택패턴 잔존→8월 시험 오동작·편차경보→64번 인출명령 뒤 실제 삽입→DNBR 저 자동정지→비상절차 수행으로 경과를 정리했다. s4는 사건 후 개선이므로 실제 당시 감시방식을 오답 처리하던 H2는 해소됐다. 높음·보통 지적 없음.",
+    "04차 maintenance: 선택 c/a/b/d를 먼저 기록하고 전 선택지 해설·근거를 대조했다. s3c는 반출 예정과 교체 완료를 구분하여 이전 H3 해소. 서버 고장 자체의 정밀원인은 여전히 미확정이며 원문 밖 결과를 보충하지 않았다. 높음·보통 지적 없음.",
+    "04차 other: 선택 a/c/b/d와 정답키 일치. 제작사 분석은 예정으로만 적혀 이전 H4 해소. 3절 해당 사건 누적지적은 판단 후 읽고 시각 차이·예방형 최선·반출 상태를 재확인했다. 다만 앞서 한울1 항목을 찾는 출력에 3절 공통표 일부가 함께 노출되어, 새울1 등 이후 사건의 일반 유의사항까지 완전 차단된 맹검은 아니다. 이전 결과 파일은 이 판단 후에만 저장용으로 읽었다. 원문 외 제작사 보고서·실제 절차서는 미확인. 높음·보통 지적 없음.",
+    "04차 이미지 후속확인: 조사9·12·14·15·22·25·29·30 및 등급7·8쪽을 렌더 이미지로 확인해 신호 경로·패턴·오동작 위치변화와 본문을 대조했다."
   ]
 }
