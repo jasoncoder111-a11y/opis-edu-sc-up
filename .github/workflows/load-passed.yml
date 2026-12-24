@@ -1,8 +1,10 @@
-name: load-passed (교차 검수 통과분 일괄 적재)
+name: load-passed (교차 검수 통과분 일괄 적재·게시)
 
-# 수동 실행. content/crosscheck/의 판정이 `통과`인 시나리오만 골라 검수 대기로 적재한다 (pipeline/load_passed.py, docs/15 1절).
-# 순서: 미리보기(DB 접속 없음) → 요약에서 목록 확인 → Review deployments 승인 1번 → 적재.
-# 게시는 사람만 /admin/scenarios에서 한다. 구조화는 바꾸지 않는다. AI 호출 없음.
+# 수동 실행. content/crosscheck/의 판정이 `통과`인 시나리오만 골라 적재하고, publish가 켜져 있으면 게시까지 한다 (pipeline/load_passed.py, docs/15 1절).
+# 순서: 미리보기(DB 접속 없음) → 요약에서 목록 확인 → Review deployments 승인 1번 → 적재·게시.
+# 승인하는 사람이 미리보기 목록을 보고 게시를 결정한다 (KO 결정 12-24). 사람이 고치거나 반려하거나 내린 시나리오는 게시하지 않는다.
+# 게시 기록은 하나뿐인 관리자 계정으로 남는다. 관리자가 여럿이면 Secrets PUBLISHER_ID(profiles.id)로 정한다.
+# 구조화는 바꾸지 않는다. AI 호출 없음.
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +14,10 @@ on:
         default: ""
       dry_run:
         description: "목록만 확인하고 DB에 쓰지 않음"
+        type: boolean
+        default: true
+      publish:
+        description: "승인하면 게시까지 함 (끄면 검수 대기로 적재만)"
         type: boolean
         default: true
 
@@ -34,12 +40,14 @@ jobs:
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
       - run: python -m pip install -r pipeline/requirements.txt
-      - name: 적재할 목록 (DB 접속 없음)
+      - name: 적재·게시할 목록 (DB 접속 없음)
         env:
           EVENTS: ${{ inputs.events }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
           set -o pipefail
           read -r -a targets <<< "$EVENTS"
+          if [ "$PUBLISH" = true ]; then targets=(--publish "${targets[@]}"); fi
           python -m pipeline.load_passed --dry-run "${targets[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
 
   load:
@@ -56,12 +64,16 @@ jobs:
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
       - run: python -m pip install -r pipeline/requirements.txt
-      - name: DB 적재 (검수 대기, 게시 안 함)
+      - name: DB 적재 (publish가 켜져 있으면 게시까지)
         env:
+          PUBLISHER_ID: ${{ secrets.PUBLISHER_ID }}
+          PUBLISH_NOTE: "AI 교차 검수 통과분 일괄 게시 (load-passed ${{ github.run_id }}, 실행 ${{ github.actor }})"
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           EVENTS: ${{ inputs.events }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
           set -o pipefail
           bash scripts/check-db-url.sh
           read -r -a targets <<< "$EVENTS"
+          if [ "$PUBLISH" = true ]; then targets=(--publish "${targets[@]}"); fi
           python -m pipeline.load_passed "${targets[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

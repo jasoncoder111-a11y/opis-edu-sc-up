@@ -7,7 +7,7 @@
 상태 정하기 (scenario_status):
   qa_status passed / needs_attention → status 'review' (사람 검수 대기열 /admin/scenarios에 보인다)
   그 밖(pending 등)                  → status 'draft'
-  게시(published)는 사람만 한다 (review_scenario 함수). 적재는 절대 게시하지 않는다.
+  게시(published)는 사람만 한다 (review_scenario 함수, 교차 검수 통과분 일괄 게시는 load_passed.py --publish). 이 모듈은 절대 게시하지 않는다.
 
 재적재(같은 사건·직무)와 게시본 보호 (plan_scenario):
   - 한 번도 게시 승인(reviews.decision='approve')을 받지 않은 미게시 시나리오가 있으면 그 행을 **제자리에서 교체**한다

@@ -2,7 +2,7 @@
 
 KINS OPIS 사건조사보고서·등급평가 PDF를 읽어 **구조화 JSON**과 **직무별 시뮬레이션 초안**을 만들고,
 AI 검수루프와 출처 기록까지 남기는 Python 배치입니다 (04_TRD 6절). 결과는 `pipeline/out/`(gitignore)에 JSON으로 저장하고,
-`load` 단계가 Supabase에 **초안·검수 대기**로 적재합니다. **게시는 사람만** 합니다(`/admin/scenarios`).
+`load` 단계가 Supabase에 **초안·검수 대기**로 적재합니다. **게시는 사람만** 합니다(`/admin/scenarios`, 교차 검수 통과분은 `load-passed.yml` 승인 한 번으로 일괄 게시).
 
 ## 단계
 
