@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { contentReader } from "@/composition";
 import { learnerEvents } from "@/composition.server";
 import { EventFigures } from "@/features/figures/EventFigures";
+import { FirstVisitTips } from "@/features/guide/FirstVisitTips";
 import { EventScenarioList } from "@/features/library/EventScenarioList";
 import { EventDetailTabs } from "@/features/library/EventStructureView";
 import { MyPlantBadge } from "@/features/library/MyPlantBadge";
@@ -58,12 +59,14 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
       {/* F-RAG-01: 사건 상세에서 AI 조사관에게 묻기 (05_UXUI 5.8) */}
       <RagSheet eventId={event.id} events={events} loginNext={`/events/${encodeURIComponent(event.id)}`} />
 
-      <Card>
-        <h2 className="mb-2 font-semibold">시뮬레이션</h2>
-        <Suspense fallback={<p className="text-ink-sub">시뮬레이션을 불러오는 중…</p>}>
-          <EventScenarioList event={event} />
-        </Suspense>
-      </Card>
+      <div data-guide="event-sim">
+        <Card>
+          <h2 className="mb-2 font-semibold">시뮬레이션</h2>
+          <Suspense fallback={<p className="text-ink-sub">시뮬레이션을 불러오는 중…</p>}>
+            <EventScenarioList event={event} />
+          </Suspense>
+        </Card>
+      </div>
 
       <Suspense
         fallback={
@@ -113,6 +116,9 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[id
           }
         />
       </Suspense>
+
+      {/* 화면별 첫 방문 안내 (09 G2) */}
+      <FirstVisitTips screen="event" />
     </div>
   );
 }

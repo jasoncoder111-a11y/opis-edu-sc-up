@@ -1,8 +1,10 @@
 "use client";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { markDone } from "@/domain/guide";
 import { mascotFor } from "@/domain/mascot";
 import { RAG_DAILY_LIMIT, RAG_MAX_QUESTION } from "@/domain/rag";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
+import { updateGuide } from "@/features/progress/useProgress";
 import { ButtonLink } from "@/features/ui";
 import { RAG_FALLBACK_MESSAGE, toRagView, type RagEventFiles, type RagView } from "./ragView";
 
@@ -59,6 +61,8 @@ export function RagSheet({
       next = { kind: "error", message: RAG_FALLBACK_MESSAGE, remaining: null };
     }
     setView(next);
+    // 처음 5단계 ④ "AI 조사관에게 한 번 묻기" (09 G3): 답을 받으면(근거 없음 답 포함) 체크. 로그인 안내·한도·장애는 세지 않는다
+    if (next.kind === "answer") void updateGuide((g) => markDone(g, "askedAi"));
     if ("remaining" in next && next.remaining !== null) setRemaining(next.remaining);
     setLoading(false);
   };
@@ -76,6 +80,7 @@ export function RagSheet({
         ref={trigger}
         type="button"
         aria-haspopup="dialog"
+        data-guide="rag"
         onClick={() => dialog.current?.showModal()}
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-button border border-line bg-surface px-4 font-semibold text-primary"
       >

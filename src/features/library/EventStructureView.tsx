@@ -90,7 +90,7 @@ export async function EventDetailTabs({
           ),
         },
         { id: "figures", label: "그림", content: figures },
-        { id: "original", label: "원문", content: original },
+        { id: "original", label: "원문", content: original, guide: "event-original" },
       ]}
     />
   );

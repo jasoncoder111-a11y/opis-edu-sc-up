@@ -23,6 +23,8 @@ describe("배치 규칙 (10_캐릭터_웅찌_적용계획 4절)", () => {
     expect(mascotFor({ screen: "home", hour: 23 })?.pose).toBe("po_03");
     expect(mascotFor({ screen: "home", hour: 3 })?.pose).toBe("po_03");
     expect(mascotFor({ screen: "home", hour: 6 })?.pose).toBe("po_01");
+    // 처음 5단계 완료 안내(09 G3): 인사 대신 에너지 폭발 M 하나
+    expect(mascotFor({ screen: "home", hour: 9, guideComplete: true })).toEqual({ pose: "po_13", size: "M" });
   });
   it("빈 상태에만 나오는 화면", () => {
     expect(mascotFor({ screen: "library", resultCount: 0 })?.pose).toBe("po_08");
