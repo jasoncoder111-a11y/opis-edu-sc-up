@@ -33,7 +33,10 @@ const THEME_EPOCH = "2024-01-01";
 
 // ── 날짜 ────────────────────────────────────────────────────────────
 
-/** 주어진 시각의 서울 날짜 (YYYY-MM-DD) */
+/**
+ * 주어진 시각의 서울 날짜 (YYYY-MM-DD). 앱의 학습일 기준 하나 — 연속일·3분 도전·주간 테마·팀 주·오늘의 사건이 모두 쓴다.
+ * 사용자는 모두 한국에 있어 기기 시간대 대신 서울로 고정한다 (T8.5).
+ */
 export function seoulDate(now: Date): string {
   return new Date(now.getTime() + KST_OFFSET_MS).toISOString().slice(0, 10);
 }

@@ -63,7 +63,7 @@ export interface CompletionEvent {
   event: Pick<OpisEvent, "id" | "inesGrade" | "safetyCultureUpgrade">;
   bestChoices: number;
   mistakes: Omit<Note, "id" | "createdAt" | "kind">[];
-  today: string; // YYYY-MM-DD (사용자 시간대 기준)
+  today: string; // YYYY-MM-DD (서울 기준 학습일, gamification/daily의 seoulDate)
   now: string; // ISO
 }
 

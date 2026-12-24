@@ -16,7 +16,8 @@ import {
   type SimAction,
   type SimState,
 } from "@/content-types/simulation/engine";
-import { localToday, useProgress } from "@/features/progress/useProgress";
+import { seoulToday } from "@/features/daily/today";
+import { useProgress } from "@/features/progress/useProgress";
 import { BadgeToast } from "@/features/gamification/BadgeToast";
 import { takeUnseenTiers } from "@/features/reward/badgeToastSeen";
 import { rewardFeedback } from "@/features/reward/feedback";
@@ -89,7 +90,7 @@ export function SimPlayer({
             body: `${sc.clockLabel} ${sc.question} → ${best.correctAction}`,
           };
         }),
-      today: localToday(),
+      today: seoulToday(),
       now: new Date().toISOString(),
     });
     save(r.progress);
