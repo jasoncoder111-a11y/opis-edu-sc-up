@@ -15,7 +15,8 @@ const toneClass: Record<Tone, string> = {
   culture: "bg-culture/15 text-sky-700 dark:text-sky-300 border-transparent",
   rare: "bg-rare/15 text-purple-700 dark:text-purple-300 border-transparent",
   xp: "bg-xp/15 text-green-800 dark:text-green-300 border-transparent",
-  caution: "bg-caution/15 text-amber-700 dark:text-amber-300 border-transparent",
+  // 노란 바탕(15%) 위 글자 대비 4.5:1 이상: 라이트 amber-800 약 6.3:1(amber-700은 4.47:1), 다크 amber-300 약 9.3:1 (05_UXUI 2.1·7절)
+  caution: "bg-caution/15 text-amber-800 dark:text-amber-300 border-transparent",
 };
 
 export function Chip({ children, tone = "neutral" }: { children: ReactNode; tone?: Tone }) {

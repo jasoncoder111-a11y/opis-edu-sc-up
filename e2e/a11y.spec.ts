@@ -84,6 +84,28 @@ for (const scheme of SCHEMES) {
       }
     });
 
+    // 상세·필터 주소와 넓은 화면(PC 좌측 사이드바 레이아웃)도 로컬 모드에서 그려지는 만큼 본다.
+    // 데이터가 있는 목록·상세·고치기 상태는 관리자 세션(Supabase)이 있어야 그려져 CI에서 열 수 없다 (06_tasklist T8.2).
+    test("관리자 화면: 상세·필터 주소와 넓은 화면 (로컬 모드 안내)", async ({ page }) => {
+      const paths = [
+        "/admin/events?id=10000000-0000-0000-0000-000000000001",
+        "/admin/events?status=review&grade=1",
+        "/admin/scenarios?id=20000000-0000-0000-0000-000000000003",
+        "/admin/scenarios?status=review",
+        "/admin/structure?event=10000000-0000-0000-0000-000000000001",
+        "/admin/figures?status=draft&page=2",
+      ];
+      for (const width of [412, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const path of paths) {
+          await page.goto(path);
+          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          await expect(page.getByText(/기능은 서버\(Supabase\) 연결 후에/)).toBeVisible();
+          await expectNoAxeViolations(page, `${path} · ${width}px`);
+        }
+      }
+    });
+
     test("온보딩 2단계(노형·발전소)와 설정 카드 고르기 (T3.16)", async ({ page }) => {
       await page.goto("/onboarding");
       const job = page.getByRole("button", { name: /기타/ });
