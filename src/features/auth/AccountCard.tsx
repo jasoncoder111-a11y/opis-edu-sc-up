@@ -2,6 +2,7 @@ import Link from "next/link";
 import { authReader } from "@/composition.server";
 import { adminNavItems } from "@/domain/adminNav";
 import { currentStaffRole } from "@/features/admin/currentStaffRole";
+import { SignOutButton } from "@/features/notifications/SignOutButton";
 import { ButtonLink, Card } from "@/features/ui";
 
 /** 나 화면의 계정 칸. 세션을 읽으므로 Suspense 안에서 쓴다. */
@@ -17,11 +18,7 @@ export async function AccountCard() {
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <p className="truncate text-ink-sub">{user.email ?? "로그인됨"}</p>
-            <form action="/auth/signout" method="post">
-              <button type="submit" className="min-h-12 rounded-button border border-line px-4 text-caption">
-                로그아웃
-              </button>
-            </form>
+            <SignOutButton />
           </div>
           {adminLinks.length > 0 && (
             <div className="flex flex-wrap gap-x-5">
