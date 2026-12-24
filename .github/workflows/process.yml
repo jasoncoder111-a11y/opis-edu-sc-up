@@ -22,6 +22,8 @@ jobs:
   process:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    # 끝에 DB 적재가 있고 dry_run이 없어 실행마다 담당자 승인을 기다린다
+    environment: production
     env:
       # 시크릿 값이 아니라 "등록됐는지"만 단계 조건에 쓴다 (secrets는 if에서 직접 못 읽음)
       HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
