@@ -11,6 +11,7 @@ import { supabaseFigureReview } from "@/adapters/supabase/figureReview";
 import { supabaseInviteAdmin } from "@/adapters/supabase/invites";
 import { supabaseProvenanceReader } from "@/adapters/supabase/provenance";
 import { supabaseProgressStore } from "@/adapters/supabase/progress";
+import { supabasePeerChoiceStats } from "@/adapters/supabase/peerStats";
 import { supabaseScenarioReview } from "@/adapters/supabase/scenarioReview";
 import { supabaseScenarioReader } from "@/adapters/supabase/scenarios";
 import { supabaseTeamLeague } from "@/adapters/supabase/teamLeague";
@@ -42,6 +43,7 @@ import type { FigureReviewAdmin } from "@/ports/figureReview";
 import type { InviteAdmin } from "@/ports/invites";
 import type { ProvenanceReader } from "@/ports/provenance";
 import type { ProgressStore } from "@/ports/progressStore";
+import type { PeerChoiceStats } from "@/ports/peerStats";
 import type { ScenarioReviewAdmin } from "@/ports/scenarioReview";
 import type { TeamLeague } from "@/ports/teamLeague";
 import type { UserRoleAdmin } from "@/ports/userRoles";
@@ -60,6 +62,8 @@ export const structureReview: StructureReviewAdmin | null = serverMode === "supa
 /** 검수 화면 내용 고치기 (T6.3, 스태프, DB 함수 edit_content). 로컬 모드는 null */
 export const contentEditor: ContentEditor | null = serverMode === "supabase" ? supabaseContentEditor : null;
 export const progressStore: ProgressStore | null = serverMode === "supabase" ? supabaseProgressStore : null;
+/** 결과 시트 동료 통계 (T3.7, DB 함수 record_scene_answer·scene_choice_stats). 로컬 모드는 null → 표시 없음 (지어낸 숫자 없음) */
+export const peerChoiceStats: PeerChoiceStats | null = serverMode === "supabase" ? supabasePeerChoiceStats : null;
 export const inviteAdmin: InviteAdmin | null = serverMode === "supabase" ? supabaseInviteAdmin : null;
 /** 가입한 사용자의 역할 변경 (T6.6, 관리자) */
 export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? supabaseUserRoleAdmin : null;
