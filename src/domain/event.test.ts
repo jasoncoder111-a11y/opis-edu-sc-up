@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   applyEventCorrections,
   cardRarity,
+  eventJobsOf,
   eventOfTheDay,
+  filterByJob,
   filterEvents,
   isReportDocument,
   parseReportPage,
@@ -140,5 +142,26 @@ describe("사건 규칙", () => {
       expect(parseReportPage("abc")).toBe(1);
       expect(parseReportPage("1.5")).toBe(1);
     });
+  });
+});
+
+describe("내 직무 필터 (T3.4)", () => {
+  const evs = [{ id: "A" }, { id: "B" }, { id: "C" }];
+  const jobs = eventJobsOf([
+    { eventId: "A", jobMode: "maintenance" },
+    { eventId: "A", jobMode: "maintenance" },
+    { eventId: "A", jobMode: "operator" },
+    { eventId: "B", jobMode: "operator" },
+  ]);
+  it("사건별 직무를 중복 없이 모은다", () => {
+    expect(jobs).toEqual({ A: ["maintenance", "operator"], B: ["operator"] });
+  });
+  it("그 직무 시나리오가 있는 사건만 남기고 순서를 지킨다", () => {
+    expect(filterByJob(evs, jobs, "operator").map((e) => e.id)).toEqual(["A", "B"]);
+    expect(filterByJob(evs, jobs, "maintenance").map((e) => e.id)).toEqual(["A"]);
+  });
+  it("그 직무 시나리오가 하나도 없으면 빈 목록", () => {
+    expect(filterByJob(evs, jobs, "other")).toEqual([]);
+    expect(filterByJob(evs, {}, "operator")).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { filterEvents, type EventFilter, type OpisEvent } from "@/domain/event";
+import { filterByJob, filterEvents, type EventFilter, type EventJobs, type OpisEvent } from "@/domain/event";
 import { mascotFor } from "@/domain/mascot";
 import { REACTORS, plantChoices, reactorOf, type ReactorKey } from "@/domain/plant";
 import { choicesWithEvents, focusReactor } from "@/domain/plantFocus";
@@ -9,11 +9,12 @@ import { MascotSlot } from "@/features/mascot/Woongzzi";
 import { useProgress } from "@/features/progress/useProgress";
 import { EventChips, formatDate } from "@/features/ui";
 
-type ChipKey = "all" | "grade1" | "culture" | "todo";
+type ChipKey = "all" | "grade1" | "culture" | "job" | "todo";
 const CHIPS: { key: ChipKey; label: string }[] = [
   { key: "all", label: "전체" },
   { key: "grade1", label: "1등급" },
   { key: "culture", label: "안전문화" },
+  { key: "job", label: "내 직무" },
   { key: "todo", label: "미완료" },
 ];
 
@@ -32,8 +33,14 @@ function reactorLabelOf(unit: string): string | undefined {
   return REACTORS.find((r) => r.key === key)?.label;
 }
 
-export function EventLibrary({ events }: { events: OpisEvent[] }) {
+/**
+ * `jobs`: 사건별 학습자에게 보이는 시나리오 직무 (저장소 예시 + 게시본). 아직 못 읽었으면(Suspense 대기) 없음 →
+ * "내 직무" 칩을 숨긴다. 직무를 고르지 않은 학습자에게도 숨긴다.
+ */
+export function EventLibrary({ events, jobs }: { events: OpisEvent[]; jobs?: EventJobs }) {
   const [progress] = useProgress();
+  const myJob = jobs ? progress.jobMode : null;
+  const chips = myJob ? CHIPS : CHIPS.filter((c) => c.key !== "job");
   const [chip, setChip] = useState<ChipKey>("all");
   const [unit, setUnit] = useState("");
   const [reactor, setReactor] = useState<ReactorKey | "">("");
@@ -67,6 +74,7 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
   let list = filterEvents(events, filter);
   if (mineOn === "reactor" && myReactor) list = filterEvents(list, { reactor: myReactor });
   if (mineOn === "plant" && focus?.kind === "plant") list = filterEvents(list, { plant: focus.key });
+  if (chip === "job" && myJob && jobs) list = filterByJob(list, jobs, myJob);
   if (chip === "todo") list = list.filter((e) => !progress.collection[e.id]);
 
   /** 빈 상태 [노형 전체 보기]: 내 노형·발전소 칩과 노형·발전소 드롭다운을 푼다 */
@@ -87,7 +95,7 @@ export function EventLibrary({ events }: { events: OpisEvent[] }) {
         className="mb-3 min-h-12 w-full rounded-button border border-line bg-surface px-4"
       />
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="필터">
-        {CHIPS.map((c) => (
+        {chips.map((c) => (
           <button
             key={c.key}
             type="button"
