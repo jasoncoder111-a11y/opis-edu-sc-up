@@ -144,12 +144,16 @@ ai_profiles(id, name, provider_type text check in ('external','internal'), base_
   -- 024(T6.4): 키 값은 Vault(vault.secrets)에만, 표에는 vault_secret_id만. 로그인 사용자는 vault_secret_id 열을 직접 쓰지 못한다(열 권한).
   --   set_ai_profile_key(profile, key) 관리자만·반환 없음 / ai_profile_key(profile) service_role만(키 반환) / 프로필 삭제 시 트리거가 Vault 비밀도 삭제
 ai_call_logs(id, profile_id, purpose, status, latency_ms, tokens_in, tokens_out, error, created_at)
+  -- 관리자 읽기 정책(005). 화면은 admin_ai_usage()로 모아 센 값만 읽는다(030)
 rag_cache(question_hash, event_id, answer, citations jsonb, created_at)
   -- 키 unique nulls not distinct (question_hash, event_id) — 사건 없이 물은 질문도 캐시 (015). service_role만:
   -- rag_cache_get·rag_cache_put 함수로 읽고 쓴다. question_hash = sha256(공백 정리·소문자 질문), citations = 답변 문장 배열(인용마다 사건·문서·쪽, 017)
   -- [{text, citations:[{n, documentKind, page}]}]. 검수자·관리자 답변은 저장 안 함, 게시 사건이 게시 취소되면 전체 비움
 rag_usage(user_id, day date(서울), count int 0~20, updated_at)
   -- PK(user_id, day). RAG 일일 한도 (015). 직접 읽기·쓰기 없음, rag_use()·rag_remaining()(security definer, 본인만)로만. 7일 보존
+  -- 030(T6.5): admin_ai_usage() — 관리자만(아니면 42501, 비로그인 실행 불가), security definer·search_path=''. 표 권한은 그대로.
+  --   최근 7일(서울) rag_usage 날짜별 질문 수·사람 수·한도 다 쓴 사람 수, 오늘 사람별 횟수(누구인지 없이), rag_cache 저장 수·7일 새로 저장 수,
+  --   ai_call_logs 날짜·용도별 호출·오류(error 있음)·지연 합/행 수·토큰 합, 최근 오류 10건(200자). 사용자 id·이메일·질문·답변은 내보내지 않는다
 
 -- 검수 (반려 사유는 reason_code·comment로 기록하고 AI 검수루프 refine 입력으로 사용)
 reviews(id, target_type, target_id, reviewer_id, decision text check in ('approve','request_changes','unpublish','edit'),
@@ -330,6 +334,8 @@ generate ──▶ evaluate ──(통과)──▶ 사람 검수 대기열 ─�
 - 라우팅: 용도별로 활성 프로필을 우선순위 순서로 시도, 실패·한도 초과 시 다음 프로필
   - (후속) 이 규칙은 아직 DB 프로필로 동작하지 않는다. RAG는 환경변수(`RAG_MODEL`·`RAG_FALLBACK_MODEL`·`OPENROUTER_API_KEY`), 파이프라인은 `pipeline/profiles.json`+GitHub Secrets가 그대로 원천이고, DB 프로필은 관리용 등록부다. 연결 시 RAG 임베딩 모델은 저장 벡터와 같은 모델이어야 한다(7절)
 - 호출 로그: 성공률, 지연, 토큰, 오류 (관리자 대시보드)
+  - 구현(T6.5): 화면 `/admin/ai-usage`(관리자만, 읽기만). DB 함수 `admin_ai_usage()`(030)를 관리자 세션으로 부른다(서비스 롤 키 없음). 설정은 서버 환경변수에서 모델 ID(`RAG_MODEL`·`RAG_FALLBACK_MODEL`, 고정 임베딩 모델)와 `OPENROUTER_API_KEY`·`SUPABASE_SERVICE_ROLE_KEY`의 설정 여부만 보이고, 없으면 "미설정". 로컬 모드는 안내만(숫자 없음), 030 적용 전 DB는 "집계 함수 없음" 안내
+  - 한계: ① 지금 `ai_call_logs`에 쓰는 코드가 없다(RAG 라우트·파이프라인 모두 미기록, 파이프라인은 T2.5에서 DB 연동 제외) → 호출 기록 칸은 비어 있다. ② 캐시 적중은 기록하지 않아 적중률은 보이지 않고 저장된 답 수만 보인다. `rag_usage`는 한도를 쓴 질문(캐시로 답한 질문 제외)만 센다
 - 프롬프트는 저장소 `prompts/*.md`로 버전 관리
 
 ## 9. 배포 환경
@@ -395,6 +401,7 @@ deploy-prod.yml  (push to main, 선택: environment 수동 승인)
 | `/admin/events` | 사건 관리: 목록(상태·등급 필터)·안전문화 결여 상향 여부·원인유형 태그(원인·교훈) 보정·상태 변경(확인 단계), 관리자만 (T6.2). 안전문화 보정은 학습자 사건 화면에 바로 반영(5절) |
 | `/admin/review` | 검수 |
 | `/admin/ai-profiles` | AI 프로필: 카드 목록·추가·고치기·켜기/끄기·연결 테스트, 관리자만 (T6.4, 8절) |
+| `/admin/ai-usage` | AI 사용량(읽기만): 설정된 한도·모델(모델 ID·"설정됨/미설정"만, 키 값 없음), 최근 7일 AI 조사관 질문 수·한도 사용 구간·답변 캐시 저장 수·AI 호출 기록(성공률·지연·토큰·오류), 관리자만 (T6.5, 8절) |
 | `/admin/users` | 가입한 사용자 목록(이메일 표시)·역할 변경 (T6.6) |
 | `/admin/stats` | 학습 통계 |
 | `/admin/invites` | 사용자 초대·허용 메일 도메인 (T6.6 기본) |

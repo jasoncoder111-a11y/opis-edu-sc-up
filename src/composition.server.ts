@@ -20,7 +20,8 @@ import { supabaseChunkSearcher, supabaseEventIdByFolder } from "@/adapters/supab
 import { supabaseRagCache } from "@/adapters/supabase/ragCache";
 import { supabaseRagQuota } from "@/adapters/supabase/ragQuota";
 import { readMascotImage } from "@/adapters/supabase/mascot";
-import { ragAiEnv } from "@/adapters/llm/env";
+import { ragAiEnv, ragAiSettings, type RagAiSettings } from "@/adapters/llm/env";
+import { supabaseAiUsage } from "@/adapters/supabase/aiUsage";
 import { openAICompatibleGenerator } from "@/adapters/llm/openaiCompatible";
 import { openAICompatibleEmbedder } from "@/adapters/embedder/openaiCompatible";
 import type { RagDeps } from "@/features/rag/runRag";
@@ -68,6 +69,15 @@ export const userRoleAdmin: UserRoleAdmin | null = serverMode === "supabase" ? s
  * 지금은 관리 목록이다: RAG(ragDeps)·파이프라인(pipeline/profiles.json)은 아직 환경변수·파일을 읽는다 (DB 라우팅은 후속).
  */
 export const aiProfileAdmin: AiProfileAdmin | null = serverMode === "supabase" ? supabaseAiProfileAdmin : null;
+/**
+ * AI 호출 로그·한도 대시보드 (T6.5, 관리자, DB 함수 admin_ai_usage: 모아 센 값만). 읽기만 한다.
+ * 구현이 하나뿐이라 포트 없이 어댑터 타입을 그대로 쓴다 (04_TRD 14.5). 로컬 모드는 null → 안내만 (지어낸 숫자 없음)
+ */
+export const aiUsageReader: typeof supabaseAiUsage | null = serverMode === "supabase" ? supabaseAiUsage : null;
+/** 관리자 화면용 AI 설정 요약: 모델 ID와 설정 여부만 (키 값 없음). 요청 때 환경변수를 읽는다 */
+export function aiSettingsSummary(): RagAiSettings {
+  return ragAiSettings();
+}
 /** 사건 관리: 목록·안전문화·원인유형 태그 보정·상태 (T6.2, 관리자) */
 export const eventAdmin: EventAdmin | null = serverMode === "supabase" ? supabaseEventAdmin : null;
 export const figureReview: FigureReviewAdmin | null = serverMode === "supabase" ? supabaseFigureReview : null;
