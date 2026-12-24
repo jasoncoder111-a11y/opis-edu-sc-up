@@ -20,6 +20,7 @@ export function HomeView({
   scenarios,
   daily,
   team,
+  season,
 }: {
   events: OpisEvent[];
   scenarios: Scenario[];
@@ -27,6 +28,8 @@ export function HomeView({
   daily?: ReactNode;
   /** 이번 주 팀 목표 카드 (T5.6, 세션을 읽으므로 Suspense로 넘긴다) */
   team?: ReactNode;
+  /** 시즌 진행바·이번 주 보스 (T5.4·T5.5, 게시 시나리오를 읽으므로 Suspense로 넘긴다) */
+  season?: ReactNode;
 }) {
   const [progress] = useProgress();
   // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
@@ -127,6 +130,8 @@ export function HomeView({
           </ul>
         </section>
       )}
+
+      {season}
 
       <Card className="flex items-center justify-between">
         <div>
