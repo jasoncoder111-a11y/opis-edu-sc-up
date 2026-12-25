@@ -71,6 +71,21 @@ def test_미리보기에_게시할_목록과_검수_모델(monkeypatch: pytest.M
     assert "게시할 시나리오: operator (검수 GPT-6)" in capsys.readouterr().out
 
 
+def test_사건_게시는_사건을_직접_적고_publish와_함께일_때만(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(lp, "check_event", lambda e: (VERDICTS, []))
+    monkeypatch.setattr(lp, "reviewer_models", lambda e: {"operator": "GPT-6"})
+    assert lp.main(["--dry-run", "--publish", "--publish-events"]) == 2
+    assert lp.main(["--dry-run", "--publish-events", EVENT]) == 2
+    capsys.readouterr()
+    assert lp.main(["--dry-run", "--publish", "--publish-events", EVENT]) == 0
+    assert f"게시할 사건: {EVENT}" in capsys.readouterr().out
+    assert lp.main(["--dry-run", "--publish", EVENT]) == 0
+    assert "게시할 사건" not in capsys.readouterr().out
+    monkeypatch.setattr(lp, "reviewer_models", lambda e: {"operator": "Claude"})  # 게시할 시나리오가 없으면 사건도 게시하지 않는다
+    assert lp.main(["--dry-run", "--publish", "--publish-events", EVENT]) == 0
+    assert "게시할 사건: 없음" in capsys.readouterr().out
+
+
 @pytest.mark.skipif(not os.environ.get("PIPELINE_TEST_DB_URL"), reason="PIPELINE_TEST_DB_URL 없음 (로컬 시험 DB에서만)")
 def test_DB_적재와_같은_내용_건너뜀(tmp_path: Path) -> None:
     import psycopg
@@ -155,6 +170,32 @@ def test_DB_통과분_게시와_사람이_손댄_것_제외(tmp_path: Path, monk
         conn.execute("select public.review_scenario(%s, 'unpublish', null)", (sid,))
         conn.execute("update public.reviews set created_at = clock_timestamp() + interval '1 second' where target_id = %s and decision = 'unpublish'", (sid,))
         assert "사람이 손댄 기록" in run() and latest()[1] == "review"
+    finally:
+        conn.rollback()
+        conn.close()
+
+
+@pytest.mark.skipif(not os.environ.get("PIPELINE_TEST_DB_URL"), reason="PIPELINE_TEST_DB_URL 없음 (로컬 시험 DB에서만)")
+def test_DB_게시된_시나리오가_있는_사건만_게시(tmp_path: Path) -> None:
+    import psycopg
+
+    conn = psycopg.connect(os.environ["PIPELINE_TEST_DB_URL"])  # 끝에 전부 되돌린다
+    try:
+        data, _ = lp.build(EVENT, ["operator"], tmp_path)
+        assert data is not None
+        lp.load_one(conn, data)
+        conn.execute("update public.events set status = 'review'")
+        conn.execute("update public.scenarios set status = 'review' where event_id = (select id from public.events where source_folder = %s)", (EVENT,))
+
+        def published() -> list[tuple[str]]:
+            return conn.execute("select source_folder from public.events where status = 'published'").fetchall()
+
+        assert "게시된 시나리오가 없음" in lp.publish_event(conn, EVENT) and published() == []
+        conn.execute("""update public.scenarios set status = 'published' where job_mode = 'operator'
+                        and event_id = (select id from public.events where source_folder = %s)""", (EVENT,))
+        assert "사건 게시함: review" in lp.publish_event(conn, EVENT) and published() == [(EVENT,)]
+        assert "이미 게시됨" in lp.publish_event(conn, EVENT)
+        assert "DB에 사건이 없음" in lp.publish_event(conn, "1900-01-01_없는호기")
     finally:
         conn.rollback()
         conn.close()

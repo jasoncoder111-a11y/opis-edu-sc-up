@@ -1,6 +1,6 @@
 """교차 검수를 통과한 시나리오만 한 번에 적재하고, --publish면 게시까지 한다 (T7.3, docs/15_AI교차검수.md 1절 4).
 
-사용: python -m pipeline.load_passed [--dry-run] [--publish] [사건 …]     사건을 비우면 content/crosscheck/의 모든 결과
+사용: python -m pipeline.load_passed [--dry-run] [--publish [--publish-events]] [사건 …]     사건을 비우면 content/crosscheck/의 모든 결과
 
 사건마다 교차 검수 결과를 다시 검사하고(crosscheck.check_event: 검수 뒤 바뀐 파일이면 무효),
 콘텐츠 규칙 검사(경고도 실패)를 거친 뒤 판정이 `통과`인 직무만 적재한다.
@@ -12,6 +12,8 @@
   · 작성한 AI와 검수한 AI가 같은 회사이거나 이름으로 알 수 없음
   · DB 최신 버전이 검수한 파일과 다르거나 검수 대기가 아님
   · 적재한 뒤 사람이 고치거나 반려하거나 내림
+- --publish-events(KO 결정 12-25): 게시된 시나리오가 있는 사건도 게시해 학습자에게 보이게 한다. 사건 상태에는 누가 내렸는지
+  기록이 없어, 내린 사건을 실수로 다시 게시하지 않도록 사건 ID를 직접 적었을 때만 된다.
 사건마다 한 트랜잭션이다. 하나가 실패해도 나머지는 계속하고 종료 코드 1로 끝난다.
 """
 from __future__ import annotations
@@ -173,12 +175,34 @@ def publish(conn: Any, event: str, hashes: dict[str, str | None], publisher: str
     return log
 
 
+def publish_event(conn: Any, event: str) -> str:
+    """게시된 시나리오가 있는 사건을 게시한다 (관리 화면 /admin/events의 게시와 같은 값만 바꾼다)."""
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute(
+            """select e.id, e.status, exists (select 1 from public.scenarios s where s.event_id = e.id and s.status = 'published')
+               from public.events e where e.source_folder = %s for update""", (event,))
+        row = cur.fetchone()
+        if not row:
+            return "사건 게시 안 함: DB에 사건이 없음"
+        event_id, status, has_published = row
+        if status == "published":
+            return "사건: 이미 게시됨"
+        if not has_published:
+            return "사건 게시 안 함: 게시된 시나리오가 없음"
+        cur.execute("update public.events set status = 'published' where id = %s", (event_id,))
+        return f"사건 게시함: {status} → published"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m pipeline.load_passed", description="교차 검수를 통과한 시나리오만 적재 (--publish면 게시까지)")
     ap.add_argument("events", nargs="*", help="사건 ID (비우면 검수 결과가 있는 모든 사건)")
     ap.add_argument("--dry-run", action="store_true", help="DB에 접속하지 않고 적재할 목록만 보여 줌")
     ap.add_argument("--publish", action="store_true", help="적재한 뒤 통과분을 게시까지 함")
+    ap.add_argument("--publish-events", action="store_true", help="게시된 시나리오가 있는 사건도 게시 (--publish와 사건 ID 필요)")
     args = ap.parse_args(argv)
+    if args.publish_events and not (args.publish and args.events):
+        print("오류: 사건까지 게시하려면 --publish와 사건 ID를 함께 적어야 합니다", file=sys.stderr)
+        return 2
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     events = args.events or sorted(unicodedata.normalize("NFC", p.stem) for p in RESULT_DIR.glob("*.json"))
@@ -187,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         print("오류: SUPABASE_DB_URL이 없습니다", file=sys.stderr)
         return 2
 
-    total = failed = published = 0
+    total = failed = published = opened = 0
     conn = publisher = None
     note = os.environ.get("PUBLISH_NOTE", "").strip() or "AI 교차 검수 통과분 일괄 게시"
     try:
@@ -216,6 +240,8 @@ def main(argv: list[str] | None = None) -> int:
                 if args.publish:
                     models = reviewer_models(event)
                     print("  게시할 시나리오: " + (", ".join(f"{m} (검수 {models[m]})" for m in modes if m not in blocked) or "없음"))
+                if args.publish_events:
+                    print("  게시할 사건: " + (event if len(blocked) < len(modes) else "없음 (게시할 시나리오 없음)"))
                 continue
             import psycopg  # 적재할 때만 필요
 
@@ -234,6 +260,10 @@ def main(argv: list[str] | None = None) -> int:
                     for line in publish(conn, event, hashes, publisher, note):
                         print(f"  {line}")
                         published += line.startswith("게시함 ")
+                if args.publish_events:
+                    line = publish_event(conn, event)
+                    print(f"  {line}")
+                    opened += line.startswith("사건 게시함")
             except psycopg.Error as e:  # 연결 문자열이 메시지에 섞이지 않게 종류만 출력
                 failed += 1
                 print(f"  DB 적재·게시 실패: {type(e).__name__} (sqlstate {getattr(e, 'sqlstate', None)})")
@@ -243,7 +273,8 @@ def main(argv: list[str] | None = None) -> int:
         if conn is not None:
             conn.close()
     print(f"합계: 사건 {len(events)}건 · 통과한 시나리오 {total}개 · 문제 있는 사건 {failed}건"
-          + (f" · 새로 게시 {published}개" if args.publish and not args.dry_run else ""))
+          + (f" · 새로 게시 {published}개" if args.publish and not args.dry_run else "")
+          + (f" · 새로 게시한 사건 {opened}건" if args.publish_events and not args.dry_run else ""))
     return 1 if failed else 0
 
 

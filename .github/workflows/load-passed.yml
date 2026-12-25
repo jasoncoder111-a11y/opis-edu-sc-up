@@ -4,6 +4,7 @@ name: load-passed (교차 검수 통과분 일괄 적재·게시)
 # 순서: 미리보기(DB 접속 없음) → 요약에서 목록 확인 → Review deployments 승인 1번 → 적재·게시.
 # 승인하는 사람이 미리보기 목록을 보고 게시를 결정한다 (KO 결정 12-24). 사람이 고치거나 반려하거나 내린 시나리오는 게시하지 않는다.
 # 게시 기록은 하나뿐인 관리자 계정으로 남는다. 관리자가 여럿이면 Secrets PUBLISHER_ID(profiles.id)로 정한다.
+# publish_events를 켜면 events에 적은 사건도 게시한다 (KO 결정 12-25).
 # 구조화는 바꾸지 않는다. AI 호출 없음.
 on:
   workflow_dispatch:
@@ -20,6 +21,10 @@ on:
         description: "승인하면 게시까지 함 (끄면 검수 대기로 적재만)"
         type: boolean
         default: true
+      publish_events:
+        description: "사건도 게시해 학습자에게 보이게 함 (events에 사건 ID를 적어야 함)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,9 +49,11 @@ jobs:
         env:
           EVENTS: ${{ inputs.events }}
           PUBLISH: ${{ inputs.publish }}
+          PUBLISH_EVENTS: ${{ inputs.publish_events }}
         run: |
           set -o pipefail
           read -r -a targets <<< "$EVENTS"
+          if [ "$PUBLISH_EVENTS" = true ]; then targets=(--publish-events "${targets[@]}"); fi
           if [ "$PUBLISH" = true ]; then targets=(--publish "${targets[@]}"); fi
           python -m pipeline.load_passed --dry-run "${targets[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -71,9 +78,11 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           EVENTS: ${{ inputs.events }}
           PUBLISH: ${{ inputs.publish }}
+          PUBLISH_EVENTS: ${{ inputs.publish_events }}
         run: |
           set -o pipefail
           bash scripts/check-db-url.sh
           read -r -a targets <<< "$EVENTS"
+          if [ "$PUBLISH_EVENTS" = true ]; then targets=(--publish-events "${targets[@]}"); fi
           if [ "$PUBLISH" = true ]; then targets=(--publish "${targets[@]}"); fi
           python -m pipeline.load_passed "${targets[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
