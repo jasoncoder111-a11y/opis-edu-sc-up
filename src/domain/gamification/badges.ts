@@ -5,7 +5,7 @@
  * - 등급: 브론즈 1 · 실버 3 · 골드 5 (규칙은 데이터로 정의, TRD 14 OCP)
  * code·causeTag는 TRD `badges(code, cause_tag)` 행으로 그대로 옮길 수 있는 값이다.
  */
-import type { CauseTag, Scenario } from "../scenario";
+import type { CauseTag } from "../scenario";
 
 /** 배지 계산에 필요한 시나리오 정보만 (클라이언트로 넘길 때 본문을 빼기 위함) */
 export interface TaggedScenario {
@@ -13,7 +13,7 @@ export interface TaggedScenario {
   scenes: { id: string; causeTags?: CauseTag[] }[];
 }
 
-export function toTaggedScenarios(scenarios: Scenario[]): TaggedScenario[] {
+export function toTaggedScenarios(scenarios: readonly TaggedScenario[]): TaggedScenario[] {
   return scenarios.map((s) => ({
     id: s.id,
     scenes: s.scenes.map((sc) => (sc.causeTags ? { id: sc.id, causeTags: sc.causeTags } : { id: sc.id })),

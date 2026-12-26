@@ -1,7 +1,6 @@
 "use client";
 import { badgeStatuses, toTaggedScenarios } from "@/domain/gamification/badges";
-import { DAILY_SIZE, dailyStatus, weeklyProgress } from "@/domain/gamification/daily";
-import type { Scenario } from "@/domain/scenario";
+import { DAILY_SIZE, dailyStatus, weeklyProgress, type PlanScenario } from "@/domain/gamification/daily";
 import { useProgress } from "@/features/progress/useProgress";
 import { ButtonLink, Card, ProgressBar } from "@/features/ui";
 import { useDailyPlan, useSeoulToday } from "./today";
@@ -11,7 +10,7 @@ export function DailyHomeCard({
   scenarios,
   eventUnits,
 }: {
-  scenarios: Scenario[];
+  scenarios: PlanScenario[];
   /** 사건 id → 호기 (/daily와 같은 계획이 나오도록 같은 값을 넘긴다) */
   eventUnits: Record<string, string>;
 }) {
