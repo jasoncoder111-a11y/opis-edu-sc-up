@@ -1,8 +1,7 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
-import { planDailyCards, seoulDate } from "@/domain/gamification/daily";
+import { planDailyCards, seoulDate, type PlanScenario } from "@/domain/gamification/daily";
 import type { Progress } from "@/domain/progress";
-import type { Scenario } from "@/domain/scenario";
 
 const noop = () => () => {};
 const seoulToday = () => seoulDate(new Date());
@@ -16,7 +15,7 @@ export function useSeoulToday(): string | null {
 export function useDailyPlan(
   today: string | null,
   progress: Progress,
-  scenarios: Scenario[],
+  scenarios: PlanScenario[],
   /** 사건 id → 호기 (노형·발전소 선택에 따른 장면 카드 재정렬, T3.18) */
   eventUnits?: Readonly<Record<string, string>>,
 ): string[] {

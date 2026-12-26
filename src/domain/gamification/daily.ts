@@ -273,7 +273,30 @@ export function reviewDue(note: NoteRef, reviews: Record<string, ReviewState>): 
   return Number.isNaN(t) ? "0000-01-01" : addDays(seoulDate(new Date(t)), 1);
 }
 
-export interface PlanInput extends DailyContext {
+/** 오늘 카드 목록을 정할 때 보는 값만 (장면 본문·선택지 내용은 보지 않는다. 선택지는 개수만 쓴다) */
+export type PlanScenario = Pick<Scenario, "id" | "eventId" | "title" | "causeChain" | "lessons"> & {
+  scenes: (Pick<Scene, "id" | "causeTags"> & { choices: readonly unknown[] })[];
+};
+
+/** 홈처럼 카드를 풀지 않는 화면에 보낼 재료. 본문을 빼서 전송 크기를 줄인다 (계획 결과는 원본과 같다) */
+export function toPlanScenario(s: Scenario): PlanScenario {
+  return {
+    id: s.id,
+    eventId: s.eventId,
+    title: s.title,
+    causeChain: s.causeChain,
+    lessons: s.lessons,
+    scenes: s.scenes.map((sc) => ({
+      id: sc.id,
+      ...(sc.causeTags ? { causeTags: sc.causeTags } : {}),
+      choices: sc.choices.map(() => 0),
+    })),
+  };
+}
+
+export interface PlanInput {
+  scenarios: PlanScenario[];
+  notes: NoteRef[];
   date: string;
   seed: string | null;
   reviews: Record<string, ReviewState>;
@@ -294,7 +317,9 @@ export function planDailyCards(input: PlanInput): string[] {
   const { date, scenarios, notes, reviews } = input;
   const seed = `${date}${SEP}${input.seed ?? "guest"}`;
   const theme = weeklyTheme(date).tag;
-  const valid = (id: string) => resolveDailyCard(id, input) !== null;
+  // 카드로 풀 수 있는지만 본다 (장면·선택지 내용은 읽지 않으므로 본문 없는 재료도 된다)
+  const ctx: DailyContext = { scenarios: scenarios as Scenario[], notes };
+  const valid = (id: string) => resolveDailyCard(id, ctx) !== null;
 
   const memory = seededShuffle(
     notes.filter((n) => n.kind === "mistake" && reviewDue(n, reviews) <= date),

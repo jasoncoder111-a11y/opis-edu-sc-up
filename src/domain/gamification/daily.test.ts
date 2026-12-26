@@ -16,6 +16,7 @@ import {
   planDailyCards,
   resolveDailyCard,
   seoulDate,
+  toPlanScenario,
   weekStart,
   weeklyProgress,
   weeklyTheme,
@@ -294,5 +295,28 @@ describe("XP·연속일 (진도 반영)", () => {
     const p = apply(emptyProgress, "a").progress;
     expect(normalizeProgress(JSON.parse(JSON.stringify(p))).challenge).toEqual(p.challenge);
     expect(normalizeProgress({ xp: 3 }).challenge).toEqual(emptyChallenge);
+  });
+});
+
+describe("toPlanScenario (홈에 보내는 재료)", () => {
+  const all = [
+    wolseong,
+    scenario("s2", "E2", ["교훈 가", "교훈 나"]),
+    scenario("s3", "E3", ["교훈 다"], { scenes: wolseong.scenes.map((sc, i) => (i === 0 ? { ...sc, choices: sc.choices.slice(0, 1) } : sc)) }),
+  ];
+
+  it("본문을 빼도 한 달 동안 원본과 같은 카드를 고른다", () => {
+    const slim = all.map(toPlanScenario);
+    const notes = [note(wolseong.scenes[0].id)];
+    for (let i = 0; i < 31; i++) {
+      const over = { date: addDays(DATE, i), notes, seed: `u${i % 3}` };
+      expect(plan({ ...over, scenarios: slim })).toEqual(plan({ ...over, scenarios: all }));
+    }
+  });
+
+  it("장면 본문·선택지 문구·해설을 담지 않는다", () => {
+    const text = JSON.stringify(toPlanScenario(wolseong));
+    const sc = wolseong.scenes[0];
+    for (const s of [sc.narrative, sc.question, sc.choices[0].label, sc.choices[0].outcomeText]) expect(text).not.toContain(s);
   });
 });
