@@ -1,46 +1,36 @@
 "use client";
-import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
-import type { OpisEvent } from "@/domain/event";
-import { pickTodaysEvent } from "@/domain/focusOrder";
 import { firstRunStep } from "@/domain/guide";
-import type { Scenario } from "@/domain/scenario";
 import { mascotFor } from "@/domain/mascot";
 import { LevelChip } from "@/features/gamification/Level";
 import { MascotSlot } from "@/features/mascot/Woongzzi";
-import { localToday, useProgress } from "@/features/progress/useProgress";
-import { ButtonLink, Card, EventChips, formatDate } from "@/features/ui";
+import { useProgress } from "@/features/progress/useProgress";
+import { ButtonLink, Card } from "@/features/ui";
 
 const noop = () => () => {};
 const localHour = () => new Date().getHours();
 const JOB_LABEL = { operator: "운전원", maintenance: "정비원", other: "기타" } as const;
 
 export function HomeView({
-  events,
-  scenarios,
+  eventCount,
+  todaysEvent,
+  continueList,
   daily,
   team,
 }: {
-  events: OpisEvent[];
-  scenarios: Scenario[];
+  eventCount: number;
+  /** 오늘의 사건 카드·이어하기 (서버에서 게시 시나리오를 읽어 Suspense로 넘긴다) */
+  todaysEvent: ReactNode;
+  continueList?: ReactNode;
   /** 오늘의 3분 도전 카드 (서버에서 게시 시나리오를 읽어 Suspense로 넘긴다) */
   daily?: ReactNode;
   /** 이번 주 팀 목표 카드 (T5.6, 세션을 읽으므로 Suspense로 넘긴다) */
   team?: ReactNode;
 }) {
   const [progress] = useProgress();
-  // 서버 렌더링에서는 날짜를 정하지 않고, 기기 시간대 기준으로 브라우저에서 정한다
-  const today = useSyncExternalStore(noop, localToday, () => null);
   // 인사 웅찌: 기기 시간 기준 (밤 교대에는 앉아있기)
   const hour = useSyncExternalStore(noop, localHour, () => null);
 
-  // 오늘의 사건: 시나리오가 있는 사건을 우선 추천. 노형·발전소를 골랐으면 내 노형 먼저, 주 2일은 다른 노형 (T3.18)
-  const withScenario = events.filter((e) => scenarios.some((s) => s.eventId === e.id));
-  const pool = withScenario.length > 0 ? withScenario : events;
-  const pick = today ? pickTodaysEvent(pool, today, progress.plantFocus) : undefined;
-  const todays = pick?.event;
-  const todaysScenario = todays && scenarios.find((s) => s.eventId === todays.id);
-  const notDone = scenarios.filter((s) => !progress.completedScenarios.includes(s.id));
   const collected = Object.keys(progress.collection).length;
   const firstRun = firstRunStep(progress);
 
@@ -79,60 +69,19 @@ export function HomeView({
         )
       )}
 
-      <Card>
-        <p className="text-caption text-ink-sub">
-          오늘의 사건 · ⏱ 3분{pick?.kind === "other" && " · 다른 노형 사건"}
-        </p>
-        {todays ? (
-          <>
-            <h2 className="mt-1 text-title">{todays.title}</h2>
-            <p className="mt-1 text-caption text-ink-sub">
-              {formatDate(todays.eventDate)} · {todays.unit}
-            </p>
-            <div className="mt-2">
-              <EventChips event={todays} />
-            </div>
-            {pick?.focusEmpty && (
-              <p className="mt-2 text-caption text-ink-sub">
-                내 노형 시나리오는 준비 중이에요. 다른 노형 사건도 배울 점이 많아요
-              </p>
-            )}
-            <div className="mt-4 flex justify-end">
-              <ButtonLink href={todaysScenario ? `/sim/${todaysScenario.id}` : `/events/${todays.id}`}>
-                {todaysScenario ? "시작 →" : "살펴보기 →"}
-              </ButtonLink>
-            </div>
-          </>
-        ) : (
-          <div className="mt-2 h-20 animate-pulse rounded-button bg-bg" role="status" aria-label="불러오는 중" />
-        )}
-      </Card>
+      {todaysEvent}
 
       {daily}
 
       {team}
 
-      {notDone.length > 0 && (
-        <section>
-          <h2 className="mb-2 font-semibold">이어하기</h2>
-          <ul className="space-y-2">
-            {notDone.map((s) => (
-              <li key={s.id}>
-                <Link href={`/sim/${s.id}`} className="block rounded-card border border-line bg-surface p-3">
-                  ▸ {s.title}
-                  <span className="ml-2 text-caption text-ink-sub">장면 {s.scenes.length}개</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {continueList}
 
       <Card className="flex items-center justify-between">
         <div>
           <p className="text-caption text-ink-sub">사건 도감</p>
           <p className="text-title">
-            {collected} / {events.length}
+            {collected} / {eventCount}
           </p>
         </div>
         <ButtonLink href="/collection" variant="ghost">
