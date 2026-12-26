@@ -88,7 +88,7 @@
           "label": "순서는 알고 있으니 기억대로 이어서 조작해요",
           "isBest": false,
           "outcomeText": "그때 한 방법이에요. 해당 부착물의 조치 순서 일부를 기억하지 못하여 차단기 Rack-Out 단계를 누락한 채 차단기 Rack-In 상태에서 투입(close)버튼을 조작했고, 연동동작으로 BUA-11 차단기가 개방됐어요.",
-          "whyPlausible": "인출 순서를 숙지하고 있었고, 경험 없는 동료를 대신해 빨리 끝내 주려는 마음도 있었어요.",
+          "whyPlausible": "인출 순서를 숙지하고 있었고, 인입차단기 조작경험이 없는 동료를 도와주려고 직접 조작에 나섰어요.",
           "missedCues": "외함 문을 열면 부착물의 조치 순서를 확인하며 조작할 수 없는 상황이었어요. BUA-05는 일반적인 부하차단기와 달리 인출 후 버튼 조작 단계가 따로 있었어요.",
           "correctAction": "기억에 기대지 말고 조치 순서를 확인할 수 있는 상태에서 단계마다 확인하며 조작해요. 차단기를 먼저 인출(Rack-Out)한 뒤에 투입(close)·개방(open) 버튼을 조작해요.",
           "citations": [{"document": "investigation", "page": 11}, {"document": "investigation", "page": 8}],
